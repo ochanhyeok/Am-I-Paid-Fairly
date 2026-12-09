@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getAllBlogPosts } from "@/data/blog-posts";
 import BlogFilterClient from "@/components/BlogFilterClient";
-import NewsletterSignup from "@/components/NewsletterSignup";
 
 export const metadata: Metadata = {
   title: "Salary Insights Blog | Am I Paid Fairly?",
@@ -102,10 +101,6 @@ export default function BlogPage() {
         {/* Filter + Post list */}
         <BlogFilterClient posts={clientPosts} />
 
-        {/* Newsletter */}
-        <div className="mt-10 mb-6">
-          <NewsletterSignup />
-        </div>
 
         {/* CTA */}
         <div className="text-center py-10">

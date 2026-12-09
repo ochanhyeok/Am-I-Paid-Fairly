@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { trackEvent } from "@/lib/analytics";
 import Link from "next/link";
 import type { Occupation, Country, City, RelocationResult } from "@/types";
 import AutocompleteInput from "@/components/AutocompleteInput";
@@ -48,6 +49,11 @@ export default function RelocationClient({
     params.set("job", selectedOccupation!.slug);
     params.set("from", fromCity);
     params.set("to", toCity);
+    trackEvent("relocation_calculate", {
+      occupation: selectedOccupation!.slug,
+      from: fromCity,
+      to: toCity,
+    });
     router.push(`/relocate?${params.toString()}`);
   }
 
