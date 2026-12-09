@@ -3221,6 +3221,84 @@ export const blogPosts: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: "software-engineer-salary-south-korea-2026",
+    title:
+      "Software Engineer Salary in South Korea (2026): Why the Average Hides Two Markets",
+    description:
+      "What do software engineers in South Korea really earn in 2026? Verified data from Jobplanet, JobKorea and Levels.fyi shows a broad market around ₩48–55M and a big-tech tier near ₩100M. Here is how to tell which one you are in.",
+    excerpt:
+      "Ask what a Korean developer earns and you will hear ₩48M or ₩100M depending on who you ask. Both are right. South Korea has two software salary markets, and the gap between them is bigger than the gap between Seoul and Berlin.",
+    date: "2026-12-09",
+    category: "Country Guide",
+    readTime: 9,
+    keywords: [
+      "software engineer salary South Korea",
+      "developer salary Korea 2026",
+      "Seoul software engineer salary",
+      "Korean developer salary by experience",
+      "Naver Kakao Coupang salary",
+      "개발자 연봉",
+    ],
+    occupationSlug: "software-engineer",
+    sections: [
+      {
+        heading: "The Short Answer",
+        paragraphs: [
+          "A typical software developer in South Korea earned about ₩48 million a year (roughly $36,700 at ₩1,320 per dollar) according to Jobplanet's 2025 data, which is built from salaries verified through Korea's employment insurance records. Developers in the narrower 'software development' track averaged about ₩55 million ($41,900).",
+          "But if you look at self-reported compensation on Levels.fyi, where engineers at large tech companies dominate the sample, the median total compensation for a software engineer in Korea is about ₩102 million ($77,200). That is more than double the broad-market figure.",
+          "Neither number is wrong. They describe two different labour markets that happen to share a job title. If you are trying to judge whether your own pay is fair, the first thing to work out is which of the two markets you are actually in.",
+        ],
+      },
+      {
+        heading: "Market One: The Broad Market (Most Korean Developers)",
+        paragraphs: [
+          "Most Korean developers work at small and mid-sized companies, IT services firms and system integrators (SI), not at platform companies. Verified payroll data from this market is modest by international standards. Jobplanet's 2025 analysis of employment-insurance-verified salaries put the average first-year developer at about ₩37.7 million ($28,500), third-year developers at about ₩41.6 million ($31,500), and tenth-year developers at about ₩62.1 million ($47,100).",
+          "Pay also depends on what you build. In Jobplanet's 2025 data, first-year salaries ranged from about ₩29.0 million for web publishers to ₩37.2 million for hardware developers, while the all-years average ran from ₩39.0 million (web publishing) to ₩55.3 million (software development). The gap at year one is small; by year ten it compounds into a very different career.",
+          "Company size is the other big lever. JobKorea's HR Money Report 2026, based on a survey of 485 hiring managers and its own job-posting data, found that AI, development and data roles had the highest average salary of 21 job families at ₩49.5 million ($37,500). Across all roles it reported averages of ₩52.8 million at large companies, ₩44.8 million at mid-sized firms and ₩39.9 million at small businesses, a spread of nearly ₩13 million for the same kind of work.",
+        ],
+      },
+      {
+        heading: "Market Two: Big Tech and Well-Funded Startups",
+        paragraphs: [
+          "The second market is a relatively small group of employers: the large platform companies (Naver, Kakao, Coupang, the 'Toss' group and similar), global tech companies with Seoul offices, and a handful of well-funded startups. These firms compete for the same senior engineers and pay accordingly, often with sign-on bonuses, stock and performance bonuses on top of base salary.",
+          "Levels.fyi data for South Korea shows a median total compensation of about ₩101.9 million ($77,200), with the 25th percentile near ₩75.8 million ($57,400), the 75th near ₩139.9 million ($105,900) and the 90th near ₩168.0 million ($127,300). Senior software engineers in Seoul report a median of about ₩126.6 million ($95,900). Coupang is listed as the highest-paying employer for the role, at roughly ₩157 million ($118,900) on average.",
+          "Keep the bias in mind. Levels.fyi is self-reported and its users skew heavily toward big tech and global companies, so its median describes this top tier rather than the country. Even its 25th percentile sits well above the broad-market average from verified payroll data.",
+        ],
+      },
+      {
+        heading: "Where Our Own Estimate Lands (And Why We Are Telling You)",
+        paragraphs: [
+          "Our model estimates a South Korean software engineer at $72,666 a year, about ₩95.9 million. That figure comes from a formula (a U.S. BLS baseline scaled by OECD wage ratios), described on our About page. Put next to the real data, it lands close to the Levels.fyi big-tech median, not the broad-market average.",
+          "In other words: if you work at a Korean platform company or a global tech firm in Seoul, our comparison will feel about right. If you work at an SI firm, an agency or a typical mid-sized company, our number will overstate your market by roughly a factor of two, and your percentile on this site will look worse than it really is against your actual peers.",
+          "We would rather say this plainly than let a single average speak for two very different groups. If you are in the broad market, compare yourself against the ₩48–55 million range and the experience curve above, not against our headline estimate.",
+        ],
+      },
+      {
+        heading: "How to Tell Which Market You Are In",
+        paragraphs: [
+          "Ask three questions. First, who is your employer's customer? If your company sells its product directly to millions of users, it is likely in the second market. If it builds systems for another company under contract (the SI model), it is almost always in the first. Second, does your offer include equity or a meaningful performance bonus? Base-only offers are typical of the broad market. Third, do your recruiters compete with Coupang, Naver or foreign tech firms? If yes, you are being priced against the top tier.",
+          "Movement between the two markets is possible but rarely happens through annual raises. In Korea, salary jumps usually come from changing companies, and the biggest single jump is usually the move from an SI or agency role into a product company. That is why so many Korean developers treat their first two or three years as preparation for that move rather than as a career destination.",
+        ],
+      },
+      {
+        heading: "How Korea Compares Internationally",
+        paragraphs: [
+          "At the broad-market level, a Korean developer's nominal pay is far below the United States and somewhat below Western Europe. Purchasing power narrows the gap: Seoul is expensive for housing, but day-to-day costs such as transport, healthcare and food are moderate, and Korea's income tax is relatively light at middle incomes.",
+          "At the top tier, Seoul pays close to many European tech hubs in nominal terms, and above them once purchasing power is taken into account. The real story of Korean developer pay is not the national average. It is the size of the gap between the two markets, and how quickly an engineer can move across it.",
+          "You can see how a given salary ranks against software engineers in 42 countries, with and without purchasing-power adjustment, using the comparison tool on our home page. Just remember to read the result against the right Korean market.",
+        ],
+      },
+      {
+        heading: "Sources and Notes",
+        paragraphs: [
+          "Broad market: Jobplanet salary analyses published September 2025 and July 2026, based on employment-insurance-verified salary data for 2025. JobKorea HR Money Report 2026 (published February 2026), based on a survey of 485 hiring managers and JobKorea recruitment data.",
+          "Top tier: Levels.fyi software engineer compensation pages for South Korea and Seoul, as shown in late 2026. Figures are self-reported total compensation (base, bonus and stock) and are attributed to Levels.fyi.",
+          "Currency: all dollar figures use ₩1,320 per U.S. dollar, close to the exchange rate in early December 2026, and are rounded to the nearest hundred. The won moved between roughly ₩1,310 and ₩1,480 per dollar over the past year, so dollar equivalents shift with it.",
+        ],
+      },
+    ],
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
