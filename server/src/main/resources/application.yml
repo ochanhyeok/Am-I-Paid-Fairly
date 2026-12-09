@@ -1,0 +1,40 @@
+spring:
+  application:
+    name: salary-api
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/salary}
+    username: ${DATABASE_USERNAME:salary}
+    password: ${DATABASE_PASSWORD:salary}
+    hikari:
+      # Neon 무료 플랜은 유휴 시 컴퓨트가 정지되므로 풀을 작게, 연결 재검증을 짧게 둔다
+      maximum-pool-size: 3
+      minimum-idle: 0
+      connection-timeout: 15000
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+
+server:
+  port: ${PORT:8080}
+  # Cloudflare Tunnel만 접근하므로 로컬 인터페이스에만 바인딩한다
+  address: ${BIND_ADDRESS:127.0.0.1}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+salary-api:
+  # Next.js 서버에서만 호출하도록 공유 비밀 헤더를 요구한다 (X-Internal-Token)
+  internal-token: ${INTERNAL_TOKEN:}
+  # 초기 300건까지는 모든 제보를 수동 검수한다
+  manual-review-all: ${MANUAL_REVIEW_ALL:true}
+  # 공개 최소 표본 수 (k-익명성)
+  min-cell-size: 5
+  # 모델 추정치 대비 이 범위를 벗어나면 이상치로 보고 검수 대기
+  outlier-low-ratio: 0.3
+  outlier-high-ratio: 3.0
