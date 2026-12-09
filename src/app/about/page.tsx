@@ -30,7 +30,7 @@ export default function AboutPage() {
               logo: "https://amipaidfairly.com/icon-512.png",
               founder: {
                 "@type": "Person",
-                name: "Chanhyeog Oh",
+                name: "Chanhyeok Oh",
                 jobTitle: "Founder & Data Engineer",
                 url: "https://amipaidfairly.com/about",
               },
@@ -76,7 +76,7 @@ export default function AboutPage() {
                   CO
                 </div>
                 <div>
-                  <p className="text-slate-100 font-bold text-lg">Chanhyeog Oh</p>
+                  <p className="text-slate-100 font-bold text-lg">Chanhyeok Oh</p>
                   <p className="text-slate-400 text-sm">Founder &amp; Data Engineer</p>
                   <p className="text-slate-500 text-xs mt-1">
                     Building data-driven tools for salary transparency since 2025

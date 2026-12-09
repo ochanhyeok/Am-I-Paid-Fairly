@@ -5,8 +5,8 @@ export interface BlogAuthor {
 }
 
 export const AUTHORS: Record<string, BlogAuthor> = {
-  chanhyeog: {
-    name: "Chanhyeog Oh",
+  chanhyeok: {
+    name: "Chanhyeok Oh",
     role: "Founder & Data Engineer",
     bio: "Built Am I Paid Fairly? to make global salary data transparent and accessible. Passionate about data engineering and labor market analytics.",
   },
@@ -21,7 +21,7 @@ export interface BlogPost {
   category: string;
   readTime: number;
   keywords: string[];
-  // 저자 키 (AUTHORS에서 조회, 기본값: "chanhyeog")
+  // 저자 키 (AUTHORS에서 조회, 기본값: "chanhyeok")
   authorKey?: string;
   // 데이터 기반 포스트는 occupationSlug를 참조
   occupationSlug?: string;
@@ -3051,7 +3051,7 @@ export const blogPosts: BlogPost[] = [
       "data engineering project",
       "am i paid fairly",
     ],
-    authorKey: "chanhyeog",
+    authorKey: "chanhyeok",
     sections: [
       {
         heading: "The Problem That Started It All",
@@ -3114,7 +3114,7 @@ export const blogPosts: BlogPost[] = [
       "international salary trends",
       "salary data patterns",
     ],
-    authorKey: "chanhyeog",
+    authorKey: "chanhyeok",
     sections: [
       {
         heading: "The Highest Salary Is Rarely the Best Deal",
@@ -3176,7 +3176,7 @@ export const blogPosts: BlogPost[] = [
       "international salary negotiation",
       "salary comparison negotiation",
     ],
-    authorKey: "chanhyeog",
+    authorKey: "chanhyeok",
     sections: [
       {
         heading: "Lesson 1: Know the Spread, Not Just the Average",

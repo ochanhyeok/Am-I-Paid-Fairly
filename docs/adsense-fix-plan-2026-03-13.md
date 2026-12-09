@@ -17,7 +17,7 @@
 - [x] 2-1. BlogPost interface에 authorKey 필드 추가
 - [x] 2-2. blog-posts.ts에 BlogAuthor interface + AUTHORS 데이터 추가
 - [x] 2-3. blog/[slug]/page.tsx 저자 프로필 박스 구현 (이니셜 아바타 + bio + About 링크)
-- [x] 2-4. BlogFilterClient 저자 표시 업데이트 ("by Chanhyeog Oh")
+- [x] 2-4. BlogFilterClient 저자 표시 업데이트 ("by Chanhyeok Oh")
 - [x] 2-5. JSON-LD author를 Person 타입으로 변경 (blog/[slug] + blog/category)
 - [x] 2-6. blog/category/[category] 저자 표시 업데이트
 
@@ -39,12 +39,12 @@
 1. `src/app/about/page.tsx` — 전면 재작성 (1,500+ 단어, 창립 스토리, 방법론, 한계, JSON-LD)
 2. `src/data/blog-posts.ts` — BlogAuthor + AUTHORS + authorKey 필드 + 블로그 3개 추가 (총 53개)
 3. `src/app/blog/[slug]/page.tsx` — 저자 프로필 박스, Person JSON-LD, import AUTHORS
-4. `src/components/BlogFilterClient.tsx` — "by Chanhyeog Oh"
-5. `src/app/blog/category/[category]/page.tsx` — "by Chanhyeog Oh" + BlogPosting author Person
+4. `src/components/BlogFilterClient.tsx` — "by Chanhyeok Oh"
+5. `src/app/blog/category/[category]/page.tsx` — "by Chanhyeok Oh" + BlogPosting author Person
 
 ### 신규
 - 없음 (기존 파일 수정만)
 
 ### 주의사항
-- blog-posts.ts는 3,000줄+ 대형 파일 → interface만 수정, 기존 50 posts는 기본값 사용 (authorKey 생략 → "chanhyeog")
+- blog-posts.ts는 3,000줄+ 대형 파일 → interface만 수정, 기존 50 posts는 기본값 사용 (authorKey 생략 → "chanhyeok")
 - About 페이지 프로필: 이니셜 아바타 (CO), 실제 사진은 사용자가 교체 가능
