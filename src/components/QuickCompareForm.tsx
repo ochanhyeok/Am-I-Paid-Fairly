@@ -2,6 +2,7 @@
 
 import { useState, FormEvent } from "react";
 import { useRouter } from "next/navigation";
+import { trackEvent } from "@/lib/analytics";
 
 interface CountryOption {
   code: string;
@@ -40,6 +41,11 @@ export default function QuickCompareForm({
     params.set("country", country.code);
     params.set("salary", salary);
 
+    trackEvent("compare_salary", {
+      source: "quick_form",
+      occupation: occupationSlug,
+      country: country.code,
+    });
     router.push(`/result?${params.toString()}`);
   }
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { trackEvent } from "@/lib/analytics";
 
 interface Props {
   slug: string;
@@ -15,6 +16,7 @@ export default function BlogShareButtons({ slug, title }: Props) {
 
   function handleCopy() {
     navigator.clipboard.writeText(url).then(() => {
+      trackEvent("share", { method: "copy_link", content_type: "blog", item_id: slug });
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     });
@@ -25,6 +27,7 @@ export default function BlogShareButtons({ slug, title }: Props) {
       <span className="text-slate-600 text-xs">Share:</span>
       <a
         href={`https://twitter.com/intent/tweet?text=${encodedTitle}&url=${encodedUrl}`}
+        onClick={() => trackEvent("share", { method: "x", content_type: "blog", item_id: slug })}
         target="_blank"
         rel="noopener noreferrer"
         className="p-2 rounded-lg bg-slate-800/50 border border-dark-border hover:border-slate-600 text-slate-400 hover:text-slate-200 transition-colors"
@@ -36,6 +39,7 @@ export default function BlogShareButtons({ slug, title }: Props) {
       </a>
       <a
         href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`}
+        onClick={() => trackEvent("share", { method: "linkedin", content_type: "blog", item_id: slug })}
         target="_blank"
         rel="noopener noreferrer"
         className="p-2 rounded-lg bg-slate-800/50 border border-dark-border hover:border-slate-600 text-slate-400 hover:text-slate-200 transition-colors"

@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { CountryComparison } from "@/types";
 import { formatPercentile, formatNumber } from "@/lib/format";
+import { trackEvent } from "@/lib/analytics";
 
 interface Props {
   percentile: number;
@@ -20,18 +21,35 @@ export default function ShareCard({
   bigMacCount,
 }: Props) {
   const [copied, setCopied] = useState(false);
+  // 모바일 기본 공유 시트(카카오톡, WhatsApp, 메시지 등) 지원 여부 — 하이드레이션 이후 판단
+  const [canNativeShare, setCanNativeShare] = useState(false);
+
+  useEffect(() => {
+    setCanNativeShare(typeof navigator !== "undefined" && typeof navigator.share === "function");
+  }, []);
 
   const pctText = formatPercentile(percentile);
   const shareUrl = typeof window !== "undefined" ? window.location.href : "";
 
   const shareText = `I'm in the ${pctText} of ${occupationTitle}s worldwide! Check yours:`;
 
+  async function shareNative() {
+    try {
+      await navigator.share({ title: "Am I Paid Fairly?", text: shareText, url: shareUrl });
+      trackEvent("share", { method: "native", content_type: "result" });
+    } catch {
+      // 사용자가 공유 시트를 닫은 경우 등은 무시
+    }
+  }
+
   function shareTwitter() {
+    trackEvent("share", { method: "x", content_type: "result" });
     const url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(shareUrl)}`;
     window.open(url, "_blank", "noopener,noreferrer,width=550,height=420");
   }
 
   function shareReddit() {
+    trackEvent("share", { method: "reddit", content_type: "result" });
     const url = `https://www.reddit.com/submit?url=${encodeURIComponent(shareUrl)}&title=${encodeURIComponent(shareText)}`;
     window.open(url, "_blank", "noopener,noreferrer");
   }
@@ -39,6 +57,7 @@ export default function ShareCard({
   async function copyLink() {
     try {
       await navigator.clipboard.writeText(shareUrl);
+      trackEvent("share", { method: "copy_link", content_type: "result" });
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
@@ -89,7 +108,15 @@ export default function ShareCard({
       </div>
 
       {/* Share buttons */}
-      <div className="flex gap-2 mt-4">
+      {canNativeShare && (
+        <button
+          onClick={shareNative}
+          className="w-full mt-4 bg-emerald-600 hover:bg-emerald-500 active:bg-emerald-700 text-white text-sm py-2.5 rounded-lg transition-colors font-semibold"
+        >
+          Share with friends
+        </button>
+      )}
+      <div className={`flex gap-2 ${canNativeShare ? "mt-2" : "mt-4"}`}>
         <button
           onClick={shareTwitter}
           className="flex-1 bg-dark-border hover:bg-slate-600 active:bg-slate-500 text-slate-300 text-xs sm:text-sm py-2.5 rounded-lg transition-colors font-medium"

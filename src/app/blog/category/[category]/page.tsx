@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import { getAllBlogPosts } from "@/data/blog-posts";
-import NewsletterSignup from "@/components/NewsletterSignup";
 
 // 카테고리 허브 정의
 const CATEGORY_HUBS: Record<
@@ -235,10 +234,6 @@ export default async function BlogCategoryPage({ params }: PageProps) {
           ))}
         </div>
 
-        {/* Newsletter */}
-        <div className="mt-10 mb-6">
-          <NewsletterSignup />
-        </div>
 
         {/* CTA */}
         <div className="text-center py-10">

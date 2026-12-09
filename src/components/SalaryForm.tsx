@@ -6,6 +6,7 @@ import type { Occupation, Country } from "@/types";
 import AutocompleteInput from "./AutocompleteInput";
 import CountryCombobox from "./CountryCombobox";
 import { saveRecentSearch } from "./RecentSearches";
+import { trackEvent } from "@/lib/analytics";
 
 interface Props {
   occupations: Occupation[];
@@ -65,6 +66,11 @@ export default function SalaryForm({ occupations, countries }: Props) {
     params.set("job", selectedOccupation.slug);
     params.set("country", countryCode);
     params.set("salary", numericSalary);
+    trackEvent("compare_salary", {
+      source: "main_form",
+      occupation: selectedOccupation.slug,
+      country: countryCode,
+    });
     router.push(`/result?${params.toString()}`);
   }
 
