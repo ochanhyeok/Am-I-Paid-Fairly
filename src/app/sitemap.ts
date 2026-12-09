@@ -240,21 +240,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }))
   );
 
+  // 조합형 페이지(/salary/[occ]/[country](/[city]), /compare, /compare-cities, /relocate/[occ]/[pair])는
+  // noindex 처리했으므로 사이트맵에서 제외한다. 위 배열 정의는 재포함 시를 위해 남겨둠.
+  void [occupationCountryPages, comparePages, cityDetailPages, compareCityPages, relocatePages];
+
   return [
     ...staticPages,
     ...occupationPages,
-    ...occupationCountryPages,
     ...rankingPages,
-    ...comparePages,
     ...infoPages,
     ...blogListPage,
     ...blogCategoryPages,
     ...blogPostPages,
     ...citiesBrowsePage,
     ...cityPages,
-    ...cityDetailPages,
-    ...compareCityPages,
     ...relocatePage,
-    ...relocatePages,
   ];
 }
