@@ -104,7 +104,7 @@ export default async function BlogPostPage({ params }: PageProps) {
     redirect("/blog");
   }
 
-  const author = AUTHORS[post.authorKey || "chanhyeog"];
+  const author = AUTHORS[post.authorKey || "chanhyeok"];
 
   const allPosts = getAllBlogPosts();
   const sameCategoryPosts = allPosts.filter(

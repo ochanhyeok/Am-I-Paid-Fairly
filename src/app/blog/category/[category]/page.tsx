@@ -129,7 +129,7 @@ export default async function BlogCategoryPage({ params }: PageProps) {
       url: `https://amipaidfairly.com/blog/${post.slug}`,
       author: {
         "@type": "Person",
-        name: "Chanhyeog Oh",
+        name: "Chanhyeok Oh",
         url: "https://amipaidfairly.com/about",
       },
     })),
@@ -218,7 +218,7 @@ export default async function BlogCategoryPage({ params }: PageProps) {
                 </span>
                 <span className="text-slate-600 text-xs">{post.date}</span>
                 <span className="text-slate-600 text-xs">{post.readTime} min read</span>
-                <span className="text-slate-600 text-xs hidden sm:inline">by Chanhyeog Oh</span>
+                <span className="text-slate-600 text-xs hidden sm:inline">by Chanhyeok Oh</span>
               </div>
 
               <h2 className="text-lg font-bold text-slate-200 group-hover:text-white transition-colors mb-2">
