@@ -99,6 +99,8 @@ export async function generateMetadata({
   const ogImage = `/api/og?${ogParams.toString()}`;
 
   return {
+    // 조합형 템플릿 페이지: 검색 색인 제외(내부 링크는 유지). AdSense '가치 낮은 콘텐츠' 대응
+    robots: { index: false, follow: true },
     title,
     description,
     openGraph: { title, description, type: "website", images: [ogImage] },
