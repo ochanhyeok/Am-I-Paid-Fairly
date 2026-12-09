@@ -3240,7 +3240,6 @@ export const blogPosts: BlogPost[] = [
       "Naver Kakao Coupang salary",
       "개발자 연봉",
     ],
-    occupationSlug: "software-engineer",
     sections: [
       {
         heading: "The Short Answer",
