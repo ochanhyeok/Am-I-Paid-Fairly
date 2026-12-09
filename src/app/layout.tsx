@@ -4,6 +4,7 @@ import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
+import { BotIdClient } from "botid/client";
 import AdSenseScript from "@/components/AdSense";
 
 const dmSans = DM_Sans({
@@ -82,6 +83,11 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className="dark" suppressHydrationWarning>
+      {process.env.NEXT_PUBLIC_SALARY_SUBMISSIONS === "on" && (
+        <head>
+          <BotIdClient protect={[{ path: "/api/submissions", method: "POST" }]} />
+        </head>
+      )}
       <body className={`${dmSans.variable} font-sans min-h-screen flex flex-col`}>
         <GoogleAnalytics />
         <AdSenseScript />

@@ -7,6 +7,9 @@ import ResultCard from "@/components/ResultCard";
 import CountryMiniCards from "@/components/CountryMiniCards";
 import CountryComparisonList from "@/components/CountryComparison";
 import ShareCard from "@/components/ShareCard";
+import SalarySubmissionCard from "@/components/SalarySubmissionCard";
+
+const SUBMISSIONS_ENABLED = process.env.NEXT_PUBLIC_SALARY_SUBMISSIONS === "on";
 import AdUnit from "@/components/AdUnit";
 import Link from "next/link";
 
@@ -164,6 +167,19 @@ export default function ResultClient({
             )?.bigMacCount ?? 0
           }
         />
+
+        {/* Anonymous salary reports (feature flag) */}
+        {SUBMISSIONS_ENABLED && (
+          <SalarySubmissionCard
+            occupationSlug={result.occupation.slug}
+            occupationTitle={result.occupation.title}
+            countryCode={result.userCountry.code}
+            countryName={result.userCountry.name}
+            currency={result.userCountry.currency}
+            currencySymbol={result.userCountry.currencySymbol}
+            salaryLocal={result.userSalaryLocal}
+          />
+        )}
 
         {/* What if you moved? — City suggestions */}
         {citySuggestions.length > 0 && (
