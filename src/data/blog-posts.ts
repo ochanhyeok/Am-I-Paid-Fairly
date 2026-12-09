@@ -3298,6 +3298,177 @@ export const blogPosts: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: "germany-eu-blue-card-software-engineer-2026",
+    title:
+      "EU Blue Card Germany 2026 for Software Engineers: Salary Thresholds vs What the Job Actually Pays",
+    description:
+      "Germany's 2026 EU Blue Card requires €50,700, or €45,934.20 for IT specialists, shortage occupations and recent graduates. We compare those thresholds with typical tech salaries and explain the 21-month route to permanent residence.",
+    excerpt:
+      "The EU Blue Card threshold is €45,934.20 for IT roles in 2026. A typical software engineer in Germany clears it easily; a junior web developer may not. Here is where the line falls and what happens after you cross it.",
+    date: "2026-12-09",
+    category: "Relocation",
+    readTime: 8,
+    keywords: [
+      "EU Blue Card Germany 2026",
+      "Blue Card salary threshold 2026",
+      "Germany work visa software engineer",
+      "Blue Card IT specialist",
+      "Germany permanent residence 21 months",
+      "독일 블루카드",
+    ],
+    sections: [
+      {
+        heading: "The 2026 Thresholds in One Line",
+        paragraphs: [
+          "In 2026 the EU Blue Card in Germany requires a gross salary of at least €50,700 a year (about $54,900). A lower threshold of €45,934.20 (about $49,800) applies to shortage ('bottleneck') occupations, to graduates within three years of finishing their degree, and to IT specialists. Software engineering falls in the IT and STEM shortage group, so for most developers the €45,934.20 line is the one that matters.",
+          "The thresholds are tied to the German pension contribution ceiling and are reset every January. For 2027 they rise to €53,100 (standard) and €48,108.60 (reduced). If your offer sits just above the 2026 line and your start date slips into 2027, check it against the new figure.",
+          "Applications under the reduced threshold, and IT specialists qualifying through experience rather than a degree, need approval from the Federal Employment Agency (Bundesagentur für Arbeit). Budget a few extra weeks for that step.",
+        ],
+      },
+      {
+        heading: "Does a Typical Tech Salary Clear the Bar?",
+        paragraphs: [
+          "Our model estimates a software engineer in Germany at about $87,500 a year, roughly €80,800, and a DevOps engineer at about €77,000. Both are comfortably above even the standard €50,700 threshold. For mid-level and senior engineers at established companies, the Blue Card salary rule is rarely the obstacle.",
+          "The margin is thinner at the junior end and in lower-paid specialisms. We estimate a web developer in Germany at about $57,300, roughly €52,900: above the reduced threshold, but only a few thousand euros clear of the standard one. A graduate offer in a smaller city can land below €45,934.20. If you are early in your career, the reduced threshold for recent graduates is what makes the route work, so keep proof of your graduation date ready.",
+          "Our figures are model estimates of typical pay, not offers. The threshold applies to the gross salary in your actual contract, so it is the number in the contract that counts.",
+        ],
+      },
+      {
+        heading: "What You Need Besides the Salary",
+        paragraphs: [
+          "The core requirements are a concrete job offer in Germany for at least six months, a recognised university degree (or, for IT specialists, qualifying professional experience), and the salary threshold. German language skills are not required to get the Blue Card itself.",
+          "Family reunification is one of the route's main advantages: spouses and children can join, and the spouse can work. You apply at a German embassy or consulate in your home country, or with the local foreigners' authority if you already live in Germany legally.",
+        ],
+      },
+      {
+        heading: "The Road to Permanent Residence: 21 or 27 Months",
+        paragraphs: [
+          "Blue Card holders can apply for a settlement permit (permanent residence) after 27 months of qualified employment with basic German (CEFR A1), or after 21 months with B1 German. You also need pension contributions for that period, secure income and adequate housing.",
+          "In practice, the German you learn in your first year and a half is worth half a year of waiting. A B1 certificate cuts the path from 27 to 21 months, which is one of the fastest routes to permanent residence among popular destinations for developers.",
+          "Local immigration offices are slow. Munich, for example, lists processing times of up to nine months for settlement permits because of application volumes. Apply as soon as you are eligible.",
+        ],
+      },
+      {
+        heading: "Sources",
+        paragraphs: [
+          "Thresholds and requirements: Make it in Germany (federal government portal), EU Blue Card fact sheet, 2026; German missions' EU Blue Card checklist (March 2026). 2027 thresholds: immigration alerts citing the German pension contribution ceiling for 2027. Settlement permit rules: City of Munich and Berlin service portals.",
+          "Salary figures are Am I Paid Fairly model estimates converted at €1 = $1.084 (early December 2026). Immigration rules change; confirm details with the German mission or your local foreigners' authority before applying.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "japan-work-visa-software-engineer-2026",
+    title:
+      "Japan Work Visa for Software Engineers (2026): Engineer Visa, HSP Points and J-Skip Explained",
+    description:
+      "Most software engineers enter Japan on the Engineer/Specialist in Humanities visa. Here is what it requires in 2026, how the Highly Skilled Professional points system and J-Skip shorten the path to permanent residence, and how typical salaries compare.",
+    excerpt:
+      "Japan has no fixed salary floor for engineers, but pay matters more than you think: it decides whether you can use the fast-track routes to permanent residence after one or three years.",
+    date: "2026-12-09",
+    category: "Relocation",
+    readTime: 8,
+    keywords: [
+      "Japan work visa software engineer",
+      "Engineer Specialist in Humanities visa",
+      "Highly Skilled Professional visa Japan",
+      "J-Skip Japan",
+      "Japan permanent residence 1 year",
+      "일본 취업 비자 개발자",
+    ],
+    sections: [
+      {
+        heading: "The Default Route: Engineer/Specialist in Humanities",
+        paragraphs: [
+          "Most foreign software engineers work in Japan on the Engineer/Specialist in Humanities/International Services status. To qualify you need one of: a bachelor's degree or higher in a field related to the job, a relevant Japanese vocational diploma, ten years of practical experience, or, for IT engineers, a government-recognised IT certification in place of a degree.",
+          "There is no fixed salary threshold. The rule is that your pay must be at least what a Japanese national would earn in the same role. The process runs through a Certificate of Eligibility that your employer applies for, which typically takes two to three months, followed by a short embassy step.",
+          "One 2026 change to watch: from April 15, 2026, applicants hired by smaller employers (immigration categories 3 and 4) into customer-facing roles that use Japanese must show roughly CEFR B2 Japanese, such as JLPT N2. Larger employers and roles that do not genuinely require Japanese are exempt, which covers most engineering jobs at international teams.",
+        ],
+      },
+      {
+        heading: "The Fast Track: Highly Skilled Professional (HSP) Points",
+        paragraphs: [
+          "The Highly Skilled Professional status uses a points table covering education, experience, annual income, age and bonuses such as Japanese ability. You need 70 points. Income is one of the heaviest categories, so a higher salary can carry a candidate over the line.",
+          "The payoff is permanent residence. With 70 points you can apply after three years of residence; with 80 points, after just one year. The standard track is ten years. HSP status also lets a spouse work more freely and, above certain household incomes, allows bringing parents or domestic staff.",
+        ],
+      },
+      {
+        heading: "The Shortcut for High Earners: J-Skip",
+        paragraphs: [
+          "Since April 2023, J-Skip lets very high earners skip the points calculation entirely. Engineers qualify with a master's degree or higher and an annual income of at least ¥20 million (about $124,000), or with ten years of relevant experience and the same income. Business managers need five years of experience and at least ¥40 million.",
+          "J-Skip holders are granted Highly Skilled Professional status with extra preferential treatment, including eligibility to apply for permanent residence after one year.",
+        ],
+      },
+      {
+        heading: "How Typical Salaries Compare",
+        paragraphs: [
+          "Our model estimates a software engineer in Japan at about $61,700 a year, roughly ¥9.9 million at ¥161 per dollar. That is about half the J-Skip line, so J-Skip is realistic only for senior or specialist roles at global companies. For most engineers the practical choice is between the standard visa and HSP points.",
+          "The weak yen cuts both ways. In dollars, Japanese tech pay looks low next to Singapore or Germany. But visa income thresholds are set in yen, and a salary paid by a foreign-currency employer can now score more HSP income points than it would have a few years ago.",
+          "As with all our figures, these are model estimates, not offers. Use the HSP points calculator from the Immigration Services Agency with your actual contract salary.",
+        ],
+      },
+      {
+        heading: "Sources",
+        paragraphs: [
+          "Visa categories: Ministry of Foreign Affairs of Japan, 'Work or Long-term stay' (January 2026). J-Skip and HSP permanent-residence periods: JETRO Invest Japan guides and Embassy of Japan materials. Engineer visa requirements and the April 2026 language rule: summarised from Immigration Services Agency guidance as reported by specialist guides; confirm the current rule with the Agency before applying.",
+          "Salary figures are Am I Paid Fairly model estimates converted at $1 = ¥160.8 (early December 2026).",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "singapore-employment-pass-software-engineer-2026",
+    title:
+      "Singapore Employment Pass 2026 for Software Engineers: Qualifying Salary, COMPASS and the 2027 Increase",
+    description:
+      "Singapore's Employment Pass requires at least S$5,600 a month in 2026, rising with age, and S$6,000 for new applications from January 2027. We explain COMPASS and compare the thresholds with typical tech salaries.",
+    excerpt:
+      "The headline EP minimum is S$5,600 a month, but that number only applies to the youngest applicants. At 35 or 45, the bar is far higher. Here is how the age curve and COMPASS points decide who gets in.",
+    date: "2026-12-09",
+    category: "Relocation",
+    readTime: 7,
+    keywords: [
+      "Singapore Employment Pass 2026",
+      "EP qualifying salary 2027",
+      "COMPASS Singapore",
+      "Singapore work visa software engineer",
+      "Employment Pass salary by age",
+      "싱가포르 EP 비자",
+    ],
+    sections: [
+      {
+        heading: "Two Hurdles: Qualifying Salary, Then COMPASS",
+        paragraphs: [
+          "An Employment Pass (EP) application passes two stages. First, the candidate must earn at least the EP qualifying salary, which the Ministry of Manpower benchmarks to the top third of local professional salaries by age. Second, the application must score at least 40 points under COMPASS, a framework that looks at salary, qualifications, workforce diversity and the employer's support for local hiring, with bonus criteria such as shortage skills.",
+          "Missing the qualifying salary ends the application, however many COMPASS points it would have scored.",
+        ],
+      },
+      {
+        heading: "The Qualifying Salary Rises With Age",
+        paragraphs: [
+          "For new applications in 2026, the minimum is S$5,600 a month (about $4,300) outside financial services, but that is the figure for a candidate around 23. It increases progressively with age to S$10,700 a month for candidates aged 45 and above. Financial services starts higher, at S$6,200.",
+          "The bar goes up again for new applications from January 1, 2027 (and for renewals of passes expiring from January 1, 2028): S$6,000 at the bottom, rising to S$11,500 for candidates in their mid-40s. Financial services moves to S$6,600, rising to S$12,700.",
+          "The age curve matters more than the headline. A mid-career engineer switching countries at 38 faces a threshold far above the advertised minimum, so check MOM's age table rather than the S$5,600 figure.",
+        ],
+      },
+      {
+        heading: "How Typical Salaries Compare",
+        paragraphs: [
+          "Our model estimates a software engineer in Singapore at about $92,800 a year, roughly S$120,200, or about S$10,000 a month. That clears the qualifying salary at every age, though in the mid-40s it sits close to the S$10,700 ceiling and below the S$11,500 that applies from 2027.",
+          "Web development is tighter. We estimate a web developer at about $60,800 a year, roughly S$6,560 a month. That clears the line for a candidate in their twenties but falls short for older candidates. Because COMPASS also awards points for salary relative to local peers in your sector, an offer that merely meets the qualifying salary usually needs points from other criteria to pass.",
+          "These are model estimates, not offers. MOM's Self-Assessment Tool, run with the real contract salary and age, gives the definitive answer before an employer applies.",
+        ],
+      },
+      {
+        heading: "Sources",
+        paragraphs: [
+          "Ministry of Manpower: Eligibility for Employment Pass and COMPASS pages; MOM factsheet on foreign workforce policies (March 3, 2026) for the 2027 qualifying salaries.",
+          "Salary figures are Am I Paid Fairly model estimates converted at $1 = S$1.295 (early December 2026). Thresholds are monthly fixed salaries; confirm current figures on MOM's website before applying.",
+        ],
+      },
+    ],
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
