@@ -12,6 +12,7 @@ const ALLOWED_FIELDS = [
   "baseSalary",
   "totalComp",
   "companySizeBand",
+  "companyType",
   "citySlug",
   "consent",
 ] as const;

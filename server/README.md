@@ -79,7 +79,7 @@ INTERNAL_TOKEN=dev-token ./gradlew bootRun
 초기에는 관리자 화면 없이 Neon 콘솔에서 처리합니다.
 
 ```sql
-SELECT id, occupation_slug, country_code, experience_band, base_salary, currency, submitted_month
+SELECT id, occupation_slug, country_code, experience_band, company_type, base_salary, currency, submitted_month
 FROM salary_submission WHERE status = 'PENDING' ORDER BY id;
 
 UPDATE salary_submission SET status = 'APPROVED' WHERE id IN (...);

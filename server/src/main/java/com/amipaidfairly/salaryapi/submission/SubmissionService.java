@@ -54,7 +54,7 @@ public class SubmissionService {
         SalarySubmission submission = SalarySubmission.create(
                 request.occupationSlug(), country.code(), request.experienceBand(),
                 request.baseSalary(), country.currency(), request.totalComp(),
-                request.companySizeBand(), request.citySlug(), status, today, dedupeHash);
+                request.companySizeBand(), request.companyType(), request.citySlug(), status, today, dedupeHash);
         try {
             repository.saveAndFlush(submission);
         } catch (DataIntegrityViolationException e) {
