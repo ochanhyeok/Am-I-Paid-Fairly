@@ -241,6 +241,14 @@ export default function AboutPage() {
                 City salary = Country salary &times; COL multiplier &times; tech hub bonus.{" "}
                 PPP salary = Nominal salary &times; (US Big Mac price / Local Big Mac price).
               </p>
+              <p className="text-slate-500 text-xs mt-3 leading-relaxed">
+                <strong className="text-slate-400">Country calibration:</strong>{" "}
+                Where the formula clearly diverges from verified payroll data, we calibrate it.
+                Since December 2026, South Korean tech occupations are scaled so that the software
+                engineer estimate matches Jobplanet&apos;s 2026 average for software development roles
+                (about ₩55 million), based on employment-insurance records. The formula had put it
+                near ₩96 million, which matched big-tech pay rather than the broad market.
+              </p>
             </div>
           </section>
 
