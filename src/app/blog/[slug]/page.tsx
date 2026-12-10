@@ -264,10 +264,10 @@ export default async function BlogPostPage({ params }: PageProps) {
             className="mt-8 block bg-emerald-500/10 border border-emerald-500/30 rounded-2xl p-5 hover:border-emerald-400/60 transition-colors"
           >
             <p className="text-emerald-300 font-semibold text-sm">
-              Compare visa salary thresholds in 8 countries &rarr;
+              Compare visa salary thresholds in 9 countries &rarr;
             </p>
             <p className="text-slate-400 text-xs mt-1">
-              UK, Netherlands, Germany, Ireland, Singapore, Canada, Japan and the US side by side.
+              UK, Netherlands, Germany, Ireland, Australia, Singapore, Canada, Japan and the US side by side.
             </p>
           </Link>
         )}

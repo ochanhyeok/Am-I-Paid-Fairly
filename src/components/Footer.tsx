@@ -86,7 +86,7 @@ export default function Footer() {
               ))}
             </ul>
             <p className="text-slate-600 text-xs mt-3">
-              Updated: Mar 2026
+              Updated: Dec 2026
             </p>
           </div>
 
