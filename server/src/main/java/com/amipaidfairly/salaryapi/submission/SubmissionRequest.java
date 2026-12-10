@@ -17,6 +17,7 @@ public record SubmissionRequest(
         @NotNull @Positive @Max(100_000_000_000L) Long baseSalary,
         @Positive @Max(100_000_000_000L) Long totalComp,
         CompanySizeBand companySizeBand,
+        CompanyType companyType,
         @Pattern(regexp = "[a-z0-9-]{1,100}") String citySlug,
         @AssertTrue(message = "익명 통계 활용에 동의해야 합니다") boolean consent
 ) {

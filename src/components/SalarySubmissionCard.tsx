@@ -8,6 +8,14 @@ import { trackEvent } from "@/lib/analytics";
 
 type ExperienceBand = "Y0_1" | "Y2_4" | "Y5_9" | "Y10_PLUS";
 type CompanySizeBand = "S1_49" | "S50_299" | "S300_999" | "S1000_PLUS";
+type CompanyType =
+  | "LARGE_IT_SERVICES"
+  | "SMALL_IT_SERVICES"
+  | "BIG_TECH"
+  | "FINANCE"
+  | "STARTUP"
+  | "GLOBAL_COMPANY"
+  | "OTHER_IN_HOUSE";
 
 interface CellStats {
   available: boolean;
@@ -42,6 +50,17 @@ const COMPANY_OPTIONS: { value: CompanySizeBand; label: string }[] = [
   { value: "S1000_PLUS", label: "1,000+ employees" },
 ];
 
+// 같은 직업·국가라도 회사 유형에 따라 연봉 시장이 다르다 (예: 한국의 대기업 SI, 중소 SI, 빅테크)
+const COMPANY_TYPE_OPTIONS: { value: CompanyType; label: string }[] = [
+  { value: "BIG_TECH", label: "Big tech or platform company" },
+  { value: "LARGE_IT_SERVICES", label: "Large IT services / system integrator" },
+  { value: "SMALL_IT_SERVICES", label: "Small or mid-size IT services / agency" },
+  { value: "FINANCE", label: "Bank, insurer or fintech" },
+  { value: "STARTUP", label: "Startup" },
+  { value: "GLOBAL_COMPANY", label: "Local office of a global company" },
+  { value: "OTHER_IN_HOUSE", label: "In-house team at another kind of company" },
+];
+
 // 이 값보다 작은 연봉은 단위를 잘못 넣었을 가능성이 높다 (현지 통화 기준)
 const SUSPICIOUSLY_LOW: Record<string, number> = { KRW: 5_000_000, JPY: 1_000_000, INR: 100_000 };
 
@@ -66,6 +85,7 @@ export default function SalarySubmissionCard({
   const [baseSalary, setBaseSalary] = useState(String(Math.round(salaryLocal)));
   const [totalComp, setTotalComp] = useState("");
   const [companySize, setCompanySize] = useState<CompanySizeBand | "">("");
+  const [companyType, setCompanyType] = useState<CompanyType | "">("");
   const [consent, setConsent] = useState(false);
   const [phase, setPhase] = useState<Phase>("idle");
   const [message, setMessage] = useState("");
@@ -100,6 +120,7 @@ export default function SalarySubmissionCard({
           baseSalary: base,
           totalComp: total,
           companySizeBand: companySize || undefined,
+          companyType: companyType || undefined,
           consent,
         }),
       });
@@ -220,6 +241,22 @@ export default function SalarySubmissionCard({
               onChange={(e) => setTotalComp(e.target.value)}
               className="mt-1 w-full bg-slate-900 border border-dark-border rounded-lg px-3 py-2 text-sm text-slate-200"
             />
+          </label>
+
+          <label className="text-xs text-slate-400">
+            Type of company (optional)
+            <select
+              value={companyType}
+              onChange={(e) => setCompanyType(e.target.value as CompanyType)}
+              className="mt-1 w-full bg-slate-900 border border-dark-border rounded-lg px-3 py-2 text-sm text-slate-200"
+            >
+              <option value="">Prefer not to say</option>
+              {COMPANY_TYPE_OPTIONS.map((o) => (
+                <option key={o.value} value={o.value}>
+                  {o.label}
+                </option>
+              ))}
+            </select>
           </label>
 
           <label className="text-xs text-slate-400">

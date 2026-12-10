@@ -7,6 +7,15 @@ export const runtime = "nodejs";
 const SLUG = /^[a-z0-9-]{1,100}$/;
 const COUNTRY = /^[A-Z]{2}$/;
 const BANDS = new Set(["Y0_1", "Y2_4", "Y5_9", "Y10_PLUS"]);
+const COMPANY_TYPES = new Set([
+  "LARGE_IT_SERVICES",
+  "SMALL_IT_SERVICES",
+  "BIG_TECH",
+  "FINANCE",
+  "STARTUP",
+  "GLOBAL_COMPANY",
+  "OTHER_IN_HOUSE",
+]);
 
 export async function GET(request: NextRequest) {
   if (!salaryApiConfigured()) {
@@ -16,12 +25,19 @@ export async function GET(request: NextRequest) {
   const occupation = q.get("occupation") ?? "";
   const country = q.get("country") ?? "";
   const experience = q.get("experience");
-  if (!SLUG.test(occupation) || !COUNTRY.test(country) || (experience && !BANDS.has(experience))) {
+  const companyType = q.get("companyType");
+  if (
+    !SLUG.test(occupation) ||
+    !COUNTRY.test(country) ||
+    (experience && !BANDS.has(experience)) ||
+    (companyType && !COMPANY_TYPES.has(companyType))
+  ) {
     return NextResponse.json({ error: "invalid_request" }, { status: 400 });
   }
 
   const params = new URLSearchParams({ occupation, country });
   if (experience) params.set("experience", experience);
+  if (companyType) params.set("companyType", companyType);
 
   try {
     const res = await callSalaryApi(`/stats?${params.toString()}`, { method: "GET" });

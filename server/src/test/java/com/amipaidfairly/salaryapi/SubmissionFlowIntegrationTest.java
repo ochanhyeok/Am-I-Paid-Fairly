@@ -58,6 +58,17 @@ class SubmissionFlowIntegrationTest {
                 .content(body(salary));
     }
 
+    private static MockHttpServletRequestBuilder submitWithType(String ip, long salary, String companyType) {
+        return post("/submissions")
+                .header("X-Internal-Token", "test-token")
+                .header("X-Client-IP", ip)
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("""
+                        {"occupationSlug":"software-engineer","countryCode":"KR","experienceBand":"Y2_4",
+                         "baseSalary":%d,"companyType":"%s","consent":true}
+                        """.formatted(salary, companyType));
+    }
+
     private static MockHttpServletRequestBuilder stats() {
         return get("/stats").header("X-Internal-Token", "test-token")
                 .param("occupation", "software-engineer").param("country", "KR");
@@ -134,5 +145,34 @@ class SubmissionFlowIntegrationTest {
                 .andExpect(jsonPath("$.median").value(50_000_000))
                 .andExpect(jsonPath("$.p25").value(45_000_000))
                 .andExpect(jsonPath("$.p75").value(55_000_000));
+    }
+
+    @Test
+    void 회사_유형별로_따로_집계한다() throws Exception {
+        for (int i = 0; i < 5; i++) {
+            mvc.perform(submitWithType("10.3.0." + i, 100_000_000L + i * 5_000_000L, "BIG_TECH"))
+                    .andExpect(status().isAccepted());
+        }
+        for (int i = 0; i < 5; i++) {
+            mvc.perform(submitWithType("10.4.0." + i, 40_000_000L + i * 2_000_000L, "SMALL_IT_SERVICES"))
+                    .andExpect(status().isAccepted());
+        }
+        mvc.perform(stats().param("companyType", "BIG_TECH"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.available").value(true))
+                .andExpect(jsonPath("$.companyType").value("BIG_TECH"))
+                .andExpect(jsonPath("$.median").value(110_000_000));
+        mvc.perform(stats().param("companyType", "SMALL_IT_SERVICES"))
+                .andExpect(jsonPath("$.median").value(44_000_000));
+        mvc.perform(stats().param("companyType", "STARTUP"))
+                .andExpect(jsonPath("$.available").value(false));
+        mvc.perform(stats())
+                .andExpect(jsonPath("$.sampleSize").value(10));
+    }
+
+    @Test
+    void 모르는_회사_유형이면_400() throws Exception {
+        mvc.perform(submitWithType("10.5.0.1", 50_000_000L, "UNICORN"))
+                .andExpect(status().isBadRequest());
     }
 }

@@ -1,5 +1,6 @@
 package com.amipaidfairly.salaryapi.stats;
 
+import com.amipaidfairly.salaryapi.submission.CompanyType;
 import com.amipaidfairly.salaryapi.submission.ExperienceBand;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
@@ -18,7 +19,7 @@ public class StatsRepository {
         this.jdbc = jdbc;
     }
 
-    RawStats approvedStats(String occupationSlug, String countryCode, ExperienceBand band) {
+    RawStats approvedStats(String occupationSlug, String countryCode, ExperienceBand band, CompanyType companyType) {
         String sql = """
                 SELECT count(*) AS n,
                        percentile_cont(0.25) WITHIN GROUP (ORDER BY base_salary) AS p25,
@@ -29,11 +30,13 @@ public class StatsRepository {
                   AND occupation_slug = :occupation
                   AND country_code = :country
                   AND (CAST(:band AS varchar) IS NULL OR experience_band = CAST(:band AS varchar))
+                  AND (CAST(:companyType AS varchar) IS NULL OR company_type = CAST(:companyType AS varchar))
                 """;
         MapSqlParameterSource params = new MapSqlParameterSource()
                 .addValue("occupation", occupationSlug)
                 .addValue("country", countryCode)
-                .addValue("band", band == null ? null : band.name());
+                .addValue("band", band == null ? null : band.name())
+                .addValue("companyType", companyType == null ? null : companyType.name());
         return jdbc.queryForObject(sql, params, (rs, i) -> new RawStats(
                 rs.getInt("n"),
                 (Double) rs.getObject("p25"),
