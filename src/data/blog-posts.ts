@@ -3641,6 +3641,130 @@ export const blogPosts: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: "ireland-critical-skills-employment-permit-software-engineer-2026",
+    title:
+      "Ireland Critical Skills Permit 2026 for Software Engineers: The €28,000 Gap Without a Degree",
+    description:
+      "From March 1, 2026, Ireland's Critical Skills Employment Permit requires €40,904 with a relevant degree but €68,911 without one. We compare the 2026 thresholds with typical Irish tech salaries and explain the 21-month route to Stamp 4.",
+    excerpt:
+      "With a relevant degree, an Irish Critical Skills permit needs €40,904. Without one, it needs €68,911. For self-taught developers that gap decides whether Ireland is an option at all.",
+    date: "2026-12-10",
+    category: "Relocation",
+    readTime: 6,
+    keywords: [
+      "Ireland Critical Skills Employment Permit 2026",
+      "CSEP salary threshold 2026",
+      "Ireland work permit software engineer",
+      "Ireland Stamp 4 21 months",
+      "Ireland work permit without degree",
+      "아일랜드 취업 비자 개발자",
+    ],
+    sections: [
+      {
+        heading: "The 2026 Thresholds",
+        paragraphs: [
+          "Ireland raised its employment permit salary thresholds on March 1, 2026, the first step in a roadmap that phases further increases in through 2030. The Critical Skills Employment Permit (CSEP), the main route for software engineers, now requires €40,904 a year for applicants with a relevant degree, up from €38,000.",
+          "Applicants without a relevant degree can still qualify through experience, but the bar is far higher: €68,911, up from €64,000. Recent graduates of Irish institutions, within 12 months of graduating, have a lower starting threshold of €36,848. The General Employment Permit, used for roles not on the critical skills list, now starts at €36,605.",
+          "Future increases are tied to average earnings as reported by the Central Statistics Office, and a permit's threshold can rise again at renewal. An offer that clears the bar today may need a raise to stay compliant.",
+        ],
+      },
+      {
+        heading: "The Degree Gap",
+        paragraphs: [
+          "The difference between the two CSEP routes is about €28,000 a year. For a developer with a computer science degree, almost any mid-level offer clears €40,904. For a self-taught developer or a bootcamp graduate, the same job needs to pay close to €69,000, a level many Irish employers reach only for senior roles.",
+          "'Relevant' matters as well as 'degree'. A degree in an unrelated field generally does not count, so check how your qualification will be assessed before relying on the lower threshold.",
+        ],
+      },
+      {
+        heading: "Do Typical Irish Tech Salaries Clear the Bar?",
+        paragraphs: [
+          "Our model estimates a software engineer in Ireland at about €76,200 a year and a DevOps engineer at about €72,600. Both clear even the no-degree threshold. A data scientist, at about €69,100, sits right at it.",
+          "Cybersecurity analysts (about €63,800) and web developers (about €49,900) show the gap. Both clear the €40,904 threshold with a relevant degree, and both fall short of €68,911 without one. A typical web developer without a degree would need an offer about €19,000 above the national figure.",
+          "These are model estimates converted at the rate our comparison tool uses (€0.92 per dollar), not offers. Dublin pays above the national figure for most tech roles.",
+        ],
+      },
+      {
+        heading: "Why Critical Skills Is Worth Aiming For",
+        paragraphs: [
+          "After 21 months of employment on a Critical Skills permit, holders can apply for Stamp 4, which removes the need for an employment permit. General Employment Permit holders wait 57 months for the same step.",
+          "Spouses and partners of CSEP holders who are granted family reunification receive Stamp 1G and can work for any employer without a permit of their own, a right that has applied since March 2019.",
+        ],
+      },
+      {
+        heading: "Sources",
+        paragraphs: [
+          "Thresholds: Department of Enterprise, Tourism and Employment, 'Government unveils roadmap for gradual increase in employment permit salary thresholds' (December 2, 2025) and 'Employment Permits Minimum Annual Remuneration: Outcome of the Roadmap Review 2025'. Stamp 4: Immigration Service Delivery, 'Information on Stamp 4 upgrades for Employment Permit and Hosting Agreement holders'.",
+          "Salary figures are Am I Paid Fairly model estimates converted at the site's stored exchange rate. Confirm current thresholds on enterprise.gov.ie before applying.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "us-h1b-weighted-lottery-software-engineer-2026",
+    title:
+      "H-1B in 2026 for Software Engineers: The Lottery Now Weighs Your Salary",
+    description:
+      "The H-1B lottery is no longer purely random. Since the FY 2027 cap season, an offer at the highest wage level gets four entries and an entry-level offer gets one. We explain how the levels work, what the first weighted lottery showed, and where the $100,000 fee stands.",
+    excerpt:
+      "A Level IV offer now gets four lottery entries; a Level I offer gets one. In the first weighted lottery, entry-level wages made up under a fifth of selections. Here is what decides your level.",
+    date: "2026-12-10",
+    category: "Relocation",
+    readTime: 7,
+    keywords: [
+      "H-1B weighted lottery",
+      "H-1B wage level selection",
+      "H-1B FY 2027 results",
+      "H-1B $100,000 fee status",
+      "H-1B software engineer 2026",
+      "미국 H-1B 개발자",
+    ],
+    sections: [
+      {
+        heading: "From a Random Draw to a Weighted One",
+        paragraphs: [
+          "For years, every H-1B cap registration had the same chance of selection. A Department of Homeland Security rule finalized on December 29, 2025, and in effect from February 27, 2026, changed that. Each registration now enters the pool one to four times, according to the wage level of the offer: one entry at Level I, two at Level II, three at Level III and four at Level IV.",
+          "The FY 2027 cap season, which ran in March 2026 for jobs starting on October 1, 2026, was the first under the new rules. Petitioners must show evidence for the wage level they claimed at registration, so the level cannot be inflated and then quietly dropped.",
+        ],
+      },
+      {
+        heading: "What Decides Your Level",
+        paragraphs: [
+          "The four levels come from the Department of Labor's prevailing wage data for each occupation in each metro area. Roughly, Level I is the average of the lowest-paid third of workers (about the 17th percentile), Level IV is the average of the top two-thirds (about the 67th percentile), and Levels II and III sit in between, at about the 34th and 50th percentiles.",
+          "That makes the level relative to where the job is. The same salary can be Level III in a lower-wage metro and Level I in Silicon Valley, where software developer pay is among the highest in the country. A remote-friendly offer based in a cheaper metro can therefore carry more lottery entries than the same salary in San Jose.",
+          "The wage data is refreshed every July 1. For the 2026-27 wage year, based on May 2025 survey data, prevailing wages for software developers rose about 2.5% on average in one law firm's sample, with entry-level wages rising fastest.",
+        ],
+      },
+      {
+        heading: "What the First Weighted Lottery Showed",
+        paragraphs: [
+          "USCIS received 211,600 eligible registrations for FY 2027, down 38.5% from 343,981 the year before. Only 17.7% of selected registrations were at Level I, and the share of selected beneficiaries with US advanced degrees rose to 71.5% from 57%.",
+          "Fewer registrations meant better odds at every level. Law firms reported selection rates well above past years and above the government's own projections, including for Level I. Whether that holds depends on how many employers return to the lottery in 2027.",
+        ],
+      },
+      {
+        heading: "The $100,000 Fee: Announced, Extended, Blocked",
+        paragraphs: [
+          "A September 2025 presidential proclamation required a $100,000 payment for new H-1B petitions filed for workers outside the United States. Change-of-status petitions for people already in the US, such as F-1 students, were exempt. Employers largely stopped registering offshore candidates, which is one reason registrations fell.",
+          "In June 2026 a federal district court in Massachusetts vacated the policy implementing the fee, ruling it an unlawful tax, and in July the First Circuit declined to pause that ruling. On September 18, 2026, the President extended the requirement through September 21, 2027, and on September 30 a federal court in California blocked the agencies from enforcing it. As of December 2026 the fee is not being collected, but the government's appeal is pending and the position could change before the next lottery.",
+        ],
+      },
+      {
+        heading: "Do Typical US Tech Salaries Reach the Higher Levels?",
+        paragraphs: [
+          "Our model puts a US software engineer at about $140,000 a year nationally, a DevOps engineer at about $135,000, a data scientist at about $130,000 and a web developer at about $95,000. Because levels are set metro by metro, the same figure maps to different levels. In the San Jose area, the Level I wage for software developers was already close to $150,000 in the 2025-26 data, so a $140,000 offer could not be sponsored there at all, while in lower-wage metros the same figure can sit at Level II or higher.",
+          "For a candidate, the practical question is no longer only whether an employer will sponsor, but at which level and in which metro. Ask how the role will be classified before the March registration window, not after.",
+        ],
+      },
+      {
+        heading: "Sources",
+        paragraphs: [
+          "Weighted selection: DHS final rule (December 29, 2025; effective February 27, 2026) and USCIS FY 2027 cap announcements. Wage levels: Congressional Research Service, 'Prevailing Wage Requirements for H-1B, H-1B1, and E-3 Workers' and DOL OFLC technical release notes for the July 2026 wage year. FY 2027 statistics: USCIS cap-reached announcement (July 2026) as reported by Staffing Industry Analysts and American Bazaar. $100,000 fee: university international-office and law-firm summaries of the September 2025 and September 2026 proclamations and the June, July and September 2026 court rulings.",
+          "Salary figures are Am I Paid Fairly national model estimates. Immigration rules and litigation are moving quickly; confirm with uscis.gov or an immigration attorney before relying on any figure here.",
+        ],
+      },
+    ],
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
