@@ -247,7 +247,9 @@ export default function AboutPage() {
                 Since December 2026, South Korean tech occupations are scaled so that the software
                 engineer estimate matches Jobplanet&apos;s 2026 average for software development roles
                 (about ₩55 million), based on employment-insurance records. The formula had put it
-                near ₩96 million, which matched big-tech pay rather than the broad market.
+                near ₩96 million, which matched big-tech pay rather than the broad market. Japanese
+                tech occupations are calibrated the same way to the Ministry of Health, Labour and
+                Welfare&apos;s 2025 wage census figure for software developers (about ¥5.8 million).
               </p>
             </div>
           </section>
