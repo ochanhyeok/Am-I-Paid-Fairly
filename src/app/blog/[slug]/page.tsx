@@ -258,6 +258,20 @@ export default async function BlogPostPage({ params }: PageProps) {
           ) : null}
         </article>
 
+        {post.category === "Relocation" && (
+          <Link
+            href="/visa-salary-thresholds"
+            className="mt-8 block bg-emerald-500/10 border border-emerald-500/30 rounded-2xl p-5 hover:border-emerald-400/60 transition-colors"
+          >
+            <p className="text-emerald-300 font-semibold text-sm">
+              Compare visa salary thresholds in 8 countries &rarr;
+            </p>
+            <p className="text-slate-400 text-xs mt-1">
+              UK, Netherlands, Germany, Ireland, Singapore, Canada, Japan and the US side by side.
+            </p>
+          </Link>
+        )}
+
         {/* Author bio */}
         <div className="mt-10 bg-dark-card border border-dark-border rounded-2xl p-6 flex items-start gap-4">
           <div className="w-12 h-12 rounded-full bg-gradient-to-br from-blue-500 to-emerald-500 flex items-center justify-center text-white text-sm font-bold shrink-0">
@@ -292,6 +306,9 @@ export default async function BlogPostPage({ params }: PageProps) {
                 </>
               );
             })()}
+            <Link href="/visa-salary-thresholds" className="text-sm text-slate-400 hover:text-emerald-400 transition-colors">
+              Work visa salary thresholds by country &rarr;
+            </Link>
             <Link href="/relocate" className="text-sm text-slate-400 hover:text-emerald-400 transition-colors">
               Try the Relocation Calculator &rarr;
             </Link>

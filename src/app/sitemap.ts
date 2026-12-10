@@ -101,6 +101,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
+      url: `${BASE_URL}/visa-salary-thresholds`,
+      lastModified: new Date("2026-12-10"),
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    },
+    {
       url: `${BASE_URL}/countries`,
       lastModified: new Date(),
       changeFrequency: "monthly" as const,
