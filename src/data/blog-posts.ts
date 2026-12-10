@@ -3580,6 +3580,67 @@ export const blogPosts: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: "canada-work-visa-software-engineer-2026",
+    title:
+      "Canada Work Visa 2026 for Software Engineers: Your Job Title Now Sets Your Express Entry Points",
+    description:
+      "Since November 3, 2026, a Canadian job offer earns 50, 70 or 100 Express Entry points depending on the occupation's national median wage, not your salary. We explain where software roles land, how the Global Talent Stream works, and how Canadian tech salaries compare.",
+    excerpt:
+      "Canada brought back job-offer points, but they follow your NOC code, not your pay. A software engineer earns 70, an IT manager 100, a web developer 50. Here is what that means for a move.",
+    date: "2026-12-10",
+    category: "Relocation",
+    readTime: 7,
+    keywords: [
+      "Canada work visa software engineer 2026",
+      "Express Entry high-wage occupations",
+      "Global Talent Stream software engineer",
+      "NOC 21231 Express Entry points",
+      "Canada LMIA wage threshold 2026",
+      "캐나다 취업 비자 개발자",
+    ],
+    sections: [
+      {
+        heading: "Job-Offer Points Are Back, but They Follow the Occupation",
+        paragraphs: [
+          "In March 2025 Canada removed the Express Entry points that used to come with a job offer. From November 3, 2026, they are back in a new form. A qualifying job offer in a 'high-wage occupation' earns 100, 70 or 50 Comprehensive Ranking System (CRS) points, and the offer no longer needs a labour market impact assessment (LMIA) to count.",
+          "The catch is in how 'high-wage' is defined. IRCC ranks each occupation code (NOC) by the national median wage of everyone working in it, measured against the average median wage of the Canadian workforce, using 2023 to 2025 data. Occupations at twice that average earn 100 points, at 1.5 times earn 70, and at 1.3 times earn 50. Your own salary does not move you between tiers; the code on your offer does.",
+          "The offer must generally be for full-time, continuous work in Canada for at least a year after you become a permanent resident, and IRCC officers must be satisfied that it is genuine. A revoked offer stops counting.",
+        ],
+      },
+      {
+        heading: "Where Tech Roles Land",
+        paragraphs: [
+          "Most software codes sit in the middle tier, worth 70 points: software engineers and designers (21231), software developers and programmers (21232), computer systems developers and programmers (21230), data scientists (21211), cybersecurity specialists (21220), database analysts (21223), information systems specialists (21222) and computer engineers (21311).",
+          "Web developers and programmers (21234) land one tier lower, at 50 points. Computer and information systems managers (20012) are the only tech code in the top tier, worth 100. A senior engineer whose offer is classed as a management role can therefore gain 30 points over the same person hired as a software engineer, so the NOC an employer assigns is worth checking before you accept.",
+          "Canadian work experience in a high-wage occupation earns its own points instead, with bonuses of 70, 40 or 20 for a year in the top, middle or lower tier on top of base points for duration, up to 150 in total. You receive whichever of the two routes gives more; they are not added together. Extra points still do not guarantee an invitation, which depends on each round's cut-off.",
+        ],
+      },
+      {
+        heading: "The Faster Route to a Work Permit: Global Talent Stream",
+        paragraphs: [
+          "Express Entry is a path to permanent residence. To start work sooner, most tech hires go through the Global Talent Stream (GTS), the fast lane of the Temporary Foreign Worker Program. Software engineers, software developers, data scientists and most other core tech codes are on its Category B occupations list, which lets an employer skip the usual recruitment advertising and aim for a two-week work permit decision.",
+          "GTS has no fixed salary floor for these codes. The employer must pay at least the prevailing wage, which is the higher of the Job Bank median for the occupation and region and what the company pays its own staff in the same role. Job Bank's 2025 figures put the national median for software engineers and designers at C$56.49 an hour, about C$117,500 a year on a 40-hour week, with British Columbia higher at C$62.50. Job Bank published new medians on November 18, 2026, and most occupations rose; employers must bring existing foreign workers up to the new figures by January 1, 2027.",
+          "Outside GTS, a regular LMIA is split by a provincial threshold of the provincial median wage plus 20%. From July 17, 2026, that line is C$36.92 an hour in Ontario, C$38.40 in British Columbia and C$37.50 in Alberta. Offers below it fall into the low-wage stream, which carries extra restrictions.",
+        ],
+      },
+      {
+        heading: "Do Typical Canadian Tech Salaries Clear the Bar?",
+        paragraphs: [
+          "Our model estimates a software engineer in Canada at about C$111,800 a year, close to the Job Bank median, and a DevOps engineer at about C$106,500. A data scientist comes in at about C$101,400 and a cybersecurity analyst at about C$93,600. All of these clear the high-wage LMIA threshold in every major province by a wide margin.",
+          "Web developers are again the edge case. At about C$73,200, the typical figure sits just under Ontario's high-wage line on a 40-hour week (about C$76,800) and just above it on a 37.5-hour week (about C$72,000). Whether a web developer offer is treated as high-wage can come down to the hours written into the contract.",
+          "These are model estimates converted at the rate our comparison tool uses (C$1.36 per dollar), not offers. What matters for a permit is the wage in the contract and the NOC the employer uses.",
+        ],
+      },
+      {
+        heading: "Sources",
+        paragraphs: [
+          "Express Entry changes and points: IRCC, 'Changes to Express Entry for high-wage occupations' (backgrounder, October 2026) and 'High-wage occupations and how we assess them' (list in effect November 3, 2026). Global Talent Stream: ESDC, 'Program requirements for the Global Talent Stream'. Prevailing wages: Job Bank, wages for NOC 21231 (2025 release). LMIA thresholds: ESDC hourly wage threshold table effective July 17, 2026.",
+          "Salary figures are Am I Paid Fairly model estimates converted at the site's stored exchange rate. Canadian immigration rules changed several times in 2025 and 2026; confirm on canada.ca or with a licensed consultant before applying.",
+        ],
+      },
+    ],
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
