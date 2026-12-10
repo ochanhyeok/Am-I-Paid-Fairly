@@ -3765,6 +3765,65 @@ export const blogPosts: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: "australia-skills-in-demand-visa-software-engineer-2026",
+    title:
+      "Australia Skills in Demand Visa 2026 for Software Engineers: The A$146,576 Fast Lane Most Developers Miss",
+    description:
+      "Australia's Skills in Demand (subclass 482) visa has two salary bars from July 1, 2026: A$79,423 for the Core Skills stream and A$146,576 for the faster Specialist Skills stream. We compare them with typical Australian tech salaries.",
+    excerpt:
+      "Almost any developer offer clears Australia's A$79,423 Core Skills threshold. The faster Specialist lane needs A$146,576, and a typical software engineer falls just short of it.",
+    date: "2026-12-10",
+    category: "Relocation",
+    readTime: 6,
+    keywords: [
+      "Australia Skills in Demand visa software engineer",
+      "subclass 482 salary threshold 2026",
+      "Core Skills Income Threshold 2026",
+      "Specialist Skills Income Threshold",
+      "ANZSCO 261313 visa",
+      "호주 취업 비자 개발자",
+    ],
+    sections: [
+      {
+        heading: "Two Streams, Two Salary Bars",
+        paragraphs: [
+          "The Skills in Demand (subclass 482) visa replaced Australia's old Temporary Skill Shortage visa in December 2024. For software engineers it has two main streams, each with its own income threshold, and both thresholds are indexed every July 1 to average earnings.",
+          "For nominations lodged from July 1, 2026 to June 30, 2027, the Core Skills Income Threshold (CSIT) is A$79,423, up from A$76,515, and the Specialist Skills Income Threshold (SSIT) is A$146,576, up from A$141,210. Some announcements in March quoted slightly different figures (A$79,499 and A$146,717); the amounts in force from July are the lower ones.",
+          "Either way, the threshold is only a floor. The salary must also be at least the 'annual market salary rate', what an Australian worker in the same role and location earns. Sponsors must meet whichever is higher.",
+        ],
+      },
+      {
+        heading: "Core Skills: The Normal Route for Developers",
+        paragraphs: [
+          "Software Engineer (ANZSCO 261313) is on the Core Skills Occupation List, as are most other software and ICT codes. That makes the Core Skills stream the default route for a developer with an Australian job offer.",
+          "The catch is time rather than money. Government guidance in early 2026 put Core Skills processing at up to seven months, against up to 53 days for the Specialist stream. For a candidate waiting abroad with an offer that could be withdrawn, that difference matters more than the threshold.",
+        ],
+      },
+      {
+        heading: "Specialist Skills: The Fast Lane",
+        paragraphs: [
+          "The Specialist Skills stream is open to most occupations, whether or not they are on the core list, as long as the salary clears A$146,576 and the market rate. It exists to bring in highly paid specialists quickly, and it is the faster of the two routes by months.",
+          "For engineers near the line, the question becomes whether the employer can structure the offer to clear it. Only guaranteed annual earnings count, and the rules are written so that employers cannot reach the threshold through excessive overtime or one-off payments.",
+        ],
+      },
+      {
+        heading: "Do Typical Australian Tech Salaries Clear the Bar?",
+        paragraphs: [
+          "Our model estimates a software engineer in Australia at about A$135,000 a year, comfortably above the A$79,423 Core Skills threshold but about A$11,500 short of the Specialist line. A DevOps engineer, at about A$128,700, sits in the same position, as does a data scientist at about A$122,400.",
+          "Software architects, at about A$157,200, are the tech role most likely to qualify for the fast lane on a typical salary. At the other end, a web developer at about A$88,400 and a cybersecurity analyst at about A$113,000 clear only the Core Skills threshold.",
+          "In practice, then, the Specialist stream is realistic for senior and lead engineers in Sydney and Melbourne, and the Core Skills stream is where most developer sponsorships land. These are model estimates converted at the rate our comparison tool uses (A$1.53 per dollar), not offers.",
+        ],
+      },
+      {
+        heading: "Sources",
+        paragraphs: [
+          "Thresholds from July 1, 2026: Department of Home Affairs indexation as reported by KPMG (GMS Flash Alert 2026-181), Hall & Wilcox and Vialto Partners (July 2026). Processing times: Department of Home Affairs service standards as reported by KPMG (GMS Flash Alert 2026-069, March 2026). Occupation list: Core Skills Occupation List, ANZSCO 261313.",
+          "Salary figures are Am I Paid Fairly model estimates converted at the site's stored exchange rate. Confirm current thresholds and the occupation list on immi.homeaffairs.gov.au before applying.",
+        ],
+      },
+    ],
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {

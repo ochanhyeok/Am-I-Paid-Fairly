@@ -5,7 +5,7 @@ import { getCountry, getSalaryEntry } from "@/lib/data-loader";
 const PAGE_URL = "https://amipaidfairly.com/visa-salary-thresholds";
 const TITLE = "Work Visa Salary Thresholds for Software Engineers (2026)";
 const DESCRIPTION =
-  "What a software engineer must earn to get a work visa in 8 countries in 2026: UK, Netherlands, Germany, Ireland, Singapore, Canada, Japan and the US, compared with typical local salaries.";
+  "What a software engineer must earn to get a work visa in 9 countries in 2026: UK, Netherlands, Germany, Ireland, Australia, Singapore, Canada, Japan and the US, compared with typical local salaries.";
 
 export const metadata: Metadata = {
   title: `${TITLE} | Am I Paid Fairly?`,
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     type: "article",
     images: [
-      "/api/og?title=Work%20Visa%20Salary%20Thresholds%202026&subtitle=Software%20engineers%20in%208%20countries",
+      "/api/og?title=Work%20Visa%20Salary%20Thresholds%202026&subtitle=Software%20engineers%20in%209%20countries",
     ],
   },
   twitter: {
@@ -70,6 +70,14 @@ const ROWS: VisaRow[] = [
     annualThreshold: 40904,
     catch: "Without a relevant degree the bar is about €28,000 higher. Stamp 4 after 21 months.",
     guideSlug: "ireland-critical-skills-employment-permit-software-engineer-2026",
+  },
+  {
+    countryCode: "AU",
+    route: "Skills in Demand (subclass 482)",
+    requirement: "A$79,423 a year (Core Skills); A$146,576 for the faster Specialist Skills stream",
+    annualThreshold: 79423,
+    catch: "Almost every developer offer clears the Core line. The fast Specialist lane needs A$146,576, just above a typical engineer's pay.",
+    guideSlug: "australia-skills-in-demand-visa-software-engineer-2026",
   },
   {
     countryCode: "SG",
