@@ -99,6 +99,7 @@ export default function Footer() {
                 ["Top Paying Jobs", "/top-paying-jobs"],
                 ["Countries", "/countries"],
                 ["Cities", "/cities"],
+                ["Visa Salary Thresholds", "/visa-salary-thresholds"],
                 ["Blog", "/blog"],
                 ["About", "/about"],
                 ["Contact", "/contact"],
