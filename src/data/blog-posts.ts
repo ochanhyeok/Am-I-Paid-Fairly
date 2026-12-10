@@ -3469,6 +3469,117 @@ export const blogPosts: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: "uk-skilled-worker-visa-software-engineer-2026",
+    title:
+      "UK Skilled Worker Visa 2026 for Software Engineers: Why £41,700 Isn't Your Real Minimum",
+    description:
+      "The UK Skilled Worker visa headline threshold is £41,700, but software developers (SOC 2134) must be paid the £54,700 going rate. We compare the rules with typical UK tech salaries and explain the lower rates for new entrants.",
+    excerpt:
+      "Most guides quote £41,700. For a software developer, the number that actually decides the visa is £54,700. Here is how the two thresholds interact, and which tech roles clear them.",
+    date: "2026-12-10",
+    category: "Relocation",
+    readTime: 7,
+    keywords: [
+      "UK Skilled Worker visa software engineer",
+      "Skilled Worker salary threshold 2026",
+      "SOC 2134 going rate",
+      "UK tech visa new entrant",
+      "UK work visa developer salary",
+      "영국 취업 비자 개발자",
+    ],
+    sections: [
+      {
+        heading: "Two Thresholds, and the Higher One Wins",
+        paragraphs: [
+          "A Skilled Worker visa offer has to pass two salary tests at once. The first is the general threshold of £41,700 a year, which has applied to most new applications since July 22, 2025. The second is the 'going rate' for the job's occupation code. The offer must meet whichever of the two is higher.",
+          "For software roles the going rate is the binding one. The official table sets the standard going rate for SOC 2134, programmers and software development professionals, at £54,700 a year (£28.05 an hour, based on a 37.5-hour week). A developer offered £45,000 clears the headline £41,700 and still fails.",
+          "Other tech codes differ. IT business analysts, architects and systems designers (2133) have a standard going rate of £54,900; cyber security professionals (2135) £48,500; IT quality and testing professionals (2136) £41,200, which falls below the general threshold, so £41,700 applies there instead.",
+        ],
+      },
+      {
+        heading: "The Lower Rates for New Entrants",
+        paragraphs: [
+          "Some applicants can be paid less. New entrants, broadly people under 26, recent graduates switching from a Student or Graduate visa, and those working towards a recognised professional qualification, use a lower general threshold and the occupation's lower going rate. For SOC 2134 the lower going rate is £40,000.",
+          "That makes the UK workable for junior developers in a way the headline number hides: a £40,000 graduate offer for a software developer role can qualify, while the same offer to an experienced hire switching countries would not. The new-entrant concession is time-limited, so check how long it applies to you before accepting a lower offer.",
+          "Only guaranteed basic pay counts towards both thresholds. Bonuses, commission and most allowances do not.",
+        ],
+      },
+      {
+        heading: "Do Typical UK Tech Salaries Clear the Bar?",
+        paragraphs: [
+          "Our model estimates a software engineer in the UK at about £63,300 a year and a DevOps engineer at about £60,400, both above the £54,700 going rate. A data scientist, at about £57,400, also clears its code's rate in most cases. For mid-level engineers at established employers, the salary rule is rarely the obstacle.",
+          "Web development is where it gets tight. We estimate a UK web developer at about £41,500: just under the £41,700 general threshold and well under the £54,700 going rate if the role is classed under SOC 2134. Experienced web developers usually need an offer well above the typical figure to be sponsored, while new entrants can qualify at £40,000.",
+          "Our figures are model estimates converted at the rates our comparison tool uses (£0.79 per dollar), not offers. Sponsorship is decided on the contract's guaranteed salary and the occupation code the employer assigns.",
+        ],
+      },
+      {
+        heading: "Settlement: Check the Current Rules",
+        paragraphs: [
+          "Skilled Workers have traditionally been able to apply for settlement (indefinite leave to remain) after five years. The UK government has proposed lengthening the standard qualifying period as part of its 2025 immigration reforms. If permanent residence is part of your plan, confirm the qualifying period that applies on the date you would apply rather than relying on the five-year figure.",
+        ],
+      },
+      {
+        heading: "Sources",
+        paragraphs: [
+          "Going rates: GOV.UK, 'Skilled Worker visa: going rates for eligible occupation codes' (updated July 22, 2025). General threshold and lower-pay options: GOV.UK Skilled Worker visa guidance and the Home Office Salary Requirements Review (January 2026).",
+          "Salary figures are Am I Paid Fairly model estimates converted at the site's stored exchange rate. Immigration rules change often; confirm with GOV.UK or a qualified adviser before applying.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "netherlands-highly-skilled-migrant-software-engineer-2026",
+    title:
+      "Netherlands Highly Skilled Migrant Visa 2026: The Age-30 Salary Cliff for Software Engineers",
+    description:
+      "The Dutch highly skilled migrant (kennismigrant) permit requires €5,942 a month from age 30, but only €4,357 below 30. We compare the 2026 thresholds with typical Dutch tech salaries and show which roles fall off the cliff at 30.",
+    excerpt:
+      "The same job offer can qualify at 29 and fail at 30. The Dutch threshold jumps by about €19,000 a year on your thirtieth birthday. Here is who that catches.",
+    date: "2026-12-10",
+    category: "Relocation",
+    readTime: 7,
+    keywords: [
+      "Netherlands highly skilled migrant 2026",
+      "kennismigrant salary 2026",
+      "Dutch work visa software engineer",
+      "IND salary criterion 2026",
+      "Netherlands visa under 30",
+      "네덜란드 취업 비자",
+    ],
+    sections: [
+      {
+        heading: "The 2026 Thresholds",
+        paragraphs: [
+          "From January 1, 2026, the Dutch highly skilled migrant (kennismigrant) permit requires a gross monthly salary, excluding the 8% holiday allowance, of €5,942 for applicants aged 30 and over and €4,357 for applicants under 30. A reduced criterion of €3,122 applies to recent graduates who qualify for the orientation ('search') year. The EU Blue Card in the Netherlands requires €5,942 regardless of age, or €4,754 under its reduced criterion.",
+          "On an annual basis, before holiday allowance, that is about €71,300 from age 30, €52,300 under 30, and €37,500 for the reduced graduate criterion. The thresholds rose about 4.5% from 2025 and are indexed every January.",
+          "The employer must be an IND-recognised sponsor. In practice that is the first filter: a strong offer from a company that is not a recognised sponsor cannot use this route.",
+        ],
+      },
+      {
+        heading: "The Age-30 Cliff",
+        paragraphs: [
+          "The gap between the two age bands is about €1,585 a month, or roughly €19,000 a year. Few countries tie a work permit to age this sharply, and it changes how you should time a move. An offer that comfortably qualifies at 29 can fail outright at 30, and the threshold that applies is the one for your age on the date the employer applies.",
+          "If you are close to 30 and have an offer between the two thresholds, the timing of the application matters as much as the salary. Ask the employer to file before your birthday rather than after.",
+        ],
+      },
+      {
+        heading: "Do Typical Dutch Tech Salaries Clear the Bar?",
+        paragraphs: [
+          "Our model estimates a software engineer in the Netherlands at about €85,900 a year and a DevOps engineer at about €81,800, comfortably above even the 30-and-over threshold. Data scientists, at about €77,900, also clear it.",
+          "Cyber security analysts sit right at the line, at about €71,900 against the €71,300 annual equivalent. Web developers show the cliff most clearly: at about €56,200 a year, the typical figure clears the under-30 threshold but falls about €15,000 short of the 30-and-over one.",
+          "Dutch salaries are often quoted including the 8% holiday allowance, while the IND thresholds exclude it. If an offer is quoted 'including holiday pay', divide by 1.08 before comparing. On that basis the typical web developer figure lands at about €52,000, just under the under-30 threshold as well. These are model estimates at the rate our comparison tool uses (€0.92 per dollar), not offers.",
+        ],
+      },
+      {
+        heading: "Sources",
+        paragraphs: [
+          "Thresholds: IND (Immigration and Naturalisation Service), 'Fees and required amounts for 2026 known' and Business Newsletter of December 18, 2025; confirmed by Meijburg & Co (KPMG) and Leiden International Centre summaries.",
+          "Salary figures are Am I Paid Fairly model estimates converted at the site's stored exchange rate. Confirm current amounts on ind.nl before applying.",
+        ],
+      },
+    ],
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
