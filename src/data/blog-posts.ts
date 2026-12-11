@@ -3752,14 +3752,14 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "Do Typical US Tech Salaries Reach the Higher Levels?",
         paragraphs: [
-          "Our model puts a US software engineer at about $140,000 a year nationally, a DevOps engineer at about $135,000, a data scientist at about $130,000 and a web developer at about $95,000. Because levels are set metro by metro, the same figure maps to different levels. In the San Jose area, the Level I wage for software developers was already close to $150,000 in the 2025-26 data, so a $140,000 offer could not be sponsored there at all, while in lower-wage metros the same figure can sit at Level II or higher.",
+          "Our model puts a US software engineer at about $140,000 a year nationally, a DevOps engineer at about $135,000, a data scientist at about $130,000 and a web developer at about $95,000. Because levels are set metro by metro, the same figure maps to different levels. In the San Jose area, the Bureau of Labor Statistics puts the mean software developer wage at about $221,700 (May 2025), and the Level I wage, the average of the lowest-paid third, is reported by practitioners at roughly $150,000. At that level a $140,000 offer could not be sponsored there at all, while in lower-wage metros the same figure can sit at Level II or higher.",
           "For a candidate, the practical question is no longer only whether an employer will sponsor, but at which level and in which metro. Ask how the role will be classified before the March registration window, not after.",
         ],
       },
       {
         heading: "Sources",
         paragraphs: [
-          "Weighted selection: DHS final rule (December 29, 2025; effective February 27, 2026) and USCIS FY 2027 cap announcements. Wage levels: Congressional Research Service, 'Prevailing Wage Requirements for H-1B, H-1B1, and E-3 Workers' and DOL OFLC technical release notes for the July 2026 wage year. FY 2027 statistics: USCIS cap-reached announcement (July 2026) as reported by Staffing Industry Analysts and American Bazaar. $100,000 fee: university international-office and law-firm summaries of the September 2025 and September 2026 proclamations and the June, July and September 2026 court rulings.",
+          "Weighted selection: DHS final rule (December 29, 2025; effective February 27, 2026) and USCIS FY 2027 cap announcements. Wage levels: Congressional Research Service, 'Prevailing Wage Requirements for H-1B, H-1B1, and E-3 Workers' and DOL OFLC technical release notes for the July 2026 wage year. San Jose wages: BLS, 'Occupational Employment and Wages in San Jose-Sunnyvale-Santa Clara — May 2025' (July 2026). FY 2027 statistics: USCIS cap-reached announcement (July 2026) as reported by Staffing Industry Analysts and American Bazaar. $100,000 fee: university international-office and law-firm summaries of the September 2025 and September 2026 proclamations and the June, July and September 2026 court rulings.",
           "Salary figures are Am I Paid Fairly national model estimates. Immigration rules and litigation are moving quickly; confirm with uscis.gov or an immigration attorney before relying on any figure here.",
         ],
       },
@@ -3929,6 +3929,96 @@ export const blogPosts: BlogPost[] = [
         paragraphs: [
           "Danish Agency for International Recruitment and Integration (SIRI), nyidanmark.dk: 'The Pay Limit Scheme's minimum amount', 'The Supplementary Pay Limit Scheme's minimum amount' and the December 2025 business newsletter announcing the 2026 amounts. Thresholds also confirmed by Deloitte Denmark and KPMG Denmark (January 2026).",
           "Salary figures are Am I Paid Fairly model estimates converted at the site's stored exchange rate. Confirm current amounts on nyidanmark.dk before applying.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "norway-skilled-worker-salary-requirement-software-engineer-2026",
+    title:
+      "Norway Skilled Worker Permit 2026 for Software Engineers: The Salary Floor Depends on the Job, Not Your Degree",
+    description:
+      "From May 1, 2026, Norway's skilled worker permit requires NOK 545,400 a year for jobs that need a bachelor's degree and NOK 624,700 for jobs that need a master's. We compare both with what Norwegian developers earn.",
+    excerpt:
+      "Norway's minimum pay for skilled workers follows the education the job requires: NOK 545,400 for bachelor-level roles and NOK 624,700 for master-level ones. Typical developer pay clears both by a wide margin.",
+    date: "2026-12-11",
+    category: "Relocation",
+    readTime: 5,
+    keywords: [
+      "Norway skilled worker permit salary 2026",
+      "UDI minimum salary NOK 624,700",
+      "Norway work permit software developer",
+      "Norway programvareutvikler lønn",
+      "Norway work visa IT",
+      "노르웨이 취업 비자 개발자",
+    ],
+    sections: [
+      {
+        heading: "Two Floors, Set by the Job",
+        paragraphs: [
+          "Norway's skilled worker residence permit has no fixed national salary threshold of the kind the UK or the Netherlands use. Instead, the Norwegian Directorate of Immigration (UDI) requires pay at least in line with Norwegian collective agreements or what is normal for the occupation and place, and for graduate-level jobs it sets explicit minimums.",
+          "From May 1, 2026, positions that require a three-year (bachelor's) degree must pay at least NOK 545,400 a year before tax, and positions that require a five-year (master's) degree at least NOK 624,700. The previous levels, in force from September 2025, were NOK 522,600 and NOK 599,200.",
+          "The detail that catches people out is that the floor follows the position, not the applicant. An engineer with a master's degree hired into a role that only requires a bachelor's is assessed against the lower figure, and a role advertised as requiring a master's must meet the higher one whatever the applicant holds.",
+        ],
+      },
+      {
+        heading: "What Norwegian Developers Earn",
+        paragraphs: [
+          "Statistics Norway (SSB) puts average monthly pay for software developers (occupation 2512) at the equivalent of about NOK 979,000 a year in 2025, up 6.4% on the year before. Our own estimate for a software engineer is a little lower, at about NOK 923,800.",
+          "Either way, a typical developer clears even the master's-level floor by more than NOK 300,000. A DevOps engineer, at about NOK 880,300, and a data scientist, at about NOK 837,600, are similarly comfortable.",
+          "The only tech role close to a line is web development. At about NOK 604,700, a typical web developer offer clears the bachelor's-level floor but falls about NOK 20,000 short of the master's-level one, so whether the role is classified as needing a master's degree decides the outcome.",
+        ],
+      },
+      {
+        heading: "Sources",
+        paragraphs: [
+          "UDI: 'Pay and working conditions in Norway' and UDI guideline 2010-129V (minimum salaries from May 1, 2026); UDI notice 'New salary levels from 1 September 2025'. SSB: monthly earnings by occupation 2025, as tabulated by Smartepenger.",
+          "Salary figures other than SSB's are Am I Paid Fairly model estimates converted at NOK 10.70 per dollar. Confirm current amounts on udi.no before applying.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "finland-specialist-permit-eu-blue-card-software-engineer-2026",
+    title:
+      "Finland Specialist Permit and EU Blue Card 2026 for Software Engineers: The €3,937 Line",
+    description:
+      "Finland's Specialist residence permit and EU Blue Card both require at least €3,937 a month in gross salary in 2026, against €1,600 for an ordinary work-based permit. We compare the line with typical Finnish tech pay.",
+    excerpt:
+      "Finland's fast routes for skilled workers need €3,937 a month in 2026. Most developer roles clear it; a typical web developer offer lands just below, which pushes the application onto the slower ordinary route.",
+    date: "2026-12-11",
+    category: "Relocation",
+    readTime: 5,
+    keywords: [
+      "Finland specialist permit salary 2026",
+      "Finland EU Blue Card 3937",
+      "Finland work permit software developer",
+      "Migri income requirement 2026",
+      "Finland work visa IT",
+      "핀란드 취업 비자 개발자",
+    ],
+    sections: [
+      {
+        heading: "Three Salary Lines",
+        paragraphs: [
+          "Finland's Immigration Service (Migri) uses one salary line for both of its skilled routes. In 2026, the Specialist residence permit and the EU Blue Card each require a gross salary of at least €3,937 a month, up from €3,827 in 2025. Fringe benefits and daily allowances do not count toward it.",
+          "Below that line sits the ordinary residence permit for an employed person, which needs at least €1,600 a month in gross salary in 2026 and pay in line with any applicable collective agreement. If a salary falls short of €3,937, the application has to go through this route instead.",
+          "The difference matters because the ordinary route can involve labour market testing, where it is checked whether suitable workers are available in Finland or the EU. The Specialist and Blue Card routes skip that step, and Finland offers a fast track for them.",
+        ],
+      },
+      {
+        heading: "Do Typical Finnish Tech Salaries Clear the Bar?",
+        paragraphs: [
+          "Our model estimates a software engineer in Finland at about €5,900 a month, a DevOps engineer at about €5,600 and a data scientist at about €5,350, all comfortably above €3,937. A QA engineer, at about €4,130, clears it with a small margin.",
+          "Web development is the exception. At about €3,860 a month, a typical web developer offer falls roughly €75 short, so a modest raise or a different job title can decide whether the application qualifies for the faster routes.",
+          "One caution on our figures: Statistics Finland's 2024 data puts median monthly earnings across the whole information and communication industry at €4,990, and our Finnish estimates may run 15-20% above what most developers actually earn. If anything, that makes the €3,937 line tighter than the comparison above suggests.",
+        ],
+      },
+      {
+        heading: "Sources",
+        paragraphs: [
+          "Migri: 'Income requirement for persons who apply for a residence permit on the basis of work', 'Residence permit application for persons employed as a specialist' and the EU Blue Card application page. Thresholds also confirmed by KPMG (GMS Flash Alert 2026-016) and Vialto Partners. Statistics Finland: Structure of Earnings 2024.",
+          "Salary figures are Am I Paid Fairly model estimates converted at €0.92 per dollar. Confirm current requirements on migri.fi before applying.",
         ],
       },
     ],
