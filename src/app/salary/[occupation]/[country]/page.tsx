@@ -14,6 +14,7 @@ import {
   getExperienceLevels,
 } from "@/lib/data-loader";
 import { getCountryInsight } from "@/data/country-insights";
+import { VISA_GUIDES } from "@/data/visa-guides";
 import QuickCompareForm from "@/components/QuickCompareForm";
 import CountryQuickNav from "@/components/CountryQuickNav";
 import {
@@ -1036,6 +1037,20 @@ export default async function OccupationCountryPage({ params }: PageProps) {
               </Link>
             </div>
           </div>
+
+          {occupation.category === "Tech" && VISA_GUIDES[country.code] && (
+            <Link
+              href={`/blog/${VISA_GUIDES[country.code]}`}
+              className="mt-12 block bg-emerald-500/10 border border-emerald-500/30 rounded-2xl p-5 hover:border-emerald-400/60 transition-colors"
+            >
+              <p className="text-emerald-300 font-semibold text-sm">
+                Moving to {country.name}? Read our 2026 work visa salary guide &rarr;
+              </p>
+              <p className="text-slate-400 text-xs mt-1">
+                The salary threshold that actually applies to tech roles, and how typical pay compares.
+              </p>
+            </Link>
+          )}
 
           {/* Editorial Content — AdSense 승인용 고유 콘텐츠 */}
           {insight && (

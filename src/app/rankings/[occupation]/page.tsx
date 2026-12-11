@@ -374,6 +374,17 @@ export default async function RankingsPage({ params }: PageProps) {
           </Link>
         </section>
 
+        {occupation.category === "Tech" && (
+          <section className="mb-12 text-center">
+            <Link
+              href="/visa-salary-thresholds"
+              className="inline-flex items-center gap-2 text-emerald-400 hover:text-emerald-300 transition-colors text-sm font-medium"
+            >
+              Work visa salary thresholds for tech roles in 13 countries &rarr;
+            </Link>
+          </section>
+        )}
+
         {/* Country Comparisons Section */}
         <section className="mb-12">
           <h3 className="text-xl font-bold text-slate-200 mb-4">
