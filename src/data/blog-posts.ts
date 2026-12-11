@@ -3824,6 +3824,115 @@ export const blogPosts: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: "sweden-work-permit-salary-requirement-software-engineer-2026",
+    title:
+      "Sweden Work Permit 2026 for Software Engineers: The New 90% Rule and a Blue Card Line Right at Typical Pay",
+    description:
+      "Since June 1, 2026, a Swedish work permit requires at least 90% of the national median salary, SEK 34,470 a month. The EU Blue Card needs SEK 53,625. We compare both with what Swedish developers actually earn.",
+    excerpt:
+      "Sweden's new work permit floor is SEK 34,470 a month, easy for developers to clear. The EU Blue Card line of SEK 53,625 sits almost exactly at a typical software developer's salary.",
+    date: "2026-12-11",
+    category: "Relocation",
+    readTime: 6,
+    keywords: [
+      "Sweden work permit salary requirement 2026",
+      "Sweden 90 percent median salary work permit",
+      "Sweden EU Blue Card salary 2026",
+      "software developer salary Sweden SCB",
+      "Sweden work permit software engineer",
+      "스웨덴 취업 비자 개발자",
+    ],
+    sections: [
+      {
+        heading: "The New Salary Floor",
+        paragraphs: [
+          "From June 1, 2026, Sweden raised the minimum salary for a work permit from 80% to 90% of the national median salary. Statistics Sweden (SCB) published a median of SEK 38,300 a month in June 2026, so the floor is now SEK 34,470 a month. Before the change it was SEK 29,680.",
+          "The floor is only a minimum. The salary must also match the relevant collective agreement or what is normal in the profession, so a developer offer near SEK 34,470 would usually fail on that test even though it clears the number.",
+          "The rule now reaches people already in Sweden as well. Extension applications filed between June 1 and December 1, 2026 were exempt during a transition period, but anyone applying to extend from December 2, 2026 must meet the new requirement.",
+        ],
+      },
+      {
+        heading: "The EU Blue Card: A Higher Line, a Longer Permit",
+        paragraphs: [
+          "The EU Blue Card is a separate route with its own threshold, which the June reform left unchanged at SEK 53,625 a month. What did change is the permit length: Blue Cards are now issued for up to four years at a time instead of two.",
+          "That makes the Blue Card attractive for anyone who can qualify, since a longer permit means fewer renewals before permanent residence. The question is whether a typical developer salary reaches it.",
+        ],
+      },
+      {
+        heading: "What Swedish Developers Actually Earn",
+        paragraphs: [
+          "SCB's 2025 wage structure statistics put the average monthly salary for software and systems developers at about SEK 55,500 before tax, and about SEK 55,900 in the private sector. Stockholm pays most, at an average of about SEK 59,400.",
+          "Against those figures, the ordinary work permit floor is not the constraint for developers: a typical salary is about 60% above it. The Blue Card is a different story. At SEK 53,625, it sits only about SEK 1,900 below the national average, so roughly half of developers would fall short of it. Outside Stockholm, a mid-level offer can easily land below the line.",
+          "Our estimates for related roles tell the same story. A DevOps engineer, at about SEK 52,900 a month, and a data scientist, at about SEK 50,300, fall just under the Blue Card line, and a web developer, at about SEK 36,300, clears only the ordinary floor.",
+        ],
+      },
+      {
+        heading: "A Note on Our Numbers",
+        paragraphs: [
+          "Our salary model is based on a formula that scales US pay by OECD wage ratios. For Sweden it overstated developer pay by about 29%, so in December 2026 we recalibrated Swedish tech occupations to SCB's average for software and systems developers. The figures above use the corrected estimates, converted at SEK 10.50 per dollar where we show dollars elsewhere on the site.",
+        ],
+      },
+      {
+        heading: "Sources",
+        paragraphs: [
+          "Migrationsverket: 'New rules for work permits from 1 June 2026', 'Salary requirements for a work permit' and employer guidance on the June 2026 median. SCB: wage structure statistics 2025, occupation 2512 (software and systems developers), via SCB's Lönesök and the Statistikdatabasen. Private-sector and regional averages as reported from SCB data by Ledigajobb (June 2026).",
+          "Confirm current requirements on migrationsverket.se before applying.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "denmark-pay-limit-scheme-software-engineer-2026",
+    title:
+      "Denmark Pay Limit Scheme 2026 for Software Engineers: DKK 552,000 and the Roles That Fall Short",
+    description:
+      "Denmark's Pay Limit Scheme requires DKK 552,000 a year from January 1, 2026, and the Supplementary Pay Limit Scheme DKK 446,000. We compare both with typical Danish tech salaries and explain the stricter conditions on the lower route.",
+    excerpt:
+      "A typical Danish software engineer clears the DKK 552,000 Pay Limit by about 17%. Web developers fall short of both the main and the supplementary thresholds.",
+    date: "2026-12-11",
+    category: "Relocation",
+    readTime: 5,
+    keywords: [
+      "Denmark Pay Limit Scheme 2026",
+      "Denmark work permit software engineer",
+      "Supplementary Pay Limit Scheme DKK 446,000",
+      "Denmark Fast-Track Scheme 2026",
+      "Denmark software developer salary",
+      "덴마크 취업 비자 개발자",
+    ],
+    sections: [
+      {
+        heading: "Two Pay Limits",
+        paragraphs: [
+          "Denmark lets non-EU workers get a residence and work permit on salary alone, whatever the occupation, as long as the pay clears a fixed annual amount. From January 1, 2026 that amount is DKK 552,000 under the Pay Limit Scheme, up from DKK 514,000 in 2025, or DKK 46,000 a month.",
+          "There is also a Supplementary Pay Limit Scheme with a lower threshold, DKK 446,000 a year for 2026, up from DKK 415,000. It comes with stricter conditions that do not apply to the main scheme, including requirements around how the position was advertised. Both amounts are adjusted every January 1, and the amount that applies is the one in force when you apply.",
+          "Certified employers can use the Fast-Track Scheme, which has tracks matching both pay limits and lets the employer start the process. In every case the pay and conditions must also be in line with Danish standards for the job.",
+        ],
+      },
+      {
+        heading: "Do Typical Danish Tech Salaries Clear the Bar?",
+        paragraphs: [
+          "Our model estimates a software engineer in Denmark at about DKK 646,800 a year, roughly DKK 53,900 a month, about 17% above the main Pay Limit. A DevOps engineer, at about DKK 616,400, and a data scientist, at about DKK 586,500, also clear it, and software architects, at about DKK 753,400, do so comfortably.",
+          "The roles that fall short are the lower-paid ones. A web developer, at about DKK 423,400, misses both the main and the supplementary threshold. A QA engineer, at about DKK 452,800, clears only the supplementary DKK 446,000, so it would need the stricter route or a higher offer.",
+          "These are model estimates converted at the rate our comparison tool uses (DKK 6.88 per dollar), not offers. Copenhagen generally pays above the national figure.",
+        ],
+      },
+      {
+        heading: "Planning Around a Rising Line",
+        paragraphs: [
+          "The 2026 increase was large: DKK 38,000 on the main scheme and DKK 31,000 on the supplementary one. An offer negotiated late in one year can fall below the line if the application slips past January 1, so it is worth submitting before the annual adjustment or negotiating headroom above the current figure.",
+        ],
+      },
+      {
+        heading: "Sources",
+        paragraphs: [
+          "Danish Agency for International Recruitment and Integration (SIRI), nyidanmark.dk: 'The Pay Limit Scheme's minimum amount', 'The Supplementary Pay Limit Scheme's minimum amount' and the December 2025 business newsletter announcing the 2026 amounts. Thresholds also confirmed by Deloitte Denmark and KPMG Denmark (January 2026).",
+          "Salary figures are Am I Paid Fairly model estimates converted at the site's stored exchange rate. Confirm current amounts on nyidanmark.dk before applying.",
+        ],
+      },
+    ],
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
