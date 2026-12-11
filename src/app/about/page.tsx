@@ -249,7 +249,10 @@ export default function AboutPage() {
                 (about ₩55 million), based on employment-insurance records. The formula had put it
                 near ₩96 million, which matched big-tech pay rather than the broad market. Japanese
                 tech occupations are calibrated the same way to the Ministry of Health, Labour and
-                Welfare&apos;s 2025 wage census figure for software developers (about ¥5.8 million).
+                Welfare&apos;s 2025 wage census figure for software developers (about ¥5.8 million),
+                and Swedish ones to Statistics Sweden&apos;s 2025 average for software and systems
+                developers (about SEK 55,500 a month). In each of these countries, software architects
+                are scaled by the same factor.
               </p>
             </div>
           </section>
