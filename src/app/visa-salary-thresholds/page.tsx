@@ -133,8 +133,10 @@ function roundTo(value: number, step: number) {
   return Math.round(value / step) * step;
 }
 
-function formatLocal(amount: number, symbol: string) {
-  return `${symbol}${Math.round(amount).toLocaleString("en-US")}`;
+function formatLocal(amount: number, symbol: string, code: string) {
+  const value = Math.round(amount).toLocaleString("en-US");
+  // "kr"는 덴마크·스웨덴·노르웨이가 같이 쓰므로 통화 코드로 구분한다
+  return symbol === "kr" ? `${code} ${value}` : `${symbol}${value}`;
 }
 
 export default function VisaSalaryThresholdsPage() {
@@ -217,7 +219,7 @@ export default function VisaSalaryThresholdsPage() {
                   </td>
                   <td className="py-4 pr-4 text-slate-300">{row.requirement}</td>
                   <td className="py-4 pr-4 text-slate-200 whitespace-nowrap">
-                    {formatLocal(row.estimate, row.country.currencySymbol)}
+                    {formatLocal(row.estimate, row.country.currencySymbol, row.country.currency)}
                   </td>
                   <td className="py-4 whitespace-nowrap">
                     {row.margin === null ? (
