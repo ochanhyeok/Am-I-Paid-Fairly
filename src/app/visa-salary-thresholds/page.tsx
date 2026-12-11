@@ -5,7 +5,7 @@ import { getCountry, getSalaryEntry } from "@/lib/data-loader";
 const PAGE_URL = "https://amipaidfairly.com/visa-salary-thresholds";
 const TITLE = "Work Visa Salary Thresholds for Software Engineers (2026)";
 const DESCRIPTION =
-  "What a software engineer must earn to get a work visa in 11 countries in 2026, from the UK and Germany to Denmark, Sweden, Australia, Japan and the US, compared with typical local salaries.";
+  "What a software engineer must earn to get a work visa in 13 countries in 2026, from the UK and Germany to the Nordics, Australia, Japan and the US, compared with typical local salaries.";
 
 export const metadata: Metadata = {
   title: `${TITLE} | Am I Paid Fairly?`,
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     type: "article",
     images: [
-      "/api/og?title=Work%20Visa%20Salary%20Thresholds%202026&subtitle=Software%20engineers%20in%2011%20countries",
+      "/api/og?title=Work%20Visa%20Salary%20Thresholds%202026&subtitle=Software%20engineers%20in%2013%20countries",
     ],
   },
   twitter: {
@@ -94,6 +94,22 @@ const ROWS: VisaRow[] = [
     annualThreshold: 34470 * 12,
     catch: "The ordinary floor is easy, but the Blue Card line sits almost exactly at a typical developer's salary.",
     guideSlug: "sweden-work-permit-salary-requirement-software-engineer-2026",
+  },
+  {
+    countryCode: "NO",
+    route: "Skilled worker permit",
+    requirement: "NOK 545,400 a year for jobs requiring a bachelor's; NOK 624,700 for a master's",
+    annualThreshold: 545400,
+    catch: "The floor follows what the job requires, not the applicant's degree. Typical developer pay clears both easily.",
+    guideSlug: "norway-skilled-worker-salary-requirement-software-engineer-2026",
+  },
+  {
+    countryCode: "FI",
+    route: "Specialist permit / EU Blue Card",
+    requirement: "€3,937 a month for either route; €1,600 for an ordinary work-based permit",
+    annualThreshold: 3937 * 12,
+    catch: "Missing the line by even a little sends the application to the slower ordinary route, where labour market testing can apply.",
+    guideSlug: "finland-specialist-permit-eu-blue-card-software-engineer-2026",
   },
   {
     countryCode: "SG",
@@ -246,7 +262,7 @@ export default function VisaSalaryThresholdsPage() {
           <p className="text-slate-500 text-xs mt-3 leading-relaxed">
             *Typical salary is our model estimate for a software engineer in each country,
             converted at the exchange rate our comparison tool uses. Headroom compares it with
-            the annual threshold for an experienced applicant (Netherlands: age 30 and over; Sweden: the ordinary work permit;
+            the annual threshold for an experienced applicant (Netherlands: age 30 and over; Sweden: the ordinary work permit; Norway: a bachelor-level role;
             Ireland: with a relevant degree; Singapore: the youngest band). Real offers vary by
             seniority, city and employer.
           </p>
