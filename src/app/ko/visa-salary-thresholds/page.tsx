@@ -158,6 +158,10 @@ export default function KoVisaHubPage() {
             <Link href="/ko/salary/software-engineer" className="text-emerald-400 hover:text-emerald-300">
               소프트웨어 엔지니어 연봉 42개국 비교
             </Link>
+            를, 세후 실수령액은{" "}
+            <Link href="/ko/take-home-pay-calculator" className="text-emerald-400 hover:text-emerald-300">
+              실수령액 계산기
+            </Link>
             를 확인하세요.
           </p>
         </section>

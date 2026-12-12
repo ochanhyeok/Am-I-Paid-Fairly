@@ -148,6 +148,18 @@ export default async function KoOccupationPage({ params }: PageParams) {
         </div>
       </div>
 
+      {kr && (
+        <Link
+          href={`/ko/take-home-pay-calculator?country=KR&salary=${Math.round(kr.local / 100000) * 100000}`}
+          className="block mb-10 rounded-xl border border-emerald-800/60 bg-emerald-950/20 p-4 hover:border-emerald-600 transition-colors"
+        >
+          <p className="font-semibold text-slate-100">이 연봉이면 실수령액은 얼마일까?</p>
+          <p className="text-sm text-slate-400 mt-1">
+            {formatKRW(kr.local)} 기준 세후 월급과, 같은 연봉이 다른 나라에선 얼마 남는지 확인해 보세요. →
+          </p>
+        </Link>
+      )}
+
       <h2 className="text-2xl font-bold text-slate-100 mb-3">국가별 {name} 연봉 순위</h2>
       <p className="text-sm text-slate-400 mb-4">
         연봉은 세전 연간 금액의 추정치입니다. &lsquo;빅맥 환산&rsquo;은 각국 빅맥 가격 차이로 보정한 구매력 기준 금액으로, 미국 달러로 표시합니다.

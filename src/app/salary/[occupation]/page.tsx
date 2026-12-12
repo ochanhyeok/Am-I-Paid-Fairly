@@ -429,6 +429,13 @@ export default async function OccupationSalaryPage({
           countries={allCountries}
         />
 
+        <Link
+          href="/take-home-pay-calculator"
+          className="block rounded-xl border border-emerald-800/60 bg-emerald-950/20 px-4 py-3 text-sm text-slate-300 hover:border-emerald-600 transition-colors"
+        >
+          <span className="font-semibold text-slate-100">Gross isn&apos;t what you keep.</span> See take-home pay after tax in 7 countries →
+        </Link>
+
         {/* Stats row */}
         <div className="grid grid-cols-3 gap-3">
           <div className="bg-dark-card rounded-2xl p-4 border border-dark-border text-center">

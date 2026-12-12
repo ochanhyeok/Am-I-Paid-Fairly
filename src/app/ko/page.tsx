@@ -105,6 +105,16 @@ export default function KoHome() {
         </div>
       </section>
 
+      <section className="mb-4">
+        <Link
+          href="/ko/take-home-pay-calculator"
+          className="block rounded-xl border border-blue-800/60 bg-blue-950/20 p-5 hover:border-blue-600"
+        >
+          <p className="font-semibold text-slate-100">연봉 실수령액 계산기 (2026 세율)</p>
+          <p className="text-sm text-slate-400 mt-1">내 연봉의 세후 월급과, 같은 연봉이 미국·일본·독일 등에선 얼마 남는지 비교해 보세요. →</p>
+        </Link>
+      </section>
+
       <section className="mb-12">
         <Link
           href="/ko/visa-salary-thresholds"

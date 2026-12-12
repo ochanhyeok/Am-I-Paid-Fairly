@@ -205,6 +205,10 @@ export default function VisaSalaryThresholdsPage() {
             >
               see software engineer pay in 42 countries
             </Link>
+            , or check what you would keep after tax with the{" "}
+            <Link href="/take-home-pay-calculator" className="text-emerald-400 hover:text-emerald-300">
+              take-home pay calculator
+            </Link>
             .
           </p>
         </section>

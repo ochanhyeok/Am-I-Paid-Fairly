@@ -96,6 +96,7 @@ export default function Footer() {
             <ul className="space-y-1.5">
               {[
                 ["Browse All Jobs", "/browse"],
+                ["Take-Home Pay Calculator", "/take-home-pay-calculator"],
                 ["Top Paying Jobs", "/top-paying-jobs"],
                 ["Countries", "/countries"],
                 ["Cities", "/cities"],

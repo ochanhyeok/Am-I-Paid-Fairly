@@ -215,6 +215,13 @@ export default function Home() {
           </div>
         </div>
 
+        <Link
+          href="/take-home-pay-calculator"
+          className="mt-8 w-full max-w-md block rounded-xl border border-emerald-800/60 bg-emerald-950/20 px-4 py-3 text-center text-sm text-slate-300 hover:border-emerald-600 transition-colors"
+        >
+          <span className="font-semibold text-slate-100">New: take-home pay calculator</span> · net salary in 7 countries →
+        </Link>
+
         {/* Visa & Relocation Guides */}
         <div className="mt-8 w-full max-w-md">
           <h2 className="text-sm font-semibold text-slate-300 mb-3 text-center">
