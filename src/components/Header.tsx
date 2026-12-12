@@ -1,4 +1,5 @@
 import Link from "next/link";
+import LangToggle from "@/components/LangToggle";
 
 export default function Header() {
   return (
@@ -56,6 +57,7 @@ export default function Header() {
           >
             About
           </Link>
+          <LangToggle />
         </nav>
       </div>
     </header>
