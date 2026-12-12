@@ -380,7 +380,7 @@ export default async function RankingsPage({ params }: PageProps) {
               href="/visa-salary-thresholds"
               className="inline-flex items-center gap-2 text-emerald-400 hover:text-emerald-300 transition-colors text-sm font-medium"
             >
-              Work visa salary thresholds for tech roles in 13 countries &rarr;
+              Work visa salary thresholds for tech roles in 15 countries &rarr;
             </Link>
           </section>
         )}

@@ -4023,6 +4023,111 @@ export const blogPosts: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: "switzerland-work-permit-quota-software-engineer-2026",
+    title:
+      "Switzerland Work Permit 2026 for Software Engineers: No Salary Floor, but a Quota and a Labour Market Test",
+    description:
+      "Switzerland has no fixed salary threshold for non-EU workers. Instead it caps permits at 8,500 a year (4,500 B and 4,000 L) and requires employers to show no Swiss or EU candidate was available. Here is how that works for developers in 2026 and 2027.",
+    excerpt:
+      "Switzerland sets no salary floor for non-EU hires. What stands in the way is a quota of 8,500 permits a year and a test that the employer could not find a Swiss or EU candidate.",
+    date: "2026-12-12",
+    category: "Relocation",
+    readTime: 5,
+    keywords: [
+      "Switzerland work permit software engineer 2026",
+      "Swiss B permit quota 2026",
+      "Switzerland non-EU work permit 2027 quota",
+      "Swiss work permit labour market test",
+      "software developer salary Switzerland",
+      "스위스 취업 비자 개발자",
+    ],
+    sections: [
+      {
+        heading: "A Quota Instead of a Threshold",
+        paragraphs: [
+          "Most countries in our visa series set a minimum salary for skilled workers. Switzerland does not. For people from outside the EU and EFTA, the binding limits are a national quota and a set of admission conditions, and the salary only has to match what is customary for the job, sector and location.",
+          "For 2026, the Federal Council kept the quota for non-EU/EFTA workers at 8,500 permits: 4,500 B permits (longer-term residence) and 4,000 L permits (short-term, usually up to a year). In November 2026 it confirmed the same numbers for 2027. The quota is released on a calendar-year basis, and the cantons distribute it.",
+          "The quota has not been the bottleneck recently. By the end of September 2025, cantons had used around 52% of it, and about 50% by late September 2026.",
+        ],
+      },
+      {
+        heading: "The Conditions That Actually Filter",
+        paragraphs: [
+          "An employer can hire from outside the EU/EFTA only after showing that its efforts to recruit in Switzerland and the EU/EFTA were unsuccessful. That priority rule is what usually decides a developer's case, more than salary or quota.",
+          "The candidate must also be highly qualified, typically with a university degree and several years of experience, and the hire must serve the 'overall economic interest'. Swiss officials have noted that applications fail on exactly these points, from inadequate qualifications to too little economic contribution.",
+          "In practice, the route works best for specialists in short supply and for intra-company transfers by multinationals. For a mid-level generalist developer, the labour market test is a high bar, because the EU's large tech workforce counts as available.",
+        ],
+      },
+      {
+        heading: "Pay Must Be Customary, and Swiss Pay Is High",
+        paragraphs: [
+          "Although there is no national figure, cantonal authorities check that the salary is customary for the location, profession and sector, to prevent undercutting. Swiss pay is the highest in Europe: the Federal Statistical Office put the national median at CHF 7,024 a month for a full-time job in 2024, before the 13th month that many employers pay.",
+          "Our model estimates a Swiss software engineer at about CHF 95,400 a year, a DevOps engineer at about CHF 90,900 and a software architect at about CHF 111,100. These figures probably understate the market: the national median across all jobs, paid over 13 months, already comes to about CHF 91,000, and developers earn well above the median. We have not recalibrated Switzerland because we have not found an official occupation-level figure for software developers, so treat our Swiss numbers as a floor.",
+        ],
+      },
+      {
+        heading: "Sources",
+        paragraphs: [
+          "Federal Council / State Secretariat for Migration: 'Federal Council leaves third-country quotas for 2026 unchanged' (November 19, 2025); 2027 quotas as reported by Newland Chase (November 2026). Federal Statistical Office: Swiss Earnings Structure Survey 2024, initial findings (November 25, 2025). Rejection reasons as reported by The Local Switzerland.",
+          "Salary figures are Am I Paid Fairly model estimates converted at CHF 0.88 per dollar. Confirm current rules with the cantonal migration office or sem.admin.ch.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "spain-eu-blue-card-highly-qualified-salary-software-engineer-2026",
+    title:
+      "Spain EU Blue Card 2026 for Software Engineers: €41,356, or €33,085 on the Reduced Track",
+    description:
+      "Since June 1, 2026, Spain's EU Blue Card and highly qualified professional permit require €41,356.36 a year, 1.4 times the national average wage. A reduced Blue Card threshold of €33,085.09 applies to some profiles. We compare both with Spanish developer pay.",
+    excerpt:
+      "Spain now pegs its Blue Card to 1.4 times the average wage: €41,356 from June 2026. A reduced €33,085 line helps shortage roles and recent graduates, but only on the Blue Card, not the national permit.",
+    date: "2026-12-12",
+    category: "Relocation",
+    readTime: 5,
+    keywords: [
+      "Spain EU Blue Card salary 2026",
+      "Spain highly qualified professional visa salary",
+      "Orden PJC/44/2026",
+      "Spain Blue Card reduced threshold 33085",
+      "Spain work visa software engineer",
+      "스페인 취업 비자 개발자",
+    ],
+    sections: [
+      {
+        heading: "A Threshold Tied to the Average Wage",
+        paragraphs: [
+          "Spain used to apply informal and inconsistent salary benchmarks to its highly qualified routes. Order PJC/44/2026, published in January 2026, replaced them with a formula: the EU Blue Card threshold is 1.4 times the average annual wage reported by the national statistics institute (INE).",
+          "The first figure under the order was €39,269.92. After INE published 2024 wage data in May 2026, showing an average of €29,540.26, the threshold rose to €41,356.36 a year from June 1, 2026. It will move again after each annual INE update, next around mid-2027.",
+          "Spain's national highly qualified professional permit, the other route under Ley 14/2013, uses the same €41,356.36 figure.",
+        ],
+      },
+      {
+        heading: "The Reduced Track",
+        paragraphs: [
+          "The order also created a reduced EU Blue Card threshold at 0.8 times the standard figure, €33,085.09 from June 2026. It applies to specified profiles, chiefly shortage occupations and recent graduates.",
+          "The reduced figure exists only on the Blue Card. The national highly qualified professional permit has no reduced option, so a candidate who depends on the lower line has to use the Blue Card route.",
+          "For remote workers employed abroad, the digital nomad visa is separate: it requires 200% of the minimum wage, €34,188 a year in 2026.",
+        ],
+      },
+      {
+        heading: "Do Typical Spanish Tech Salaries Clear the Bar?",
+        paragraphs: [
+          "Our model estimates a software engineer in Spain at about €55,500 a year, a DevOps engineer at about €52,900 and a data scientist at about €50,400, all above €41,356. A cybersecurity analyst, at about €46,500, clears it with less room.",
+          "A web developer, at about €36,400, falls below the standard line but above the reduced one, so whether the role qualifies for the reduced track decides the application. A QA engineer, at about €38,900, is in the same position.",
+          "A caution on our Spanish figures: tax agency data puts the average salary across Spain's whole information and communications sector at €40,036 in 2025. Developers earn more than the sector average, but our estimates may still run high, which would make the threshold tighter than this comparison suggests.",
+        ],
+      },
+      {
+        heading: "Sources",
+        paragraphs: [
+          "Orden PJC/44/2026 (January 27, 2026), as summarized by KPMG (GMS Flash Alert 2026-054) and Newland Chase; June 2026 threshold update as reported by T&S Law and Jobbatical. INE: Encuesta Anual de Estructura Salarial 2024 (May 28, 2026). Agencia Tributaria: Mercado de trabajo y pensiones, 2025, information and communications sector.",
+          "Salary figures are Am I Paid Fairly model estimates converted at €0.92 per dollar. Confirm current thresholds with the UGE-CE before applying.",
+        ],
+      },
+    ],
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
