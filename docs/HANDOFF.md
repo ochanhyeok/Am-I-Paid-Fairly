@@ -22,6 +22,7 @@
 | #36 | **세후 실수령액 계산기** `/take-home-pay-calculator`, `/ko/take-home-pay-calculator`(7개국 2026 세금 엔진) |
 | #37 | 결과 페이지에 실수령액 카드와 "Keep exploring" 추가 |
 | #38 | 해외 오퍼 비교기(`/offer-comparison`), 연봉 퀴즈(`/salary-quiz`)(EN/KO), 이 인수인계 문서 |
+| #39 | 블로그 한국어 번역 1차: 비자 가이드 7편(일본·독일·네덜란드·영국·싱가포르·캐나다·미국), 한국어 비자 허브가 번역본으로 연결 |
 
 ### 검증된 세금 계산 기준값 (`src/lib/tax` 회귀 확인용)
 | 국가 | 세전 | 결과 |
@@ -40,10 +41,10 @@
 회귀 확인: `npx -y tsx scripts/check-tax.ts` (세금 엔진을 고치면 반드시 실행).
 
 ## 3. 다음 할 일 (우선순위 순)
-1. **블로그 한국어 번역 배치**: 현재 1편(`software-engineer-salary-south-korea-2026`)만 번역됨.
-   - 다음 순서: 국가별 비자 가이드 16편(일본·독일·네덜란드·영국·싱가포르·캐나다·미국 우선), `top-10-highest-paying-countries-for-software-engineers-2026`, 세금 글(`tax-rates-100k-salary-6-countries` 등).
+1. **블로그 한국어 번역 배치**: 현재 8편 번역됨(한국 개발자 연봉 + 비자 가이드 7편). `ko-translated-slugs.ts` 참고.
+   - 다음 순서: 남은 비자 가이드 9편(아일랜드·호주·덴마크·스웨덴·노르웨이·핀란드·스위스·스페인·프랑스), `top-10-highest-paying-countries-for-software-engineers-2026`, 세금 글(`tax-rates-100k-salary-6-countries` 등).
    - 방법: `blog-posts-ko.ts`에 `{slug,title,description,excerpt,sections}`를 추가하고 `ko-translated-slugs.ts`에도 slug를 추가한다. 숫자와 출처는 원문 그대로 옮긴다.
-   - 번역이 생기면 한국어 비자 허브의 국가 링크를 영어 가이드 대신 `/ko/blog/<slug>`로 바꾼다.
+   - 한국어 비자 허브는 번역본이 있으면 자동으로 `/ko/blog/<slug>`로 연결한다(`KO_POST_SLUGS` 확인).
 2. **참여 지표 확인(1~2주 후)**: GA 이벤트 `take_home_country`, `result_take_home_click`, `result_next_click`, `offer_country`, `quiz_start`, `quiz_complete`, `quiz_share`
 3. **세금 엔진 확장**: 캐나다, 네덜란드(30% 룰 옵션), 아일랜드, 프랑스, 스페인 순. 각국 공식 세율로 기준값을 먼저 검증한다.
 4. **한국어판 확장 후보**: `/ko/rankings/[직업]`, `/ko/cities`, 한국어 퍼센타일 계산기(현재는 영어판 `/result`로 안내함)

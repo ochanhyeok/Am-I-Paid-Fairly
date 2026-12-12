@@ -3,6 +3,7 @@ import Link from "next/link";
 import { getCountry, getSalaryEntry } from "@/lib/data-loader";
 import { ROWS, ROWS_KO } from "@/data/visa-thresholds";
 import { koCountry, SITE } from "@/i18n/ko";
+import { KO_POST_SLUGS } from "@/data/blog-posts-ko";
 
 const PAGE_URL = `${SITE}/ko/visa-salary-thresholds`;
 const TITLE = "개발자 해외 취업 비자 연봉 기준 16개국 정리 (2026)";
@@ -37,7 +38,8 @@ export default function KoVisaHubPage() {
     const estimate = roundTo(entry.estimatedSalary * country.exchangeRate, step);
     const margin =
       row.annualThreshold === null ? null : Math.round(((estimate - row.annualThreshold) / row.annualThreshold) * 100);
-    return { ...row, ko: ROWS_KO[row.countryCode], name: koCountry(row.countryCode, country.name), country, estimate, margin };
+    const translated = KO_POST_SLUGS.has(row.guideSlug);
+    return { ...row, translated, href: translated ? `/ko/blog/${row.guideSlug}` : `/blog/${row.guideSlug}`, ko: ROWS_KO[row.countryCode], name: koCountry(row.countryCode, country.name), country, estimate, margin };
   });
 
   const jsonLd = {
@@ -68,7 +70,7 @@ export default function KoVisaHubPage() {
           </h1>
           <p className="text-slate-400 mt-4 leading-relaxed">
             흔히 인용되는 숫자가 개발자 비자를 실제로 결정하는 기준이 아닌 경우가 많습니다. 아래 표는 국가별로 경력 소프트웨어 엔지니어에게 실제 적용되는 연봉 기준과, 그 나라 개발자의
-            일반적인 연봉을 나란히 보여 줍니다. 각 국가 이름을 누르면 규정·예외·공식 출처를 담은 상세 가이드(영어)로 이동합니다.
+            일반적인 연봉을 나란히 보여 줍니다. 각 국가 이름을 누르면 규정·예외·공식 출처를 담은 상세 가이드로 이동합니다(일부는 아직 영어).
           </p>
         </header>
 
@@ -86,7 +88,7 @@ export default function KoVisaHubPage() {
               {rows.map((row) => (
                 <tr key={row.countryCode} className="border-b border-dark-border/60 align-top">
                   <td className="py-4 pr-4">
-                    <Link href={`/blog/${row.guideSlug}`} hrefLang="en" className="text-slate-100 font-semibold hover:text-emerald-400">
+                    <Link href={row.href} hrefLang={row.translated ? "ko" : "en"} className="text-slate-100 font-semibold hover:text-emerald-400">
                       {row.country.flag} {row.name}
                     </Link>
                     <div className="text-slate-500 text-xs mt-1">{row.ko.route}</div>
@@ -129,15 +131,15 @@ export default function KoVisaHubPage() {
             {rows.map((row) => (
               <Link
                 key={row.countryCode}
-                href={`/blog/${row.guideSlug}`}
-                hrefLang="en"
+                href={row.href}
+                hrefLang={row.translated ? "ko" : "en"}
                 className="block bg-dark-card border border-dark-border rounded-xl p-5 hover:border-emerald-500/50 transition-colors"
               >
                 <div className="text-slate-100 font-semibold">
                   {row.country.flag} {row.name}
                 </div>
                 <p className="text-slate-400 text-sm mt-2 leading-relaxed">{row.ko.catch}</p>
-                <span className="text-emerald-500 text-xs font-medium mt-3 inline-block">상세 가이드 보기(영어) →</span>
+                <span className="text-emerald-500 text-xs font-medium mt-3 inline-block">{row.translated ? "상세 가이드 보기 →" : "상세 가이드 보기(영어) →"}</span>
               </Link>
             ))}
           </div>
