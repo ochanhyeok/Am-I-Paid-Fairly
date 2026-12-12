@@ -25,4 +25,8 @@ export const KO_TRANSLATED_SLUGS: string[] = [
   "understanding-tax-brackets-what-your-salary-really-means",
   "scandinavian-salary-trap-high-tax-countries",
   "sf-vs-seoul-vs-london-city-salary-showdown",
+  "software-engineer-salaries-silicon-valley-vs-the-world",
+  "asia-salary-revolution-2026",
+  "is-moving-abroad-worth-it-financial-analysis",
+  "remote-work-salary-paradox-location-based-pay",
 ];

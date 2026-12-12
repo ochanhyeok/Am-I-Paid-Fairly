@@ -341,7 +341,7 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "When Taking a Pay Cut Makes Financial Sense",
         paragraphs: [
-          "Here's where the math gets interesting. A software engineer earning $200,000 in San Francisco takes home very roughly $135,000 after federal, California and payroll taxes. If a one-bedroom costs about $3,500 a month, rent takes $42,000 a year, leaving about $93,000. Now suppose the same engineer takes a 20% cut to $160,000 and moves to Austin. With no state income tax, take-home is roughly $117,000; at $1,800 a month, rent is $21,600, leaving about $95,000. Despite earning $40,000 less on paper, the engineer is in a similar position. These are rough illustrations; plug in your own numbers.",
+          "Here's where the math gets interesting. A software engineer earning $200,000 in San Francisco takes home roughly $132,000 after federal, California and payroll taxes. If a one-bedroom costs about $3,500 a month, rent takes $42,000 a year, leaving about $90,000. Now suppose the same engineer takes a 20% cut to $160,000 and moves to Austin. With no state income tax, take-home is roughly $120,600; at $1,800 a month, rent is $21,600, leaving about $99,000. Despite earning $40,000 less on paper, the engineer ends up about $9,000 a year ahead. These are rough illustrations; plug in your own numbers.",
           "International moves can be even more favorable, but the details matter. Portugal, for example, closed its Non-Habitual Resident regime to new applicants in 2024; its replacement offers a 20% flat rate only for qualifying research and innovation roles. Taxes, rent, healthcare and the employer's willingness to employ you abroad all need checking.",
           "The key variable is how your costs change compared with your pay. If your cost of living falls faster than your salary, the pay cut can be rational. Model the specific tax and housing differences before accepting.",
         ],
@@ -579,7 +579,7 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "Sources",
         paragraphs: [
-          "Rengo (Japanese Trade Union Confederation), final shunto results 2024 and 2025. OECD average annual wages. Singapore IRAS, individual income tax rates. Korea Ministry of Employment and Labor (52-hour week).",
+          "Rengo (Japanese Trade Union Confederation), final shunto results 2024 and 2025. OECD average annual wages. Singapore IRAS, individual income tax rates. Korea Ministry of Employment and Labor (52-hour week). Naver 2025 business report (average employee pay KRW 146 million, as reported by Newsis, March 2026). National Tax Service 2024 earned-income data (median about KRW 34.2 million, as reported by Economist Korea, February 2026). Jobplanet and Levels.fyi for Korean developer pay.",
           "Salary figures labeled as our estimates come from the Am I Paid Fairly dataset (BLS and OECD baselines, calibrated to national statistics for some countries; see the About page). Purchasing-power figures on this site use Big Mac price ratios.",
         ],
       },
@@ -2365,7 +2365,7 @@ export const blogPosts: BlogPost[] = [
         heading: "The Silicon Valley Benchmark: What Engineers Actually Earn",
         paragraphs: [
           "Silicon Valley remains the global benchmark for software engineering pay, especially at big tech companies. According to Levels.fyi's self-reported data (August 2026), a Google L4 engineer in the US averages about $290,000 in total compensation (about $192,000 base, $75,000 stock and $23,000 bonus), and an L5 senior engineer about $414,000. These are big-tech figures: our estimate for a typical US software engineer across all employers is $140,000, and about $208,700 in San Francisco.",
-          "These numbers are extraordinary by global standards, but they come with caveats. California adds state income tax of up to 12.3% (13.3% above $1 million) on top of federal tax of up to 37%, and payroll taxes come on top. A $350,000 package leaves very roughly $220,000 after taxes for a single filer, and San Francisco rents take a large share of what is left. Stock grants also fluctuate with the share price.",
+          "These numbers are extraordinary by global standards, but they come with caveats. California adds state income tax of up to 12.3% (13.3% above $1 million) on top of federal tax of up to 37%, and payroll taxes come on top. A $350,000 package leaves roughly $213,000 after taxes for a single filer, and San Francisco rents take a large share of what is left. Stock grants also fluctuate with the share price.",
           "The rise of remote work has created interesting dynamics. Many Silicon Valley engineers moved to cheaper areas from 2020 onwards, sometimes accepting pay cuts. Google and Meta adjusted pay by location, while Airbnb in 2022 began letting US employees move anywhere in the country without a pay change.",
         ],
       },
