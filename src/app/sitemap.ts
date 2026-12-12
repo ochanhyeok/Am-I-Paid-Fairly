@@ -5,6 +5,11 @@ import { TOP_OCCUPATIONS_FOR_SITEMAP } from "@/lib/ssg-config";
 
 const BASE_URL = "https://amipaidfairly.com";
 
+// 빌드 시각이 아니라 실제 데이터/콘텐츠 갱신일을 lastmod로 쓴다.
+// 데이터 보정이나 페이지 구조 변경 시 이 날짜를 갱신할 것.
+const DATA_UPDATED = new Date("2026-12-12");
+const LEGAL_UPDATED = new Date("2026-03-01");
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const occupations = getOccupations();
   const countries = getCountries();
@@ -18,7 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages: MetadataRoute.Sitemap = [
     {
       url: BASE_URL,
-      lastModified: new Date(),
+      lastModified: DATA_UPDATED,
       changeFrequency: "monthly",
       priority: 1.0,
     },
@@ -27,7 +32,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // /salary/[occupation] 페이지 (30개)
   const occupationPages: MetadataRoute.Sitemap = occupations.map((occ) => ({
     url: `${BASE_URL}/salary/${occ.slug}`,
-    lastModified: new Date(),
+    lastModified: DATA_UPDATED,
     changeFrequency: "monthly" as const,
     priority: 0.9,
   }));
@@ -37,7 +42,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     (occ) =>
       countries.map((country) => ({
         url: `${BASE_URL}/salary/${occ.slug}/${country.slug}`,
-        lastModified: new Date(),
+        lastModified: DATA_UPDATED,
         changeFrequency: "monthly" as const,
         priority: 0.8,
       }))
@@ -46,7 +51,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // /rankings/[occupation] 페이지 (30개)
   const rankingPages: MetadataRoute.Sitemap = occupations.map((occ) => ({
     url: `${BASE_URL}/rankings/${occ.slug}`,
-    lastModified: new Date(),
+    lastModified: DATA_UPDATED,
     changeFrequency: "monthly" as const,
     priority: 0.7,
   }));
@@ -74,13 +79,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const comparePages: MetadataRoute.Sitemap = sitemapOccupations.flatMap((occ) => [
     ...usVsCountries.map((countrySlug) => ({
       url: `${BASE_URL}/compare/${occ.slug}/united-states-vs-${countrySlug}`,
-      lastModified: new Date(),
+      lastModified: DATA_UPDATED,
       changeFrequency: "monthly" as const,
       priority: 0.7,
     })),
     ...nonUsPairs.map(([a, b]) => ({
       url: `${BASE_URL}/compare/${occ.slug}/${a}-vs-${b}`,
-      lastModified: new Date(),
+      lastModified: DATA_UPDATED,
       changeFrequency: "monthly" as const,
       priority: 0.6,
     })),
@@ -90,49 +95,49 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const infoPages: MetadataRoute.Sitemap = [
     {
       url: `${BASE_URL}/browse`,
-      lastModified: new Date(),
+      lastModified: DATA_UPDATED,
       changeFrequency: "monthly" as const,
       priority: 0.8,
     },
     {
       url: `${BASE_URL}/top-paying-jobs`,
-      lastModified: new Date(),
+      lastModified: DATA_UPDATED,
       changeFrequency: "monthly" as const,
       priority: 0.8,
     },
     {
       url: `${BASE_URL}/visa-salary-thresholds`,
-      lastModified: new Date("2026-12-10"),
+      lastModified: DATA_UPDATED,
       changeFrequency: "monthly" as const,
       priority: 0.8,
     },
     {
       url: `${BASE_URL}/countries`,
-      lastModified: new Date(),
+      lastModified: DATA_UPDATED,
       changeFrequency: "monthly" as const,
       priority: 0.8,
     },
     {
       url: `${BASE_URL}/about`,
-      lastModified: new Date(),
+      lastModified: DATA_UPDATED,
       changeFrequency: "yearly" as const,
       priority: 0.4,
     },
     {
       url: `${BASE_URL}/privacy`,
-      lastModified: new Date(),
+      lastModified: LEGAL_UPDATED,
       changeFrequency: "yearly" as const,
       priority: 0.3,
     },
     {
       url: `${BASE_URL}/contact`,
-      lastModified: new Date(),
+      lastModified: DATA_UPDATED,
       changeFrequency: "yearly" as const,
       priority: 0.4,
     },
     {
       url: `${BASE_URL}/terms`,
-      lastModified: new Date(),
+      lastModified: LEGAL_UPDATED,
       changeFrequency: "yearly" as const,
       priority: 0.3,
     },
@@ -142,7 +147,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const blogListPage: MetadataRoute.Sitemap = [
     {
       url: `${BASE_URL}/blog`,
-      lastModified: new Date(),
+      lastModified: new Date(Math.max(...blogPosts.map((p) => new Date(p.date).getTime()))),
       changeFrequency: "weekly" as const,
       priority: 0.8,
     },
@@ -155,7 +160,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "career-finance",
   ].map((cat) => ({
     url: `${BASE_URL}/blog/category/${cat}`,
-    lastModified: new Date(),
+    lastModified: DATA_UPDATED,
     changeFrequency: "weekly" as const,
     priority: 0.7,
   }));
@@ -174,7 +179,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const citiesBrowsePage: MetadataRoute.Sitemap = [
     {
       url: `${BASE_URL}/cities`,
-      lastModified: new Date(),
+      lastModified: DATA_UPDATED,
       changeFrequency: "monthly" as const,
       priority: 0.8,
     },
@@ -183,7 +188,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // /cities/[city] 개별 도시 페이지 (86개)
   const cityPages: MetadataRoute.Sitemap = cities.map((city) => ({
     url: `${BASE_URL}/cities/${city.slug}`,
-    lastModified: new Date(),
+    lastModified: DATA_UPDATED,
     changeFrequency: "monthly" as const,
     priority: 0.7,
   }));
@@ -195,7 +200,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       if (!country) return null;
       return {
         url: `${BASE_URL}/salary/${occ.slug}/${country.slug}/${city.slug}`,
-        lastModified: new Date(),
+        lastModified: DATA_UPDATED,
         changeFrequency: "monthly" as const,
         priority: 0.7,
       };
@@ -221,7 +226,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const compareCityPages: MetadataRoute.Sitemap = sitemapOccupations.flatMap((occ) =>
     cityPairs.map(([a, b]) => ({
       url: `${BASE_URL}/compare-cities/${occ.slug}/${a}-vs-${b}`,
-      lastModified: new Date(),
+      lastModified: DATA_UPDATED,
       changeFrequency: "monthly" as const,
       priority: 0.6,
     }))
@@ -231,7 +236,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const relocatePage: MetadataRoute.Sitemap = [
     {
       url: `${BASE_URL}/relocate`,
-      lastModified: new Date(),
+      lastModified: DATA_UPDATED,
       changeFrequency: "monthly" as const,
       priority: 0.9,
     },
@@ -240,7 +245,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const relocatePages: MetadataRoute.Sitemap = sitemapOccupations.flatMap((occ) =>
     cityPairs.map(([a, b]) => ({
       url: `${BASE_URL}/relocate/${occ.slug}/${a}-vs-${b}`,
-      lastModified: new Date(),
+      lastModified: DATA_UPDATED,
       changeFrequency: "monthly" as const,
       priority: 0.6,
     }))

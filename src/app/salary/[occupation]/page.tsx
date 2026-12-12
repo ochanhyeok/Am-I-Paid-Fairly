@@ -399,7 +399,7 @@ export default async function OccupationSalaryPage({
             {occupation.title} Salary Worldwide{" "}
             <span className="text-slate-500">(2026)</span>
           </h1>
-          <p className="text-xs text-slate-500 mt-1">Data last updated: March 2026</p>
+          <p className="text-xs text-slate-500 mt-1">Data last updated: December 2026</p>
           <p className="text-slate-500 text-sm mt-2">
             Estimated based on OECD &amp; BLS data
           </p>
