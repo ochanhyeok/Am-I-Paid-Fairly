@@ -22,4 +22,7 @@ export const KO_TRANSLATED_SLUGS: string[] = [
   "top-10-highest-paying-countries-for-nurses-2026",
   "top-10-highest-paying-countries-for-doctors-2026",
   "tax-rates-100k-salary-6-countries",
+  "understanding-tax-brackets-what-your-salary-really-means",
+  "scandinavian-salary-trap-high-tax-countries",
+  "sf-vs-seoul-vs-london-city-salary-showdown",
 ];

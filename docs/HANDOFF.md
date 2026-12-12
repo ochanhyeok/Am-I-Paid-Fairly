@@ -23,6 +23,7 @@
 | #37 | 결과 페이지에 실수령액 카드와 "Keep exploring" 추가 |
 | #38 | 해외 오퍼 비교기(`/offer-comparison`), 연봉 퀴즈(`/salary-quiz`)(EN/KO), 이 인수인계 문서 |
 | #39 | 블로그 한국어 번역 1차: 비자 가이드 7편(일본·독일·네덜란드·영국·싱가포르·캐나다·미국), 한국어 비자 허브가 번역본으로 연결 |
+| #43 | 한국어 번역 4차: 세율 구간, 북유럽 고세율, SF·서울·런던 비교. 영어 북유럽 글의 국가 순위 문장을 데이터에 맞게 수정 |
 | #42 | 한국어 번역 3차: 연봉 Top 10(개발자·간호사·의사, 한국어 상위 10개국 표 자동 생성), 10만 달러 세금 글. 영어 글의 독일 실수령액을 세금 엔진 값(약 41%)에 맞춤 |
 | #40 | 블로그 한국어 번역 2차: 나머지 비자 가이드 9편(아일랜드·호주·덴마크·스웨덴·노르웨이·핀란드·스위스·스페인·프랑스). 비자 가이드 16편 번역 완료 |
 
@@ -43,8 +44,8 @@
 회귀 확인: `npx -y tsx scripts/check-tax.ts` (세금 엔진을 고치면 반드시 실행).
 
 ## 3. 다음 할 일 (우선순위 순)
-1. **블로그 한국어 번역 배치**: 현재 21편 번역됨(한국 개발자 연봉, 비자 가이드 16편, Top 10 3편, 10만 달러 세금 글). `ko-translated-slugs.ts` 참고.
-   - 다음 순서: `understanding-tax-brackets-what-your-salary-really-means`, `scandinavian-salary-trap-high-tax-countries`, `sf-vs-seoul-vs-london-city-salary-showdown`, `software-engineer-salaries-silicon-valley-vs-the-world`, `asia-salary-revolution-2026`, 이주 글들.
+1. **블로그 한국어 번역 배치**: 현재 24편 번역됨(한국 개발자 연봉, 비자 가이드 16편, Top 10 3편, 세금 글 3편, SF·서울·런던). `ko-translated-slugs.ts` 참고.
+   - 다음 순서: `software-engineer-salaries-silicon-valley-vs-the-world`, `asia-salary-revolution-2026`, `is-moving-abroad-worth-it-financial-analysis`, `remote-work-salary-paradox-location-based-pay`, `best-european-countries-for-tech-workers-complete-guide`, 이후 나머지.
    - 블로그 수치를 고칠 때 세금 계산은 `src/lib/tax` 엔진 값과 맞춘다(독일 €92k 실수령 약 €54.3k 등).
    - 방법: `blog-posts-ko.ts`에 `{slug,title,description,excerpt,sections}`를 추가하고 `ko-translated-slugs.ts`에도 slug를 추가한다. 숫자와 출처는 원문 그대로 옮긴다.
    - 한국어 비자 허브는 번역본이 있으면 자동으로 `/ko/blog/<slug>`로 연결한다(`KO_POST_SLUGS` 확인).
