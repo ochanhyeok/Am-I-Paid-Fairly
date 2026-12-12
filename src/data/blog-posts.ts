@@ -62,9 +62,15 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "Tips for Software Engineers Considering International Relocation",
         paragraphs: [
-          "If you're a software engineer considering a move abroad, salary is just one piece of the puzzle. Tax rates vary enormously — Scandinavian countries offer high gross salaries but take 40-55% in income tax, while Singapore and the UAE have minimal income tax. After-tax income can flip the rankings entirely.",
+          "If you're a software engineer considering a move abroad, salary is just one piece of the puzzle. Tax rates vary enormously: top marginal income tax rates in the Nordic countries are close to or above 50%, while Singapore's top rate is 24%. After-tax income can flip the rankings entirely.",
           "Visa and work permit accessibility is another crucial factor. Countries like Canada, Australia, and Germany have streamlined tech visa programs, while others have restrictive immigration policies that make relocation impractical regardless of salary levels.",
-          "Quality of life factors — healthcare, safety, work-life balance, climate — often matter more than a 10-20% salary difference. Many engineers who relocate from high-paying markets to moderate-paying ones report higher life satisfaction due to better work-life balance and lower stress levels.",
+          "Quality of life factors — healthcare, safety, work-life balance, climate — often matter more than a 10-20% salary difference. Some engineers accept lower pay in exchange for shorter hours and lower living costs, and that trade can be worth more than the headline difference.",
+        ],
+      },
+      {
+        heading: "Sources",
+        paragraphs: [
+          "Salary figures labeled as our estimates come from the Am I Paid Fairly dataset (BLS and OECD baselines, calibrated to national statistics for some countries; see the About page). Purchasing-power figures on this site use Big Mac price ratios.",
         ],
       },
     ],
@@ -91,16 +97,23 @@ export const blogPosts: BlogPost[] = [
         heading: "What Drives Nursing Salary Differences Between Countries?",
         paragraphs: [
           "Nursing salaries are heavily influenced by each country's healthcare system structure. Countries with private healthcare systems (like the US) tend to pay nurses more in nominal terms, while countries with universal public healthcare (like the UK or Canada) often have more standardized — and sometimes lower — pay scales.",
-          "Nurse-to-patient ratios also play a role. Countries experiencing severe nursing shortages (the US, Australia, UK) often offer higher salaries and signing bonuses to attract and retain talent. The global nursing shortage, projected to reach 13 million by 2030, is putting upward pressure on salaries in many countries.",
-          "Specialization matters too. While our data reflects general nursing salaries, specialized nurses (ICU, surgical, anesthesia) can earn 30-70% more in many countries, which would significantly change the rankings if we could measure specialties separately.",
+          "Nurse-to-patient ratios also play a role. Countries experiencing severe nursing shortages (the US, Australia, UK) often offer higher salaries and signing bonuses to attract and retain talent. The International Council of Nurses has warned that up to 13 million more nurses could be needed by 2030, which keeps upward pressure on salaries in many countries.",
+          "Specialization matters too. While our data reflects general nursing salaries, specialized nurses (ICU, surgical, anesthesia) often earn considerably more than general nurses, which would significantly change the rankings if we could measure specialties separately.",
         ],
       },
       {
         heading: "International Nursing: Immigration and Credential Recognition",
         paragraphs: [
-          "For nurses considering international work, credential recognition is a major barrier. Most countries require foreign-trained nurses to pass local licensing exams — the NCLEX in the US, NMC in the UK, AHPRA in Australia. The process can take 6 months to 2 years.",
+          "For nurses considering international work, credential recognition is a major barrier. Most countries require foreign-trained nurses to pass local licensing exams — the NCLEX in the US, NMC in the UK, AHPRA in Australia. The process often takes many months.",
           "Several countries have created fast-track immigration pathways for nurses due to shortages. Australia's Skilled Migration Program, Canada's Express Entry, and the UK's Health and Care Worker Visa all offer expedited routes for qualified nurses. These programs often include pathways to permanent residency.",
           "Language requirements are another consideration. English-speaking countries are the most popular destinations for internationally trained nurses, but countries like Germany and Japan are increasingly offering language training programs to attract nursing talent from abroad.",
+        ],
+      },
+      {
+        heading: "Sources",
+        paragraphs: [
+          "International Council of Nurses, International Centre for Nurse Migration and CGFNS International: 'Sustain and Retain in 2022 and Beyond' (January 2022).",
+          "Salary figures labeled as our estimates come from the Am I Paid Fairly dataset (BLS and OECD baselines, calibrated to national statistics for some countries; see the About page). Purchasing-power figures on this site use Big Mac price ratios.",
         ],
       },
     ],
@@ -134,7 +147,7 @@ export const blogPosts: BlogPost[] = [
         paragraphs: [
           "When comparing salaries across countries, nominal figures in US dollars can be misleading. A software engineer earning $120,000 in the United States and another earning $45,000 in Poland might seem like the American is far better off. But what if the Polish engineer's salary can buy 2.5 times more goods and services locally?",
           "This is where the Big Mac Index becomes useful. By dividing an annual salary by the local price of a Big Mac, you get a \"Big Mac count\" — the number of Big Macs your annual salary could buy. This number strips away currency conversion complexities and gives you a tangible, everyday measure of purchasing power.",
-          "For example, if a Big Mac costs $5.69 in the US and 21 PLN ($5.20) in Poland, the Polish engineer's salary of $45,000 could buy approximately 8,654 Big Macs, while the American engineer's $120,000 could buy about 21,090. The ratio (2.4x) is much smaller than the nominal salary ratio (2.7x), showing that the real purchasing power gap is narrower than it first appears.",
+          "For example, the Big Mac prices in our dataset are $5.69 in the US and 18.50 PLN (about $4.57) in Poland. The Polish engineer's $45,000 could buy about 9,850 Big Macs, while the American engineer's $120,000 could buy about 21,090. That ratio (2.1x) is smaller than the nominal salary ratio (2.7x), so the real purchasing power gap is narrower than it first appears.",
         ],
       },
       {
@@ -148,7 +161,7 @@ export const blogPosts: BlogPost[] = [
         heading: "Big Mac Index vs. PPP: What's the Difference?",
         paragraphs: [
           "Purchasing Power Parity (PPP) is a more rigorous economic concept that compares the price of a broad basket of goods and services across countries. Organizations like the World Bank and OECD calculate PPP conversion factors based on thousands of items.",
-          "The Big Mac Index is essentially a single-item PPP estimate. It's less precise but far more intuitive. On our platform, we show both: PPP-adjusted salaries (using World Bank data) give you the academically rigorous comparison, while Big Mac counts give you the fun, instantly understandable one.",
+          "The Big Mac Index is essentially a single-item PPP estimate. It's less precise but far more intuitive. On our platform, the PPP-adjusted figure is itself built from Big Mac prices: we scale a nominal salary by the ratio of the US Big Mac price to the local one. That makes it a rough single-item estimate rather than the World Bank's PPP conversion factor, so treat it as a quick guide.",
           "Both tell a similar story: nominal salary rankings can be misleading. A country that ranks #1 in nominal salary might drop several positions when adjusted for purchasing power, and vice versa.",
         ],
       },
@@ -158,6 +171,13 @@ export const blogPosts: BlogPost[] = [
           "On every salary comparison page, you'll see a \"Big Mac Power\" metric alongside the nominal salary and PPP-adjusted salary. This shows how many Big Macs your annual salary could buy in that country, using the latest Big Mac price data from The Economist's open dataset.",
           "We track Big Mac prices across 42 countries, giving you a consistent comparison framework. When you compare software engineer salaries in Switzerland (about $108,000) versus India (about $13,200), the Big Mac count reveals that the purchasing power gap is significantly smaller than the nominal salary gap suggests.",
           "Whether you're considering relocating for work, negotiating a salary for a remote position, or simply curious about how your pay compares globally, the Big Mac Index offers a quick, tangible reality check that pure currency conversions can't provide.",
+        ],
+      },
+      {
+        heading: "Sources",
+        paragraphs: [
+          "The Economist: Big Mac Index and its open dataset on GitHub.",
+          "Salary figures labeled as our estimates come from the Am I Paid Fairly dataset (BLS and OECD baselines, calibrated to national statistics for some countries; see the About page). Purchasing-power figures on this site use Big Mac price ratios.",
         ],
       },
     ],
@@ -190,8 +210,8 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "Why Nominal Salaries Are Misleading",
         paragraphs: [
-          "When you see salary comparison websites listing $120,000 for a software engineer in the US and $25,000 for one in India, your first reaction might be that American engineers are nearly 5 times better off. But this nominal comparison ignores a crucial fact: prices in India are dramatically lower than in the US.",
-          "After PPP adjustment, that $25,000 Indian salary might have the purchasing power equivalent of $75,000 in the US. The Indian engineer can afford a comfortable apartment, hire household help, eat out regularly, and save money — a lifestyle that might require $150,000+ in San Francisco.",
+          "Our estimates put a software engineer at about $140,000 a year in the US and about $13,200 in India. Your first reaction might be that the American engineer is more than 10 times better off. But this nominal comparison ignores a crucial fact: prices in India are dramatically lower than in the US.",
+          "After our purchasing power adjustment, the Indian salary is worth about $30,100 in US terms: still far below the US figure, but more than twice the nominal amount. Locally produced goods and services, from rent to household help, cost far less in India than in the US.",
           "This is why PPP matters enormously for anyone comparing salaries across countries, whether you're considering international relocation, negotiating remote work compensation, or simply trying to understand global wage inequality.",
         ],
       },
@@ -199,16 +219,16 @@ export const blogPosts: BlogPost[] = [
         heading: "How PPP Is Calculated",
         paragraphs: [
           "The World Bank and OECD calculate PPP conversion factors through the International Comparison Program (ICP). Researchers collect prices for thousands of goods and services across participating countries — everything from bread and milk to haircuts and hospital visits.",
-          "These prices are then compared to a reference country (usually the United States) to create PPP conversion factors. A PPP factor of 0.35 for India, for example, means that for every dollar of purchasing power in the US, you only need $0.35 worth of Indian rupees to buy the same things in India.",
+          "These prices are then compared to a reference country (usually the United States) to create PPP conversion factors. If India's price level were 30% of the US level, for example, $0.30 worth of rupees would buy in India what $1 buys in the US.",
           "It's important to note that PPP factors are averages across a basket of goods. Individual items can vary wildly — imported electronics might cost the same worldwide, while locally produced food and services can be dramatically cheaper in developing countries.",
         ],
       },
       {
         heading: "PPP in Practice: Real-World Examples",
         paragraphs: [
-          "Consider a nurse earning $75,000 in the United States versus one earning $18,000 in Poland. At first glance, the American nurse earns over 4x more. But Poland's PPP factor suggests that the cost of living is roughly 50% of the US level. After PPP adjustment, the Polish nurse's salary is equivalent to about $36,000 in US purchasing power — still lower, but the gap narrows from 4x to about 2x.",
-          "Switzerland provides the opposite example. A teacher earning $90,000 in Switzerland sounds impressive, but the extremely high cost of living means the PPP-adjusted value might be closer to $65,000 in US terms. The nominal salary advantage partially evaporates when you account for $2,500/month rent for a modest apartment and $20 lunch bills.",
-          "These examples illustrate why our platform shows both nominal and PPP-adjusted salaries for every occupation in every country. The full picture requires both numbers.",
+          "Our estimates put a nurse at about $86,000 a year in the United States and about $27,100 in Poland, a gap of about 3.2x. After our purchasing power adjustment, the Polish figure rises to about $33,800, and the gap narrows to about 2.5x.",
+          "Switzerland provides the opposite example. Our estimate for a Swiss teacher is about $65,100, but because prices are well above US levels, the adjusted value falls to about $48,700.",
+          "These examples illustrate why our platform shows both nominal and PPP-adjusted salaries for every occupation in every country. Our adjustment uses Big Mac prices as its price measure, so it is rougher than the World Bank's PPP factors, but the direction of the correction is the same.",
         ],
       },
       {
@@ -218,6 +238,13 @@ export const blogPosts: BlogPost[] = [
           "If you're considering relocating, the PPP-adjusted salary is your most reliable indicator. If a job offer in another country shows a lower nominal salary but a higher PPP-adjusted salary, you'd likely enjoy a better standard of living despite the smaller number on your paycheck.",
           "For remote workers negotiating location-based pay adjustments, PPP data provides objective backing for your case. If your employer proposes a 40% pay cut for moving from New York to Lisbon, but PPP data shows Lisbon's cost of living is only 35% lower, you have data to support a smaller adjustment.",
           "Remember that PPP is a national average — living costs can vary dramatically within a country. A salary that's comfortable in a rural area might be tight in the capital city. Use PPP as a starting point, then research specific cities for a more accurate picture.",
+        ],
+      },
+      {
+        heading: "Sources",
+        paragraphs: [
+          "World Bank: International Comparison Program (ICP).",
+          "Salary figures labeled as our estimates come from the Am I Paid Fairly dataset (BLS and OECD baselines, calibrated to national statistics for some countries; see the About page). Purchasing-power figures on this site use Big Mac price ratios.",
         ],
       },
     ],
@@ -244,16 +271,24 @@ export const blogPosts: BlogPost[] = [
         heading: "Why Doctor Salaries Vary More Than Almost Any Other Profession",
         paragraphs: [
           "The gap between the highest and lowest paying countries for doctors is among the widest of any profession. This is driven by fundamental differences in how countries structure their healthcare systems and medical education.",
-          "In the United States, doctors carry enormous student debt (averaging $200,000+) and undergo 7-15 years of post-secondary training. High salaries partially compensate for this investment. In contrast, many European countries offer free or heavily subsidized medical education, which allows them to pay doctors less while still attracting talented candidates.",
+          "In the United States, doctors carry heavy student debt (a median of about $205,000 for indebted graduates of the class of 2024, according to the AAMC) and undergo 7-15 years of post-secondary training. High salaries partially compensate for this investment. In contrast, many European countries offer free or heavily subsidized medical education, which allows them to pay doctors less while still attracting talented candidates.",
           "The public vs. private healthcare divide is crucial. In countries with single-payer systems (UK, Canada, Scandinavia), doctor salaries are set by government pay scales and are generally lower than in market-driven systems. However, these doctors typically enjoy better work-life balance, more vacation time, and less administrative burden.",
         ],
       },
       {
         heading: "The Hidden Factors Behind Doctor Compensation",
         paragraphs: [
-          "Our data shows estimated salaries for general practitioners, but the reality is more nuanced. Specialists in the US can earn 2-4x more than GPs — a cardiac surgeon might earn $500,000+ while a family doctor earns $220,000. This specialist premium exists in most countries but is particularly extreme in the US.",
-          "Work hours are a critical but often overlooked factor. US doctors average 50-60 hours per week, while many European doctors work closer to 40-48 hours due to working time regulations. When calculated on a per-hour basis, the salary gap between the US and Europe narrows considerably.",
-          "Malpractice insurance costs, which can exceed $50,000/year for some US specialties, also eat into nominal salary figures. Countries with government-backed liability systems (most of Europe, Japan) effectively eliminate this cost for individual doctors.",
+          "Our data shows estimated salaries for general practitioners, but the reality is more nuanced. Specialists in the US can earn roughly double what primary care doctors make: Medscape's 2026 report put average 2025 pay at about $575,000 for cardiologists and $288,000 for family physicians. This specialist premium exists in most countries but is particularly extreme in the US.",
+          "Work hours are a critical but often overlooked factor. US doctors commonly work long weeks, while doctors in the EU are covered by the Working Time Directive, which caps average working time at 48 hours a week. When calculated on a per-hour basis, the salary gap between the US and Europe narrows considerably.",
+          "Malpractice insurance costs, which can be substantial in high-risk US specialties, also eat into nominal salary figures. Countries with government-backed liability systems (most of Europe, Japan) effectively eliminate this cost for individual doctors.",
+        ],
+      },
+      {
+        heading: "Sources",
+        paragraphs: [
+          "AAMC: 'Medical Student Education: Debt, Costs, and Loan Repayment Fact Card for the Class of 2024' (October 2024).",
+          "Medscape: 'Physician Compensation Report 2026' and 'Cardiologist Compensation Report 2026', as reported by Becker's Hospital Review and Becker's ASC.",
+          "Salary figures labeled as our estimates come from the Am I Paid Fairly dataset (BLS and OECD baselines, calibrated to national statistics for some countries; see the About page). Purchasing-power figures on this site use Big Mac price ratios.",
         ],
       },
     ],
@@ -1282,15 +1317,15 @@ export const blogPosts: BlogPost[] = [
         heading: "Why Engineering Salaries Vary So Much Globally",
         paragraphs: [
           "Engineering salaries are driven by a complex interplay of industrialization level, infrastructure investment, and local demand for technical talent. Countries undergoing rapid development — like India, China, and Brazil — employ vast numbers of engineers but pay them a fraction of what the same role commands in Switzerland or the United States.",
-          "The type of engineering matters enormously. In oil-rich nations like Norway, petroleum engineers earn premiums that dwarf other specializations. In tech hubs like the US and Israel, software-adjacent engineering roles (embedded systems, hardware engineering) command salaries 40-60% higher than traditional mechanical engineering. Civil engineers, meanwhile, earn their highest salaries in countries with active mega-infrastructure projects — currently the Middle East, Australia, and parts of Southeast Asia.",
-          "One underappreciated factor is professional licensing. In countries where engineers must hold a Professional Engineer (PE) license or chartered status — the US, Canada, UK, Australia — licensed engineers earn 15-25% more than their unlicensed peers. This creates a natural salary floor that doesn't exist in countries with less regulated engineering professions.",
+          "The type of engineering matters enormously. In oil-rich nations like Norway, petroleum engineers earn premiums that dwarf other specializations. In tech hubs like the US and Israel, software-adjacent engineering roles (embedded systems, hardware engineering) often pay more than traditional mechanical engineering. Civil engineers, meanwhile, earn their highest salaries in countries with active mega-infrastructure projects — currently the Middle East, Australia, and parts of Southeast Asia.",
+          "One underappreciated factor is professional licensing. In countries where engineers must hold a Professional Engineer (PE) license or chartered status — the US, Canada, UK, Australia — licensed engineers often earn more than unlicensed peers. This creates a natural salary floor that doesn't exist in countries with less regulated engineering professions.",
         ],
       },
       {
         heading: "The Top 10 Countries for Engineering Salaries",
         paragraphs: [
-          "The United States leads nominal engineering salaries, with mechanical engineers averaging $85,000-95,000, electrical engineers $90,000-100,000, and civil engineers $80,000-90,000. Switzerland follows closely, though its astronomical cost of living erodes much of the nominal advantage. Australia rounds out the top three, offering strong salaries combined with favorable exchange rates.",
-          "The surprise entries come when you adjust for purchasing power. Germany, despite modest nominal salaries compared to the US, offers engineers exceptional value: affordable healthcare, generous vacation time (30+ days), strong worker protections, and a cost of living 30-40% below major US cities. South Korea and Japan both offer competitive PPP-adjusted engineering salaries, though Japan's stagnant wage growth over the past decade has eroded its position.",
+          "The United States leads nominal engineering salaries in our estimates, with mechanical engineers at about $96,000, electrical engineers at about $105,000 and civil engineers at about $93,000. For mechanical engineers, Iceland, Luxembourg and Switzerland follow, though high living costs erode much of their nominal advantage.",
+          "The surprise entries come when you adjust for purchasing power: in our estimates, Japan and Singapore rise to second and third for mechanical engineers. Germany, despite lower nominal pay than the US, offers engineers strong worker protections, a legal minimum of four weeks of paid leave, and living costs well below those of major US cities.",
           "For engineers willing to consider less obvious destinations, the Netherlands, Denmark, and Singapore all offer compelling packages. The Netherlands combines strong salaries with excellent English proficiency and central European location. Singapore offers tax advantages that boost take-home pay significantly. Denmark, despite high taxes, provides a quality of life that many engineers find worth the tradeoff.",
         ],
       },
@@ -1300,6 +1335,12 @@ export const blogPosts: BlogPost[] = [
           "The optimal career strategy for engineers increasingly involves international experience. Starting your career in a high-salary market (US, Switzerland, Australia) builds both skills and savings. Mid-career, a move to a country with strong purchasing power parity — Germany, Netherlands, Singapore — can dramatically improve quality of life while maintaining career momentum.",
           "Remote work is reshaping engineering careers, but more slowly than in software. Hardware engineering, civil engineering, and most traditional engineering disciplines still require physical presence. However, design engineering, systems engineering, and engineering management roles are increasingly remote-friendly, creating opportunities for geographic arbitrage.",
           "The key insight from our data: the best country for an engineer depends entirely on career stage, specialization, and personal priorities. A 25-year-old electrical engineer maximizing lifetime earnings should target the US or Switzerland. A 40-year-old mechanical engineer prioritizing work-life balance should look at Scandinavia or the Netherlands. A civil engineer seeking adventure and rapid career growth might find the best opportunities in Australia, Singapore, or the Middle East.",
+        ],
+      },
+      {
+        heading: "Sources",
+        paragraphs: [
+          "Salary figures labeled as our estimates come from the Am I Paid Fairly dataset (BLS and OECD baselines, calibrated to national statistics for some countries; see the About page). Purchasing-power figures on this site use Big Mac price ratios.",
         ],
       },
     ],
@@ -1327,25 +1368,33 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "The German Salary Landscape: What to Expect",
         paragraphs: [
-          "Germany operates on a unique salary model that often confuses newcomers from the US or UK. Gross salaries appear modest compared to American counterparts — a software engineer in Berlin earns roughly €55,000-75,000 versus $120,000-180,000 in San Francisco. But this comparison misses the full picture. German employees receive mandatory benefits that would cost $20,000-40,000 out of pocket in the US: comprehensive health insurance, pension contributions, unemployment insurance, and long-term care insurance.",
-          "The tax burden in Germany is real but often overstated. A single person earning €60,000 takes home roughly €37,000 after income tax and social contributions — an effective rate of about 38%. This sounds high until you account for zero healthcare premiums, no deductibles, 30 days paid vacation (mandatory), unlimited sick days, robust pension, and free university education for your children. When you add these benefits back, the total compensation gap with the US narrows dramatically.",
-          "Regional salary variations within Germany are significant. Munich commands a 20-30% premium over Berlin for most roles, but also has Germany's highest cost of living. Frankfurt pays well for finance roles. Hamburg and Düsseldorf offer balanced salary-to-cost ratios. Berlin, despite being the capital, has historically been the most affordable major German city — though this is rapidly changing as the tech scene booms.",
+          "Germany operates on a salary model that often confuses newcomers from the US or UK. Gross salaries look modest next to American ones: our estimate for a software engineer in Germany is about €80,500 a year, and the Federal Employment Agency put the median for full-time IT professionals at €5,907 a month in 2024, against about $140,000 for a US software engineer in our data. But the comparison misses part of the picture: German employees are covered by statutory health, pension, unemployment and long-term care insurance, funded through payroll contributions.",
+          "The tax burden in Germany is real but often overstated. A single employee earning around €60,000 typically keeps a little over 60% of gross pay after income tax and social contributions. In return, statutory health insurance has no deductibles for most care, employees are entitled to at least 20 working days of paid leave on a five-day week (many contracts give 25 to 30), employers continue full pay for up to six weeks of illness, and public universities charge no tuition for most programmes.",
+          "Regional salary variations within Germany are significant. Munich generally pays more than Berlin for most roles, but also has Germany's highest housing costs. Frankfurt pays well for finance roles. Hamburg and Düsseldorf offer balanced salary-to-cost ratios. Berlin has historically been the most affordable major German city, though rents there have risen quickly.",
         ],
       },
       {
         heading: "Visa Options and the Path to Working in Germany",
         paragraphs: [
-          "Germany has become increasingly welcoming to skilled international workers. The EU Blue Card — Germany's primary skilled worker visa — requires a job offer with a minimum salary of €43,800 (2026, general) or €39,682 (for shortage occupations like IT, engineering, and healthcare). Processing typically takes 4-8 weeks, and the Blue Card provides a path to permanent residency after 21 months (with B1 German) or 33 months (without).",
-          "The 2024 Skilled Immigration Act significantly expanded opportunities. The new Points-based Opportunity Card allows qualified workers to come to Germany for one year to job search, even without a job offer. IT professionals can now qualify without a formal degree if they have 3+ years of experience and earn above the threshold. These changes reflect Germany's urgent need: the country faces a shortage of 400,000+ skilled workers per year.",
-          "For tech workers specifically, Germany's thriving startup ecosystem in Berlin — often called 'Silicon Allee' — has attracted companies like Delivery Hero, N26, Trade Republic, and hundreds of venture-backed startups. English-only positions are common in tech, though learning German significantly improves both career prospects and quality of life. Most international professionals report that B1-level German (achievable in 6-12 months of study) is sufficient for daily life outside work.",
+          "Germany has become increasingly welcoming to skilled international workers. In 2026 the EU Blue Card requires a gross salary of at least €50,700, or €45,934.20 for IT specialists, shortage occupations and recent graduates. Blue Card holders can apply for permanent residence after 27 months of qualified employment with basic German, or after 21 months with B1 German.",
+          "The reformed Skilled Immigration Act widened the routes further. The points-based Opportunity Card lets qualified workers come to Germany for up to a year to look for a job. IT specialists can qualify for the Blue Card without a degree if they have at least three years of relevant professional experience and meet the reduced salary threshold.",
+          "For tech workers specifically, Germany's thriving startup ecosystem in Berlin — often called 'Silicon Allee' — has attracted companies like Delivery Hero, N26, Trade Republic, and hundreds of venture-backed startups. English-only positions are common in tech, though learning German significantly improves both career prospects and quality of life. For daily life outside work, B1-level German goes a long way, and it also shortens the path to permanent residence.",
         ],
       },
       {
         heading: "Cost of Living: What Your German Salary Actually Buys",
         paragraphs: [
-          "Germany's cost of living is surprisingly reasonable compared to peer economies. A one-bedroom apartment in central Berlin runs €900-1,400/month; in Munich, €1,200-1,800. Groceries are among the cheapest in Western Europe thanks to fierce competition between discount chains (Aldi, Lidl) and full-service supermarkets. Public transportation is excellent and affordable — the €49/month Deutschlandticket covers all local and regional transit nationwide.",
-          "Healthcare in Germany is world-class and essentially free at point of use. The public insurance system (Gesetzliche Krankenversicherung) covers doctor visits, hospital stays, prescriptions, dental, mental health, and even spa treatments — all with minimal copays. Private insurance is available for higher earners (above €69,300/year) and offers faster appointments and more choices, but the public system is genuinely excellent.",
-          "The biggest financial advantage of Germany may be education. Public universities charge no tuition — even for international students. This means if you raise children in Germany, you save $200,000-500,000 compared to funding a US college education. Combined with generous parental leave (14 months at 67% of salary), subsidized childcare (€0-400/month), and €250/month child benefit per child, Germany is exceptionally family-friendly for professionals planning long-term.",
+          "Germany's cost of living is reasonable compared with peer economies, though rents in Munich and Berlin have climbed. Groceries are relatively cheap thanks to competition between discount chains (Aldi, Lidl) and full-service supermarkets. The Deutschlandticket, which covers all local and regional public transport nationwide, costs €63 a month in 2026 and rises to €66.80 in January 2027.",
+          "Healthcare in Germany is world-class and essentially free at point of use. The public insurance system (Gesetzliche Krankenversicherung) covers doctor visits, hospital stays, prescriptions, dental, mental health, and even spa treatments — all with minimal copays. Private insurance is an option for employees earning above €77,400 a year (the 2026 threshold) and offers faster appointments and more choices, but the public system is genuinely excellent.",
+          "The biggest financial advantage of Germany may be education: public universities charge no tuition for most programmes, including for international students, which removes one of the largest costs American families plan for. Parental allowance (Elterngeld) replaces around 65-67% of net pay for up to 14 months when both parents take leave, and child benefit (Kindergeld) is €259 per child per month in 2026.",
+        ],
+      },
+      {
+        heading: "Sources",
+        paragraphs: [
+          "EU Blue Card thresholds and settlement rules: see our Germany EU Blue Card guide and its sources. IT median pay: Federal Employment Agency figures for 2024, as reported by heise online.",
+          "Deutschlandticket price: German federal government FAQ. Health insurance threshold: Social Insurance Calculation Values Ordinance 2026. Kindergeld 2026: ETL summary of 2026 changes.",
+          "Salary figures labeled as our estimates come from the Am I Paid Fairly dataset (BLS and OECD baselines, calibrated to national statistics for some countries; see the About page). Purchasing-power figures on this site use Big Mac price ratios.",
         ],
       },
     ],
@@ -1373,25 +1422,32 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "Canadian Salaries: The Reality Behind the Marketing",
         paragraphs: [
-          "Canada aggressively markets itself as a destination for skilled workers, and for good reason — the country accepts over 400,000 permanent residents annually, more per capita than any other major economy. But salary expectations require calibration. Canadian tech salaries are typically 30-50% lower than equivalent US roles. A senior software engineer earning $180,000 USD in Seattle might expect $120,000-150,000 CAD ($88,000-110,000 USD) in Toronto.",
+          "Canada actively recruits skilled workers. Its 2026-2028 immigration levels plan holds permanent resident admissions at 380,000 a year, down from about 393,500 in 2025. But salary expectations need calibrating: our estimates put a software engineer in Canada at about C$111,800 a year (about $82,200), roughly 40% below our US figure of $140,000.",
           "However, the gap is narrowing. Remote work for US companies from Canada has become increasingly common, with some Canadian tech workers earning US-market salaries while enjoying Canadian benefits. Companies like Shopify, Wealthsimple, and major banks (RBC, TD) have significantly increased compensation to compete. Toronto's tech scene has matured beyond the 'discount Silicon Valley' narrative, though Vancouver and Montreal remain more affordable alternatives.",
-          "The salary picture improves significantly for non-tech roles. Healthcare workers (especially nurses and pharmacists), skilled tradespeople, and finance professionals face less of a US-Canada gap. Nurses in Ontario earn $75,000-95,000 CAD with full benefits and pension — competitive with many US states when you factor in the absence of healthcare costs and student loan burden.",
+          "The gap with the US is usually smaller for non-tech roles. Healthcare workers, skilled tradespeople and finance professionals face less of a US-Canada difference, especially once public health coverage and lower education costs are counted.",
         ],
       },
       {
         heading: "Immigration Pathways: Express Entry and Beyond",
         paragraphs: [
-          "Canada's Express Entry system is the gold standard for economic immigration. Points are awarded for age (peak at 20-29), education, language ability (English and/or French), and work experience. A 30-year-old with a master's degree, 3+ years of experience, and strong English scores can realistically achieve the minimum cutoff of ~480-500 points. Processing time: 6-12 months for permanent residency.",
-          "Provincial Nominee Programs (PNPs) offer an alternative path, with each province targeting specific skills. British Columbia's Tech Pilot fast-tracks workers in 29 tech occupations. Ontario's Human Capital Priorities stream targets high-CRS candidates. Alberta's Accelerated Tech Pathway was introduced in 2025. These programs can add 600 points to your CRS score, virtually guaranteeing an invitation.",
-          "The Global Talent Stream — a temporary work permit pathway — processes applications in just 2 weeks for qualifying employers. Tech companies routinely use this to bring in international talent quickly. The permit is employer-specific initially but can lead to permanent residency through Express Entry within 1-2 years.",
+          "Express Entry is Canada's main economic immigration system. Points are awarded for age, education, language ability (English and/or French) and work experience, and invitation cut-offs change with every draw. From November 3, 2026, a qualifying job offer adds 50, 70 or 100 points depending on the occupation's national median wage; our Canada work visa guide explains where tech roles land.",
+          "Provincial Nominee Programs (PNPs) offer an alternative path, with each province targeting specific skills and several running tech-focused streams. A provincial nomination through Express Entry adds 600 points to your CRS score, which in practice almost guarantees an invitation.",
+          "The Global Talent Stream, part of the Temporary Foreign Worker Program, aims to process qualifying work permit applications in about two weeks. Tech companies routinely use it to hire quickly. The permit is employer-specific, but Canadian work experience gained on it counts toward Express Entry later.",
         ],
       },
       {
         heading: "City Comparison: Toronto vs Vancouver vs Montreal",
         paragraphs: [
-          "Toronto is Canada's economic engine: highest salaries, most job opportunities, most expensive housing. A one-bedroom in downtown Toronto runs $2,200-2,800 CAD/month. Tech salaries average 15-20% higher than other Canadian cities. The city is extraordinarily diverse — over 50% of residents are foreign-born — making integration smoother for newcomers.",
-          "Vancouver offers a lifestyle premium: mild climate, stunning nature, proximity to the Pacific Rim. But housing is Canada's most expensive (average home price over $1.2M CAD), and salaries don't fully compensate. The tech scene is strong but smaller than Toronto's. Vancouver is ideal for those who prioritize outdoor lifestyle and don't mind a tighter budget.",
-          "Montreal is Canada's value play. Housing costs are 40-50% below Toronto, the food scene is world-class, and the city has a vibrant creative and tech culture (AI in particular, thanks to Mila and the Yoshua Bengio ecosystem). The catch: French is essential for daily life and some employers. Bilingual professionals earn a significant premium. For tech workers willing to learn French, Montreal offers the best salary-to-lifestyle ratio in Canada.",
+          "Toronto is Canada's economic engine: the most job opportunities, generally the highest tech salaries and the most expensive housing in eastern Canada. Nearly half of its residents were born outside Canada, which makes integration easier for newcomers.",
+          "Vancouver offers a lifestyle premium: mild climate, stunning nature, proximity to the Pacific Rim. But housing is among the most expensive in Canada, and salaries don't fully compensate. The tech scene is strong but smaller than Toronto's. Vancouver is ideal for those who prioritize outdoor lifestyle and don't mind a tighter budget.",
+          "Montreal is Canada's value play. Housing costs are well below Toronto's, the food scene is world-class, and the city has a vibrant creative and tech culture (AI in particular, thanks to Mila and the Yoshua Bengio ecosystem). The catch: French is essential for daily life and some employers. Bilingual professionals earn a significant premium. For tech workers willing to learn French, Montreal offers the best salary-to-lifestyle ratio in Canada.",
+        ],
+      },
+      {
+        heading: "Sources",
+        paragraphs: [
+          "IRCC: 'Supplementary Information for the 2026-2028 Immigration Levels Plan' and CIMM briefing on permanent resident targets (March 2026). Express Entry job-offer points and Global Talent Stream: see our Canada work visa guide and its sources.",
+          "Salary figures labeled as our estimates come from the Am I Paid Fairly dataset (BLS and OECD baselines, calibrated to national statistics for some countries; see the About page). Purchasing-power figures on this site use Big Mac price ratios.",
         ],
       },
     ],
@@ -1419,17 +1475,17 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "The AI Talent War: Why Salaries Have Skyrocketed",
         paragraphs: [
-          "The release of ChatGPT in late 2022 triggered an arms race that has fundamentally repriced AI talent. By 2026, the demand-supply gap for AI engineers has only widened: every Fortune 500 company now has an AI strategy, but the global supply of experienced ML engineers remains stubbornly small — estimated at 300,000 worldwide against demand for 1.5 million+.",
-          "This scarcity has produced salary figures that would have been unthinkable a decade ago. Senior AI researchers at top US labs (OpenAI, Anthropic, Google DeepMind, Meta FAIR) command $500,000-1,000,000+ in total compensation. Even mid-level ML engineers at large tech companies earn $200,000-350,000. The premium over general software engineering — which was already well-paid — is 30-60% for equivalent experience levels.",
-          "The AI salary boom isn't limited to the US. London's AI corridor (centered around DeepMind and a growing startup ecosystem) pays £80,000-150,000 for senior ML roles. China's AI hubs — Beijing, Shanghai, Shenzhen — have seen salaries triple since 2022, with top researchers at Baidu, Alibaba, and ByteDance earning 800,000-2,000,000 CNY ($110,000-275,000 USD). Even traditionally lower-salary markets like India and Poland are seeing AI engineers command 3-5x the local average for software roles.",
+          "The release of ChatGPT in late 2022 set off an arms race for AI talent. Demand for engineers who can build and deploy machine learning systems has grown much faster than the supply of experienced practitioners.",
+          "This scarcity has pushed pay well above general software engineering. Our estimates put an AI engineer in the United States at about $165,000 a year, against about $140,000 for a software engineer, and the leading AI labs pay well above these averages.",
+          "The AI salary premium isn't limited to the US. Our estimates put AI engineers at about $91,200 in the UK, $99,500 in Germany and $105,600 in Singapore. In China and India the national estimates are much lower, about $26,700 and $15,000, but AI roles at large technology companies there pay well above those averages.",
         ],
       },
       {
         heading: "Global AI Salary Map: Where the Money Is",
         paragraphs: [
-          "The United States remains the undisputed leader in AI compensation, thanks to the concentration of AI labs, venture capital, and Big Tech headquarters. San Francisco/Bay Area, Seattle, and New York are the top three metro areas. However, the rise of remote work has created a new tier: AI engineers working remotely for US companies from lower-cost locations (Canada, Europe, Latin America) while earning 70-90% of US salaries.",
-          "Europe's AI landscape is more distributed. The UK leads in nominal salaries but Switzerland and Denmark offer better purchasing power. Germany's AI ecosystem is growing rapidly, anchored by research institutes like Max Planck and Fraunhofer, plus increasing corporate investment from Siemens, Bosch, and BMW in autonomous systems. France has parlayed its strong mathematics tradition into a competitive AI talent pool, with Paris hosting research labs for Meta, Google, and Samsung.",
-          "Asia presents the most dynamic picture. Singapore has positioned itself as Asia's AI hub through aggressive talent visas and tax incentives. South Korea's AI salaries have surged as Samsung, LG, and Naver compete for talent. Japan, despite historically lagging in software salaries, has seen AI engineering roles break through the traditional salary ceiling, with top AI researchers at Preferred Networks and Sony earning 2-3x the Japanese software average.",
+          "The United States remains the undisputed leader in AI compensation, thanks to the concentration of AI labs, venture capital, and Big Tech headquarters. San Francisco/Bay Area, Seattle, and New York are the top three metro areas. However, the rise of remote work has created a new tier: AI engineers working remotely for US companies from lower-cost locations (Canada, Europe, Latin America) usually at a discount to US pay but well above local rates.",
+          "Europe's AI landscape is more distributed. Switzerland leads Europe in nominal AI pay in our estimates, at about $123,300, though high prices cut its purchasing power to about $92,200. Germany's AI ecosystem is growing rapidly, anchored by research institutes like Max Planck and Fraunhofer, plus increasing corporate investment from Siemens, Bosch, and BMW in autonomous systems. France has parlayed its strong mathematics tradition into a competitive AI talent pool, with Paris hosting AI research labs for Meta and Google.",
+          "Asia presents the most dynamic picture. Singapore has positioned itself as Asia's AI hub through aggressive talent visas and tax incentives. South Korea's AI salaries have surged as Samsung, LG, and Naver compete for talent. Japan, despite historically lagging in software salaries, has seen AI engineering roles break through the traditional salary ceiling, with AI-focused companies such as Preferred Networks competing for researchers above the traditional pay scale.",
         ],
       },
       {
@@ -1438,6 +1494,12 @@ export const blogPosts: BlogPost[] = [
           "Not all AI roles are created equal. The highest-paid specializations in 2026 are: (1) Large Language Model fine-tuning and alignment — the post-ChatGPT gold rush has made this the hottest skill; (2) ML infrastructure and MLOps — building scalable training and serving systems; (3) Computer vision for autonomous systems — robotics, self-driving, manufacturing; (4) AI safety and red-teaming — growing rapidly as regulation increases.",
           "For engineers looking to transition into AI, the most practical path in 2026 is not a PhD (though it still commands a premium) but demonstrated ability to ship AI products. Companies increasingly value engineers who can take a research paper, implement it, optimize it for production, and deploy it at scale. A strong GitHub portfolio of implemented papers, contributions to open-source ML projects (Hugging Face, PyTorch, LangChain), or a track record of deploying ML systems in production is often worth more than academic credentials.",
           "Geographic strategy matters for AI careers. Starting in a US AI hub maximizes initial earning potential and network building. But mid-career, locations like London, Zurich, Singapore, or Toronto offer compelling combinations of high AI salaries, lower tax burden or cost of living, and growing ecosystems. The key insight: AI skills are the most globally transferable of any engineering discipline. An ML engineer's skills port perfectly across borders — making international mobility both easy and financially rewarding.",
+        ],
+      },
+      {
+        heading: "Sources",
+        paragraphs: [
+          "Salary figures labeled as our estimates come from the Am I Paid Fairly dataset (BLS and OECD baselines, calibrated to national statistics for some countries; see the About page). Purchasing-power figures on this site use Big Mac price ratios.",
         ],
       },
     ],
@@ -1466,15 +1528,15 @@ export const blogPosts: BlogPost[] = [
         paragraphs: [
           "Data science has matured from a buzzword into a core business function, and the job market reflects this evolution. The 'unicorn data scientist' who does everything — statistics, engineering, visualization, business strategy — has given way to specialized roles: ML engineers, analytics engineers, data platform engineers, and decision scientists. This specialization has actually increased total demand while making the career path more structured.",
           "The geographic distribution of data science jobs has shifted significantly. While the US still leads in absolute numbers, the fastest growth is happening in emerging tech hubs: Bangalore, Singapore, Berlin, and Toronto. Remote data science roles have proliferated, but many companies still prefer in-person or hybrid arrangements for data teams, making city choice still highly relevant.",
-          "Salary trajectories for data scientists show interesting patterns by city. Entry-level salaries are converging globally (within 2x across most developed countries), but senior and principal-level salaries diverge dramatically — a Staff Data Scientist at a FAANG company in San Francisco earns 5-8x what a similarly experienced professional earns in most European cities. This compression at entry level and explosion at senior level makes career planning crucial.",
+          "Salary trajectories for data scientists show interesting patterns by city. Entry-level pay differs less between developed countries than senior pay does: at staff and principal level, the largest US technology companies pay far more than most European employers. That makes career planning crucial.",
         ],
       },
       {
         heading: "Top 10 Cities for Data Scientists (Salary + Value)",
         paragraphs: [
-          "San Francisco still tops nominal salaries ($140,000-200,000 for mid-level), but our cost-of-living adjusted analysis tells a different story. When you divide salary by local living costs, cities like Zurich, Seattle, and Singapore emerge as better value propositions. Zurich's data scientists earn $120,000-160,000 in an extremely well-functioning city with low crime, excellent transit, and world-class healthcare.",
-          "The 'hidden gem' category includes Berlin, Amsterdam, and Toronto. Berlin offers a thriving tech scene with salaries of €60,000-90,000 in a city where a nice apartment costs €1,200/month — try that in San Francisco. Amsterdam combines strong salaries (€65,000-95,000) with the Netherlands' famously high quality of life and the 30% tax ruling for expats (which effectively boosts take-home pay by 15-20% for the first 5 years). Toronto's AI ecosystem — anchored by the Vector Institute — offers $90,000-130,000 CAD salaries with healthcare included.",
-          "For data scientists prioritizing raw savings potential (salary minus living costs), the clear winners are: Austin, TX (high salary, no state income tax, moderate living costs), Singapore (competitive salaries, low taxes, high savings culture), and Seattle (FAANG salaries with no state income tax). For work-life balance, Copenhagen, Munich, and Melbourne consistently rank highest among data science professionals surveyed globally.",
+          "San Francisco tops nominal salaries in our city estimates, at about $193,800 for a data scientist, but adjusting for living costs changes the picture. Our estimates put Seattle at about $157,200, Zurich at about $143,300 and Singapore at about $116,400. Zurich pairs high pay with low crime, good public transport and high-quality healthcare.",
+          "The 'hidden gem' category includes Berlin, Amsterdam, and Toronto. Our estimates put data scientists at about $87,400 in Berlin, $102,400 in Amsterdam and $90,200 in Toronto, all with far lower housing costs than San Francisco. In the Netherlands, eligible skilled migrants can use the 30% ruling, which lets employers pay part of the salary tax-free for up to five years. Toronto's AI ecosystem is anchored by the Vector Institute.",
+          "For data scientists prioritizing raw savings potential (salary minus living costs), the clear winners are: Austin, TX (high salary, no state income tax, moderate living costs), Singapore (competitive salaries, low taxes, high savings culture), and Seattle (FAANG salaries with no state income tax). For work-life balance, many data scientists look at Copenhagen, Munich and Melbourne.",
         ],
       },
       {
@@ -1483,6 +1545,13 @@ export const blogPosts: BlogPost[] = [
           "Rather than chasing the highest nominal salary, smart data scientists optimize for their career stage. Early career (0-3 years): prioritize learning and network density. San Francisco, London, New York, and Bangalore offer the deepest talent pools and most mentorship opportunities. The salary might not be the best value, but the career acceleration is worth it.",
           "Mid-career (3-8 years): this is when geographic arbitrage becomes most powerful. You've built skills and reputation; now optimize for savings and lifestyle. Cities like Berlin, Amsterdam, Austin, and Singapore offer the best combination of strong salaries, reasonable costs, and high quality of life. Remote roles for US companies while living in these cities is the ultimate optimization.",
           "Senior career (8+ years): the calculus shifts again. Leadership roles are concentrated in major hubs, so returning to (or staying in) San Francisco, New York, London, or Singapore makes sense for those targeting VP/Director level. Alternatively, senior data scientists increasingly leverage their expertise for consulting, founding startups, or joining as technical co-founders — activities that are increasingly location-independent.",
+        ],
+      },
+      {
+        heading: "Sources",
+        paragraphs: [
+          "Netherlands Tax Administration: 30% facility for incoming employees.",
+          "Salary figures labeled as our estimates come from the Am I Paid Fairly dataset (BLS and OECD baselines, calibrated to national statistics for some countries; see the About page). Purchasing-power figures on this site use Big Mac price ratios.",
         ],
       },
     ],
@@ -1644,9 +1713,9 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "Japan's Salary Reality: Lower Than You Think, Better Than You Fear",
         paragraphs: [
-          "Japan's salary landscape confounds expectations. Despite being the world's fourth-largest economy, average wages have been essentially flat for three decades. A software engineer in Tokyo earns ¥5,000,000-8,000,000 ($33,000-53,000 USD), startlingly low compared to Silicon Valley. A mid-career business professional earns ¥6,000,000-10,000,000 ($40,000-67,000 USD). These numbers shock foreigners accustomed to Western salary levels.",
-          "But context matters enormously. Japan's cost of living — outside of central Tokyo real estate — is remarkably affordable for a developed nation. Public healthcare costs ¥15,000-30,000/month in premiums (with 70% coverage). A quality lunch costs ¥500-800 ($3.30-5.30). Public transportation is world-class and relatively affordable. Many employers provide housing subsidies (¥20,000-50,000/month) and commuting allowances (100% of train pass cost).",
-          "The salary picture is changing rapidly. Japan's labor shortage — the most severe in the developed world due to its aging population — is forcing companies to compete on compensation for the first time in decades. Foreign companies operating in Japan (Google, Amazon, Goldman Sachs, McKinsey) pay 2-3x local market rates and are creating upward pressure across the market. Tech salaries in particular have risen 20-30% since 2022.",
+          "Japan's salary landscape confounds expectations. Despite being one of the world's largest economies, real wages have barely grown for decades. The government's 2025 wage census puts software developers at about ¥5.8 million a year, about $38,800, startlingly low compared to Silicon Valley.",
+          "But context matters enormously. Japan's cost of living, outside central Tokyo housing, is affordable for a developed nation. Public health insurance covers 70% of most medical costs. Public transport is excellent, and many employers pay commuting allowances and, in some cases, housing subsidies.",
+          "The salary picture is changing. Japan's labour shortage, driven by its aging population, is pushing companies to compete harder on pay, and foreign-owned firms and tech companies tend to pay above the traditional scale.",
         ],
       },
       {
@@ -1654,15 +1723,22 @@ export const blogPosts: BlogPost[] = [
         paragraphs: [
           "Japan's work culture has undergone genuine reform in recent years, though the transformation is uneven. The government's 'Work Style Reform' legislation caps overtime at 45 hours/month (with exceptions) and mandates that employees take at least 5 of their 10-20 annual paid leave days. The notorious culture of 'presenteeism' is fading — slowly — at major corporations and quickly at foreign-owned companies.",
           "For foreign professionals, the experience varies dramatically by employer type. Foreign companies and startups in Japan operate much like their counterparts elsewhere: English is common, work hours are reasonable, and performance is valued over seniority. Traditional Japanese corporations still emphasize hierarchy, consensus-building, and relationship-maintenance (nemawashi), which can feel slow and opaque to outsiders but rewards those who adapt.",
-          "The language barrier is real but navigable. Tech roles at foreign companies often require little or no Japanese. But career advancement at Japanese companies, daily life outside Tokyo, and social integration all benefit enormously from Japanese ability. The investment in learning Japanese pays compounding dividends — both professionally (bilingual professionals command 30-50% salary premiums) and personally.",
+          "The language barrier is real but navigable. Tech roles at foreign companies often require little or no Japanese. But career advancement at Japanese companies, daily life outside Tokyo, and social integration all benefit enormously from Japanese ability. The investment in learning Japanese pays compounding dividends — both professionally and personally.",
         ],
       },
       {
         heading: "Visa Options and Living in Japan",
         paragraphs: [
-          "Japan has quietly become much more accessible to foreign workers. The 'Highly Skilled Professional' visa awards points for education, experience, salary, and age — scoring 70+ points grants advantages including a path to permanent residency in just 1 year (versus the standard 10 years). A 30-year-old with a master's degree and ¥5,000,000 salary easily qualifies. The new 'Digital Nomad' visa (2024) allows 6-month stays for remote workers earning above $68,000.",
+          "Japan has become more accessible to foreign workers. The Highly Skilled Professional system awards points for education, experience, salary and age: 70 points opens a route to permanent residence after three years, and 80 points after one year (versus the standard ten). Our Japan work visa guide explains how the points add up for developers. The digital nomad visa, introduced in 2024, allows stays of up to six months for remote workers earning at least ¥10 million a year.",
           "Living in Japan offers a unique quality of life that salary numbers alone cannot capture. Safety levels are extraordinary — Japan consistently ranks among the world's safest countries, with violent crime rates a fraction of most Western nations. Public services (transit, postal, healthcare) function with legendary reliability. Food quality and variety are unmatched. The combination of ultramodern convenience and deep cultural heritage creates a living experience that many foreign residents describe as 'impossible to leave.'",
-          "For families, Japan offers strong public schools, universal healthcare, generous child allowances (¥10,000-15,000/month per child), and a culture that's exceptionally welcoming to children. The main challenge is the education system's limited English offerings — international schools cost ¥2,000,000-3,000,000/year ($13,000-20,000). However, many families successfully integrate into the Japanese school system, especially if they arrive before middle school age.",
+          "For families, Japan offers strong public schools, universal healthcare, child allowances of ¥10,000 to ¥15,000 a month for most children, and a culture that's exceptionally welcoming to children. The main challenge is the education system's limited English offerings, and international schools are expensive. However, many families successfully integrate into the Japanese school system, especially if they arrive before middle school age.",
+        ],
+      },
+      {
+        heading: "Sources",
+        paragraphs: [
+          "Software developer pay: Ministry of Health, Labour and Welfare, Basic Survey on Wage Structure 2025 (see our Japan work visa guide). Highly Skilled Professional points and permanent residence: Immigration Services Agency of Japan.",
+          "Salary figures labeled as our estimates come from the Am I Paid Fairly dataset (BLS and OECD baselines, calibrated to national statistics for some countries; see the About page). Purchasing-power figures on this site use Big Mac price ratios.",
         ],
       },
     ],
@@ -2972,9 +3048,9 @@ export const blogPosts: BlogPost[] = [
     slug: "my-journey-building-a-global-salary-comparison-tool",
     title: "My Journey Building a Global Salary Comparison Tool",
     description:
-      "How and why I built Am I Paid Fairly — from a personal frustration with opaque salary data to a platform covering 42 countries and 175 occupations.",
+      "How and why I built Am I Paid Fairly, a salary comparison tool covering 42 countries and 175 occupations, and what I had to correct along the way.",
     excerpt:
-      "When I relocated for work, I could not find a single tool that compared salaries across countries using real purchasing power. So I built one. Here is the story of how a personal frustration became a platform used by thousands.",
+      "I wanted a simple answer to one question: if I did the same job in another country, would I be better off? I could not find a tool that answered it directly, so I built one. Here is how it works and what I got wrong.",
     date: "2026-03-10",
     category: "Guides",
     readTime: 10,
@@ -2991,42 +3067,42 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "The Problem That Started It All",
         paragraphs: [
-          "In early 2025, I was considering a job offer in a different country. The salary looked good on paper — higher than what I earned at home. But when I tried to figure out whether it was actually a good deal after accounting for cost of living, purchasing power, and taxes, I hit a wall. Every salary comparison site I found either covered only the US, required me to create an account and fill out surveys, or gave vague ranges without context.",
-          "Glassdoor wanted me to submit my own salary before showing me anything useful. PayScale required a 15-minute questionnaire. Indeed only showed US data. Numbeo had cost-of-living data but no salary information by occupation. I spent an entire weekend with browser tabs open across five different sites, manually converting currencies and adjusting for PPP using World Bank data. That weekend, I decided there had to be a better way.",
-          "The core question was simple: if I do the same job in a different country, am I actually better off? Not just in nominal dollars, but in terms of what my salary can buy — groceries, rent, healthcare, a comfortable life. No existing tool answered this question directly.",
+          "Most salary sites answer one question well: what does this job pay here? Far fewer answer the question people ask when they think about moving: if I do the same job in a different country, am I actually better off? Answering it means combining salary data, exchange rates and some measure of what money buys locally.",
+          "The data exists, but it is scattered. Company review sites often ask you to contribute your own salary first. Cost-of-living sites have price data but not pay by occupation. Government statistics are reliable but published country by country, in different formats and job classifications.",
+          "So the core question stayed simple: same job, different country, what can the salary buy? I wanted a tool that answered that in a few seconds, with no account and no survey.",
         ],
       },
       {
         heading: "Choosing the Data Sources",
         paragraphs: [
-          "The first technical decision was where to get reliable salary data. I needed a source that covered many countries with consistent methodology. After weeks of research, I settled on a combination: the US Bureau of Labor Statistics (BLS) Occupational Employment and Wage Statistics for baseline salaries, OECD average wage data for cross-country ratios, and World Bank GDP per capita figures for fine-tuning.",
-          "The formula is straightforward: take the US baseline salary for an occupation, multiply by the country's wage ratio relative to the US, and adjust with a sector-specific multiplier. It is an estimate — I am very clear about this on every page — but it produces figures that are directionally correct and internally consistent across all 42 countries.",
-          "For purchasing power, I use two separate measures. The World Bank PPP conversion factors give an economist's view of purchasing power. The Economist's Big Mac Index gives an intuitive, everyday measure. Showing both lets users understand the difference between theoretical purchasing power and practical grocery-store reality. The Big Mac comparison resonates with people in a way that abstract PPP numbers do not.",
+          "The first decision was where to get salary data that covers many countries with a consistent method. I settled on a combination: the US Bureau of Labor Statistics (BLS) Occupational Employment and Wage Statistics for baseline salaries, OECD average wage data for cross-country ratios, and World Bank GDP figures for fine-tuning.",
+          "The formula is straightforward: take the US baseline salary for an occupation, multiply it by the country's wage ratio relative to the US, and adjust for the occupation's category. It is an estimate, and the site says so, but a formula like this can also be wrong in systematic ways, as I found out (below).",
+          "For purchasing power, I use The Economist's Big Mac Index. Each country's figure is scaled by the ratio of the US Big Mac price to the local price, and the site also shows how many Big Macs a salary buys. It is a rough, single-item measure rather than the World Bank's PPP conversion factors, but it is transparent and easy to understand.",
         ],
       },
       {
         heading: "Technical Decisions: Why Static Generation",
         paragraphs: [
-          "I built the platform with Next.js using Static Site Generation (SSG). Every salary page — all 40,000+ of them — is pre-rendered at build time or generated on first visit via ISR (Incremental Static Regeneration). This means pages load in under 200 milliseconds from Vercel's CDN. For a data tool where users want quick answers, speed matters enormously.",
+          "I built the platform with Next.js. Pages are pre-rendered at build time or generated on first visit with incremental static regeneration (ISR) and served from Vercel's CDN, so they load quickly. For a data tool where people want quick answers, speed matters.",
           "The alternative would have been a database-backed application that calculates salaries on each request. I chose against this for three reasons: cost (static hosting is essentially free), speed (CDN-served HTML is faster than any server-rendered page), and reliability (no database means no database outages). The trade-off is that data updates require a rebuild, but since salary data changes slowly — OECD updates annually — this is acceptable.",
-          "Each page includes three types of structured data for search engines: FAQPage schema with occupation-specific questions, MonetaryAmountDistribution with percentile data (10th, 25th, 50th, 75th, 90th), and BreadcrumbList for navigation. This structured data helps Google understand and display the content in search results.",
+          "Pages include structured data for search engines, such as BreadcrumbList for navigation, and the occupation pages describe the cross-country salary distribution (10th, 25th, 50th, 75th and 90th percentiles) with MonetaryAmountDistribution.",
         ],
       },
       {
         heading: "What I Got Wrong (And Fixed)",
         paragraphs: [
-          "The first version of the site was embarrassingly basic. It showed a single number — the estimated salary — with no context. Users would land on a page, see a number, and leave. The bounce rate was over 90%. I learned quickly that a salary number without context is almost useless.",
-          "The fix was adding comparison. I built country comparison pages (US vs Germany, UK vs Japan, etc.), purchasing power adjustments, and the Big Mac Index visualization. Suddenly users had a reason to explore. They would check their own country, then click to compare with another, then look at the global rankings. The bounce rate on comparison pages dropped to under 50%.",
-          "Another early mistake was ignoring city-level data. A software engineer salary in 'Germany' means very little when Munich pays 40% more than Leipzig. Adding 98 cities with cost-of-living multipliers made the data far more actionable. The Relocation Calculator — which tells you whether moving from City A to City B is financially worth it — became one of the most-used features.",
+          "The biggest mistake was trusting the formula too much. For South Korea it put a typical software engineer at about ₩96 million a year. Payroll data verified through Korea's employment-insurance records puts the figure at about ₩55 million; ₩96 million is closer to what large platform companies pay.",
+          "The fix was to calibrate against national statistics wherever I could find a reliable figure for software developers. So far that covers South Korea, Japan, Sweden, Finland, Denmark and Spain, and the About page lists each source. The lesson: an estimate that looks plausible is not the same as one that has been checked.",
+          "City-level data was another addition. A salary for 'Germany' says little about Munich versus a smaller city, so the site now covers 98 cities. City figures scale the national estimate by a cost-of-living multiplier, which shows expected pay differences between cities but cannot by itself say which city is better value.",
         ],
       },
       {
         heading: "Lessons for Other Data Projects",
         paragraphs: [
           "If you are building a data-driven tool, here is what I have learned. First, transparency about methodology builds trust. I explain exactly how every salary figure is calculated, what data sources are used, and what the limitations are. Users appreciate honesty about estimates more than false precision.",
-          "Second, comparison is more valuable than raw data. Nobody remembers that a nurse in Germany earns $52,000. But 'German nurses earn 35% less than American nurses, but have 22% more purchasing power' — that sticks. Always present data in relative terms.",
-          "Third, build for the question, not the data. I started by thinking about what data I had (salary estimates). I should have started by thinking about what questions users ask ('Should I take this job abroad?' 'Am I underpaid?' 'Where would my salary go furthest?'). Reorienting around user questions made the product 10x better.",
-          "This project started as a weekend frustration and grew into something I work on every day. The salary data landscape is still surprisingly opaque, especially for international comparisons. If this tool helps even a few people make more informed career decisions, the hundreds of hours I have invested are worthwhile.",
+          "Second, comparison is more valuable than raw data. A single salary figure is hard to interpret on its own; the same figure next to another country, adjusted for prices, tells a story people remember.",
+          "Third, build for the question, not the data. I started from the data I had (salary estimates). It works better to start from the questions people ask: should I take this job abroad, am I underpaid, where would my salary go furthest?",
+          "The salary data landscape is still surprisingly opaque, especially for international comparisons. If this tool helps a few people make better-informed career decisions, it is doing its job.",
         ],
       },
     ],
@@ -3037,7 +3113,7 @@ export const blogPosts: BlogPost[] = [
     description:
       "Surprising patterns, counterintuitive findings, and practical insights from building a salary database covering 42 countries, 175 occupations, and 98 cities.",
     excerpt:
-      "After months of collecting and analyzing salary data across 42 countries, I have found patterns that challenge common assumptions about global compensation. Here are the most surprising insights.",
+      "Building a salary dataset for 42 countries surfaced patterns that challenge common assumptions about global pay, and a few that turned out to be artefacts of my own method. Here is what I learned.",
     date: "2026-03-08",
     category: "Analysis",
     readTime: 9,
@@ -3054,40 +3130,40 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "The Highest Salary Is Rarely the Best Deal",
         paragraphs: [
-          "The most consistent finding across all 175 occupations in our database is this: the country that pays the highest nominal salary is almost never the country where your money goes the furthest. Switzerland tops the salary rankings for nearly every profession, but Swiss prices are so high that purchasing power often falls behind countries like the US, Australia, or even South Korea.",
-          "For software engineers, Switzerland pays approximately $115,000 — the highest nominal figure in our dataset. But adjusted for purchasing power (PPP), that salary is equivalent to about $85,000 in US purchasing terms. Meanwhile, a software engineer in Poland earning $42,000 nominal has a PPP-adjusted value of nearly $72,000, because Polish prices are dramatically lower. The Polish engineer's money stretches 85% as far as the Swiss engineer's, despite earning 63% less in nominal terms.",
-          "This pattern repeats across professions. For nurses, accountants, teachers, and engineers alike, the countries ranking 5th-10th in nominal salary frequently outperform the top 3 when adjusted for purchasing power. The practical lesson: never evaluate an international job offer on nominal salary alone.",
+          "The most consistent finding in our data is that the country with the highest nominal salary is rarely where money goes furthest. In our estimates, the United States has the highest nominal pay for 137 of 175 occupations and Iceland for the other 38, but high prices pull several high-paying countries down once you adjust for purchasing power.",
+          "For software engineers, our estimate for Switzerland is about $108,400 nominal, which our Big Mac-based adjustment brings down to about $81,100. A software engineer in Poland is estimated at about $53,600 nominal but about $66,700 adjusted. The Polish figure is about half the Swiss one in nominal terms but about 82% of it after adjustment.",
+          "The same pattern appears across professions: rankings based on nominal pay and rankings based on purchasing power can look very different. The practical lesson: never evaluate an international job offer on nominal salary alone.",
         ],
       },
       {
         heading: "The Profession Determines the Country Ranking More Than You Expect",
         paragraphs: [
-          "I assumed before building this tool that rich countries would pay more for every profession. That is largely true at the top (the US, Switzerland, and Australia are consistently in the top 5), but the middle and bottom of the rankings shift dramatically depending on the occupation.",
-          "Japan, for example, ranks surprisingly low for software engineers (around 15th of 42 countries) but ranks in the top 10 for chefs. Germany pays doctors well (top 5) but ranks only 12th for marketing managers. South Korea pays data scientists competitively with Western Europe but lags for teachers and nurses.",
-          "The reason is that each country's economy has different supply-demand dynamics by profession. Japan has a surplus of tech workers but values culinary expertise highly. Germany's healthcare system pays well but its corporate sector is less competitive with Anglo-Saxon countries for business roles. Understanding these profession-specific dynamics is crucial for anyone considering international career moves.",
+          "I assumed rich countries would pay more for every profession, and at the top of the rankings that holds. The middle of the rankings is where occupations differ, and where I learned to be careful.",
+          "Some of those differences are real labour-market features. Others come from the method: our estimates start from one formula, and I have calibrated tech occupations to national statistics in some countries but not others. When a country ranks very differently for two occupations in our data, check whether one of them has been calibrated before reading much into it.",
+          "Real differences do exist. Pay scales for public-sector professions such as teaching and nursing are set very differently from country to country, while tech pay follows a more global market. For anyone considering an international move, occupation-specific sources beat any single national average.",
         ],
       },
       {
         heading: "The Big Mac Index Reveals What PPP Hides",
         paragraphs: [
-          "When I first added the Big Mac Index to the platform, I expected it would simply track PPP adjustments. It does not. The Big Mac Index frequently disagrees with World Bank PPP data, and the disagreements are informative.",
-          "In India, PPP data suggests strong purchasing power — an Indian software engineer's PPP-adjusted salary looks competitive. But the Big Mac Index tells a different story: Big Macs in India are cheap in dollar terms, but relative to local salaries, they represent a larger share of income than in most developed countries. The discrepancy arises because PPP weights essential goods (food, housing, transport) while the Big Mac Index captures a specific consumer good that includes rent, labor, and imported ingredients.",
-          "The practical takeaway is that neither metric alone tells the full story. PPP is better for understanding overall living standards. The Big Mac Index is better for understanding the cost of 'Western' consumer goods and imported items. If you are an expat who buys imported foods, electronics, and international brands, the Big Mac Index is more relevant to your experience than PPP. If you are living like a local, PPP is more accurate.",
+          "Our purchasing-power figures use Big Mac prices: each salary is scaled by the ratio of the US Big Mac price to the local price. That is simpler and more transparent than the World Bank's PPP conversion factors, but the two measures can disagree.",
+          "India is a good example. A Big Mac costs about $2.50 there against $5.69 in the US in our dataset, which more than doubles an Indian salary after adjustment: our software engineer estimate rises from about $13,200 to about $30,100. World Bank PPP factors, which cover a broad basket of goods and services, generally imply an even larger uplift for India.",
+          "The practical takeaway is that neither measure tells the full story. Broad PPP factors describe overall living standards better. Big Mac prices are a rough guide to the cost of internationally traded, branded goods. If you spend heavily on imported products, the Big Mac view may be closer to your experience; if you live like a local, broad PPP is more accurate.",
         ],
       },
       {
         heading: "City-Level Data Changed Everything I Thought I Knew",
         paragraphs: [
-          "Adding city-level data was the single biggest improvement to our salary estimates. Before cities, we showed one salary for 'Germany.' After adding cities, we show that a software engineer in Munich earns approximately 25% more than one in Berlin, and 40% more than one in Leipzig. But Berlin has a cost-of-living multiplier of 1.02 while Munich is at 1.11 — so the Munich premium barely covers the cost difference.",
-          "The most extreme within-country variation is in the United States. A software engineer in San Francisco (COL multiplier 1.38) earns about 45% more than one in Austin (COL multiplier 1.04), but after cost-of-living adjustment, the Austin engineer's money goes further. Similar patterns exist in the UK (London vs Manchester), Japan (Tokyo vs Osaka), and India (Bangalore vs Pune).",
-          "This data point matters because most salary comparison tools give you a country-level number. If you are choosing between a job in Zurich and one in Austin, the country-level data for Switzerland vs the US is nearly useless. You need city-level comparisons with cost-of-living adjustment. That realization drove the development of our Relocation Calculator.",
+          "Adding city-level data made the estimates more usable, but it is worth knowing how it works. City figures scale the national estimate by a cost-of-living multiplier, with an extra 8% for tech occupations in cities we classify as tech hubs. Berlin's multiplier is 1.02 and Munich's 1.11, so a software engineer is estimated at about $104,900 in Munich against about $96,400 in Berlin.",
+          "The widest within-country gaps are in the United States: San Francisco's multiplier is 1.38 and Austin's 1.04, so our software engineer estimate is about $208,700 in San Francisco and about $157,200 in Austin. Because these estimates are built from cost of living, the cost-adjusted figures come out almost the same within a country. They show expected pay differences, not which city is better value.",
+          "Even so, city-level figures matter: if you are choosing between a job in Zurich and one in Austin, national averages for Switzerland and the US are a poor guide. That is why we built the Relocation Calculator on top of the city data.",
         ],
       },
       {
         heading: "What the Data Cannot Tell You",
         paragraphs: [
-          "After analyzing all this data, I want to be honest about what it misses. Our estimates do not account for individual factors that massively affect compensation: years of experience, company size, specific skills, education level, and negotiation ability. A senior software engineer at a FAANG company in the US might earn 3-5x our median figure. A junior at a startup might earn half.",
-          "The data also cannot capture benefits, which vary enormously by country. German workers get 6 weeks of vacation, universal healthcare, and strong unemployment protection. US workers may earn higher nominal salaries but spend thousands on health insurance and get 2-3 weeks of vacation. Japanese workers often receive semi-annual bonuses worth 2-6 months of salary that are not reflected in base salary figures.",
+          "Our estimates do not account for individual factors that strongly affect pay: experience, company size, specific skills, education and negotiation. A senior engineer at a large US technology company can earn several times our national figure, and a junior at a small startup much less.",
+          "Benefits are also missing, and they vary widely. German employees are entitled to at least four weeks of paid leave and many get six; most US workers rely on employer health plans and have no statutory minimum vacation. Many Japanese employers pay twice-yearly bonuses that are not part of the monthly salary.",
           "Use our data as a starting point for research, not as the final word. Compare our estimates with Glassdoor reviews for specific companies, check Numbeo for detailed city cost breakdowns, and talk to people actually working in your target country and profession. The best career decisions combine data with personal research and conversations.",
         ],
       },
@@ -3116,42 +3192,48 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "Lesson 1: Know the Spread, Not Just the Average",
         paragraphs: [
-          "The single most powerful number in a salary negotiation is not the average — it is the spread between the 25th and 75th percentile. In our data, this spread averages 35-45% for most occupations. That means the top quartile of earners in any given profession and country earn 35-45% more than the bottom quartile for the same job title.",
-          "This spread represents the negotiation space. If you are offered a salary at the 25th percentile and the 75th percentile is 40% higher, there is real room to negotiate. Employers know this range exists. When you say 'I have looked at salary data for this role in this market and I am seeing a range of X to Y,' you are demonstrating knowledge that shifts the dynamic.",
-          "Our percentile distribution data (p10, p25, median, p75, p90) on each salary page gives you exactly this information. Before your next negotiation, check the spread for your occupation in your country. If the offer falls below the median, you have strong data-backed grounds to negotiate up.",
+          "The single most useful thing to know in a salary negotiation is not the average but the range: what the lower and upper quartiles earn in your role and market. That spread is your negotiating space.",
+          "If you are offered a salary near the bottom of that range, there is real room to negotiate, and employers know the range exists. Saying 'I have looked at salary data for this role in this market and I am seeing a range of X to Y' demonstrates knowledge that shifts the conversation.",
+          "One caution about our own numbers: the percentiles on our occupation pages (p10 to p90) describe how pay varies across the 42 countries, not within one market. For the range inside your country, use national wage statistics or company-level salary sites alongside our figures.",
         ],
       },
       {
         heading: "Lesson 2: Use PPP When Negotiating International Offers",
         paragraphs: [
-          "When a company offers you a role in a different country, they will almost certainly anchor the salary discussion to local market rates. If you are moving from the US to Germany, they will say 'German software engineers earn around EUR 65,000.' This is technically correct but strategically incomplete.",
-          "The data-backed response is to discuss PPP-adjusted values. You can say: 'I understand the local market rate is EUR 65,000. However, when adjusted for purchasing power, that is equivalent to approximately $58,000 in US terms — which is below the 25th percentile for my role in the US. For this move to be financially neutral, I would need EUR 78,000 to maintain my current purchasing power.' This frames the discussion around real value rather than nominal numbers.",
+          "When a company offers you a role in a different country, it will usually anchor the discussion to local market rates. Our estimate for a software engineer in Germany, for example, is about €80,500, against about $140,000 in the US. That is a fair description of the German market but incomplete as a guide to your own move.",
+          "The data-backed response is to talk about purchasing power. In our data, the German figure is worth about $86,600 after our purchasing power adjustment, close to its nominal dollar value. If your current purchasing power is higher, you can make the case in those terms: 'For this move to be financially neutral for me, I would need X.' This frames the discussion around real value rather than nominal numbers.",
           "Companies relocating employees internationally expect this kind of discussion. They have HR consultants who calculate exactly these adjustments. When you bring PPP data to the table, you signal that you have done your homework and cannot be lowballed with a number that sounds high in the local currency but represents a real pay cut.",
         ],
       },
       {
         heading: "Lesson 3: City Matters More Than Country",
         paragraphs: [
-          "In our data, the salary difference between cities within the same country often exceeds the difference between countries. A software engineer in San Francisco earns approximately 40% more than one in Austin. A finance professional in London earns 30% more than one in Manchester. These within-country differences are larger than many between-country differences.",
-          "This creates negotiation opportunities. If a company is offering you a role in their London office, the salary should reflect London costs, not the UK average. If they try to offer Manchester-level compensation for a London role, the data clearly shows a 25-30% city premium. Similarly, if you are open to working from a lower-cost city, you can frame this as a win for both sides: 'I am willing to work from the Leeds office, which saves you the London salary premium, in exchange for remote flexibility.'",
+          "In our data, city differences within a country can rival differences between countries. Our software engineer estimate for San Francisco is about 33% above Austin's, and our financial analyst estimate for London is about 33% above Manchester's. Both gaps come from the cost-of-living multipliers our city figures use.",
+          "This creates negotiation opportunities. If a company is offering you a role in their London office, the salary should reflect London costs, not the UK average. If they try to offer Manchester-level compensation for a London role, our city estimates show a premium of about a third. Similarly, if you are open to working from a lower-cost city, you can frame this as a win for both sides: 'I am willing to work from the Leeds office, which saves you the London salary premium, in exchange for remote flexibility.'",
           "Our city salary data and cost-of-living multipliers give you precise figures for these conversations. Check the specific city, not just the country.",
         ],
       },
       {
         heading: "Lesson 4: Sector Multipliers Create Hidden Leverage",
         paragraphs: [
-          "Our salary calculation includes sector multipliers that adjust base salaries by industry. Technology roles carry a multiplier of 1.08 in tech hub cities, reflecting the premium that tech companies pay. But this premium varies significantly by occupation and location.",
+          "Our city estimates add an 8% premium for tech occupations in cities we classify as tech hubs, reflecting what technology employers pay there. Pay also varies by the sector of the employer, which our data does not capture directly.",
           "The negotiation insight is that some employers pay above or below their sector's norm. A nurse working at a tech company's onsite health clinic may be able to negotiate closer to tech-sector compensation, even though nursing typically has lower salary multipliers. An accountant at a hedge fund earns more than an accountant at a nonprofit, and the data quantifies this difference.",
-          "When researching salaries for negotiation, do not just look at your occupation — look at the intersection of your occupation and your employer's sector. If you are joining a high-paying sector, your leverage is greater than the occupation average suggests. Use the rankings page to see where your sector-adjusted salary falls in the global distribution.",
+          "When researching salaries for negotiation, do not just look at your occupation — look at the intersection of your occupation and your employer's sector. If you are joining a high-paying sector, your leverage is greater than the occupation average suggests. Use the rankings page to see where your occupation falls in the global distribution, then adjust for your employer's sector.",
         ],
       },
       {
         heading: "Lesson 5: The Relocation Premium Is Real and Quantifiable",
         paragraphs: [
-          "Our Relocation Calculator data shows that approximately 60% of city-to-city relocations result in a net financial loss when salaries are adjusted for cost of living. That means most people who relocate for work are implicitly accepting a pay cut in purchasing power terms. The average loss is 8-12% in real purchasing power.",
-          "This finding gives you concrete leverage in relocation negotiations. If a company asks you to relocate from Austin to New York, our data shows the cost-of-living difference requires approximately a 27% salary increase just to break even. If they offer 15%, you can point to the data: 'Based on cost-of-living analysis, this relocation represents a 12% effective pay cut. I am open to the move, but the compensation needs to at least match my current purchasing power.'",
+          "Moving between cities often changes your purchasing power more than the headline salary change suggests, because living costs move too. A raise that looks generous can still be a cut in real terms.",
+          "This gives you concrete leverage in relocation negotiations. If a company asks you to relocate from Austin to New York, our cost-of-living multipliers (1.04 for Austin, 1.32 for New York) imply that you need about a 27% raise just to break even. If they offer 15%, you can point out that the move is roughly a 9% cut in purchasing power.",
           "Smart companies already factor this into relocation packages. But many smaller or less sophisticated employers do not. Having specific, data-backed numbers transforms a subjective conversation ('I feel like New York is expensive') into an objective one ('Cost-of-living data shows a 1.27x multiplier for New York versus Austin, requiring a 27% salary adjustment for purchasing power parity').",
           "The key to all five of these lessons is the same: data shifts negotiation dynamics. When you walk into a salary discussion with specific, sourced figures — percentile distributions, PPP adjustments, city-level comparisons — you move from 'I think I deserve more' to 'The data shows this offer is below market.' The former is easily dismissed; the latter requires a substantive response.",
+        ],
+      },
+      {
+        heading: "Sources",
+        paragraphs: [
+          "Salary figures labeled as our estimates come from the Am I Paid Fairly dataset (BLS and OECD baselines, calibrated to national statistics for some countries; see the About page). Purchasing-power figures on this site use Big Mac price ratios.",
         ],
       },
     ],
