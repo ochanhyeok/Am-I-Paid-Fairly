@@ -17,6 +17,8 @@ export function generateStaticParams() {
 }
 
 export const revalidate = false;
+// 모든 경로를 빌드 시 생성하므로, 목록에 없는 주소는 렌더링 전에 진짜 404를 반환한다.
+export const dynamicParams = false;
 
 // --- Metadata ---
 interface PageProps {
