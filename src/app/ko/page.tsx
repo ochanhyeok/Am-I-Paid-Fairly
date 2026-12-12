@@ -115,6 +115,17 @@ export default function KoHome() {
         </Link>
       </section>
 
+      <section className="mb-4 grid sm:grid-cols-2 gap-4">
+        <Link href="/ko/offer-comparison" className="block rounded-xl border border-slate-700 bg-slate-900/50 p-5 hover:border-slate-500">
+          <p className="font-semibold text-slate-100">해외 오퍼 비교기</p>
+          <p className="text-sm text-slate-400 mt-1">한국 오퍼 vs 해외 오퍼, 세후·구매력·비자 기준까지 →</p>
+        </Link>
+        <Link href="/ko/salary-quiz" className="block rounded-xl border border-slate-700 bg-slate-900/50 p-5 hover:border-slate-500">
+          <p className="font-semibold text-slate-100">연봉 퀴즈: 어느 나라가 더 줄까?</p>
+          <p className="text-sm text-slate-400 mt-1">10문제로 알아보는 세계 연봉 감각 →</p>
+        </Link>
+      </section>
+
       <section className="mb-12">
         <Link
           href="/ko/visa-salary-thresholds"

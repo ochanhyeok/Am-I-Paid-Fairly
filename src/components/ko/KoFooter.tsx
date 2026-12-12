@@ -38,6 +38,8 @@ export default function KoFooter() {
               {[
                 ["홈", "/ko"],
                 ["실수령액 계산기", "/ko/take-home-pay-calculator"],
+                ["해외 오퍼 비교기", "/ko/offer-comparison"],
+                ["연봉 퀴즈", "/ko/salary-quiz"],
                 ["국가별 연봉", "/ko/countries"],
                 ["비자 연봉 기준", "/ko/visa-salary-thresholds"],
                 ["소개", "/ko/about"],

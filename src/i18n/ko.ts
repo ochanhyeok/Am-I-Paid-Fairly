@@ -263,6 +263,8 @@ export function koPathFor(enPath: string): string | null {
   if (enPath === "/visa-salary-thresholds") return "/ko/visa-salary-thresholds";
   if (enPath === "/about") return "/ko/about";
   if (enPath === "/take-home-pay-calculator") return "/ko/take-home-pay-calculator";
+  if (enPath === "/offer-comparison") return "/ko/offer-comparison";
+  if (enPath === "/salary-quiz") return "/ko/salary-quiz";
   if (enPath === "/blog") return "/ko/blog";
   const b = enPath.match(/^\/blog\/([a-z0-9-]+)$/);
   if (b && KO_TRANSLATED_SLUGS.includes(b[1])) return `/ko/blog/${b[1]}`;

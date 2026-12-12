@@ -97,6 +97,8 @@ export default function Footer() {
               {[
                 ["Browse All Jobs", "/browse"],
                 ["Take-Home Pay Calculator", "/take-home-pay-calculator"],
+                ["Offer Comparison", "/offer-comparison"],
+                ["Salary Quiz", "/salary-quiz"],
                 ["Top Paying Jobs", "/top-paying-jobs"],
                 ["Countries", "/countries"],
                 ["Cities", "/cities"],
