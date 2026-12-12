@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import { redirect } from "next/navigation";
+import { notFound } from "next/navigation";
 import Link from "next/link";
 import {
   getOccupations,
@@ -159,7 +159,7 @@ export default async function ComparePage({ params }: PageProps) {
   // pair를 "-vs-"로 분리
   const vsSplit = pair.split("-vs-");
   if (vsSplit.length !== 2 || !occupation) {
-    redirect("/");
+    notFound();
   }
 
   const countryA = getCountryBySlug(vsSplit[0]);
@@ -167,7 +167,7 @@ export default async function ComparePage({ params }: PageProps) {
 
   // 유효하지 않은 국가 → 홈으로 리다이렉트
   if (!countryA || !countryB) {
-    redirect("/");
+    notFound();
   }
 
   const salaryA = getSalaryEntry(occSlug, countryA.code);
@@ -175,7 +175,7 @@ export default async function ComparePage({ params }: PageProps) {
 
   // 급여 데이터 없으면 홈으로
   if (!salaryA || !salaryB) {
-    redirect("/");
+    notFound();
   }
 
   // 각 국가별 데이터 계산

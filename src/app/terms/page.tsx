@@ -8,6 +8,13 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "https://amipaidfairly.com/terms",
   },
+  openGraph: {
+    title: "Terms of Service | Am I Paid Fairly?",
+    description: "Terms of Service for Am I Paid Fairly? — the free global salary comparison platform.",
+    url: "https://amipaidfairly.com/terms",
+    siteName: "Am I Paid Fairly?",
+    type: "website",
+  },
 };
 
 export default function TermsPage() {

@@ -9,6 +9,13 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "https://amipaidfairly.com/privacy",
   },
+  openGraph: {
+    title: "Privacy Policy | Am I Paid Fairly?",
+    description: "Privacy Policy for Am I Paid Fairly? — Learn how we handle your data, cookies, and third-party services.",
+    url: "https://amipaidfairly.com/privacy",
+    siteName: "Am I Paid Fairly?",
+    type: "website",
+  },
 };
 
 export default function PrivacyPolicyPage() {

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { redirect } from "next/navigation";
+import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getAllBlogPosts } from "@/data/blog-posts";
 
@@ -73,6 +73,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     description: hub.description,
     keywords: hub.keywords,
     openGraph: {
+      url: `https://amipaidfairly.com/blog/category/${category}`,
       title,
       description: hub.description,
       type: "website",
@@ -94,7 +95,7 @@ export default async function BlogCategoryPage({ params }: PageProps) {
   const hub = CATEGORY_HUBS[category];
 
   if (!hub) {
-    redirect("/blog");
+    notFound();
   }
 
   const allPosts = getAllBlogPosts();

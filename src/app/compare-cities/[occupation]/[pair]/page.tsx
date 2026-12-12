@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import { redirect } from "next/navigation";
+import { notFound } from "next/navigation";
 import Link from "next/link";
 import {
   getOccupations,
@@ -133,14 +133,14 @@ export default async function CompareCitiesPage({ params }: PageProps) {
 
   const vsSplit = pair.split("-vs-");
   if (vsSplit.length !== 2 || !occupation) {
-    redirect("/");
+    notFound();
   }
 
   const cityA = getCity(vsSplit[0]);
   const cityB = getCity(vsSplit[1]);
 
   if (!cityA || !cityB) {
-    redirect("/");
+    notFound();
   }
 
   const countryA = getCountry(cityA.countryCode);
@@ -150,14 +150,14 @@ export default async function CompareCitiesPage({ params }: PageProps) {
   const countryBBySlug = countryB ? countries.find((c) => c.code === countryB.code) : undefined;
 
   if (!countryA || !countryB) {
-    redirect("/");
+    notFound();
   }
 
   const salaryA = getCitySalaryEntry(occSlug, cityA.slug);
   const salaryB = getCitySalaryEntry(occSlug, cityB.slug);
 
   if (!salaryA || !salaryB) {
-    redirect("/");
+    notFound();
   }
 
   // 계산

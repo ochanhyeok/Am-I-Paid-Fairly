@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import { redirect } from "next/navigation";
+import { notFound } from "next/navigation";
 import Link from "next/link";
 import {
   getOccupations,
@@ -125,14 +125,14 @@ export default async function CityDetailPage({ params }: PageProps) {
   const city = getCity(citySlug);
 
   if (!occupation || !country || !city) {
-    redirect("/");
+    notFound();
   }
 
   const citySalary = getCitySalaryEntry(occSlug, citySlug);
   const countrySalary = getSalaryEntry(occSlug, country.code);
 
   if (!citySalary || !countrySalary) {
-    redirect("/");
+    notFound();
   }
 
   const bigMacCount = calculateCityBigMacCount(country.code, citySalary.estimatedSalary);

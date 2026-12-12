@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import { redirect } from "next/navigation";
+import { notFound } from "next/navigation";
 import Link from "next/link";
 import {
   getOccupations,
@@ -306,7 +306,7 @@ export default async function OccupationSalaryPage({
   const { occupation: slug } = await params;
   const occupation = getOccupation(slug);
   if (!occupation) {
-    redirect("/");
+    notFound();
   }
 
   const rows = buildCountryRows(occupation.slug);

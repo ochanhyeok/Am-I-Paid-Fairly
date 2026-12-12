@@ -4,18 +4,19 @@ import { getCities, getCountry } from "@/lib/data-loader";
 import { formatNumber } from "@/lib/format";
 
 export const metadata: Metadata = {
-  title: "Salary by City — 86 Global Cities | Am I Paid Fairly?",
+  title: "Salary by City — 98 Global Cities | Am I Paid Fairly?",
   description:
-    "Browse salaries across 86 major cities in 42 countries. Compare cost of living, purchasing power, and estimated salaries for 175+ occupations worldwide.",
+    "Browse salaries across 98 major cities in 42 countries. Compare cost of living, purchasing power, and estimated salaries for 175+ occupations worldwide.",
   openGraph: {
-    title: "Salary by City — 86 Global Cities | Am I Paid Fairly?",
-    description: "Browse salaries across 86 major cities in 42 countries.",
+    url: "https://amipaidfairly.com/cities",
+    title: "Salary by City — 98 Global Cities | Am I Paid Fairly?",
+    description: "Browse salaries across 98 major cities in 42 countries.",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Salary by City — 86 Global Cities",
-    description: "Browse salaries across 86 major cities in 42 countries.",
+    title: "Salary by City — 98 Global Cities",
+    description: "Browse salaries across 98 major cities in 42 countries.",
   },
   alternates: {
     canonical: "https://amipaidfairly.com/cities",
@@ -55,7 +56,7 @@ export default function CitiesBrowsePage() {
             Salaries by City
           </h1>
           <p className="text-slate-500 text-sm mt-3">
-            Browse 86 major cities across 42 countries &middot; 175+ occupations
+            Browse 98 major cities across 42 countries &middot; 175+ occupations
           </p>
         </div>
 

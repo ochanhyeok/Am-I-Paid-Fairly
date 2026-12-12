@@ -244,7 +244,7 @@ export default function Home() {
           Data last updated: December 2026
         </p>
         <p className="text-slate-700 text-[11px] mt-1 text-center max-w-sm">
-          Estimated based on OECD &amp; BLS data. Actual salaries vary by
+          Estimated from OECD &amp; BLS data, calibrated to national statistics where available. Actual salaries vary by
           experience, company, and region.
         </p>
       </section>
