@@ -105,6 +105,16 @@ export default function KoHome() {
         </div>
       </section>
 
+      <section className="mb-12">
+        <Link
+          href="/ko/visa-salary-thresholds"
+          className="block rounded-xl border border-emerald-800/60 bg-emerald-950/20 p-5 hover:border-emerald-600"
+        >
+          <p className="font-semibold text-slate-100">개발자 해외 취업 비자 연봉 기준 16개국 (2026)</p>
+          <p className="text-sm text-slate-400 mt-1">영국·독일·네덜란드·싱가포르·일본·미국 등에서 비자를 받으려면 연봉이 얼마여야 할까요? →</p>
+        </Link>
+      </section>
+
       <section className="rounded-xl border border-slate-800 bg-slate-900/40 p-6 text-sm text-slate-400 leading-relaxed space-y-3">
         <h2 className="text-lg font-bold text-slate-100">데이터는 어디서 왔나요?</h2>
         <p>
@@ -117,8 +127,8 @@ export default function KoHome() {
             영어판 계산기
           </Link>
           에서 쓸 수 있습니다. 자세한 방법론은{" "}
-          <Link href="/about" hrefLang="en" className="text-blue-400 hover:text-blue-300 underline">
-            About 페이지
+          <Link href="/ko/about" className="text-blue-400 hover:text-blue-300 underline">
+            소개 페이지
           </Link>
           를 참고하세요.
         </p>

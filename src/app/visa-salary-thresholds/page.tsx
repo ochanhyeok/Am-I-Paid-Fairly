@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getCountry, getSalaryEntry } from "@/lib/data-loader";
+import { ROWS } from "@/data/visa-thresholds";
 
 const PAGE_URL = "https://amipaidfairly.com/visa-salary-thresholds";
 const TITLE = "Work Visa Salary Thresholds for Software Engineers (2026)";
@@ -10,7 +11,14 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   title: `${TITLE} | Am I Paid Fairly?`,
   description: DESCRIPTION,
-  alternates: { canonical: PAGE_URL },
+  alternates: {
+    canonical: PAGE_URL,
+    languages: {
+      en: PAGE_URL,
+      ko: "https://amipaidfairly.com/ko/visa-salary-thresholds",
+      "x-default": PAGE_URL,
+    },
+  },
   openGraph: {
     url: PAGE_URL,
     title: TITLE,
@@ -26,149 +34,6 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
   },
 };
-
-interface VisaRow {
-  countryCode: string;
-  route: string;
-  /** What a typical experienced software engineer must be paid, in words. */
-  requirement: string;
-  /** Annual threshold in local currency used for the comparison, or null when there is no fixed figure. */
-  annualThreshold: number | null;
-  /** The twist most guides miss. */
-  catch: string;
-  guideSlug: string;
-}
-
-const ROWS: VisaRow[] = [
-  {
-    countryCode: "GB",
-    route: "Skilled Worker visa",
-    requirement: "£54,700 a year (SOC 2134 going rate); £40,000 for new entrants",
-    annualThreshold: 54700,
-    catch: "The headline £41,700 does not apply to developers. The going rate is higher, and the higher figure wins.",
-    guideSlug: "uk-skilled-worker-visa-software-engineer-2026",
-  },
-  {
-    countryCode: "NL",
-    route: "Highly skilled migrant (kennismigrant)",
-    requirement: "€5,942 a month from age 30; €4,357 under 30 (excl. 8% holiday pay)",
-    annualThreshold: 5942 * 12,
-    catch: "The threshold jumps about €19,000 a year at 30, so the same offer can pass at 29 and fail at 30.",
-    guideSlug: "netherlands-highly-skilled-migrant-software-engineer-2026",
-  },
-  {
-    countryCode: "DE",
-    route: "EU Blue Card",
-    requirement: "€45,934 a year for IT specialists (€48,109 in 2027)",
-    annualThreshold: 45934,
-    catch: "Most guides quote €50,700. IT roles use the reduced threshold, and permanent residence can follow in 21 months.",
-    guideSlug: "germany-eu-blue-card-software-engineer-2026",
-  },
-  {
-    countryCode: "IE",
-    route: "Critical Skills Employment Permit",
-    requirement: "€40,904 a year with a relevant degree; €68,911 without one",
-    annualThreshold: 40904,
-    catch: "Without a relevant degree the bar is about €28,000 higher. Stamp 4 after 21 months.",
-    guideSlug: "ireland-critical-skills-employment-permit-software-engineer-2026",
-  },
-  {
-    countryCode: "AU",
-    route: "Skills in Demand (subclass 482)",
-    requirement: "A$79,423 a year (Core Skills); A$146,576 for the faster Specialist Skills stream",
-    annualThreshold: 79423,
-    catch: "Almost every developer offer clears the Core line. The fast Specialist lane needs A$146,576, just above a typical engineer's pay.",
-    guideSlug: "australia-skills-in-demand-visa-software-engineer-2026",
-  },
-  {
-    countryCode: "DK",
-    route: "Pay Limit Scheme",
-    requirement: "DKK 552,000 a year; DKK 446,000 under the stricter Supplementary scheme",
-    annualThreshold: 552000,
-    catch: "The line rises every January 1, by DKK 38,000 in 2026. Web developers miss the main line and need the stricter supplementary route.",
-    guideSlug: "denmark-pay-limit-scheme-software-engineer-2026",
-  },
-  {
-    countryCode: "SE",
-    route: "Work permit / EU Blue Card",
-    requirement: "SEK 34,470 a month (90% of the median); SEK 53,625 a month for an EU Blue Card",
-    annualThreshold: 34470 * 12,
-    catch: "The ordinary floor is easy, but the Blue Card line sits almost exactly at a typical developer's salary.",
-    guideSlug: "sweden-work-permit-salary-requirement-software-engineer-2026",
-  },
-  {
-    countryCode: "NO",
-    route: "Skilled worker permit",
-    requirement: "NOK 545,400 a year for jobs requiring a bachelor's; NOK 624,700 for a master's",
-    annualThreshold: 545400,
-    catch: "The floor follows what the job requires, not the applicant's degree. Typical developer pay clears both easily.",
-    guideSlug: "norway-skilled-worker-salary-requirement-software-engineer-2026",
-  },
-  {
-    countryCode: "FI",
-    route: "Specialist permit / EU Blue Card",
-    requirement: "€3,937 a month for either route; €1,600 for an ordinary work-based permit",
-    annualThreshold: 3937 * 12,
-    catch: "Missing the line by even a little sends the application to the slower ordinary route, where labour market testing can apply.",
-    guideSlug: "finland-specialist-permit-eu-blue-card-software-engineer-2026",
-  },
-  {
-    countryCode: "FR",
-    route: "EU Blue Card / Talent – skilled employee",
-    requirement: "€59,373 a year for the Blue Card; €39,582 for the Talent – skilled employee card",
-    annualThreshold: 59373,
-    catch: "Most French developers earn between the two lines, so the national Talent card is the usual route. Our French estimate runs high.",
-    guideSlug: "france-talent-passport-eu-blue-card-salary-software-engineer-2026",
-  },
-  {
-    countryCode: "ES",
-    route: "EU Blue Card / highly qualified permit",
-    requirement: "€41,356 a year (1.4× the average wage); €33,085 on the reduced Blue Card track",
-    annualThreshold: 41356,
-    catch: "The reduced €33,085 line exists only on the Blue Card, not on Spain's national highly qualified permit.",
-    guideSlug: "spain-eu-blue-card-highly-qualified-salary-software-engineer-2026",
-  },
-  {
-    countryCode: "SG",
-    route: "Employment Pass",
-    requirement: "S$5,600 a month at the youngest age, rising to S$10,700 at 45+ (S$6,000 to S$11,500 from 2027)",
-    annualThreshold: 5600 * 12,
-    catch: "The advertised minimum is for applicants around 23. Mid-career applicants face nearly double, then COMPASS points.",
-    guideSlug: "singapore-employment-pass-software-engineer-2026",
-  },
-  {
-    countryCode: "CA",
-    route: "Global Talent Stream and Express Entry",
-    requirement: "Prevailing wage for the role and region (national median C$56.49 an hour in Job Bank's 2025 data)",
-    annualThreshold: null,
-    catch: "Express Entry job-offer points now follow the occupation code: 70 for software engineers, 50 for web developers, 100 for IT managers.",
-    guideSlug: "canada-work-visa-software-engineer-2026",
-  },
-  {
-    countryCode: "CH",
-    route: "B / L permit (non-EU quota)",
-    requirement: "No fixed floor: pay customary for the job and canton, within a quota of 8,500 permits a year",
-    annualThreshold: null,
-    catch: "The real filter is the labour market test: the employer must show no Swiss or EU candidate was available.",
-    guideSlug: "switzerland-work-permit-quota-software-engineer-2026",
-  },
-  {
-    countryCode: "JP",
-    route: "Engineer/Specialist in Humanities",
-    requirement: "No fixed floor: at least what a Japanese national earns in the same role",
-    annualThreshold: null,
-    catch: "Salary still decides the fast track: Highly Skilled Professional points or J-Skip (¥20M) can bring permanent residence in 1 to 3 years.",
-    guideSlug: "japan-work-visa-software-engineer-2026",
-  },
-  {
-    countryCode: "US",
-    route: "H-1B",
-    requirement: "At least the Level I prevailing wage for the metro; higher levels get more lottery entries",
-    annualThreshold: null,
-    catch: "The lottery is weighted by wage level since 2026: Level IV gets four entries, Level I one.",
-    guideSlug: "us-h1b-weighted-lottery-software-engineer-2026",
-  },
-];
 
 function roundTo(value: number, step: number) {
   return Math.round(value / step) * step;

@@ -8,6 +8,11 @@ export const metadata: Metadata = {
     "Meet the team behind Am I Paid Fairly — a free global salary comparison platform covering 42 countries and 175+ occupations. Learn our story, methodology, and mission.",
   alternates: {
     canonical: "https://amipaidfairly.com/about",
+    languages: {
+      en: "https://amipaidfairly.com/about",
+      ko: "https://amipaidfairly.com/ko/about",
+      "x-default": "https://amipaidfairly.com/about",
+    },
   },
   openGraph: {
     title: "About Us | Am I Paid Fairly?",
