@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import { KO_POST_SLUGS } from "@/data/blog-posts-ko";
 import { blogPosts, getBlogPost, getAllBlogPosts, AUTHORS } from "@/data/blog-posts";
 import {
   getOccupation,
@@ -62,6 +63,15 @@ export async function generateMetadata({
     },
     alternates: {
       canonical: `https://amipaidfairly.com/blog/${slug}`,
+      ...(KO_POST_SLUGS.has(slug)
+        ? {
+            languages: {
+              en: `https://amipaidfairly.com/blog/${slug}`,
+              ko: `https://amipaidfairly.com/ko/blog/${slug}`,
+              "x-default": `https://amipaidfairly.com/blog/${slug}`,
+            },
+          }
+        : {}),
     },
   };
 }

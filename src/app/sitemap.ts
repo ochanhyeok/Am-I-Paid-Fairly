@@ -3,6 +3,8 @@ import { getOccupations, getCountries, getCities } from "@/lib/data-loader";
 import { blogPosts } from "@/data/blog-posts";
 import { TOP_OCCUPATIONS_FOR_SITEMAP } from "@/lib/ssg-config";
 import { KO_OCCUPATIONS } from "@/i18n/ko";
+import { koBlogPosts, KO_POST_SLUGS } from "@/data/blog-posts-ko";
+import { KO_TRANSLATED_SLUGS } from "@/data/ko-translated-slugs";
 
 const BASE_URL = "https://amipaidfairly.com";
 
@@ -12,6 +14,12 @@ const DATA_UPDATED = new Date("2026-12-12");
 const LEGAL_UPDATED = new Date("2026-03-01");
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  if (
+    KO_TRANSLATED_SLUGS.length !== KO_POST_SLUGS.size ||
+    KO_TRANSLATED_SLUGS.some((s) => !KO_POST_SLUGS.has(s))
+  ) {
+    throw new Error("ko-translated-slugs.ts is out of sync with blog-posts-ko.ts");
+  }
   const occupations = getOccupations();
   const countries = getCountries();
 
@@ -265,6 +273,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/ko`, lastModified: DATA_UPDATED, changeFrequency: "monthly" as const, priority: 0.9, alternates: pair("", "/ko") },
     { url: `${BASE_URL}/ko/visa-salary-thresholds`, lastModified: DATA_UPDATED, changeFrequency: "monthly" as const, priority: 0.8, alternates: pair("/visa-salary-thresholds", "/ko/visa-salary-thresholds") },
     { url: `${BASE_URL}/ko/about`, lastModified: DATA_UPDATED, changeFrequency: "yearly" as const, priority: 0.4, alternates: pair("/about", "/ko/about") },
+    { url: `${BASE_URL}/ko/blog`, lastModified: DATA_UPDATED, changeFrequency: "weekly" as const, priority: 0.6, alternates: pair("/blog", "/ko/blog") },
+    ...koBlogPosts.map((p) => ({
+      url: `${BASE_URL}/ko/blog/${p.slug}`,
+      lastModified: new Date(blogPosts.find((b) => b.slug === p.slug)?.date ?? DATA_UPDATED),
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+      alternates: pair(`/blog/${p.slug}`, `/ko/blog/${p.slug}`),
+    })),
     { url: `${BASE_URL}/ko/countries`, lastModified: DATA_UPDATED, changeFrequency: "monthly" as const, priority: 0.6, alternates: pair("/countries", "/ko/countries") },
     ...occupations
       .filter((occ) => KO_OCCUPATIONS[occ.slug])
@@ -285,6 +301,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
   for (const p of infoPages) {
     const path = p.url.replace(BASE_URL, "");
     if (path === "/visa-salary-thresholds" || path === "/about") p.alternates = pair(path, `/ko${path}`);
+  }
+
+  for (const p of blogPostPages) {
+    const slug = p.url.split("/blog/")[1];
+    if (KO_POST_SLUGS.has(slug)) p.alternates = pair(`/blog/${slug}`, `/ko/blog/${slug}`);
   }
 
   return [

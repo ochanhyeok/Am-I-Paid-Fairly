@@ -1,3 +1,5 @@
+import { KO_TRANSLATED_SLUGS } from "@/data/ko-translated-slugs";
+
 // 한국어 사전: 직업명·국가명·카테고리·공통 UI 문구
 // 영어 데이터(occupations.json, countries.json)의 slug/code를 키로 사용한다.
 
@@ -260,6 +262,9 @@ export function koPathFor(enPath: string): string | null {
   if (enPath === "/countries") return "/ko/countries";
   if (enPath === "/visa-salary-thresholds") return "/ko/visa-salary-thresholds";
   if (enPath === "/about") return "/ko/about";
+  if (enPath === "/blog") return "/ko/blog";
+  const b = enPath.match(/^\/blog\/([a-z0-9-]+)$/);
+  if (b && KO_TRANSLATED_SLUGS.includes(b[1])) return `/ko/blog/${b[1]}`;
   const m = enPath.match(/^\/salary\/([a-z0-9-]+)$/);
   if (m && KO_OCCUPATIONS[m[1]]) return `/ko/salary/${m[1]}`;
   return null;
