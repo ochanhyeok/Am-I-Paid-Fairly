@@ -36,7 +36,8 @@ export default function ResultTakeHome({
     ["/relocate", "What if you moved?", "Relocation calculator"],
   ];
   if (occupationCategory === "Tech") next.push(["/visa-salary-thresholds", "Could you get a work visa?", "Salary thresholds in 16 countries"]);
-  next.push(["/top-paying-jobs", "Highest-paying jobs", "Global top list"]);
+  next.push(["/offer-comparison", "Weighing an offer abroad?", "Compare offers after tax"]);
+  next.push(["/salary-quiz", "Which country pays more?", "10-round salary quiz"]);
 
   return (
     <div className="flex flex-col gap-4">

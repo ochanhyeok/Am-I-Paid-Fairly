@@ -48,7 +48,8 @@ export default function TakeHomePage() {
         <p>
           Exchange rates are the ones our salary comparison uses, and purchasing power uses Big Mac price ratios rather than World Bank PPP.
           Want to know what your job pays elsewhere?{" "}
-          <Link href="/browse" className="text-emerald-400 hover:text-emerald-300">Browse salaries by occupation</Link> or check{" "}
+          <Link href="/offer-comparison" className="text-emerald-400 hover:text-emerald-300">Compare job offers side by side</Link>,{" "}
+          <Link href="/browse" className="text-emerald-400 hover:text-emerald-300">browse salaries by occupation</Link> or check{" "}
           <Link href="/visa-salary-thresholds" className="text-emerald-400 hover:text-emerald-300">work visa salary thresholds</Link>.
         </p>
         <h2 className="text-lg font-bold text-slate-100 pt-4">Sources</h2>

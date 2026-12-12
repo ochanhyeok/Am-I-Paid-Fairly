@@ -221,6 +221,14 @@ export default function Home() {
         >
           <span className="font-semibold text-slate-100">New: take-home pay calculator</span> · net salary in 7 countries →
         </Link>
+        <div className="mt-3 w-full max-w-md grid grid-cols-2 gap-3 text-sm">
+          <Link href="/offer-comparison" className="rounded-xl border border-dark-border bg-slate-900/50 px-3 py-2.5 text-slate-300 hover:border-slate-500 text-center">
+            Compare offers abroad →
+          </Link>
+          <Link href="/salary-quiz" className="rounded-xl border border-dark-border bg-slate-900/50 px-3 py-2.5 text-slate-300 hover:border-slate-500 text-center">
+            Salary quiz →
+          </Link>
+        </div>
 
         {/* Visa & Relocation Guides */}
         <div className="mt-8 w-full max-w-md">

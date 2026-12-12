@@ -49,7 +49,8 @@ export default function KoTakeHomePage() {
           외국인 근로자 기준입니다. 환율은 사이트의 연봉 비교와 같은 값을 쓰고, 구매력은 빅맥 가격 비율로 계산합니다.
         </p>
         <p>
-          나라별 연봉이 궁금하다면{" "}
+          여러 오퍼를 비교하려면{" "}
+          <Link href="/ko/offer-comparison" className="text-emerald-400 hover:text-emerald-300">해외 오퍼 비교기</Link>를, 나라별 연봉이 궁금하다면{" "}
           <Link href="/ko/salary/software-engineer" className="text-emerald-400 hover:text-emerald-300">직업별 연봉 비교</Link>나{" "}
           <Link href="/ko/visa-salary-thresholds" className="text-emerald-400 hover:text-emerald-300">개발자 비자 연봉 기준</Link>도 확인해 보세요.
         </p>
