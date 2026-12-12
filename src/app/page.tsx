@@ -203,6 +203,37 @@ export default function Home() {
           </div>
         </div>
 
+        {/* Visa & Relocation Guides */}
+        <div className="mt-8 w-full max-w-md">
+          <h2 className="text-sm font-semibold text-slate-300 mb-3 text-center">
+            Work Visa Salary Guides 2026
+          </h2>
+          <Link
+            href="/visa-salary-thresholds"
+            className="block text-center text-xs text-emerald-400 hover:text-emerald-300 transition-colors bg-slate-800/40 rounded-lg px-3 py-2 border border-dark-border hover:border-slate-600 mb-2"
+          >
+            Visa salary thresholds for software engineers in 16 countries &rarr;
+          </Link>
+          <div className="grid grid-cols-2 gap-2">
+            {[
+              { href: "/blog/uk-skilled-worker-visa-software-engineer-2026", label: "UK Skilled Worker" },
+              { href: "/blog/us-h1b-weighted-lottery-software-engineer-2026", label: "US H-1B lottery" },
+              { href: "/blog/canada-work-visa-software-engineer-2026", label: "Canada work visa" },
+              { href: "/blog/australia-skills-in-demand-visa-software-engineer-2026", label: "Australia SID visa" },
+              { href: "/blog/spain-eu-blue-card-highly-qualified-salary-software-engineer-2026", label: "Spain EU Blue Card" },
+              { href: "/blog/software-engineer-salary-south-korea-2026", label: "Korea developer pay" },
+            ].map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="text-xs text-slate-400 hover:text-emerald-400 transition-colors bg-slate-800/40 rounded-lg px-3 py-2 border border-dark-border hover:border-slate-600"
+              >
+                {item.label}
+              </Link>
+            ))}
+          </div>
+        </div>
+
         {/* Footer */}
         <p className="text-slate-600 text-xs mt-6 text-center">
           No login required · 100% free · Data from OECD &amp; BLS
@@ -210,7 +241,7 @@ export default function Home() {
 
         {/* Last Updated + Disclaimer */}
         <p className="text-slate-600 text-[11px] mt-3 text-center">
-          Data last updated: March 2026
+          Data last updated: December 2026
         </p>
         <p className="text-slate-700 text-[11px] mt-1 text-center max-w-sm">
           Estimated based on OECD &amp; BLS data. Actual salaries vary by
