@@ -4116,13 +4116,14 @@ export const blogPosts: BlogPost[] = [
         paragraphs: [
           "Our model estimates a software engineer in Spain at about €55,500 a year, a DevOps engineer at about €52,900 and a data scientist at about €50,400, all above €41,356. A cybersecurity analyst, at about €46,500, clears it with less room.",
           "A web developer, at about €36,400, falls below the standard line but above the reduced one, so whether the role qualifies for the reduced track decides the application. A QA engineer, at about €38,900, is in the same position.",
-          "A caution on our Spanish figures: tax agency data puts the average salary across Spain's whole information and communications sector at €40,036 in 2025. Developers earn more than the sector average, but our estimates may still run high, which would make the threshold tighter than this comparison suggests.",
+          "A caution on our Spanish figures: they run high. In INE's 2022 wage structure survey, the median for ICT professionals, the group that includes software analysts, designers and web developers, was €41,846 a year, and the median for ICT technicians, where programmers are classified, was €30,243. Average pay in job ads on Indeed is about €32,500 for a software developer. Even allowing for roughly 10% wage growth since 2022, a median ICT professional sits only just above €41,356, and many programmers are closer to the reduced €33,085 line than our estimates suggest.",
+          "That changes the practical reading. A developer with a few years of experience at an international company or in Madrid's tech hubs usually clears the standard threshold. A programmer at a typical Spanish consultancy may not, and should check early whether the role qualifies for the reduced track.",
         ],
       },
       {
         heading: "Sources",
         paragraphs: [
-          "Orden PJC/44/2026 (January 27, 2026), as summarized by KPMG (GMS Flash Alert 2026-054) and Newland Chase; June 2026 threshold update as reported by T&S Law and Jobbatical. INE: Encuesta Anual de Estructura Salarial 2024 (May 28, 2026). Agencia Tributaria: Mercado de trabajo y pensiones, 2025, information and communications sector.",
+          "Orden PJC/44/2026 (January 27, 2026), as summarized by KPMG (GMS Flash Alert 2026-054) and Newland Chase; June 2026 threshold update as reported by T&S Law and Jobbatical. INE: Encuesta Anual de Estructura Salarial 2024 (May 28, 2026). INE: Encuesta Cuatrienal de Estructura Salarial 2022, occupation groups 27 and 38, as reported by ThePower Education. Indeed Spain software developer salaries (November 2026).",
           "Salary figures are Am I Paid Fairly model estimates converted at €0.92 per dollar. Confirm current thresholds with the UGE-CE before applying.",
         ],
       },
