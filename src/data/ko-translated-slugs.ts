@@ -29,4 +29,8 @@ export const KO_TRANSLATED_SLUGS: string[] = [
   "asia-salary-revolution-2026",
   "is-moving-abroad-worth-it-financial-analysis",
   "remote-work-salary-paradox-location-based-pay",
+  "best-european-countries-for-tech-workers-complete-guide",
+  "cost-of-living-vs-salary-why-100k-isnt-always-better",
+  "digital-nomad-salary-guide-2026",
+  "50000-salary-lifestyle-10-countries",
 ];
