@@ -263,6 +263,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   });
   const koPages: MetadataRoute.Sitemap = [
     { url: `${BASE_URL}/ko`, lastModified: DATA_UPDATED, changeFrequency: "monthly" as const, priority: 0.9, alternates: pair("", "/ko") },
+    { url: `${BASE_URL}/ko/visa-salary-thresholds`, lastModified: DATA_UPDATED, changeFrequency: "monthly" as const, priority: 0.8, alternates: pair("/visa-salary-thresholds", "/ko/visa-salary-thresholds") },
+    { url: `${BASE_URL}/ko/about`, lastModified: DATA_UPDATED, changeFrequency: "yearly" as const, priority: 0.4, alternates: pair("/about", "/ko/about") },
     { url: `${BASE_URL}/ko/countries`, lastModified: DATA_UPDATED, changeFrequency: "monthly" as const, priority: 0.6, alternates: pair("/countries", "/ko/countries") },
     ...occupations
       .filter((occ) => KO_OCCUPATIONS[occ.slug])
@@ -278,6 +280,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
   for (const p of occupationPages) {
     const slug = p.url.split("/salary/")[1];
     if (KO_OCCUPATIONS[slug]) p.alternates = pair(`/salary/${slug}`, `/ko/salary/${slug}`);
+  }
+
+  for (const p of infoPages) {
+    const path = p.url.replace(BASE_URL, "");
+    if (path === "/visa-salary-thresholds" || path === "/about") p.alternates = pair(path, `/ko${path}`);
   }
 
   return [

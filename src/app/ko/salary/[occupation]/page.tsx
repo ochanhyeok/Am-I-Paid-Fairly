@@ -118,7 +118,7 @@ export default async function KoOccupationPage({ params }: PageParams) {
         {kr ? (
           <>
             {name}의 한국 연봉 추정치는 약 <strong className="text-white">{formatKRW(kr.local)}</strong>
-            ({formatUSD(kr.usd)})로, 42개국 중 <strong className="text-white">{krRank}위</strong>입니다.{" "}
+            (미화 {formatUSD(kr.usd)})이며, 42개국 중 <strong className="text-white">{krRank}위</strong>입니다.{" "}
           </>
         ) : null}
         가장 높은 나라는 {josa(top.name, "으로", "로")} {formatUSD(top.usd)}, 가장 낮은 나라는 {josa(bottom.name, "으로", "로")}{" "}

@@ -258,6 +258,8 @@ export function koCategory(category: string): string {
 export function koPathFor(enPath: string): string | null {
   if (enPath === "/" || enPath === "") return "/ko";
   if (enPath === "/countries") return "/ko/countries";
+  if (enPath === "/visa-salary-thresholds") return "/ko/visa-salary-thresholds";
+  if (enPath === "/about") return "/ko/about";
   const m = enPath.match(/^\/salary\/([a-z0-9-]+)$/);
   if (m && KO_OCCUPATIONS[m[1]]) return `/ko/salary/${m[1]}`;
   return null;

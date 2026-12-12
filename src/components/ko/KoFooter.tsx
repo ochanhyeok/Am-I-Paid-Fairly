@@ -38,6 +38,8 @@ export default function KoFooter() {
               {[
                 ["홈", "/ko"],
                 ["국가별 연봉", "/ko/countries"],
+                ["비자 연봉 기준", "/ko/visa-salary-thresholds"],
+                ["소개", "/ko/about"],
                 ["블로그", "/ko/blog"],
               ].map(([label, href]) => (
                 <li key={href}>
