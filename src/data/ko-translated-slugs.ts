@@ -9,4 +9,13 @@ export const KO_TRANSLATED_SLUGS: string[] = [
   "singapore-employment-pass-software-engineer-2026",
   "canada-work-visa-software-engineer-2026",
   "us-h1b-weighted-lottery-software-engineer-2026",
+  "ireland-critical-skills-employment-permit-software-engineer-2026",
+  "australia-skills-in-demand-visa-software-engineer-2026",
+  "denmark-pay-limit-scheme-software-engineer-2026",
+  "sweden-work-permit-salary-requirement-software-engineer-2026",
+  "norway-skilled-worker-salary-requirement-software-engineer-2026",
+  "finland-specialist-permit-eu-blue-card-software-engineer-2026",
+  "switzerland-work-permit-quota-software-engineer-2026",
+  "spain-eu-blue-card-highly-qualified-salary-software-engineer-2026",
+  "france-talent-passport-eu-blue-card-salary-software-engineer-2026",
 ];
