@@ -33,4 +33,7 @@ export const KO_TRANSLATED_SLUGS: string[] = [
   "cost-of-living-vs-salary-why-100k-isnt-always-better",
   "digital-nomad-salary-guide-2026",
   "50000-salary-lifestyle-10-countries",
+  "most-overvalued-undervalued-salaries-world",
+  "best-cities-for-young-professionals-salary-vs-quality-of-life",
+  "why-your-salary-percentile-matters-more-than-amount",
 ];
