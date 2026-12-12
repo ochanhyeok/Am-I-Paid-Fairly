@@ -5,7 +5,7 @@ import { getCountry, getSalaryEntry } from "@/lib/data-loader";
 const PAGE_URL = "https://amipaidfairly.com/visa-salary-thresholds";
 const TITLE = "Work Visa Salary Thresholds for Software Engineers (2026)";
 const DESCRIPTION =
-  "What a software engineer must earn to get a work visa in 13 countries in 2026, from the UK and Germany to the Nordics, Australia, Japan and the US, compared with typical local salaries.";
+  "What a software engineer must earn to get a work visa in 15 countries in 2026, from the UK, Germany and Spain to the Nordics, Switzerland, Australia, Japan and the US, compared with typical local salaries.";
 
 export const metadata: Metadata = {
   title: `${TITLE} | Am I Paid Fairly?`,
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     type: "article",
     images: [
-      "/api/og?title=Work%20Visa%20Salary%20Thresholds%202026&subtitle=Software%20engineers%20in%2013%20countries",
+      "/api/og?title=Work%20Visa%20Salary%20Thresholds%202026&subtitle=Software%20engineers%20in%2015%20countries",
     ],
   },
   twitter: {
@@ -112,6 +112,14 @@ const ROWS: VisaRow[] = [
     guideSlug: "finland-specialist-permit-eu-blue-card-software-engineer-2026",
   },
   {
+    countryCode: "ES",
+    route: "EU Blue Card / highly qualified permit",
+    requirement: "€41,356 a year (1.4× the average wage); €33,085 on the reduced Blue Card track",
+    annualThreshold: 41356,
+    catch: "The reduced €33,085 line exists only on the Blue Card, not on Spain's national highly qualified permit.",
+    guideSlug: "spain-eu-blue-card-highly-qualified-salary-software-engineer-2026",
+  },
+  {
     countryCode: "SG",
     route: "Employment Pass",
     requirement: "S$5,600 a month at the youngest age, rising to S$10,700 at 45+ (S$6,000 to S$11,500 from 2027)",
@@ -126,6 +134,14 @@ const ROWS: VisaRow[] = [
     annualThreshold: null,
     catch: "Express Entry job-offer points now follow the occupation code: 70 for software engineers, 50 for web developers, 100 for IT managers.",
     guideSlug: "canada-work-visa-software-engineer-2026",
+  },
+  {
+    countryCode: "CH",
+    route: "B / L permit (non-EU quota)",
+    requirement: "No fixed floor: pay customary for the job and canton, within a quota of 8,500 permits a year",
+    annualThreshold: null,
+    catch: "The real filter is the labour market test: the employer must show no Swiss or EU candidate was available.",
+    guideSlug: "switzerland-work-permit-quota-software-engineer-2026",
   },
   {
     countryCode: "JP",
@@ -299,9 +315,9 @@ export default function VisaSalaryThresholdsPage() {
             applicants in Singapore are where offers most often fall short.
           </p>
           <p>
-            In Canada, Japan and the US there is no single national figure. What matters there
-            is how the role is classified: the occupation code in Canada, the points table in
-            Japan and the metro wage level in the US.
+            In Canada, Japan, Switzerland and the US there is no single national figure. What matters
+            there is how the role is classified or approved: the occupation code in Canada, the points
+            table in Japan, the labour market test in Switzerland and the metro wage level in the US.
           </p>
           <p>
             Want to see how your own pay compares?{" "}
