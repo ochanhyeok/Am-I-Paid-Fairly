@@ -3985,7 +3985,7 @@ export const blogPosts: BlogPost[] = [
     description:
       "Finland's Specialist residence permit and EU Blue Card both require at least €3,937 a month in gross salary in 2026, against €1,600 for an ordinary work-based permit. We compare the line with typical Finnish tech pay.",
     excerpt:
-      "Finland's fast routes for skilled workers need €3,937 a month in 2026. Most developer roles clear it; a typical web developer offer lands just below, which pushes the application onto the slower ordinary route.",
+      "Finland's fast routes for skilled workers need €3,937 a month in 2026. A typical software engineer clears it by about €700. Typical web developer and QA offers fall short, which pushes those applications onto the slower ordinary route.",
     date: "2026-12-11",
     category: "Relocation",
     readTime: 5,
@@ -4009,16 +4009,16 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "Do Typical Finnish Tech Salaries Clear the Bar?",
         paragraphs: [
-          "Our model estimates a software engineer in Finland at about €5,900 a month, a DevOps engineer at about €5,600 and a data scientist at about €5,350, all comfortably above €3,937. A QA engineer, at about €4,130, clears it with a small margin.",
-          "Web development is the exception. At about €3,860 a month, a typical web developer offer falls roughly €75 short, so a modest raise or a different job title can decide whether the application qualifies for the faster routes.",
-          "One caution on our figures: Statistics Finland's 2024 data puts median monthly earnings across the whole information and communication industry at €4,990, and our Finnish estimates may run 15-20% above what most developers actually earn. If anything, that makes the €3,937 line tighter than the comparison above suggests.",
+          "Our estimates, calibrated in December 2026 to Statistics Finland pay data, put a software engineer in Finland at about €4,630 a month, a DevOps engineer at about €4,410 and a data scientist at about €4,200. All three clear €3,937, but by hundreds of euros, not thousands.",
+          "Web and QA roles are where the line bites. A typical web developer, at about €3,030 a month, falls roughly €900 short, and a QA engineer, at about €3,240, falls about €700 short. Junior developers in any specialisation often start below the line too: a new engineering graduate's median pay is about €3,900.",
+          "How we got these numbers: Statistics Finland's 2024 data puts average monthly pay for software developers in the private sector at about €4,445, and the median for software designers at about €4,291. Our earlier model sat almost 30% above that, so we scaled all Finnish tech estimates down by the same factor. The annual figure behind our software engineer estimate, about €55,600, includes the customary holiday bonus of roughly half a month's pay, so the regular monthly salary is a little lower than €4,630. That makes the €3,937 line tighter still.",
         ],
       },
       {
         heading: "Sources",
         paragraphs: [
           "Migri: 'Income requirement for persons who apply for a residence permit on the basis of work', 'Residence permit application for persons employed as a specialist' and the EU Blue Card application page. Thresholds also confirmed by KPMG (GMS Flash Alert 2026-016) and Vialto Partners. Statistics Finland: Structure of Earnings 2024.",
-          "Salary figures are Am I Paid Fairly model estimates converted at €0.92 per dollar. Confirm current requirements on migri.fi before applying.",
+          "Statistics Finland: Structure of earnings 2024, software developer pay as published by Duunitori, and private-sector median for software designers as reported by Verkkouutiset. TEK labour market survey 2024 (graduate salaries). Salary figures are Am I Paid Fairly estimates converted at €0.92 per dollar. Confirm current requirements on migri.fi before applying.",
         ],
       },
     ],
