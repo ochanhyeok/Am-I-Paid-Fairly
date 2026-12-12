@@ -3,7 +3,21 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { blogPosts } from "@/data/blog-posts";
 import { koBlogPosts, getKoPost, KO_BLOG_CATEGORIES } from "@/data/blog-posts-ko";
-import { SITE } from "@/i18n/ko";
+import { SITE, koCountry, KO_OCCUPATIONS } from "@/i18n/ko";
+import { getSalaryEntries, getCountries } from "@/lib/data-loader";
+import { formatUSD } from "@/i18n/ko-format";
+
+// 직업 순위 글: 상위 10개국 표(한국어 국가명)
+function topTen(occupationSlug: string) {
+  const byCode = new Map(getCountries().map((c) => [c.code, c]));
+  return getSalaryEntries(occupationSlug)
+    .map((e) => {
+      const c = byCode.get(e.countryCode)!;
+      return { code: e.countryCode, flag: c.flag, name: koCountry(e.countryCode, c.name), usd: e.estimatedSalary, ppp: e.pppAdjusted };
+    })
+    .sort((a, b) => b.usd - a.usd)
+    .slice(0, 10);
+}
 
 export function generateStaticParams() {
   return koBlogPosts.map((p) => ({ slug: p.slug }));
@@ -78,6 +92,42 @@ export default async function KoBlogPostPage({ params }: PageParams) {
       </p>
       <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-50 leading-tight mb-4">{ko.title}</h1>
       <p className="text-lg text-slate-400 leading-relaxed mb-10">{ko.excerpt}</p>
+      {en.occupationSlug && KO_OCCUPATIONS[en.occupationSlug] && (
+        <section className="mb-10">
+          <h2 className="text-xl font-bold text-slate-100 mb-3">{KO_OCCUPATIONS[en.occupationSlug]} 연봉 상위 10개국</h2>
+          <div className="overflow-x-auto rounded-xl border border-slate-800">
+            <table className="w-full text-sm">
+              <thead className="bg-slate-900 text-slate-400">
+                <tr>
+                  <th className="px-3 py-2 text-left">순위</th>
+                  <th className="px-3 py-2 text-left">국가</th>
+                  <th className="px-3 py-2 text-right">연봉(USD)</th>
+                  <th className="px-3 py-2 text-right">빅맥 환산</th>
+                </tr>
+              </thead>
+              <tbody>
+                {topTen(en.occupationSlug).map((r, i) => (
+                  <tr key={r.code} className="border-t border-slate-800">
+                    <td className="px-3 py-2 text-slate-500">{i + 1}</td>
+                    <td className="px-3 py-2 text-slate-200">
+                      {r.flag} {r.name}
+                    </td>
+                    <td className="px-3 py-2 text-right tabular-nums text-slate-100">{formatUSD(r.usd)}</td>
+                    <td className="px-3 py-2 text-right tabular-nums text-emerald-400">{formatUSD(r.ppp)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="text-xs text-slate-500 mt-2">
+            세전 연봉 추정치입니다. 빅맥 환산은 각국 빅맥 가격 차이로 보정한 구매력 기준 금액입니다.{" "}
+            <Link href={`/ko/salary/${en.occupationSlug}`} className="underline hover:text-slate-300">
+              42개국 전체 보기
+            </Link>
+          </p>
+        </section>
+      )}
+
       <article className="space-y-10">
         {ko.sections.map((section) => (
           <section key={section.heading}>
@@ -92,6 +142,16 @@ export default async function KoBlogPostPage({ params }: PageParams) {
           </section>
         ))}
       </article>
+      {(en.category === "Relocation" || en.category === "Finance" || slug.startsWith("tax-") || slug === "software-engineer-salary-south-korea-2026") && (
+        <Link
+          href="/ko/take-home-pay-calculator"
+          className="mt-10 block rounded-xl border border-emerald-800/60 bg-emerald-950/20 p-5 hover:border-emerald-600 transition-colors"
+        >
+          <p className="font-semibold text-slate-100">내 연봉이면 실제로 얼마가 남을까?</p>
+          <p className="text-sm text-slate-400 mt-1">실수령액 계산기로 7개국 세후 금액을 나란히 비교해 보세요. →</p>
+        </Link>
+      )}
+
       <p className="text-xs text-slate-500 mt-10">
         이 글은 영어 원문을 번역한 것입니다.{" "}
         <Link href={`/blog/${slug}`} hrefLang="en" className="underline hover:text-slate-300">

@@ -18,4 +18,8 @@ export const KO_TRANSLATED_SLUGS: string[] = [
   "switzerland-work-permit-quota-software-engineer-2026",
   "spain-eu-blue-card-highly-qualified-salary-software-engineer-2026",
   "france-talent-passport-eu-blue-card-salary-software-engineer-2026",
+  "top-10-highest-paying-countries-for-software-engineers-2026",
+  "top-10-highest-paying-countries-for-nurses-2026",
+  "top-10-highest-paying-countries-for-doctors-2026",
+  "tax-rates-100k-salary-6-countries",
 ];
