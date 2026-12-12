@@ -1243,9 +1243,9 @@ export const blogPosts: BlogPost[] = [
     title:
       "How Much Do Accountants Really Earn? A Surprising 42-Country Comparison (2026)",
     description:
-      "Compare accountant salaries across 42 countries in 2026. Discover where accountants earn more than engineers, the Big 4 premium, and how CPA vs ACCA certifications affect pay globally.",
+      "Compare accountant salaries across 42 countries in 2026. See how accountants compare with engineers, what the Big 4 offer, and how CPA vs ACCA certifications affect pay globally.",
     excerpt:
-      "Accounting is considered a 'safe' career, but pay varies wildly across borders. In some countries accountants out-earn software engineers. In others, the profession barely cracks the median. Here's the full 42-country picture.",
+      "Accounting is considered a 'safe' career, but pay varies wildly across borders. Purchasing power reshuffles the rankings more than you might expect. Here's the full 42-country picture.",
     date: "2026-02-24",
     category: "Salary Rankings",
     readTime: 8,
@@ -1261,17 +1261,17 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "The Accountant's Global Pay Landscape",
         paragraphs: [
-          "Accounting is often described as the most 'portable' white-collar profession — every country needs people who understand financial statements, tax obligations, and regulatory compliance. But this universality masks enormous compensation variation. Our data shows US accountants earning approximately $82,000, while the same profession in India pays roughly $8,200, in Poland $33,200, and in Luxembourg $67,900. The 10x gap between the highest and lowest-paying OECD countries is wider than many professionals expect for a 'standardized' profession.",
+          "Accounting is often described as the most 'portable' white-collar profession — every country needs people who understand financial statements, tax obligations, and regulatory compliance. But this universality masks enormous compensation variation. Our data shows US accountants earning approximately $82,000, while the same profession in India pays roughly $8,200, in Poland $33,200, and in Luxembourg $67,900. Even within the OECD, the gap is wider than many professionals expect for a 'standardized' profession.",
           "What drives this variation? Three factors dominate. First, the complexity and maturity of each country's financial regulatory environment — countries with sophisticated capital markets, complex tax codes, and stringent audit requirements (US, UK, Netherlands) create more demand for skilled accountants and pay accordingly. Second, the supply of qualified accountants relative to demand, which varies based on how difficult and expensive professional certification is in each country. Third, whether the economy is dominated by multinational corporations (which pay global-benchmarked salaries) or domestic firms (which pay local market rates).",
           "The surprise is not that accountant salaries vary — all professions do — but that the pattern of variation does not neatly follow the economic development gradient. Some wealthy countries pay accountants surprisingly modestly, while some mid-income countries offer compensation that, after PPP adjustment, rivals major markets. The country-by-country analysis reveals a more complex and interesting picture than simple GDP correlations would suggest.",
         ],
       },
       {
-        heading: "Where Accountants Earn More Than Engineers",
+        heading: "Accountants vs. Engineers",
         paragraphs: [
-          "In most countries, engineering and tech professions command higher salaries than accounting. But there are notable exceptions where accountants actually out-earn their engineering counterparts, and these exceptions reveal something interesting about labor market dynamics. In several OECD countries where the tech sector is small but the financial services sector is dominant, accountants capture a larger share of the professional salary pie.",
-          "Consider Luxembourg, where our data shows accountants earning approximately $67,900. The country's outsize financial services sector — Luxembourg hosts over 150 banks and thousands of investment funds — creates enormous demand for accounting and audit professionals. In contrast, Luxembourg has a relatively small tech sector, meaning software engineer salaries, while respectable, do not enjoy the US-style premium that warps global averages. A similar dynamic plays out in Ireland, where the presence of European headquarters for major tech companies pushes tech salaries up but the traditional dominance of Big 4 accounting firms means accountants also command premium rates.",
-          "The accountant-versus-engineer salary comparison also varies by career stage in revealing ways. In most countries, entry-level engineers out-earn entry-level accountants by 15-30%. But by mid-career (10-15 years of experience), the gap narrows or sometimes reverses. Senior accountants who become CFOs, audit partners, or controllers can earn as much or more than senior engineers, especially outside the US tech bubble where engineering salaries plateau earlier. Accounting's salary curve is flatter initially but has a longer tail in traditional industries.",
+          "In our estimates, software engineers earn more than accountants in every one of the 42 countries. In economies built around financial services, however, accounting is a much larger and more central profession than elsewhere.",
+          "Consider Luxembourg, where our data shows accountants earning about $67,900. The country hosts more than 100 banks and a very large investment fund industry, which creates steady demand for accounting and audit professionals. Ireland shows a related pattern: European headquarters of large tech companies push tech pay up, while the Big 4 and fund administrators keep demand for accountants strong.",
+          "The comparison also changes over a career. Senior accountants who become CFOs, audit partners or financial controllers can earn as much as senior engineers, especially outside the US tech sector, where engineering pay tends to plateau earlier. Accounting's pay curve is often flatter at first but extends further in traditional industries.",
         ],
       },
       {
@@ -1279,8 +1279,8 @@ export const blogPosts: BlogPost[] = [
           "The Big 4 Premium (How Much Does PwC Pay in Different Countries?)",
         paragraphs: [
           "The Big 4 accounting firms — PwC, Deloitte, EY, and KPMG — operate in virtually every country on our platform, making them a useful benchmark for how the same employer values the same role across borders. The Big 4 premium over local market rates varies significantly by country, and this variation tells a story about local labor market dynamics.",
-          "In the US, Big 4 starting salaries for accountants typically range from $60,000-70,000, rising to $80,000-100,000 at the senior associate level — roughly in line with or slightly above our platform's $82,000 average. The premium over local firms is modest, about 10-15%, because the US has a large supply of CPA-qualified accountants. In India, however, the Big 4 premium is dramatic: Big 4 firms in Mumbai or Delhi pay starting accountants $8,000-12,000, which is 30-50% above local firm rates. In Poland, Big 4 salaries of $25,000-35,000 represent a 20-30% premium over domestic accounting firms.",
-          "The most interesting Big 4 dynamic is in countries like Singapore and the UAE, where the firms serve as global service delivery hubs. A Big 4 accountant in Singapore earns approximately $45,000-55,000, but if they work on US or European client engagements (common in shared service centers), their salary is benchmarked against a blend of local and client-country rates. This 'client arbitrage' makes Big 4 roles in hub cities particularly attractive: you earn above local market rate because your work generates revenue priced at developed-market rates. Our platform's Singapore accountant estimate of $57,600 reflects this multinational premium.",
+          "Big 4 pay varies with local markets. In the US, where CPA-qualified accountants are plentiful, the premium over smaller firms tends to be modest. In lower-income markets such as India or Poland, the Big 4 often pay noticeably more than domestic firms, and the brand carries more weight on a CV.",
+          "Hub cities such as Singapore and Dubai add another dynamic: Big 4 offices there often serve clients across a region or work on engagements priced at developed-market rates, which can support above-market pay. Our Singapore accountant estimate is about $57,600.",
           "For aspiring accountants, the Big 4 premium is most valuable as a career accelerator rather than a long-term pay strategy. Big 4 experience on a resume opens doors globally and is recognized across borders more consistently than any single country's professional certification. Two to four years at a Big 4 firm in any country creates career optionality that is worth more than the modest salary premium during your tenure.",
         ],
       },
@@ -1289,8 +1289,8 @@ export const blogPosts: BlogPost[] = [
           "Certification Matters (CPA vs ACCA vs Local)",
         paragraphs: [
           "The accounting profession is unusual in that your salary is heavily influenced by which specific certification you hold, not just whether you are certified. The CPA (Certified Public Accountant, US), ACCA (Association of Chartered Certified Accountants, UK-based but global), CMA (Certified Management Accountant), and various national qualifications (CA in India, WP in Germany, Expert-Comptable in France) all command different premiums in different markets.",
-          "The US CPA is the most financially valuable single certification in our data. CPA holders in the US earn 10-15% more than non-certified accountants, and the credential is recognized (with some additional requirements) in countries like Canada, Australia, and Ireland through mutual recognition agreements. For accountants planning international careers, the CPA provides the broadest geographic optionality. The ACCA is the most globally portable certification by design — it is recognized in over 180 countries and is particularly strong in the UK, Southeast Asia, the Middle East, and Africa. An ACCA-qualified accountant in Singapore or Dubai often earns comparably to a locally certified peer.",
-          "In emerging markets, international certifications command disproportionate premiums. An Indian chartered accountant (CA) earning $8,200 locally might see a 40-60% salary boost by obtaining an ACCA or CPA and moving to a multinational firm. In Poland, a Big 4 accountant with ACCA qualification earns meaningfully more than one with only the local certification. The certification premium is essentially a signal of global employability, and employers pay for it because it reduces their risk when hiring for internationally-facing roles.",
+          "The US CPA is the benchmark credential in the American market, and certified accountants generally earn more than non-certified peers. It is recognised, with additional requirements, in countries such as Canada, Australia and Ireland through mutual recognition agreements. The ACCA is designed for global portability: it has members in around 180 countries and is particularly strong in the UK, Southeast Asia, the Middle East and Africa.",
+          "In emerging markets, international certifications can command a clear premium. An Indian chartered accountant who adds an ACCA or CPA and moves to a multinational employer can often earn considerably more than in a local firm. The certification works as a signal of global employability, which reduces the employer's risk when hiring for internationally facing roles.",
         ],
       },
       {
@@ -1299,16 +1299,23 @@ export const blogPosts: BlogPost[] = [
         paragraphs: [
           "PPP adjustment reshuffles the accountant salary rankings in fascinating ways. Japan provides the most dramatic example: a nominal salary of approximately $38,200 adjusts to $72,000 in PPP terms — an 88% purchasing power uplift that mirrors the broader Japanese salary undervaluation we have documented across professions. A Japanese accountant earning what appears to be a modest salary by developed-world standards actually commands purchasing power that rivals accountants in Germany ($54,300 nominal, $53,700 PPP) and the UK ($49,700 nominal, $53,400 PPP).",
           "Denmark and Australia also surprise on the upside. Danish accountants at $58,300 nominal enjoy PPP-adjusted purchasing power of $65,200, while Australian accountants at $54,700 nominal see their purchasing power rise to $63,900. In both countries, accountants' salaries go further than the headline numbers suggest, making them attractive destinations for internationally mobile finance professionals.",
-          "The countries where accountant salaries go least far are the familiar high-cost suspects. Swiss accountants earning $67,200 nominally have PPP-adjusted purchasing power of only about $50,300 — a 25% haircut that means their impressive salary buys roughly the same as what a Dutch accountant earns in nominal terms. Norwegian accountants face a similar dynamic: $53,500 nominal drops to $48,700 PPP-adjusted. For accountants considering roles in these high-cost countries, it is essential to negotiate salaries that account for the purchasing power erosion, not just compare against home-country nominal figures.",
+          "The countries where accountant salaries go least far are the familiar high-cost suspects. Swiss accountants earning $67,200 nominally have PPP-adjusted purchasing power of only about $50,300 — a 25% haircut that leaves them below a Dutch accountant's nominal figure of about $57,900. Norwegian accountants face a similar dynamic: $53,500 nominal drops to $48,700 PPP-adjusted. For accountants considering roles in these high-cost countries, it is essential to negotiate salaries that account for the purchasing power erosion, not just compare against home-country nominal figures.",
         ],
       },
       {
         heading: "Key Takeaways for Finance Professionals",
         paragraphs: [
           "First, do not evaluate accounting job offers on nominal salary alone. Our data consistently shows that PPP-adjusted rankings diverge significantly from nominal ones, and the country where accountants are 'paid the most' is not necessarily where they live the best. Use our platform to compare both figures before making any cross-border career decision.",
-          "Second, invest in globally recognized certifications early in your career. The CPA, ACCA, or CMA premium compounds over time because it unlocks access to multinational firms, international postings, and cross-border career moves that locally-certified peers cannot access. The cost and study time for these certifications is trivial compared to the lifetime earnings differential they create.",
+          "Second, invest in globally recognized certifications early in your career. The CPA, ACCA, or CMA premium compounds over time because it unlocks access to multinational firms, international postings, and cross-border career moves that locally-certified peers cannot access. The cost and study time are real, but small relative to the career options they open.",
           "Third, consider the Big 4 path strategically, not as a permanent career but as a 2-4 year investment. Big 4 experience in any country signals competence to employers globally. The optimal strategy for many accountants is: obtain an international certification, spend 2-4 years at a Big 4 firm (ideally in a hub city like Singapore, London, or New York), then leverage that brand and network into a senior role at a multinational where salaries are benchmarked globally.",
-          "Fourth, keep an eye on undervalued markets. Japan, Poland, Czech Republic, and Australia all offer accountant salaries that deliver more purchasing power than their nominal figures suggest. For accountants who value quality of life alongside earnings, these markets offer the rare combination of professional opportunity, comfortable living, and genuine financial security. The accountant who chases the highest nominal number will end up in New York or Zurich. The accountant who chases the best life might end up in Copenhagen, Melbourne, or Tokyo — and the data suggests they will be happier for it.",
+          "Fourth, keep an eye on undervalued markets. Japan, Poland, Czech Republic, and Australia all offer accountant salaries that deliver more purchasing power than their nominal figures suggest. For accountants who value quality of life alongside earnings, these markets offer the rare combination of professional opportunity, comfortable living, and genuine financial security. The accountant who chases the highest nominal number will end up in New York or Zurich. The accountant who chases the best life might end up in Copenhagen, Melbourne, or Tokyo.",
+        ],
+      },
+      {
+        heading: "Sources",
+        paragraphs: [
+          "Luxembourg banking sector: Commission de Surveillance du Secteur Financier (CSSF). ACCA membership figures: ACCA.",
+          "Salary figures labeled as our estimates come from the Am I Paid Fairly dataset (BLS and OECD baselines, calibrated to national statistics for some countries; see the About page). Purchasing-power figures on this site use Big Mac price ratios.",
         ],
       },
     ],
@@ -1978,7 +1985,7 @@ export const blogPosts: BlogPost[] = [
     description:
       "How much do airline pilots earn around the world in 2026? Compare pilot salaries in India, the US, UK, Germany, UAE, and more — with purchasing power analysis.",
     excerpt:
-      "Airline pilot is one of the highest-paying professions globally. But salaries vary wildly — from $18,000 in India to $300,000+ in the US. Here's the full breakdown.",
+      "Airline pilot is one of the highest-paying professions globally. But pay varies enormously between countries, airlines and ranks. Here's the breakdown.",
     date: "2026-02-17",
     category: "Occupation Guide",
     readTime: 9,
@@ -1998,46 +2005,53 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "The Global Pilot Salary Landscape in 2026",
         paragraphs: [
-          "Aviation is experiencing a worldwide pilot shortage that's driving salaries upward across nearly every market. Boeing estimates the industry will need 649,000 new pilots by 2041, while retirements and post-pandemic traffic recovery create immediate pressure. This supply-demand imbalance makes piloting one of the most geographically variable professions — and one where strategic career moves can multiply your earnings several times over.",
+          "Aviation faces a long-running pilot shortage. Boeing's long-term outlook projects demand for more than 600,000 new commercial pilots over the next two decades, as retirements and traffic growth add pressure. That makes piloting a profession where strategic career moves can multiply earnings.",
           "Pilot salaries depend on several factors beyond just country: airline type (legacy carrier vs. low-cost vs. cargo), aircraft type (wide-body international vs. narrow-body domestic), seniority (first officer vs. captain), and flight hours. A first officer at a regional carrier in India earns a fraction of what a senior captain on international routes at Emirates or United Airlines makes.",
-          "The 2024-2026 period has been particularly favorable for pilots globally. Airlines that cut pilot training programs during COVID-19 now face acute shortages, giving experienced pilots significant bargaining power. Several US airlines have increased first-year first officer pay by 50-100% since 2023.",
+          "The 2024-2026 period has been particularly favorable for pilots globally. Airlines that cut pilot training programs during COVID-19 now face acute shortages, giving experienced pilots significant bargaining power., and new US pilot contracts since 2023 have raised pay substantially.",
         ],
       },
       {
         heading: "Pilot Salaries by Country",
         paragraphs: [
-          "United States leads in absolute pay. US airline pilots earn $80,000-$350,000+ depending on seniority and airline. Major airline captains at United, Delta, and American earn $250,000-$350,000 after recent contract negotiations. Even regional first officers now start at $70,000-$100,000 (up from $30,000-$40,000 a decade ago). Cargo carriers like FedEx and UPS pay similarly high rates. When benefits, per diem, and profit sharing are included, total compensation for senior captains can exceed $400,000.",
-          "India is one of the fastest-growing aviation markets. Indian airline pilots earn ₹15-40 lakh ($18,000-$48,000 USD) for first officers and ₹40-80 lakh ($48,000-$96,000) for captains at major carriers like Air India, IndiGo, and Vistara. While these figures seem low compared to the US, purchasing power adjusted salaries (using PPP) are roughly equivalent to $60,000-$200,000, putting Indian captains in a comfortable upper-middle-class lifestyle. The investment required is significant: flight training in India costs ₹60-80 lakh ($72,000-$96,000).",
-          "United Kingdom and Germany offer £55,000-£170,000 ($70,000-$215,000) for pilots at major carriers like British Airways, Lufthansa, and easyJet. European pilots benefit from stronger labor protections and regulated duty hours. However, high tax rates (40-45% for top earners) reduce take-home pay significantly compared to US or Middle Eastern positions.",
-          "UAE and Gulf carriers (Emirates, Qatar Airways, Etihad) are among the world's most attractive for pilot compensation. Tax-free salaries of $100,000-$250,000, plus housing allowances, education allowances for children, and generous travel benefits. Total packages often exceed $300,000 in value. The catch: you live in the Middle East (which some love, others find challenging) and schedules can be demanding with ultra-long-haul operations.",
-          "Australia and Canada offer $80,000-$200,000 CAD/AUD for airline pilots. Both countries face acute pilot shortages, particularly for regional and domestic operations. Australia's Qantas and Virgin Australia have significantly increased pilot pay. Canadian pilots at Air Canada earn among the highest in the country. Both countries offer immigration pathways for qualified foreign pilots.",
+          "The United States leads in absolute pay. Our estimate for a pilot is about $160,000 a year, and captains at major passenger and cargo airlines earn far more after recent contract negotiations, especially once profit sharing and per diems are included.",
+          "India is one of the fastest-growing aviation markets. Our estimate for a pilot there is about $15,600 a year, which our purchasing power adjustment lifts to about $35,600; captains at major airlines such as IndiGo and Air India earn well above that average. Training is a large up-front investment.",
+          "Our estimates put pilots at about $94,900 in the UK and $103,600 in Germany. European pilots benefit from strong labour protections and regulated duty hours, but high top tax rates reduce take-home pay compared with Gulf carriers.",
+          "Gulf carriers (Emirates, Qatar Airways, Etihad) are among the most attractive for pilot pay: salaries are not subject to personal income tax, and packages often include housing and education allowances. The catch is living in the region and demanding ultra-long-haul schedules.",
+          "Our estimates put pilots at about $104,400 in Australia and $97,300 in Canada. Both countries have faced pilot shortages, particularly in regional operations, and both offer immigration pathways for qualified foreign pilots.",
         ],
       },
       {
         heading: "India Deep Dive: Pilot Career Path and Earnings",
         paragraphs: [
-          "India's aviation market is booming — the country is set to become the world's third-largest aviation market by 2027. Indian airlines have ordered over 1,000 new aircraft, creating massive pilot demand. IndiGo alone operates 350+ aircraft and continues expanding. Air India (now Tata-owned) is rebuilding its fleet with 470 new aircraft on order.",
-          "The career path in India typically starts with obtaining a Commercial Pilot License (CPL) from a DGCA-approved flight school (cost: ₹60-80 lakh over 18-24 months). New CPL holders then face a competitive job market — airlines require 200-500 hours for first officer positions. Building hours through instructor roles or charter operations is common.",
-          "First officer pay at Indian carriers: IndiGo pays ₹12-18 lakh/year for new first officers, rising to ₹25-35 lakh with experience. Air India and Vistara (now merged) pay slightly higher at ₹18-30 lakh for first officers. Captain salaries jump significantly: ₹50-80 lakh at major carriers, with senior international captains earning ₹80 lakh-1 crore ($96,000-$120,000).",
-          "The Indian pilot salary trajectory is steep. A first officer earning ₹15 lakh at age 25 can expect ₹50-80 lakh as a captain by age 35-40. Those who move to Gulf carriers mid-career often double or triple their earning — many Indian pilots at Emirates and Qatar Airways earn $150,000-$200,000 tax-free, sending much of it home as savings.",
+          "India's aviation market is booming. Indian airlines have placed record aircraft orders, including Air India's 2023 order for 470 aircraft, and IndiGo operates a fleet of more than 350 aircraft. Air India completed its merger with Vistara in 2024.",
+          "The career path in India typically starts with a Commercial Pilot Licence (CPL) from a DGCA-approved flight school, which requires at least 200 flight hours. New CPL holders then face a competitive job market, and building hours through instructing or charter work is common.",
+          "Pay rises sharply from first officer to captain at Indian carriers, and senior captains on international routes earn several times what new first officers do.",
+          "The trajectory is steep, and many experienced Indian pilots move to Gulf carriers mid-career, where tax-free salaries can be a multiple of domestic pay.",
         ],
       },
       {
         heading: "Purchasing Power: Where Do Pilots Live Best?",
         paragraphs: [
-          "Raw salary numbers are misleading for pilots because cost of living varies enormously. A US captain earning $300,000 in San Francisco faces federal + state taxes of ~40% and a mortgage of $5,000+/month, leaving perhaps $10,000/month in discretionary income.",
-          "Compare that to an Indian captain at Air India earning ₹70 lakh ($84,000): after tax (~30%), they take home about ₹50 lakh. With Indian living costs — a nice apartment in Mumbai for ₹40,000-₹80,000/month, domestic help, dining out — discretionary spending power can actually be competitive with a mid-tier US pilot.",
-          "The UAE offer is compelling in purchasing power terms: $180,000 with 0% income tax means $180,000 take-home. Housing allowances cover rent. Even with Dubai's high cost of living, disposable income exceeds most alternatives. Many pilots in the Gulf save 50-70% of their income — a savings rate virtually impossible in the US or Europe.",
-          "Using the Big Mac Index as an informal measure: a US captain's salary buys about 50,000 Big Macs per year. An Indian captain's salary buys about 25,000 Indian Big Macs. A UAE captain at Emirates can buy about 45,000 Big Macs. This puts the real value of pilot compensation in perspective — the gap between countries is smaller than raw salary figures suggest.",
+          "Raw salary numbers can mislead because taxes and living costs differ so much. A senior US captain in a high-cost city pays substantial federal and state taxes and high housing costs.",
+          "An Indian captain earns far less in dollar terms but faces far lower living costs, so their spending power is much closer to a mid-tier US pilot's than the headline gap suggests.",
+          "The Gulf offer is compelling in purchasing power terms: no personal income tax and housing allowances let pilots there save a much larger share of their income than is usually possible in the US or Europe.",
+          "Our Big Mac-based adjustment makes the same point: it lifts our India pilot estimate from about $15,600 to about $35,600, so the real gap between countries is smaller than raw salary figures suggest.",
         ],
       },
       {
         heading: "Future Outlook and Strategic Career Moves",
         paragraphs: [
-          "The global pilot shortage is projected to intensify through 2030. This creates a seller's market for qualified pilots — particularly those with multi-type ratings, international experience, and clean safety records. Airlines are competing aggressively with signing bonuses ($50,000-$100,000 at some US carriers), retention bonuses, and improved quality-of-life provisions.",
-          "For Indian pilots: the domestic market is strong, but the greatest salary multiplier comes from gaining 2,000-3,000 hours at Indian carriers and then moving to Gulf or Asian carriers. Emirates, Qatar, and Singapore Airlines actively recruit experienced Indian pilots. The salary jump from ₹40 lakh to $180,000 tax-free is life-changing.",
-          "For aspiring pilots globally: despite the high training costs, the return on investment is strong. A $100,000 training investment can lead to $5-10 million in career earnings over 30 years at major airlines. The key is starting early — seniority drives everything in airline pilot compensation, and every year of delay costs more than the training investment itself.",
+          "The global pilot shortage is projected to intensify through 2030. This creates a seller's market for qualified pilots — particularly those with multi-type ratings, international experience, and clean safety records. Airlines compete with signing and retention bonuses and better quality-of-life provisions.",
+          "For Indian pilots: the domestic market is strong, but the greatest salary multiplier comes from gaining 2,000-3,000 hours at Indian carriers and then moving to Gulf or Asian carriers. Emirates, Qatar, and Singapore Airlines actively recruit experienced Indian pilots. The salary jump can be life-changing.",
+          "For aspiring pilots globally: despite the high training costs, the return on investment is strong. Training is expensive, but a long career at a major airline repays it many times over. The key is starting early — seniority drives everything in airline pilot compensation, and every year of delay costs more than the training investment itself.",
           "Emerging opportunity: cargo and private aviation. FedEx, UPS, and DHL pilots earn comparably to (or more than) passenger airline captains with often more predictable schedules. Private/corporate aviation is growing rapidly, particularly in India and the Middle East, offering premium compensation with better lifestyle balance.",
+        ],
+      },
+      {
+        heading: "Sources",
+        paragraphs: [
+          "Boeing: Pilot and Technician Outlook. Air India: 2023 aircraft order announcement.",
+          "Salary figures labeled as our estimates come from the Am I Paid Fairly dataset (BLS and OECD baselines, calibrated to national statistics for some countries; see the About page). Purchasing-power figures on this site use Big Mac price ratios.",
         ],
       },
     ],
@@ -2451,42 +2465,49 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "The Global Doctor Salary Landscape",
         paragraphs: [
-          "Physician compensation is one of the most variable across countries of any profession. The gap between the highest and lowest paying nations in our dataset spans a factor of 20x or more — a US specialist earning $350,000 versus an Indian general practitioner earning $15,000. Understanding what drives these differences is essential for any doctor considering international practice.",
+          "Physician compensation varies enormously between countries. In our estimates, a doctor earns about $220,000 a year in the United States and about $15,900 in India, a gap of more than 13x. Understanding what drives these differences matters for any doctor considering international practice.",
           "Our rankings are based on estimated average salaries for general practitioners and physicians across 42 countries, using data derived from OECD statistics, BLS occupational data, and World Bank economic indicators. We present both nominal (USD) and PPP-adjusted figures because the story they tell is often quite different.",
-          "The top 10 list holds some expected names — the United States, Switzerland, Australia — but also a few surprises. Countries that might not immediately come to mind as high-paying for doctors actually offer compelling total compensation when taxes, benefits, and purchasing power are factored in.",
+          "The top of the list holds expected names, the United States and Switzerland, alongside smaller high-wage economies such as Iceland and Luxembourg. Taxes, benefits and purchasing power can reshuffle the order considerably.",
         ],
       },
       {
-        heading: "The Top 5: United States, Switzerland, Australia, Germany, and the Netherlands",
+        heading: "The Top 5: United States, Iceland, Luxembourg, Switzerland and Denmark",
         paragraphs: [
-          "The United States dominates physician compensation with average salaries of $250,000-$350,000 for specialists and $200,000-$250,000 for general practitioners. However, these figures come with massive caveats: medical school debt averaging $200,000+, malpractice insurance costs of $10,000-$50,000/year depending on specialty, and a healthcare system that places enormous administrative burden on physicians. After accounting for these costs, the effective advantage over other top-paying countries narrows.",
-          "Switzerland ranks second with physician salaries of $180,000-$250,000. Swiss doctors benefit from relatively low effective tax rates (20-30%), excellent quality of life, and a healthcare system that balances private and public elements. The main drawback is the extraordinarily high cost of living — but even after adjustment, Swiss doctors do very well.",
-          "Australia ($150,000-$220,000), Germany ($120,000-$180,000), and the Netherlands ($130,000-$190,000) round out the top 5. Australian doctors benefit from a lifestyle that consistently ranks among the best globally, with reasonable working hours and a strong public healthcare system. Germany offers job security, generous vacation, and free medical education. The Netherlands provides excellent work-life balance with salaries that stretch well due to moderate cost of living.",
+          "The United States dominates physician compensation. Our estimate for a doctor is about $220,000, and Medscape's 2026 report put average 2025 pay at about $298,000 for primary care physicians and $417,000 for specialists. These figures come with caveats: median education debt of about $205,000 for indebted graduates of the class of 2024, malpractice insurance and heavy administrative burden. After these costs, the effective advantage narrows.",
+          "In our estimates, Iceland (about $141,900), Luxembourg (about $131,500) and Switzerland (about $130,300) follow. All three are small, high-wage economies; Switzerland's very high prices cut its purchasing-power-adjusted figure to about $97,400, while Iceland and Luxembourg hold up better at about $125,100 each.",
+          "Denmark completes the top five at about $113,000 in our estimates, and its purchasing-power-adjusted figure is higher still, at about $126,300. Danish doctors also benefit from a public system with regulated working hours and generous leave.",
         ],
       },
       {
-        heading: "The Surprises: Positions 6-10",
+        heading: "Positions 6-10: Netherlands, Singapore, Australia, Germany and Norway",
         paragraphs: [
-          "Canada ($140,000-$200,000) and the UK ($100,000-$170,000) are expected entries. Canadian doctors enjoy a single-payer system that reduces administrative burden, though wait times and resource constraints are ongoing frustrations. UK NHS doctors have seen real-terms pay cuts over the past decade, leading to significant emigration of British-trained physicians to Australia and the Gulf.",
-          "Ireland ($130,000-$180,000) is a lesser-known high-paying destination for doctors. The Health Service Executive offers competitive salaries, and Ireland's English-speaking environment and EU membership make it an accessible destination. Tax rates are moderate by European standards (40% top rate), and the quality of life, particularly outside Dublin, is excellent.",
-          "The UAE ($120,000-$200,000 tax-free) and Saudi Arabia ($100,000-$180,000 tax-free) are compelling for doctors focused on maximizing savings. Zero income tax means take-home pay can exceed that of the US after accounting for American tax obligations and loan repayments. Many doctors work 3-5 year contracts in the Gulf, accumulate significant savings, and return home or move to their preferred long-term destination.",
-          "Norway ($120,000-$160,000) completes the top 10. While salaries are moderate compared to the US, Norwegian doctors work 37.5-hour weeks, receive 5 weeks of paid vacation, enjoy free healthcare and education for their families, and operate in one of the safest countries in the world. PPP-adjusted, Norway provides one of the best overall packages.",
+          "Our estimates put the Netherlands at about $112,200, Singapore at about $111,600, Australia at about $106,000, Germany at about $105,200 and Norway at about $103,800. Singapore and Australia rise further after our purchasing power adjustment, to about $133,900 and $123,900.",
+          "Just outside the top 10, Ireland (about $99,600) and Canada (about $98,800) are popular destinations for English-speaking doctors. Ireland's top income tax rate is 40%. UK NHS doctors have seen real-terms pay erosion over the past decade, and many British-trained doctors have moved to Australia and the Gulf.",
+          "The UAE and Saudi Arabia, which are not in our dataset, are compelling for doctors focused on savings: salaries are not subject to personal income tax, and packages often include housing. Many doctors work fixed-term contracts in the Gulf before moving on.",
+          "Norway completes the top 10. Salaries are moderate compared with the US, but Norwegian doctors work in a system with regulated hours, five weeks of statutory holiday and publicly funded healthcare and education.",
         ],
       },
       {
         heading: "Beyond Salary: Total Compensation and Hidden Benefits",
         paragraphs: [
-          "Raw salary figures miss crucial elements of physician compensation. In the US, employer-sponsored health insurance ($15,000-$25,000 value), retirement contributions (401k matches averaging $10,000-$20,000), and CME budgets add 15-25% to base compensation. However, these are offset by the costs unique to American medicine: malpractice insurance, student loans, and higher working hours.",
-          "European doctors often receive benefits that have enormous monetary value but do not appear in salary figures. German doctors get 30 days paid vacation, unlimited sick leave, up to 14 months of parental leave, and employer pension contributions. The monetary value of these benefits can exceed $30,000 annually.",
-          "In countries with universal healthcare and free education, doctor families save $50,000-$200,000+ over a career compared to US counterparts who must fund these privately. A German doctor who attended medical school for free and whose children will also attend university for free has a structural financial advantage that no salary comparison can fully capture.",
+          "Raw salary figures miss crucial elements of physician compensation. In the US, employer health insurance, retirement contributions and continuing medical education budgets add meaningfully to base pay, but are offset by costs unique to American medicine: malpractice insurance, student loans and long working hours.",
+          "European doctors receive benefits that have real monetary value but do not appear in salary figures. In Germany, employees are entitled to at least four weeks of paid leave (hospital collective agreements give more), continued pay during illness, up to 14 months of parental allowance shared between parents, and employer pension contributions.",
+          "In countries with universal healthcare and tuition-free universities, doctor families avoid some of the largest costs US families face. A German doctor who attended medical school without tuition, and whose children can do the same, has a structural financial advantage that salary comparisons do not capture.",
         ],
       },
       {
         heading: "Choosing the Right Country: A Decision Framework",
         paragraphs: [
           "For doctors prioritizing maximum current income: the United States remains the best option if you are already trained there and have manageable debt. The high salary, specialist premium, and potential for private practice create unmatched earning potential. For internationally trained doctors, the US licensing process (USMLE Steps 1-3, residency match) is lengthy but leads to the highest salaries.",
-          "For work-life balance and long-term quality of life: Scandinavian countries (Norway, Denmark, Sweden), the Netherlands, and Australia offer the best combination. Lower salaries are compensated by shorter working hours, more vacation, better social services, and lower stress. Many doctors who relocate from the US to these countries report dramatically improved life satisfaction.",
-          "For aggressive savings and financial independence: the Gulf states (UAE, Saudi Arabia, Qatar) are unmatched. Tax-free income, employer-provided housing, and annual flights home mean doctors can save 50-70% of their salary. A 5-year stint can fund retirement, a home purchase, or a career transition. Explore our salary comparison tool to see detailed physician compensation data across all 42 countries on our platform.",
+          "For work-life balance and long-term quality of life: Scandinavian countries (Norway, Denmark, Sweden), the Netherlands, and Australia offer the best combination. Lower salaries are compensated by shorter working hours, more vacation, better social services, and lower stress. For many doctors, that trade is worth more than the salary difference.",
+          "For aggressive savings and financial independence: the Gulf states (UAE, Saudi Arabia, Qatar) are unmatched. Tax-free income, employer-provided housing, and annual flights home let doctors save a large share of their salary. A few years there can fund a home purchase or a career transition. Explore our salary comparison tool to see detailed physician compensation data across all 42 countries on our platform.",
+        ],
+      },
+      {
+        heading: "Sources",
+        paragraphs: [
+          "Medscape: 'Physician Compensation Report 2026', as reported by Kaplan. AAMC: Debt Fact Card for the Class of 2024.",
+          "Salary figures labeled as our estimates come from the Am I Paid Fairly dataset (BLS and OECD baselines, calibrated to national statistics for some countries; see the About page). Purchasing-power figures on this site use Big Mac price ratios.",
         ],
       },
     ],
@@ -2711,39 +2732,46 @@ export const blogPosts: BlogPost[] = [
         paragraphs: [
           "Accounting is one of the few professions where skills transfer almost universally across borders. While specific regulations differ by country, the fundamental principles of financial reporting, auditing, and tax planning are consistent worldwide. The Big Four firms — Deloitte, PwC, EY, and KPMG — operate in over 150 countries, creating a global career pathway that few other professions can match.",
           "This global portability makes salary comparison particularly relevant for accountants. A qualified CPA, ACCA, or CA can realistically practice in dozens of countries, making the question 'where should I work?' both practical and consequential. Our data covers accountant salaries across 42 countries, revealing patterns that may surprise you.",
-          "The salary range for accountants is wider than many expect. A senior accountant in the US earns $65,000-$90,000 on average, while the same role in India pays $8,000-$15,000. After PPP adjustment, the gap narrows but remains significant. The key differentiator is often not the country itself but the type of employer — Big Four, mid-tier firm, corporate, or independent practice.",
+          "The salary range for accountants is wider than many expect. Our estimates put an accountant at about $82,000 a year in the US and about $8,200 in India. After our purchasing power adjustment, the Indian figure rises to about $18,700, so the gap narrows but remains large. Within a country, the type of employer (Big Four, mid-tier firm, corporate or independent practice) also matters a great deal.",
         ],
       },
       {
         heading: "Big Four Salaries: How They Compare Globally",
         paragraphs: [
-          "Big Four firms use a relatively standardized global compensation structure, but actual salaries vary enormously by country. A newly qualified senior associate at PwC in New York earns approximately $75,000-$85,000. The same role at PwC London pays $55,000-$65,000 (£45,000-£52,000). At PwC Mumbai, the salary is $12,000-$18,000. Each reflects local market conditions while maintaining a similar career structure.",
-          "The manager level (typically reached in 5-7 years) shows even wider gaps. A Big Four manager in the US earns $100,000-$130,000. In Germany, $80,000-$100,000. In Singapore, $70,000-$95,000. In Poland, $35,000-$50,000. These differences create interesting opportunities for mobility — a Big Four professional who starts in India, gains experience, and transfers to the US or UK can see their salary multiply 3-5x.",
-          "Partner-level compensation at the Big Four is the most extreme. US Big Four partners earn $400,000-$1,200,000 depending on their client portfolio. UK partners earn $300,000-$800,000. In developing countries, partners might earn $100,000-$300,000 — still enormous by local standards. The path to partner typically takes 12-15 years and requires exceptional performance and client development skills.",
+          "Big Four firms use a similar career structure everywhere, from associate to senior, manager and partner, but salaries at each level follow local markets. A senior associate in New York, London and Mumbai holds the same title on very different pay.",
+          "The gaps widen at manager level. That creates opportunities for mobility: a Big Four professional who builds experience in a lower-paying market and transfers to the US or UK through the firm's network can see their salary multiply.",
+          "Partner-level pay is the most extreme, because partners share in the firm's profits. It varies widely with the country, the size of the practice and the partner's client portfolio. The path to partner usually takes well over a decade and requires exceptional performance and business development.",
         ],
       },
       {
         heading: "Beyond the Big Four: Corporate, Mid-Tier, and Independent Practice",
         paragraphs: [
-          "Corporate accounting (in-house finance roles) generally pays 10-20% less than the Big Four at junior levels but surpasses it at senior levels, with Chief Financial Officers earning $150,000-$400,000 in the US and proportionally in other countries. The trade-off: better work-life balance, no billable hour pressure, and more predictable schedules.",
-          "Mid-tier accounting firms (BDO, Grant Thornton, RSM, Baker Tilly) pay 15-25% less than the Big Four but offer faster promotion paths and less intense work cultures. In many mid-sized cities, these firms are the top employers for accountants and provide excellent career opportunities. Their international networks also enable cross-border mobility, albeit with fewer destinations than the Big Four.",
-          "Independent practice is the wild card. In the US, a solo CPA serving small businesses can earn $80,000-$150,000 with flexibility and autonomy. In the UK, independent chartered accountants typically earn $60,000-$120,000. The most lucrative niche is international tax advisory for high-net-worth individuals — independent practitioners in this space can earn $200,000-$500,000 in major financial centers.",
+          "Corporate accounting (in-house finance roles) often pays less than the Big Four early on but can overtake it at senior levels, with CFO roles among the best-paid finance jobs. The trade-off: better work-life balance, no billable-hour pressure and more predictable schedules.",
+          "Mid-tier accounting firms (BDO, Grant Thornton, RSM, Baker Tilly) generally pay somewhat less than the Big Four but can offer faster promotion and less intense cultures. In many mid-sized cities they are the leading employers of accountants, and their international networks also enable cross-border moves.",
+          "Independent practice is the wild card. A solo practitioner serving small businesses trades a steady salary for flexibility and a direct share of the fees, and specialists in niches such as international tax advice for wealthy clients can earn far more than salaried peers.",
         ],
       },
       {
         heading: "Where Accountants Earn the Most (and Live Best)",
         paragraphs: [
-          "In nominal terms, the top-paying countries for accountants are the United States ($65,000-$90,000 average), Switzerland ($80,000-$110,000), Australia ($60,000-$80,000), and Canada ($55,000-$75,000). These countries combine high demand for accounting talent with mature financial systems that value (and compensate) the profession.",
-          "PPP-adjusted rankings shift the picture. Australia and Canada climb higher due to their moderate cost of living relative to salaries. Eastern European countries like Poland and Czech Republic, where accountants earn $20,000-$35,000 nominal, see their PPP-adjusted figures rise to $40,000-$60,000 — competitive with mid-tier markets. The UAE ($50,000-$80,000, tax-free) jumps into the top tier when zero income tax is factored in.",
+          "In nominal terms, our top-paying countries for accountants are the United States (about $82,000), Iceland (about $73,200), Luxembourg (about $67,900) and Switzerland (about $67,200).",
+          "Our purchasing power adjustment shifts the picture. Singapore (about $69,100), Denmark (about $65,200) and Australia (about $63,900) move up, while Switzerland falls to about $50,300. In Poland, our estimate of about $33,200 rises to about $41,400. In the UAE, which is not in our dataset, salaries are not subject to personal income tax, which makes packages there more competitive than their headline figures.",
           "For accountants seeking the best overall package (salary, lifestyle, career growth), the standout countries are Australia (high salary, great lifestyle, manageable tax), Canada (solid salary, excellent immigration pathways, good work-life balance), the Netherlands (competitive salary plus the 30% ruling for expats), and Singapore (moderate salary, very low tax, excellent quality of life). Use our salary comparison tool to see exactly how your country ranks for accounting professionals.",
         ],
       },
       {
         heading: "Qualifications That Travel: CPA, ACCA, CA, and More",
         paragraphs: [
-          "The most globally portable accounting qualification is the ACCA (Association of Chartered Certified Accountants), recognized in over 180 countries. An ACCA holder can practice in the UK, Singapore, Hong Kong, Canada, Australia, and many other countries with minimal additional requirements. For global mobility, ACCA is hard to beat.",
+          "The most globally portable accounting qualification is the ACCA (Association of Chartered Certified Accountants), with members in around 180 countries. It is widely accepted by employers in the UK, Singapore, Hong Kong and many other markets, although some countries require extra steps before you can sign audits or use a protected title. For global mobility, ACCA is hard to beat.",
           "The US CPA is the gold standard in the Americas and carries weight globally, but it is technically a state-level license with complex reciprocity rules. Chartered Accountant (CA) qualifications from the UK (ICAEW), Australia (CA ANZ), and India (ICAI) are strong in their respective regions and increasingly recognized internationally through mutual recognition agreements.",
           "If you are early in your career and considering international practice, investing in a globally recognized qualification like ACCA alongside your local certification is strategically valuable. The incremental cost and effort are modest compared to the career optionality it provides. Check our occupation comparison pages to see how salaries differ for accountants across all 42 countries on our platform.",
+        ],
+      },
+      {
+        heading: "Sources",
+        paragraphs: [
+          "ACCA membership figures: ACCA.",
+          "Salary figures labeled as our estimates come from the Am I Paid Fairly dataset (BLS and OECD baselines, calibrated to national statistics for some countries; see the About page). Purchasing-power figures on this site use Big Mac price ratios.",
         ],
       },
     ],
@@ -2843,32 +2871,32 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "The Global Teaching Salary Spectrum",
         paragraphs: [
-          "Of all professions, teaching may have the widest gap between societal importance and compensation. The variation across countries is staggering: a secondary school teacher in Luxembourg earns approximately $105,000 per year, while a teacher in India earns $4,000-$8,000. Even among OECD nations, the range spans from $25,000 in Mexico to $105,000 in Luxembourg — a 4x difference within the developed world.",
+          "Of all professions, teaching may have the widest gap between societal importance and pay. In the OECD's Education at a Glance 2025 data, statutory salaries for upper secondary teachers range from under $40,000 at the start of the scale in some member countries to about $173,200 at the top of Luxembourg's scale, in purchasing-power-adjusted dollars. Outside the OECD, the gap is wider still: our estimate for a teacher in India is about $7,900 a year.",
           "These disparities reflect fundamentally different societal attitudes toward education. Countries that pay teachers well — Luxembourg, Switzerland, Germany, the Netherlands — tend to have rigorous teacher training requirements, high professional status for educators, and strong unions that negotiate collectively. Countries with low teacher pay often have lower barriers to entry, less professional development, and cultural undervaluation of the teaching profession.",
-          "Our data shows teacher salaries across 42 countries, both in nominal USD and PPP-adjusted terms. The PPP adjustment is particularly important for teaching, as teachers almost always live in the country where they work, making local purchasing power the most relevant metric.",
+          "Our data shows teacher salaries across 42 countries in nominal USD and after our purchasing power adjustment. Our estimates are national averages built from a formula and are generally lower than the OECD's statutory scales, so use the OECD figures in this article for comparing scales and our tool for broad cross-country comparisons. Purchasing power matters especially for teachers, who almost always live where they work.",
         ],
       },
       {
         heading: "The Top Tier: Where Teachers Are Valued and Compensated",
         paragraphs: [
-          "Luxembourg leads the world with average teacher salaries of $100,000-$109,000, reflecting the country's overall high wage level and its investment in multilingual education (teachers must be proficient in Luxembourgish, French, and German). Swiss teachers earn $80,000-$95,000, with cantonal variations and the requirement for a master's degree keeping the profession selective and well-respected.",
-          "Germany ($55,000-$75,000) offers an interesting model: teachers are civil servants (Beamte) with guaranteed employment, excellent pensions, and social status. The path to becoming a teacher requires a rigorous university education and a two-year practical training period (Referendariat). This selectivity maintains quality and justifies the compensation. German teachers also receive 30 days of vacation in addition to school holidays.",
-          "The Netherlands ($50,000-$65,000), Australia ($55,000-$70,000), and Canada ($50,000-$70,000) round out the top tier. These countries combine competitive salaries with strong working conditions, professional development opportunities, and genuine societal respect for educators. In Finland, teaching is one of the most competitive graduate programs — only 10% of applicants are accepted — though salaries ($45,000-$55,000) are moderate by Nordic standards.",
+          "Luxembourg leads the OECD: statutory salaries for upper secondary teachers start at about $99,600 and reach about $173,200 at the top of the scale, reflecting the country's high wage level and its multilingual school system (teachers work in Luxembourgish, French and German). Switzerland also pays well, with starting salaries around $90,500 and cantonal variation.",
+          "Germany offers an interesting model: its upper secondary teachers start at about $90,600 in OECD data, and many are civil servants (Beamte) with strong job security, pensions and social status. The path to teaching requires a university degree followed by a practical training period (Referendariat), which keeps the profession selective.",
+          "The Netherlands, Australia and Canada also pay teachers comparatively well, and Canada's scale rises steeply with experience. In Finland, admission to teacher education is highly selective, though salaries are moderate by Nordic standards.",
         ],
       },
       {
         heading: "The Struggling Middle: Where Good Intentions Meet Budget Constraints",
         paragraphs: [
-          "The United States presents a complex picture. The average teacher salary of $63,000 sounds moderate, but state-level variation is enormous: New York averages $90,000 while Mississippi averages $46,000. More critically, US teachers often spend $500-$1,000 of their own money on classroom supplies, face increasing class sizes, and work in a culture that simultaneously claims to value education while underinvesting in it. Teacher attrition in the US exceeds 8% annually, with 44% of new teachers leaving the profession within five years.",
-          "The UK ($40,000-$55,000) has seen real-terms pay cuts over the past decade, leading to a recruitment and retention crisis. The government has raised starting salaries to attract new graduates, but experienced teachers have seen minimal increases. The result: a profession increasingly staffed by younger, less experienced educators while veteran teachers leave for higher-paying sectors.",
-          "Japan ($45,000-$55,000) and South Korea ($40,000-$60,000) offer an interesting contrast. Both countries deeply respect teachers culturally, but compensation has not kept pace with private-sector alternatives. In South Korea, the rise of private tutoring academies (hagwons) has created a parallel education market where top tutors earn $100,000+ while public school teachers feel increasingly undervalued.",
+          "The United States presents a complex picture. Our estimate for a teacher is about $65,000 a year, but pay varies enormously between states and districts. Many US teachers buy classroom supplies with their own money, and early-career attrition is a long-running concern.",
+          "The UK has seen real-terms teacher pay fall over much of the past decade, contributing to recruitment and retention problems. Governments have prioritised raising starting salaries, which has compressed pay for experienced teachers.",
+          "Japan and South Korea offer an interesting contrast. Both respect teachers culturally, but pay has not kept pace with private-sector alternatives. Korea's scale starts modestly (about $37,800 for upper secondary teachers in OECD data) but rises to about $104,800 at the top. Its large private tutoring sector (hagwons) creates a parallel market where star tutors can earn far more than public school teachers.",
         ],
       },
       {
         heading: "The Correlation Between Teacher Pay and Educational Outcomes",
         paragraphs: [
           "Research consistently shows a positive correlation between teacher compensation and educational outcomes, though the relationship is not straightforward. The highest-performing education systems (Finland, Singapore, South Korea, Japan, Canada) all pay teachers at or above the national average salary and attract top graduates into the profession.",
-          "However, salary alone does not drive outcomes. Finland pays teachers moderately but gives them extraordinary autonomy, minimal standardized testing, and a culture of trust. Singapore pays teachers well ($45,000-$65,000) and provides structured career advancement through the Teaching Track, Leadership Track, or Senior Specialist Track — ensuring motivated educators are not lost to administration or other careers.",
+          "However, salary alone does not drive outcomes. Finland pays teachers moderately but gives them extraordinary autonomy, minimal standardized testing, and a culture of trust. Singapore pays teachers well and provides structured career advancement through the Teaching Track, Leadership Track, or Senior Specialist Track — ensuring motivated educators are not lost to administration or other careers.",
           "The countries with the worst educational outcomes relative to their wealth tend to share common patterns: low teacher pay, low entry requirements, large class sizes, and a culture that treats teaching as a fallback career rather than a calling. Raising teacher pay is necessary but not sufficient — it must be paired with selectivity, training, and professional respect.",
           "For teachers considering international moves, our salary comparison tool provides the data foundation. But beyond the numbers, research the educational culture: teacher autonomy, class sizes, parental involvement, and administrative support can matter as much as the paycheck. The best teaching experiences combine fair compensation with a system that lets you actually teach.",
         ],
@@ -2876,9 +2904,16 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "International Teaching Opportunities: Where to Go and How to Get There",
         paragraphs: [
-          "International schools represent a unique opportunity for teachers seeking higher compensation and cultural experience. There are approximately 13,000 international schools worldwide, employing over 550,000 teachers. Salaries at premium international schools in Asia and the Middle East ($50,000-$90,000, often tax-free with housing provided) can significantly exceed what teachers earn in their home countries.",
-          "The most lucrative international teaching destinations are the UAE, Saudi Arabia, Singapore, Hong Kong, and China. A qualified British or American teacher in Dubai can earn $50,000-$70,000 tax-free with employer-provided housing, flights, and health insurance. The effective compensation package ($80,000-$100,000 equivalent) far exceeds what most home-country positions offer.",
+          "International schools represent a distinct opportunity for teachers seeking higher pay and new experiences. There are many thousands of them worldwide, and premium schools in Asia and the Middle East often offer packages that include housing and flights, sometimes tax-free.",
+          "The best-paid international teaching destinations include the UAE, Saudi Arabia, Singapore, Hong Kong and China. In the Gulf, salaries are not subject to personal income tax and packages often include housing, flights and health insurance, which can make them worth considerably more than the headline salary.",
           "To pursue international teaching, strong qualifications (teaching degree, QTS/certification, 2+ years experience), flexibility on location, and willingness to engage with different cultures are essential. Organizations like Search Associates, ISS, and TES connect teachers with international schools worldwide. Many teachers do 2-3 year stints at different international schools, building a global career while experiencing diverse cultures and saving more money than they could at home.",
+        ],
+      },
+      {
+        heading: "Sources",
+        paragraphs: [
+          "OECD: Education at a Glance 2025, Indicator D3, statutory salaries of upper secondary teachers in PPP-adjusted US dollars, as charted from the report's data.",
+          "Salary figures labeled as our estimates come from the Am I Paid Fairly dataset (BLS and OECD baselines, calibrated to national statistics for some countries; see the About page). Purchasing-power figures on this site use Big Mac price ratios.",
         ],
       },
     ],
@@ -3033,43 +3068,49 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "The Legal Salary Landscape: A Profession of Extremes",
         paragraphs: [
-          "No profession has a wider internal salary range than law. In the United States, a first-year associate at a top BigLaw firm (Cravath, Wachtell, Sullivan & Cromwell) earns a starting salary of $225,000 plus a $20,000 signing bonus. Meanwhile, a public defender in the same city might start at $65,000. A solo practitioner in a rural area might earn $50,000. The same law degree, the same bar exam, and salary outcomes that differ by 4-5x.",
-          "This bimodal distribution exists in every country. In the UK, Magic Circle firms (Clifford Chance, Freshfields, Allen & Overy, Linklaters, Slaughter and May) start newly qualified solicitors at $150,000-$180,000 (£120,000-£145,000), while high street solicitors start at $35,000-$45,000. In Australia, top-tier firms (King & Wood Mallesons, Herbert Smith Freehills) pay $70,000-$90,000 AUD to graduates, while small firms pay $50,000-$60,000.",
+          "Few professions have a wider internal salary range than law. In the United States, first-year associates at the largest firms are paid $225,000 on the 'Cravath scale' that most leading firms match. Public defenders and lawyers in small rural practices typically earn a fraction of that, with the same degree and the same bar exam.",
+          "This split between elite firms and the rest of the market exists in every country. In London, leading firms pay newly qualified solicitors around £150,000, far above what high street practices pay. Australia's top-tier firms likewise pay graduates well above smaller firms, though the gap is narrower.",
           "Our data shows median lawyer salaries across 42 countries, which necessarily reflects the middle of these extreme distributions. For a more nuanced understanding, this article breaks down compensation by firm tier, practice area, and country to help legal professionals understand their global market value.",
         ],
       },
       {
         heading: "Elite Firm Salaries: BigLaw, Magic Circle, and Global Equivalents",
         paragraphs: [
-          "US BigLaw sets the global benchmark. The Cravath scale — the starting salary set by Cravath, Swaine & Moore that most major firms match — has risen to $225,000 for first-year associates in 2026. By year eight, associates earn $420,000+. Equity partners at the most profitable firms earn $3-$8 million annually. These figures are pre-tax, and New York's combined federal, state, and city tax rate of approximately 47% on high incomes is a sobering reality check.",
-          "The UK's Magic Circle firms have converged with US rates for newly qualified solicitors in London, paying $150,000-$180,000. However, the UK's lower billing rates and different leverage model mean that the partner premium is smaller than in the US. Magic Circle partners typically earn $800,000-$3,000,000 — substantial but below US BigLaw equivalents.",
-          "In Asia, Hong Kong and Singapore anchor the elite firm market. US firms' Asian offices pay 90-100% of US rates ($200,000+ for mid-level associates), while local elite firms (WongPartnership, Rajah & Tann in Singapore; Slaughter and May in HK) pay $100,000-$170,000. Combined with lower tax rates (15% in Hong Kong, 22% max in Singapore), after-tax compensation in these markets can exceed London or even New York.",
-          "Australian elite firms have a different model — lower starting salaries ($70,000-$90,000 AUD) but faster progression and a better lifestyle. Senior associates at top firms earn $180,000-$250,000 AUD, and partners earn $500,000-$2,000,000 AUD. Combined with Australia's high quality of life and work-life balance norms, many lawyers consider Australia the best overall package for legal careers.",
+          "US BigLaw sets the global benchmark. The Cravath scale starts at $225,000 for first-year associates and rises steeply with seniority, and equity partners at the most profitable firms earn several million dollars a year. These figures are pre-tax, and the top combined federal, state and city marginal rate in New York City is above 50%.",
+          "The UK's Magic Circle firms have moved closer to US rates for newly qualified solicitors in London, at around £150,000. Lower billing rates and a different leverage model mean the partner premium is generally smaller than at the most profitable US firms.",
+          "In Asia, Hong Kong and Singapore anchor the elite firm market, where US and UK firms compete with leading local firms such as WongPartnership and Rajah & Tann. Low income tax rates (Hong Kong's progressive scale tops out at 17%, Singapore's at 24%) can make after-tax pay there competitive with London or New York.",
+          "Australian elite firms pay lower starting salaries than London or New York but offer a strong lifestyle, and many lawyers consider Australia a good overall package for a legal career.",
         ],
       },
       {
         heading: "Practice Area Premiums: Where the Money Is",
         paragraphs: [
-          "Practice area specialization creates significant salary premiums. Globally, the highest-paying practice areas are: Mergers and Acquisitions (M&A) — transaction lawyers at elite firms earn premiums of 10-20% over base due to demanding deal timelines; Capital Markets — lawyers structuring IPOs and debt offerings earn comparable premiums; Private Equity — fund formation and transaction lawyers are among the highest-paid, with mid-level associates exceeding $350,000 at top funds.",
-          "Intellectual property law has seen a surge driven by the tech sector. Patent prosecution and IP litigation lawyers, particularly those with technical backgrounds (engineering, computer science, life sciences), command premiums of $20,000-$50,000 over generalists. In the US, patent litigators at boutique firms can earn as much as BigLaw M&A lawyers.",
-          "In-house counsel at major corporations have seen compensation increase as companies hire senior lawyers away from firms. General Counsels at Fortune 500 companies earn $500,000-$2,000,000 in total compensation (salary plus equity). Even mid-level in-house lawyers ($130,000-$250,000 in the US) enjoy better hours and more predictable work than their law firm counterparts.",
-          "Public interest, government, and academic law pay the least but offer non-monetary rewards. Federal prosecutors earn $80,000-$120,000, law professors $100,000-$250,000, and non-profit lawyers $50,000-$80,000. These salaries require significant sacrifice relative to elite firm alternatives but attract lawyers motivated by mission, work-life balance, or intellectual engagement.",
+          "Practice area matters. The best-paid areas at elite firms are usually transactional: mergers and acquisitions, capital markets and private equity, where demanding deal timelines and high fees support premium pay.",
+          "Intellectual property law has seen a surge driven by the tech sector. Patent prosecution and IP litigation lawyers, particularly those with technical backgrounds (engineering, computer science, life sciences), often command a premium over generalists. In the US, patent litigators at boutique firms can earn as much as BigLaw M&A lawyers.",
+          "In-house roles have become more attractive as companies hire senior lawyers away from firms. General counsel at large corporations can earn very high total compensation, including equity, and mid-level in-house lawyers usually have better hours and more predictable work than their law firm counterparts.",
+          "Public interest, government and academic law pay the least but offer non-monetary rewards: mission, work-life balance and intellectual engagement.",
         ],
       },
       {
         heading: "Global Lawyer Salaries by Country: The Full Picture",
         paragraphs: [
-          "For median lawyer salaries (across all types of practice), the United States leads at approximately $90,000-$120,000. Switzerland follows at $85,000-$110,000, benefiting from high billing rates and a strong domestic market. Australia ($75,000-$95,000), Canada ($70,000-$90,000), and the UK ($65,000-$85,000) form the next tier.",
-          "Continental European salaries vary widely. German lawyers earn $55,000-$80,000 on average, French lawyers $45,000-$70,000, and Spanish lawyers $35,000-$55,000. The legal market structure differs: Germany has far more solo practitioners and small firms than the US, which depresses the average. Notaries, a distinct legal profession in civil law countries, often earn more than generalist lawyers.",
-          "In emerging markets, lawyer salaries are modest in nominal terms but often excellent relative to local purchasing power. Indian corporate lawyers at top firms (AZB, Cyril Amarchand Mangaldas) earn $30,000-$60,000 — modest by US standards but placing them in the top 1-2% of Indian earners. Brazilian lawyers at elite firms earn $25,000-$50,000 in a country where the average salary is $8,000. Use our salary comparison tool to see how legal compensation adjusts for purchasing power across all 42 countries.",
+          "Across all types of practice, our estimates put lawyers at about $145,000 a year in the United States, $105,700 in Switzerland, $86,000 in Australia, $80,100 in Canada and $78,200 in the UK.",
+          "Continental European salaries vary widely: our estimates are about $85,300 in Germany, $76,400 in France and $58,800 in Spain. Market structure differs too, with many more solo practitioners and small firms in some countries. Notaries, a distinct legal profession in civil law countries, often earn more than generalist lawyers.",
+          "In emerging markets, lawyer salaries are modest in nominal terms but go much further locally. Our estimates are about $12,900 for India and $17,800 for Brazil, and lawyers at top corporate firms in Mumbai, Delhi or São Paulo earn far more than these national averages.",
         ],
       },
       {
         heading: "Strategic Career Decisions for Lawyers in a Global Market",
         paragraphs: [
-          "For law students and young lawyers, the most important strategic question is jurisdiction selection. Qualifying in the US (through a JD and state bar exam) provides access to the highest-paying market but involves the highest cost ($200,000+ in law school debt). Qualifying in England and Wales (through the SQE) provides access to both UK and many international markets through the QLTS/SQE transfer routes.",
+          "For law students and young lawyers, the most important strategic question is jurisdiction selection. Qualifying in the US (through a JD and state bar exam) provides access to the highest-paying market but involves high costs, including law school tuition. Qualifying in England and Wales (through the SQE) provides access to both UK and many international markets through the QLTS/SQE transfer routes.",
           "International mobility is increasing in the legal profession. Many jurisdictions now offer modified bar exams or experience-based qualification for foreign lawyers. New York allows foreign-trained lawyers with an LLM to sit the bar exam. Australia, Singapore, and Hong Kong have various registration pathways for foreign practitioners. Dual qualification — being admitted in two jurisdictions — is increasingly valuable and worth the investment for lawyers with international ambitions.",
-          "Consider the lifestyle trade-off carefully. BigLaw starting salaries are seductive, but the billable hour requirements (2,000-2,200 hours/year, requiring 60-70 hours/week in the office) take a severe toll on personal life and health. Many lawyers who chase the highest salary in their twenties switch to in-house, government, or smaller firm roles by their mid-thirties, sometimes at significant pay cuts. Planning your career arc — high-intensity for a defined period, then transitioning — can maximize both lifetime earnings and life satisfaction.",
+          "Consider the lifestyle trade-off carefully. BigLaw starting salaries are seductive, but the billable hour requirements, which often mean very long weeks, take a severe toll on personal life and health. Many lawyers who chase the highest salary in their twenties switch to in-house, government, or smaller firm roles by their mid-thirties, sometimes at significant pay cuts. Planning your career arc — high-intensity for a defined period, then transitioning — can maximize both lifetime earnings and life satisfaction.",
+        ],
+      },
+      {
+        heading: "Sources",
+        paragraphs: [
+          "Salary figures labeled as our estimates come from the Am I Paid Fairly dataset (BLS and OECD baselines, calibrated to national statistics for some countries; see the About page). Purchasing-power figures on this site use Big Mac price ratios.",
         ],
       },
     ],
