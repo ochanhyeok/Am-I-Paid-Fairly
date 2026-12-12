@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import ResultTakeHome from "@/components/ResultTakeHome";
 import dynamic from "next/dynamic";
 import type { SalaryResult, CountryComparison } from "@/types";
 import ResultCard from "@/components/ResultCard";
@@ -131,6 +132,16 @@ export default function ResultClient({
         <ResultCard
           percentile={result.globalPercentile}
           occupationTitle={result.occupation.title}
+        />
+
+        {/* Take-home pay + next steps */}
+        <ResultTakeHome
+          countryCode={result.userCountry.code}
+          currency={result.userCountry.currency}
+          currencySymbol={result.userCountry.currencySymbol}
+          salaryLocal={result.userSalaryLocal}
+          occupationSlug={result.occupation.slug}
+          occupationCategory={result.occupation.category}
         />
 
         {/* Mini country cards */}
