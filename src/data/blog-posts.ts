@@ -4129,6 +4129,58 @@ export const blogPosts: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: "france-talent-passport-eu-blue-card-salary-software-engineer-2026",
+    title:
+      "France Talent Passport and EU Blue Card 2026 for Software Engineers: €39,582 or €59,373",
+    description:
+      "France's Talent – skilled employee permit requires €39,582 a year and its EU Blue Card €59,373, fixed by an August 2025 order. Most French developers earn between the two lines. Here is which route fits which offer.",
+    excerpt:
+      "France set two salary lines in August 2025: €39,582 for the Talent – skilled employee permit and €59,373 for the EU Blue Card. Typical developer pay sits between them, so for most offers the Blue Card is out of reach.",
+    date: "2026-12-12",
+    category: "Relocation",
+    readTime: 5,
+    keywords: [
+      "France EU Blue Card salary 2026",
+      "passeport talent salarié qualifié 39582",
+      "carte bleue européenne 59373",
+      "France work visa software engineer",
+      "developer salary France 2026",
+      "프랑스 취업 비자 개발자",
+    ],
+    sections: [
+      {
+        heading: "Two Lines, Set by Order",
+        paragraphs: [
+          "Until 2025, France's skilled-worker salary lines were tied to the minimum wage. An order of August 21, 2025 replaced that with a reference average gross salary of €39,582 a year, applied from August 31, 2025.",
+          "The Talent – skilled employee permit (talent-salarié qualifié) uses that reference directly: the contract must pay at least €39,582 gross a year. The EU Blue Card (talent-carte bleue européenne) requires 1.5 times the reference, €59,373, up from €53,836.50 before the change.",
+          "Immigration advisers report no change to either figure for 2026. Jobbatical also reports a reduced Blue Card line of €47,498, 1.2 times the reference, for shortage roles. Check whether a role qualifies with the préfecture before relying on it.",
+        ],
+      },
+      {
+        heading: "Which Route Fits a Developer",
+        paragraphs: [
+          "Both permits are multi-year Talent cards. The skilled employee route is aimed at graduates, and the legal advice group GISTI describes it as requiring a master's degree. The Blue Card asks for higher qualifications or equivalent experience and a contract of at least a year, and it carries EU mobility rights the national card lacks.",
+          "For most offers, the salary decides the choice. A contract between €39,582 and €59,373 qualifies only for the skilled employee card. Above €59,373, the Blue Card becomes available, which matters mainly if you expect to move to another EU country later.",
+        ],
+      },
+      {
+        heading: "What French Developers Actually Earn",
+        paragraphs: [
+          "French developer pay is lower than many applicants expect. The job board Free-Work puts the median for developers at about €42,500 gross a year in 2024, rising to about €50,000 after five to ten years. Apec, which surveys managerial-grade employees (cadres), puts the median for all cadres at €55,000 in June 2025, fixed and variable pay combined. Randstad's 2026 barometer puts software architects at a median of €56,250 and cybersecurity consultants at €49,020.",
+          "On those figures, a typical developer clears the €39,582 skilled employee line, often by a modest margin, and falls short of the €59,373 Blue Card line. Senior engineers, architects and Paris-based roles at large tech companies are the ones that commonly clear the Blue Card.",
+          "A caution on our own figures: our model puts a French software engineer at about €72,100 a year, which is well above the benchmarks above. We have not found an official occupation-level figure to calibrate France against, so treat our French tech estimates as high and rely on the benchmarks here for visa planning.",
+        ],
+      },
+      {
+        heading: "Sources",
+        paragraphs: [
+          "Arrêté du 21 août 2025 on the reference average gross annual salary for the talent-salarié qualifié and talent-carte bleue européenne cards, as summarized by Le Mag Juridique, Deloitte Société d'Avocats and Newland Chase; 2026 status and reduced line as reported by Jobbatical. GISTI note on change of status. Free-Work developer salary study 2024; Apec salary barometer 2025; Randstad Professional barometer 2025-2026.",
+          "Confirm current requirements on france-visas.gouv.fr or service-public.fr before applying.",
+        ],
+      },
+    ],
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
