@@ -251,7 +251,8 @@ export default function AboutPage() {
                 tech occupations are calibrated the same way to the Ministry of Health, Labour and
                 Welfare&apos;s 2025 wage census figure for software developers (about ¥5.8 million),
                 and Swedish ones to Statistics Sweden&apos;s 2025 average for software and systems
-                developers (about SEK 55,500 a month). In each of these countries, software architects
+                developers (about SEK 55,500 a month), and Finnish ones to Statistics Finland&apos;s 2024
+                private-sector average for software developers (about €4,445 a month). In each of these countries, software architects
                 are scaled by the same factor.
               </p>
             </div>
