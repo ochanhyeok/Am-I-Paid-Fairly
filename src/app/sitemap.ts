@@ -2,6 +2,7 @@ import { MetadataRoute } from "next";
 import { getOccupations, getCountries, getCities } from "@/lib/data-loader";
 import { blogPosts } from "@/data/blog-posts";
 import { TOP_OCCUPATIONS_FOR_SITEMAP } from "@/lib/ssg-config";
+import { KO_OCCUPATIONS } from "@/i18n/ko";
 
 const BASE_URL = "https://amipaidfairly.com";
 
@@ -116,6 +117,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: DATA_UPDATED,
       changeFrequency: "monthly" as const,
       priority: 0.8,
+      alternates: { languages: { en: `${BASE_URL}/countries`, ko: `${BASE_URL}/ko/countries` } },
     },
     {
       url: `${BASE_URL}/about`,
@@ -255,8 +257,32 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // noindex 처리했으므로 사이트맵에서 제외한다. 위 배열 정의는 재포함 시를 위해 남겨둠.
   void [occupationCountryPages, comparePages, cityDetailPages, compareCityPages, relocatePages];
 
+  // 한국어판 페이지와 hreflang 대응 (en ↔ ko)
+  const pair = (en: string, ko: string) => ({
+    languages: { en: `${BASE_URL}${en}`, ko: `${BASE_URL}${ko}` },
+  });
+  const koPages: MetadataRoute.Sitemap = [
+    { url: `${BASE_URL}/ko`, lastModified: DATA_UPDATED, changeFrequency: "monthly" as const, priority: 0.9, alternates: pair("", "/ko") },
+    { url: `${BASE_URL}/ko/countries`, lastModified: DATA_UPDATED, changeFrequency: "monthly" as const, priority: 0.6, alternates: pair("/countries", "/ko/countries") },
+    ...occupations
+      .filter((occ) => KO_OCCUPATIONS[occ.slug])
+      .map((occ) => ({
+        url: `${BASE_URL}/ko/salary/${occ.slug}`,
+        lastModified: DATA_UPDATED,
+        changeFrequency: "monthly" as const,
+        priority: 0.8,
+        alternates: pair(`/salary/${occ.slug}`, `/ko/salary/${occ.slug}`),
+      })),
+  ];
+  staticPages[0].alternates = pair("", "/ko");
+  for (const p of occupationPages) {
+    const slug = p.url.split("/salary/")[1];
+    if (KO_OCCUPATIONS[slug]) p.alternates = pair(`/salary/${slug}`, `/ko/salary/${slug}`);
+  }
+
   return [
     ...staticPages,
+    ...koPages,
     ...occupationPages,
     ...rankingPages,
     ...infoPages,

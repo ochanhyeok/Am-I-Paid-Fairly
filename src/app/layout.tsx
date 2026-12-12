@@ -3,6 +3,9 @@ import { DM_Sans } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import ChromeSwitch from "@/components/ChromeSwitch";
+import KoHeader from "@/components/ko/KoHeader";
+import KoFooter from "@/components/ko/KoFooter";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
 import { BotIdClient } from "botid/client";
 import AdSenseScript from "@/components/AdSense";
@@ -91,9 +94,9 @@ export default function RootLayout({
       <body className={`${dmSans.variable} font-sans min-h-screen flex flex-col`}>
         <GoogleAnalytics />
         <AdSenseScript />
-        <Header />
+        <ChromeSwitch en={<Header />} ko={<KoHeader />} />
         <div className="flex-1">{children}</div>
-        <Footer />
+        <ChromeSwitch en={<Footer />} ko={<KoFooter />} />
       </body>
     </html>
   );

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import SalaryForm from "@/components/SalaryForm";
 import RecentSearches from "@/components/RecentSearches";
@@ -96,6 +97,17 @@ const faqJsonLd = {
       },
     },
   ],
+};
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "https://amipaidfairly.com",
+    languages: {
+      en: "https://amipaidfairly.com",
+      ko: "https://amipaidfairly.com/ko",
+      "x-default": "https://amipaidfairly.com",
+    },
+  },
 };
 
 export default function Home() {

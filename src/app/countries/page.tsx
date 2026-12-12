@@ -20,6 +20,11 @@ export const metadata: Metadata = {
   },
   alternates: {
     canonical: "https://amipaidfairly.com/countries",
+    languages: {
+      en: "https://amipaidfairly.com/countries",
+      ko: "https://amipaidfairly.com/ko/countries",
+      "x-default": "https://amipaidfairly.com/countries",
+    },
   },
 };
 

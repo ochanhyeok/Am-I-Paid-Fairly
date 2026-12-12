@@ -20,6 +20,7 @@ import ExperienceLevelSection from "@/components/ExperienceLevelSection";
 import SpecializationsGrid from "@/components/SpecializationsGrid";
 import { blogPosts } from "@/data/blog-posts";
 import type { SalaryEntry } from "@/types";
+import { KO_OCCUPATIONS } from "@/i18n/ko";
 
 // ---------- SSG ----------
 export function generateStaticParams() {
@@ -77,6 +78,15 @@ export async function generateMetadata({
     },
     alternates: {
       canonical: `https://amipaidfairly.com/salary/${occupation.slug}`,
+      ...(KO_OCCUPATIONS[occupation.slug]
+        ? {
+            languages: {
+              en: `https://amipaidfairly.com/salary/${occupation.slug}`,
+              ko: `https://amipaidfairly.com/ko/salary/${occupation.slug}`,
+              "x-default": `https://amipaidfairly.com/salary/${occupation.slug}`,
+            },
+          }
+        : {}),
     },
     other: {
       "tldr": `${occupation.title} salary worldwide: $${Math.round(lowestSalary / 1000)}k–$${Math.round(highestSalary / 1000)}k across ${entries.length} countries. US average: ${formatCurrency(occupation.baseUSA)}.`,

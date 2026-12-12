@@ -1,0 +1,128 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { getOccupations, getSalaryEntry, getCountry } from "@/lib/data-loader";
+import { KO_OCCUPATIONS, KO_CATEGORIES, koCategory, SITE } from "@/i18n/ko";
+import { formatKRW, formatUSD } from "@/i18n/ko-format";
+import KoOccupationPicker from "@/components/ko/KoOccupationPicker";
+
+const title = "내 연봉, 세계 기준으로는? — 42개국 직업별 연봉 비교 | AIPF";
+const description =
+  "175개 직업의 연봉을 한국·미국·일본·독일 등 42개국과 비교하세요. 원화 환산, 국가별 순위, 빅맥 가격으로 본 구매력까지 무료로 제공합니다.";
+
+export const metadata: Metadata = {
+  title,
+  description,
+  openGraph: {
+    title,
+    description,
+    url: `${SITE}/ko`,
+    siteName: "Am I Paid Fairly?",
+    locale: "ko_KR",
+    type: "website",
+    images: [{ url: "/api/og", width: 1200, height: 630 }],
+  },
+  alternates: {
+    canonical: `${SITE}/ko`,
+    languages: { en: SITE, ko: `${SITE}/ko`, "x-default": SITE },
+  },
+};
+
+const FEATURED = [
+  "software-engineer",
+  "data-scientist",
+  "ai-engineer",
+  "web-developer",
+  "nurse",
+  "doctor",
+  "accountant",
+  "teacher",
+  "pilot",
+];
+
+export default function KoHome() {
+  const occupations = getOccupations().filter((o) => KO_OCCUPATIONS[o.slug]);
+  const items = occupations.map((o) => ({ slug: o.slug, ko: KO_OCCUPATIONS[o.slug], en: o.title }));
+  const krRate = getCountry("KR")?.exchangeRate ?? 1320;
+  const categories = Object.keys(KO_CATEGORIES).filter((c) => occupations.some((o) => o.category === c));
+
+  return (
+    <main className="max-w-5xl mx-auto px-4 py-12">
+      <section className="text-center mb-12">
+        <h1 className="text-3xl sm:text-5xl font-extrabold text-slate-100 mb-4 leading-tight">
+          내 연봉, 세계 기준으로는
+          <br className="hidden sm:block" /> 어느 정도일까?
+        </h1>
+        <p className="text-slate-400 max-w-2xl mx-auto mb-8">
+          175개 직업의 연봉을 42개국과 비교합니다. 국가별 순위와 원화 환산, 빅맥 가격으로 본 구매력까지 확인하세요. 무료이며 로그인도 필요 없습니다.
+        </p>
+        <KoOccupationPicker items={items} />
+      </section>
+
+      <section className="mb-12">
+        <h2 className="text-xl font-bold text-slate-100 mb-4">많이 찾는 직업</h2>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          {FEATURED.map((slug) => {
+            const kr = getSalaryEntry(slug, "KR");
+            const us = getSalaryEntry(slug, "US");
+            return (
+              <Link
+                key={slug}
+                href={`/ko/salary/${slug}`}
+                className="rounded-xl border border-slate-800 bg-slate-900/60 p-4 hover:border-slate-600 transition-colors"
+              >
+                <p className="font-semibold text-slate-100 mb-2">{KO_OCCUPATIONS[slug]}</p>
+                <p className="text-sm text-slate-400">
+                  한국 {kr ? formatKRW(kr.estimatedSalary * krRate) : "-"}
+                </p>
+                <p className="text-sm text-slate-500">미국 {us ? formatUSD(us.estimatedSalary) : "-"}</p>
+              </Link>
+            );
+          })}
+        </div>
+      </section>
+
+      <section className="mb-12">
+        <h2 className="text-xl font-bold text-slate-100 mb-4">분야별 전체 직업</h2>
+        <div className="space-y-6">
+          {categories.map((cat) => (
+            <div key={cat}>
+              <h3 className="text-sm font-semibold text-slate-400 mb-2">{koCategory(cat)}</h3>
+              <div className="flex flex-wrap gap-2">
+                {occupations
+                  .filter((o) => o.category === cat)
+                  .map((o) => (
+                    <Link
+                      key={o.slug}
+                      href={`/ko/salary/${o.slug}`}
+                      className="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-sm text-slate-300 hover:text-white hover:border-slate-600"
+                    >
+                      {KO_OCCUPATIONS[o.slug]}
+                    </Link>
+                  ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="rounded-xl border border-slate-800 bg-slate-900/40 p-6 text-sm text-slate-400 leading-relaxed space-y-3">
+        <h2 className="text-lg font-bold text-slate-100">데이터는 어디서 왔나요?</h2>
+        <p>
+          미국 노동통계국(BLS)의 직업별 임금과 OECD 국가별 평균임금을 기준으로 각국 연봉을 추정합니다. 한국·일본·스웨덴·핀란드·덴마크·스페인의 IT 직군은 각국 공식 통계나
+          검증된 급여 데이터로 보정했습니다. 구매력은 이코노미스트 빅맥 지수의 국가별 빅맥 가격으로 계산합니다.
+        </p>
+        <p>
+          내 연봉이 세계에서 상위 몇 %인지 계산하는 기능은 현재{" "}
+          <Link href="/" hrefLang="en" className="text-blue-400 hover:text-blue-300 underline">
+            영어판 계산기
+          </Link>
+          에서 쓸 수 있습니다. 자세한 방법론은{" "}
+          <Link href="/about" hrefLang="en" className="text-blue-400 hover:text-blue-300 underline">
+            About 페이지
+          </Link>
+          를 참고하세요.
+        </p>
+      </section>
+    </main>
+  );
+}
