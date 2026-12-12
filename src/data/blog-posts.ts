@@ -4062,14 +4062,14 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "Pay Must Be Customary, and Swiss Pay Is High",
         paragraphs: [
-          "Although there is no national figure, cantonal authorities check that the salary is customary for the location, profession and sector, to prevent undercutting. Swiss pay is the highest in Europe: the Federal Statistical Office put the national median at CHF 7,024 a month for a full-time job in 2024, before the 13th month that many employers pay.",
-          "Our model estimates a Swiss software engineer at about CHF 95,400 a year, a DevOps engineer at about CHF 90,900 and a software architect at about CHF 111,100. These figures probably understate the market: the national median across all jobs, paid over 13 months, already comes to about CHF 91,000, and developers earn well above the median. We have not recalibrated Switzerland because we have not found an official occupation-level figure for software developers, so treat our Swiss numbers as a floor.",
+          "Although there is no national figure, cantonal authorities check that the salary is customary for the location, profession and sector, to prevent undercutting. Swiss pay is the highest in Europe: the Federal Statistical Office put the national median at CHF 7,024 a month for a full-time job in 2024. That figure is annual pay spread over twelve months, so a 13th-month salary is already inside it: about CHF 84,300 a year.",
+          "Our model estimates a Swiss software engineer at about CHF 95,400 a year, a DevOps engineer at about CHF 90,900 and a software architect at about CHF 111,100. These figures sit on the low side of the benchmarks. In the Federal Statistical Office's 2022 survey, the median in the information technology industry was CHF 9,412 a month, about CHF 113,000 a year, and the swissICT industry survey puts the 2025 median base salary across all ICT jobs and levels at about CHF 130,000. University graduates in ICT start at a median of about CHF 82,000 to 87,000. Our software engineer estimate falls between a new graduate's pay and the industry median, so treat it as a conservative figure, not a typical mid-career salary.",
         ],
       },
       {
         heading: "Sources",
         paragraphs: [
-          "Federal Council / State Secretariat for Migration: 'Federal Council leaves third-country quotas for 2026 unchanged' (November 19, 2025); 2027 quotas as reported by Newland Chase (November 2026). Federal Statistical Office: Swiss Earnings Structure Survey 2024, initial findings (November 25, 2025). Rejection reasons as reported by The Local Switzerland.",
+          "Federal Council / State Secretariat for Migration: 'Federal Council leaves third-country quotas for 2026 unchanged' (November 19, 2025); 2027 quotas as reported by Newland Chase (November 2026). Federal Statistical Office: Swiss Earnings Structure Survey 2024, initial findings (November 25, 2025), and 2022 industry medians. swissICT: ICT salary study 2025, as reported by Netzwoche (September 3, 2025). Rejection reasons as reported by The Local Switzerland.",
           "Salary figures are Am I Paid Fairly model estimates converted at CHF 0.88 per dollar. Confirm current rules with the cantonal migration office or sem.admin.ch.",
         ],
       },
