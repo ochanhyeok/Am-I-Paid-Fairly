@@ -636,9 +636,9 @@ export const blogPosts: BlogPost[] = [
     title:
       "Where Teachers Are Valued Most: The Shocking Global Pay Gap in Education",
     description:
-      "OECD data reveals teacher salaries ranging from $9,897 in Poland to $126,000 in Luxembourg. Explore why France pays teachers half what Germany does, and what teacher pay reveals about national priorities.",
+      "OECD data shows statutory teacher salaries ranging from under $40,000 to over $170,000 in purchasing-power terms. Here is where teachers are paid most, how pay compares with other graduates, and what it reveals about national priorities.",
     excerpt:
-      "Luxembourg teachers can earn $126K. Polish teachers start below $10K. France pays half what Germany does. OECD data reveals the shocking global teacher pay gap.",
+      "Luxembourg's upper secondary teachers start near $100,000 and can reach over $170,000 in purchasing-power terms. OECD data reveals the global teacher pay gap.",
     date: "2026-02-16",
     category: "Salary Rankings",
     readTime: 8,
@@ -652,45 +652,53 @@ export const blogPosts: BlogPost[] = [
     occupationSlug: "teacher",
     sections: [
       {
-        heading: "The Luxembourg Exception: $126K for Teaching",
+        heading: "The Luxembourg Exception: Six-Figure Teaching",
         paragraphs: [
-          "Luxembourg pays teachers more than any other country in the world, and it's not even close. Starting salaries for lower secondary teachers in Luxembourg are approximately $71,647, rising to over $126,000 at the top of the scale. These figures are not adjusted for purchasing power; they're nominal USD values. Even after adjusting for Luxembourg's high cost of living, teacher salaries remain the highest globally by a significant margin.",
-          "Why does Luxembourg pay so much? Several factors converge. The country is tiny (population 660,000) and extremely wealthy (highest GDP per capita in the world). Teaching requires a master's degree and fluency in three languages: Luxembourgish, French, and German, since all three are used in schools. The labor pool is inherently limited because of these language requirements, and Luxembourg competes with France, Germany, and Belgium for qualified teachers. The result is a market that pays premium prices for a scarce skill set.",
-          "Luxembourg's teacher salaries also reflect a deliberate policy choice. The government views education as foundational to national competitiveness and is willing to pay accordingly. Teachers in Luxembourg enjoy not just high salaries but also excellent working conditions: small class sizes (typically 15-20 students), modern facilities, and generous vacation time. The profession carries genuine social prestige, attracting top graduates who in other countries might pursue finance or law.",
+          "Luxembourg pays teachers more than any other OECD country, and it's not close. In the OECD's Education at a Glance 2025 data, statutory salaries for upper secondary teachers in Luxembourg start at about $99,600 and reach about $173,200 at the top of the scale. These figures are converted to US dollars using purchasing power parities, so they already account for price differences between countries.",
+          "Why does Luxembourg pay so much? Several factors converge. The country is small (about 670,000 people) and has one of the highest GDPs per capita in the world. Schools use Luxembourgish, French and German, so teachers need strong skills in all three, which limits the labour pool, and Luxembourg competes with France, Germany and Belgium for qualified staff.",
+          "Luxembourg's teacher salaries also reflect a deliberate policy choice to treat education as a pillar of national competitiveness, and the profession carries real social standing.",
         ],
       },
       {
         heading: "Europe's Shocking Teacher Pay Divide",
         paragraphs: [
-          "The contrast between Western and Eastern European teacher salaries is staggering. Germany pays secondary school teachers approximately $62,000, making it one of the highest-paying countries for educators globally. German teachers are civil servants (Beamte) with guaranteed job security, generous pensions, and private health insurance provided by the state. The profession is respected and financially rewarding.",
-          "Cross the border to France, and teacher salaries drop by nearly half. French teachers earn approximately $32,000 on average, one of the lowest figures in Western Europe. This isn't because France is significantly poorer than Germany; the two countries have similar GDP per capita. France simply allocates less per teacher. The consequences are visible: France faces chronic teacher shortages, particularly in math and sciences, with schools in disadvantaged areas often staffed by under-qualified substitutes. The 2022 French presidential campaign saw both major candidates promise teacher pay raises, acknowledging that the status quo was unsustainable.",
-          "Eastern Europe presents even starker numbers. Poland, an EU member with a rapidly growing economy, pays teachers a starting salary of approximately $9,897. Even experienced Polish teachers rarely exceed $18,000. The result is predictable: talented graduates avoid teaching, those who enter the profession often leave within five years, and Poland faces a growing education quality challenge. Similar patterns play out in Hungary ($12,000-$15,000), the Czech Republic ($16,000-$20,000), and Slovakia ($13,000-$16,000).",
-          "The gap is not purely a function of national wealth. Portugal, with a lower GDP per capita than the Czech Republic, pays teachers $35,000-$40,000. The difference is political will and historical prioritization. Countries that decided decades ago to invest in teacher compensation now reap the benefits in education quality, while countries that treated teaching as a cost to be minimized face compounding disadvantages.",
+          "The contrast across Europe is large. Germany is among the highest-paying countries for teachers: OECD data put the starting salary for upper secondary teachers at about $90,600 in purchasing-power terms. Many German teachers are civil servants (Beamte) with strong job security and pensions.",
+          "Neighbouring France pays considerably less, despite a similar level of income per person. France has faced persistent teacher shortages, particularly in mathematics and science, and teacher pay has become a recurring political issue.",
+          "Teachers in much of Central and Eastern Europe earn less still, even after adjusting for prices, and several countries report difficulty attracting graduates into teaching.",
+          "The gap is not purely a function of national wealth. Portugal, which is poorer than many of its EU neighbours, has a steep scale: OECD data put upper secondary teachers at about $41,300 at the start and $87,400 at the top. Political choices about pay scales matter as much as GDP.",
         ],
       },
       {
         heading: "Teachers vs. Other Professions: The OECD Data",
         paragraphs: [
-          "The OECD publishes a metric that reveals how each country values teaching relative to other skilled professions: teacher salary as a percentage of earnings for similarly educated workers. Across the OECD average, teachers' starting salaries equal roughly 60% of what other workers with the same level of education earn. In other words, choosing to teach typically means accepting a 40% pay cut compared to your peers who went into other fields.",
-          "Two countries buck this trend dramatically. In Korea, teachers earn approximately 25% more than similarly educated workers in other professions. Korean teachers are among the most respected professionals in society, a reflection of Confucian values that place education at the center of national life. Teaching positions at Korean public schools are extremely competitive, with acceptance rates as low as 5% at top universities' education programs. The high salary attracts top talent, which produces strong educational outcomes, which reinforces societal respect for teachers. It's a virtuous cycle.",
-          "Luxembourg follows a similar pattern, with teachers earning comparably to or above other degree-holding professionals. In both Korea and Luxembourg, the teaching profession attracts candidates from the top third of graduates, whereas in countries where teacher pay is low (the US, UK, France), teaching disproportionately draws from the bottom two-thirds. The correlation between teacher pay, teacher quality, and student outcomes is not subtle.",
+          "The OECD also compares teachers' actual salaries with the earnings of other workers with a tertiary degree. On average across OECD countries, teachers at primary and general secondary levels earn about 83-91% of what other tertiary-educated workers earn, so choosing to teach usually means accepting somewhat less than graduate peers in other fields.",
+          "Korea is a useful contrast. Its scale starts modestly, at about $37,800 for upper secondary teachers in OECD data, but rises to about $104,800 at the top, rewarding long careers. Teaching is a respected and competitive profession in Korea, and public school teaching posts are hard to obtain.",
+          "A widely cited 2007 McKinsey study of top-performing school systems found that Finland, Singapore and South Korea recruit teachers from the top third of graduates. How much teachers are paid, and how the profession is regarded, both affect who chooses to teach.",
         ],
       },
       {
         heading: "Why Some Countries Value Teachers More",
         paragraphs: [
-          "The countries that pay teachers well share several characteristics. First, teaching requires rigorous qualifications. In Finland, Germany, Luxembourg, and Korea, becoming a teacher requires a master's degree and extensive supervised practice. This creates a credentialing barrier that limits supply and justifies higher pay. In countries where teaching requires only a bachelor's degree and minimal training (parts of the US, UK, and many developing countries), the lower barrier to entry corresponds to lower pay.",
-          "Second, high-paying countries tend to have centralized salary systems with strong unions. German teacher salaries are set by state-level civil service pay scales and negotiated by powerful education unions. Korean teacher salaries follow a national pay grid with automatic increases based on experience. These systems prevent the race-to-the-bottom dynamic that occurs when individual schools or districts set salaries based on tight local budgets.",
+          "The countries that pay teachers well share several characteristics. First, teaching requires rigorous qualifications. In Finland and Germany, for example, becoming a teacher typically requires a master's-level qualification and supervised practice. This creates a credentialing barrier that limits supply and justifies higher pay. In countries where teaching requires only a bachelor's degree and minimal training (parts of the US, UK, and many developing countries), the lower barrier to entry corresponds to lower pay.",
+          "Second, high-paying countries tend to have centralized salary systems with strong unions. German teacher salaries are set by state-level civil service pay scales and negotiated by powerful education unions. Korean teacher salaries follow a national pay grid that rises with experience. These systems prevent the race-to-the-bottom dynamic that occurs when individual schools or districts set salaries based on tight local budgets.",
           "Third, cultural attitudes matter enormously. In Korea, the phrase 'teacher' (seonsaengnim) is an honorific used to address anyone worthy of respect, not just classroom educators. In Finland, teaching is consistently ranked among the most desirable professions. In the United States, by contrast, the phrase 'those who can't do, teach' reflects a cultural devaluation that enables low pay. Changing teacher compensation requires changing the cultural narrative about what teaching is worth.",
         ],
       },
       {
         heading: "What Teacher Pay Tells Us About National Priorities",
         paragraphs: [
-          "Teacher compensation is one of the most honest indicators of what a society truly values, as opposed to what it claims to value. Every country says education is a priority. But when you look at where the money goes, the rhetoric and reality diverge sharply. The United States spends more per student than almost any other country but ranks teachers' salaries below the OECD average relative to other educated workers. The money goes to administration, facilities, and technology, not to the people standing in front of classrooms.",
+          "Teacher compensation is one of the most honest indicators of what a society truly values, as opposed to what it claims to value. Every country says education is a priority. But when you look at where the money goes, the rhetoric and reality diverge sharply. The United States spends more per student than most countries, yet its teachers earn well below other US graduates.",
           "The countries with the best educational outcomes, Finland, Korea, Singapore, Japan, and Canada, share a common thread: they pay teachers enough to attract and retain talented people. This isn't coincidence. Research consistently shows that teacher quality is the single most important in-school factor affecting student achievement, more important than class size, technology, or curriculum. Attracting quality requires competitive compensation.",
-          "For anyone using our salary comparison tool to explore teaching salaries globally, the data tells a clear story. If you're a qualified teacher with international mobility, Luxembourg, Germany, Switzerland, Korea, and the Nordic countries offer both financial security and professional respect. If you're a policymaker wondering why your country's education system is underperforming, look at your teacher salary data first. The correlation between what you pay teachers and what you get from your education system is one of the most robust findings in education research.",
+          "For anyone using our salary comparison tool to explore teaching salaries globally, the data tells a clear story. If you're a qualified teacher with international mobility, Luxembourg, Germany and Switzerland stand out for pay, and several other countries offer strong long-term scales. If you're a policymaker wondering why your country's education system is underperforming, look at your teacher salary data first. The correlation between what you pay teachers and what you get from your education system is one of the most robust findings in education research.",
           "Teaching is one of the few professions where global salary disparities can't be explained by market dynamics alone. A software engineer earns more in the US because of VC funding and tech company competition. A teacher earns more in Luxembourg because Luxembourg decided to pay teachers well. It's a choice, and the data shows clearly which choices produce the best outcomes.",
+        ],
+      },
+      {
+        heading: "Sources",
+        paragraphs: [
+          "OECD: Education at a Glance 2025, Indicator D3 'How much are teachers and school heads paid?'. Statutory salaries for upper secondary teachers in PPP-adjusted US dollars, as charted from the report's data.",
+          "McKinsey & Company: 'How the world's best-performing school systems come out on top' (2007).",
+          "Salary figures labeled as our estimates come from the Am I Paid Fairly dataset (BLS and OECD baselines, calibrated to national statistics for some countries; see the About page). Purchasing-power figures on this site use Big Mac price ratios.",
         ],
       },
     ],
@@ -792,7 +800,7 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "Why Most Salary Negotiation Advice Is Wrong",
         paragraphs: [
-          "The standard salary negotiation playbook — research Glassdoor, practice your pitch, ask for 10-15% more — was designed for a world where people worked in the same city as their employer. That world is shrinking. In 2026, over 35% of knowledge workers have some form of remote or hybrid arrangement, and companies routinely hire across borders. Yet virtually all negotiation advice still treats salary as a purely local phenomenon, ignoring the single most powerful dataset available to you: what people doing your exact job earn in other countries.",
+          "The standard salary negotiation playbook — research Glassdoor, practice your pitch, ask for 10-15% more — was designed for a world where people worked in the same city as their employer. That world is shrinking. Remote and hybrid work are now common, and companies routinely hire across borders. Yet virtually all negotiation advice still treats salary as a purely local phenomenon, ignoring the single most powerful dataset available to you: what people doing your exact job earn in other countries.",
           "Here is the uncomfortable truth. Your employer already uses global salary data. Every major company has compensation teams that benchmark against international markets to set pay bands. When a US tech company decides that a software engineer in Poland should earn $54,000 instead of the $140,000 they pay in San Francisco, that decision was not arbitrary — it was informed by detailed cross-country comparisons. The asymmetry is that employers have this data and you typically do not. Closing that information gap is the single highest-leverage move you can make before any negotiation.",
           "The global perspective also destroys a common negotiation myth: that you are being paid 'market rate.' Market rate for whom? A software engineer earns $140,000 in the US, $87,500 in Germany, $38,800 in Japan, and $13,200 in India. The 'market' is not one number — it is a spectrum, and where your employer chooses to place you on that spectrum is a strategic decision you can influence.",
         ],
@@ -809,8 +817,8 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "For Remote Workers (The PPP Argument)",
         paragraphs: [
-          "Remote workers face a unique negotiation challenge: many employers apply location-based pay adjustments that can slash salaries by 20-50% for workers outside expensive metro areas. The standard justification is cost of living. But PPP data reveals that these adjustments are often more aggressive than the actual cost-of-living difference warrants.",
-          "Consider a remote software engineer living in Poland but working for a US company. The US base salary is $140,000. The company offers $54,000, arguing that Poland's cost of living is much lower. On the surface this sounds reasonable. But our data shows the PPP-adjusted value of $54,000 in Poland is approximately $66,700 — meaning the engineer's real purchasing power is less than half of their US counterpart. A fair PPP-based adjustment would bring the salary significantly higher, closer to $80,000-$90,000, to achieve comparable living standards.",
+          "Remote workers face a unique negotiation challenge: many employers apply location-based pay adjustments that can cut salaries sharply for workers outside expensive metro areas. The standard justification is cost of living. But PPP data reveals that these adjustments are often more aggressive than the actual cost-of-living difference warrants.",
+          "Consider a remote software engineer living in Poland but working for a US company. The US base salary is $140,000. The company offers $54,000, arguing that Poland's cost of living is much lower. On the surface this sounds reasonable. But our data shows the PPP-adjusted value of $54,000 in Poland is approximately $66,700 — meaning the engineer's real purchasing power is less than half of their US counterpart. A purchasing-power-based adjustment would justify a noticeably higher salary than a pure cost-of-living cut.",
           "The tactical move for remote workers is to present PPP data alongside a productivity argument. If you ship the same code, close the same deals, or produce the same designs as the team in San Francisco, a cost-based pay cut of 60% does not reflect the value exchange. Frame your request around a PPP-fair rate: 'I understand location adjustments, but the data shows a fair PPP-equivalent salary for my role would be X, which still saves the company Y% compared to hiring locally in the US.' This positions you as reasonable and data-literate rather than simply asking for more money.",
           "One underused tactic: calculate how many hours of equivalent work your salary represents versus the US benchmark. If both engineers work 40-hour weeks but one earns $140,000 and the other earns $54,000 for identical output, the effective hourly rate gap of $67 versus $26 makes the inequity visceral and concrete.",
         ],
@@ -820,7 +828,7 @@ export const blogPosts: BlogPost[] = [
         paragraphs: [
           "If you work in-office, the global data strategy shifts slightly. You cannot use the PPP argument as directly because your employer will correctly note that you are in their local market. Instead, use global comparisons to anchor expectations upward and demonstrate your international mobility — real or implied.",
           "The key insight is that employers in mid-range salary countries are terrified of losing talent to higher-paying markets. A software engineer in Germany ($87,500) who mentions receiving recruiter messages from Swiss companies (where the same role pays $108,400) or US remote positions ($140,000) introduces a credible outside option. You do not need to bluff or lie — simply being informed about what your skills command globally signals that you have options, which shifts bargaining dynamics in your favor.",
-          "Use our platform's data to build a 'competitive landscape' slide for your negotiation. Show the salary for your role in your country, then show the salaries in the three nearest higher-paying markets that you could realistically access. For a UK-based financial analyst, this might mean showing UK at $80,200, then Netherlands at $93,300, Switzerland at $108,400, and US remote roles at $140,000. The visual impact of being at the bottom of a peer group is more persuasive than any verbal argument.",
+          "Use our platform's data to build a 'competitive landscape' slide for your negotiation. Show the salary for your role in your country, then show the salaries in the three nearest higher-paying markets that you could realistically access. For a UK-based software engineer, this might mean showing UK at $80,200, then Netherlands at $93,300, Switzerland at $108,400, and US remote roles at $140,000. The visual impact of being at the bottom of a peer group is more persuasive than any verbal argument.",
         ],
       },
       {
@@ -838,6 +846,12 @@ export const blogPosts: BlogPost[] = [
           "Follow with your specific request tied to a reasonable target. Do not ask for the US salary from a lower-cost country — that reads as unrealistic. Instead, anchor to a PPP-fair rate or the next-nearest market. For example: 'Given my track record and the market data showing similar roles command $X in comparable European markets, I would like to discuss adjusting my total compensation to [specific number], which represents the [Nth] percentile for my role in our region.' Specificity signals preparation.",
           "Close by reaffirming your commitment and opening dialogue: 'I am excited about the work we are doing and plan to be here long-term. I want to make sure our compensation arrangement reflects both the value I deliver and the competitive landscape. I would welcome a conversation about how we can achieve that.' This is not a take-it-or-leave-it demand — it is an invitation to problem-solve together, backed by irrefutable global salary data.",
           "One final tactical note: send this email on a Tuesday or Wednesday morning, not Friday afternoon. Attach a clean one-page summary of your data points rather than embedding dense numbers in the email body. Make it easy for your manager to forward to HR or compensation teams. The goal is not to overwhelm but to make a concise, evidence-based case that is easy to advocate for internally.",
+        ],
+      },
+      {
+        heading: "Sources",
+        paragraphs: [
+          "Salary figures labeled as our estimates come from the Am I Paid Fairly dataset (BLS and OECD baselines, calibrated to national statistics for some countries; see the About page). Purchasing-power figures on this site use Big Mac price ratios.",
         ],
       },
     ],
@@ -1153,7 +1167,7 @@ export const blogPosts: BlogPost[] = [
     description:
       "Explore the highest paying careers that don't require a university degree across 42 countries. From trades to tech, see where non-degree professionals earn the most globally.",
     excerpt:
-      "The college degree premium is shrinking. In Australia, a master plumber can out-earn a junior lawyer. In Germany, apprenticeship-trained professionals earn 85% of graduate salaries. Here's the global picture.",
+      "A degree still pays off on average, but not for every career or in every country. Skilled trades, pilots, sales and parts of tech offer well-paid paths without one. Here's the global picture.",
     date: "2026-02-23",
     category: "Salary Rankings",
     readTime: 8,
@@ -1168,33 +1182,33 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "The Degree Premium Is Shrinking",
         paragraphs: [
-          "For decades, the conventional wisdom was unambiguous: get a university degree and you will earn more. The data supported this — the college wage premium in the US peaked at around 80% in the early 2010s, meaning degree holders earned nearly double what non-degree workers earned on average. But this aggregate statistic masked enormous variation by profession, country, and era. In 2026, the picture is far more nuanced, and in several countries and professions, the degree premium has narrowed to the point where it no longer justifies four years of tuition and foregone earnings.",
-          "Three forces are compressing the degree premium globally. First, degree oversupply: in many OECD countries, 40-50% of young adults now hold degrees, diluting the scarcity value of a credential. Second, skilled trade shortages: decades of pushing young people toward university created severe shortages of electricians, plumbers, welders, and other tradespeople, driving up wages through simple supply and demand. Third, the tech industry's growing acceptance of non-traditional credentials — bootcamps, certifications, portfolio-based hiring — has created high-paying career paths that bypass university entirely.",
-          "Our data across 42 countries allows us to compare non-degree professions against degree-requiring ones in each market. The results challenge the universal assumption that college is always worth it. In several countries, specific non-degree professions match or exceed the median salary for degree holders, especially after accounting for the 3-5 years of lost earnings and potential student debt that a degree requires.",
+          "For decades, the conventional wisdom was unambiguous: get a university degree and you will earn more. On average that remains true, but the average hides enormous variation by profession and country, and in some fields the extra pay no longer clearly justifies years of tuition and lost earnings.",
+          "Three forces are compressing the degree premium globally. First, more graduates: in many OECD countries, close to half of young adults now hold a tertiary degree, which reduces the scarcity value of the credential. Second, skilled trade shortages: decades of pushing young people toward university created severe shortages of electricians, plumbers, welders, and other tradespeople, driving up wages through simple supply and demand. Third, the tech industry's growing acceptance of non-traditional credentials — bootcamps, certifications, portfolio-based hiring — has created high-paying career paths that bypass university entirely.",
+          "Our data covers 175 occupations in 42 countries, which lets you compare non-degree professions with degree-requiring ones in each market. It does not separate workers by education, so treat it as a comparison of occupations rather than a measure of the degree premium itself.",
         ],
       },
       {
         heading: "Trades That Pay Surprisingly Well Globally",
         paragraphs: [
-          "Construction management stands out as one of the highest-paying non-degree paths in our dataset. While many construction managers eventually obtain certifications, the role is accessible through years of trade experience without a university degree. In the US, construction management roles pay $85,000-110,000, competitive with many degree-requiring professions. In Australia, construction managers earn even more relative to the local market, with salaries that place them in the top 20% of earners nationally.",
-          "Commercial pilots represent another path to high earnings without a traditional degree. Our data shows US airline pilots earning approximately $160,000, with Australian pilots at $104,400 and German pilots at $103,600. While pilot training is expensive ($80,000-150,000 for full certification), it takes 2-3 years rather than the 4+ years required for a degree, and the starting salary trajectory is steep. In many countries, experienced pilots out-earn doctors when adjusted for years of training.",
-          "Electricians and plumbers — the 'backbone trades' — earn amounts that would surprise most university graduates. In Switzerland, a licensed electrician can earn the equivalent of $70,000-80,000. In Australia, master plumbers regularly earn $75,000-95,000 AUD ($49,000-62,000 USD), which, after PPP adjustment, represents purchasing power of $57,000-72,000 — competitive with Australian accountants at $54,700 nominal. In Norway, trade professionals benefit from strong union contracts that guarantee wages comparable to many degree-requiring office jobs.",
+          "Skilled trades are a good place to start. Our estimates put electricians at about $62,000 and plumbers at about $61,000 a year in the US, within reach of many office jobs that require a degree, and without years of tuition. Many trades also offer a route to running your own business.",
+          "Commercial pilots represent another path to high earnings without a traditional degree. Our data shows US airline pilots earning approximately $160,000, with Australian pilots at $104,400 and German pilots at $103,600. Pilot training is expensive and takes a couple of years, but it is shorter than most degree programmes, and pay rises steeply with seniority.",
+          "Electricians and plumbers also do well in high-wage economies. Our estimates put a Swiss electrician at about $55,400 and an Australian electrician at about $45,100. In Norway and other countries with strong collective agreements, trade wages are often close to those of many office jobs that require a degree.",
         ],
       },
       {
         heading:
           "The Countries Where Blue-Collar Workers Thrive",
         paragraphs: [
-          "Australia stands out as the best country globally for non-degree professionals. A combination of strong unions, genuine trade shortages (especially in mining and construction), high minimum wages, and a culture that respects trade work creates an environment where a skilled electrician or plumber can genuinely achieve upper-middle-class status. The Australian 'tradie' culture is real — in many regional areas, trade professionals are the highest earners in the community, out-earning teachers, accountants, and even some engineers.",
-          "Germany is the intellectual counterpart to Australia's pragmatic approach. The German dual education system (duales Ausbildungssystem) treats vocational training as a rigorous, respected alternative to university rather than a fallback. German apprentices earn while they learn (typically $800-1,200/month during training), graduate debt-free with recognized qualifications, and enter a labor market where companies are legally committed to the apprenticeship pipeline. The result: German tradespeople earn roughly 85% of what university graduates earn on average, one of the smallest degree premiums in the OECD.",
-          "Switzerland follows Germany's apprenticeship model but with even higher absolute wages, reflecting the country's extreme cost of living. A Swiss-trained mechatronics technician or precision machinist can earn $70,000-90,000 — figures that seem extraordinary for non-degree roles but reflect both the quality of Swiss vocational training and the genuine scarcity of skilled technical workers. Nordic countries (Norway, Denmark, Sweden) also treat trade workers well, with strong union contracts ensuring that wages keep pace with inflation and cost of living increases.",
+          "Australia is often cited as a good country for non-degree professionals. Trade shortages (especially in mining and construction), relatively high minimum wages and a culture that respects trade work let skilled electricians and plumbers earn a solid middle-class living.",
+          "Germany takes a different approach. Its dual vocational training system (duales Ausbildungssystem) treats vocational training as a rigorous, respected alternative to university. Apprentices are paid a training allowance while they learn, finish without tuition debt, and enter a labour market where employers are closely involved in training.",
+          "Switzerland follows a similar apprenticeship model with higher absolute wages, reflecting both its high price level and the quality of its vocational training. Nordic countries also treat trade workers well, with strong collective agreements.",
         ],
       },
       {
         heading: "The German Apprenticeship Advantage",
         paragraphs: [
-          "The German apprenticeship system deserves deeper analysis because it represents the most successful model globally for creating high-earning non-degree career paths. Over 50% of German young people enter the dual education system, splitting their time between vocational school and workplace training for 2-3.5 years. This is not a consolation prize for those who 'could not' attend university — it is a prestigious, deliberately chosen path that includes professions ranging from bank clerks to mechatronics engineers to healthcare specialists.",
-          "The financial case for German apprenticeships versus university is compelling. An apprentice earns $10,000-15,000/year during training, graduates at age 19-21 with zero debt and a recognized qualification, and enters the workforce immediately. A university student spends 3-5 years earning little or nothing (though German universities are largely free), graduates at 22-26, and then must find employment. By the time both are 25, the apprentice has 4-6 years of work experience and earnings, while the graduate is just starting. The crossover point — when the graduate's cumulative lifetime earnings surpass the apprentice's — may not come until the mid-30s or later, and for some professions, it never does.",
+          "The German apprenticeship system deserves deeper analysis because it is one of the best-known models for creating well-paid non-degree careers. A large share of young Germans train in the dual system, splitting their time between vocational school and workplace training for two to three and a half years. It includes professions ranging from bank clerks to mechatronics technicians to healthcare roles.",
+          "The financial case is strong. An apprentice earns a training allowance, finishes in their late teens or early twenties without tuition debt, and starts working immediately. A university student spends three to five years earning little (although German public universities charge no tuition for most programmes) and starts full-time work later. Graduates usually overtake apprentices in cumulative earnings eventually, but in some professions the crossover comes late or not at all.",
           "Other countries are trying to replicate this model with varying success. The UK's revamped apprenticeship levy, Australia's trade training programs, and Singapore's SkillsFuture initiative all draw inspiration from the German system. But replication is difficult because the German model depends on deep cultural respect for vocational work and strong employer participation that took decades to develop. Still, the direction is clear: the most economically successful countries are those that create viable, well-paying alternatives to university education.",
         ],
       },
@@ -1202,18 +1216,24 @@ export const blogPosts: BlogPost[] = [
         heading: "Tech Without a Degree (The Self-Taught Path)",
         paragraphs: [
           "The technology industry is the most accessible high-paying sector for non-degree professionals, but the reality is more nuanced than 'learn to code and earn six figures.' Web development is the most achievable entry point — our data shows US web developers earning approximately $95,000, with strong demand globally. In many countries, a self-taught or bootcamp-trained web developer can reach this level within 2-4 years of professional experience, without any university credential.",
-          "The no-degree premium in tech varies dramatically by country. In the US and UK, where tech hiring increasingly focuses on skills and portfolio over credentials, a talented self-taught developer faces minimal salary penalty. In Germany, Japan, and South Korea, where corporate culture still heavily weighs formal education, non-degree developers may face a 10-20% salary discount and slower promotion paths, even if their technical skills are equivalent. Country matters as much as skill when evaluating the self-taught tech path.",
-          "The most strategic approach for aspiring non-degree tech workers is to target roles and companies that have explicitly deprioritized degree requirements. Google, Apple, IBM, and many startups have publicly removed degree requirements for many roles. Remote work for US-based companies expands this opportunity globally — a self-taught developer in Poland earning $35,000 locally might land a US remote role at $60,000-80,000 by demonstrating skills through open-source contributions, portfolio projects, and competitive coding platforms. The degree matters less when the work speaks for itself.",
+          "The penalty for not having a degree in tech varies by country. In the US and UK, where hiring increasingly focuses on skills and portfolios, a talented self-taught developer can face little penalty. In countries where corporate culture still weighs formal education heavily, non-degree developers may face lower starting pay and slower promotion, even with equivalent skills.",
+          "The most strategic approach for aspiring non-degree tech workers is to target roles and companies that have explicitly deprioritized degree requirements. Google, Apple, IBM, and many startups have publicly removed degree requirements for many roles. Remote work for US-based companies expands this opportunity globally — a self-taught developer outside the US can land a better-paid remote role by demonstrating skills through open-source contributions, portfolio projects and competitive coding platforms. The degree matters less when the work speaks for itself.",
         ],
       },
       {
         heading:
           "Career Paths Where Experience Beats Education",
         paragraphs: [
-          "Real estate is a profession where experience and hustle matter far more than formal education in virtually every country. Our data shows US real estate agents earning approximately $62,000 on average, but this average is misleading — it blends part-time agents earning minimal commissions with top performers earning $200,000+. In booming markets like Australia ($43,700 average, higher for top performers), the career is accessible with a relatively short licensing course and rewards relationship-building skills that no university teaches.",
+          "Real estate is a profession where experience and hustle matter far more than formal education in virtually every country. Our data shows US real estate agents earning approximately $62,000 on average, but this average is misleading — it blends part-time agents earning minimal commissions with top performers earning several times as much. In booming markets like Australia ($43,700 average, higher for top performers), the career is accessible with a relatively short licensing course and rewards relationship-building skills that no university teaches.",
           "Sales management is another experience-driven path to high earnings. Our data shows US sales managers earning approximately $108,000, a figure achieved almost entirely through demonstrated revenue generation rather than educational credentials. In many industries, the top salesperson who gets promoted to sales manager has a more secure career trajectory than an MBA graduate entering the same role — because they have a proven track record that no credential can substitute for.",
           "The broader lesson across all these professions is that the labor market increasingly values demonstrated competence over credentialed potential. Employers in skilled trades, technology, sales, and real estate care about what you can do, not where you studied. This trend is accelerating as hiring managers gain access to better skills-assessment tools, portfolio platforms, and track record data. For career planners, especially in countries where university education is expensive (US, UK, Australia), seriously evaluating non-degree paths is not settling — it is strategic thinking backed by real salary data.",
-          "Use our platform to compare specific non-degree occupations against degree-requiring ones in your country. You may find that the electrician earns within 10% of the accountant, the web developer matches the mechanical engineer, and the construction manager out-earns the junior architect. When the salary gap narrows to single digits and one path requires four years and $50,000+ in debt while the other does not, the 'obvious' choice is not so obvious anymore.",
+          "Use our platform to compare specific non-degree occupations with degree-requiring ones in your country. Our US estimates, for example, put electricians at about $62,000 and accountants at about $82,000, and web developers at about $95,000. When the gap is modest and one path involves years of tuition and debt, the 'obvious' choice is not so obvious anymore.",
+        ],
+      },
+      {
+        heading: "Sources",
+        paragraphs: [
+          "Salary figures labeled as our estimates come from the Am I Paid Fairly dataset (BLS and OECD baselines, calibrated to national statistics for some countries; see the About page). Purchasing-power figures on this site use Big Mac price ratios.",
         ],
       },
     ],
@@ -1562,7 +1582,7 @@ export const blogPosts: BlogPost[] = [
     description:
       "The global healthcare worker shortage is creating unprecedented salary growth for nurses, doctors, and therapists. See which countries are paying the most to attract talent.",
     excerpt:
-      "A shortage of 18 million healthcare workers is reshaping compensation worldwide. We analyze which countries and roles are seeing the biggest salary increases.",
+      "A projected global shortfall of about 11 million health workers by 2030 is reshaping compensation worldwide. We analyze which countries and roles are seeing the biggest salary increases.",
     date: "2026-02-11",
     category: "Analysis",
     readTime: 8,
@@ -1578,25 +1598,32 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "The Scale of the Crisis",
         paragraphs: [
-          "The World Health Organization's latest projections paint a stark picture: by 2030, the world will be short 18 million healthcare workers. The COVID-19 pandemic didn't cause this shortage — it accelerated a trend decades in the making. An aging global population, expanding access to healthcare in developing nations, and chronic underinvestment in healthcare education have created a structural deficit that money alone cannot fix quickly.",
-          "The shortage is not evenly distributed. Sub-Saharan Africa has 3% of the world's healthcare workers serving 11% of the global population. But even wealthy nations are struggling: the UK's NHS has over 120,000 vacancies, Germany needs 500,000+ additional care workers by 2030, and the US faces a projected shortage of 200,000 nurses and 50,000 physicians by 2030.",
+          "The World Health Organization projects a global shortfall of about 11 million health workers by 2030, concentrated in low- and lower-middle-income countries. The COVID-19 pandemic didn't cause this shortage; it accelerated a long-running trend driven by aging populations, expanding access to care and underinvestment in training.",
+          "The shortage is not evenly distributed: the poorest regions carry a large share of the global disease burden with a small share of the health workforce. Wealthy countries are struggling too, with persistent nursing and care-worker vacancies in the UK, Germany and the US.",
           "This imbalance has created what economists call a 'talent tug of war' — wealthy nations recruiting from less wealthy ones, which in turn experience brain drain. The Philippines, India, and Nigeria export the most healthcare workers globally, creating ethical tensions as their own populations face care gaps.",
         ],
       },
       {
         heading: "Salary Impact: Winners and Opportunities",
         paragraphs: [
-          "The shortage has produced dramatic salary increases in specific roles and geographies. Travel nursing in the US — which exploded during COVID — has settled at $2,000-3,500/week ($100,000-180,000 annualized), roughly double pre-pandemic levels. Permanent nursing salaries have risen 15-25% since 2020 in Australia, Canada, the UK, and the US, with further increases projected.",
-          "The biggest salary jumps are happening in countries actively recruiting from abroad. The Middle East (UAE, Saudi Arabia, Qatar) offers tax-free nursing packages of $50,000-80,000 USD plus housing, transport, and flights home — equivalent to $80,000-120,000 in purchasing power. Australia has raised nursing visa quotas and salary minimums, with registered nurses now earning AUD 75,000-100,000 ($50,000-67,000 USD). Germany, facing its own acute shortage, has launched programs to recruit and train nurses from Vietnam, the Philippines, and Brazil.",
-          "For doctors, the salary picture is more nuanced. Specialist physicians (surgeons, anesthesiologists, radiologists) continue to earn $300,000-600,000+ in the US, the world's highest-paying market for physicians. But general practitioners are seeing faster salary growth in countries with universal healthcare struggling to maintain rural coverage — Australia, Canada, and the UK all offer significant incentives for GPs willing to work outside major cities.",
+          "The shortage has pushed up pay in specific roles and places. Travel nursing in the US boomed during COVID and remains well paid, and several countries have raised nurse pay scales since 2020 to recruit and retain staff.",
+          "Countries recruiting actively from abroad offer the strongest packages. Gulf states such as the UAE, Saudi Arabia and Qatar offer nursing salaries free of personal income tax, often with housing and flights home. Our estimates put a nurse at about $86,000 a year in the US and $44,600 in Australia. Germany, facing its own shortage, runs programmes to recruit and train nurses from countries including Vietnam, the Philippines and Brazil.",
+          "For doctors, the salary picture is more nuanced. Specialist physicians in the US, the world's highest-paying market for doctors, averaged about $417,000 in 2025 according to Medscape. But general practitioners are seeing faster salary growth in countries with universal healthcare struggling to maintain rural coverage — Australia, Canada, and the UK all offer significant incentives for GPs willing to work outside major cities.",
         ],
       },
       {
         heading: "What This Means for Healthcare Career Planning",
         paragraphs: [
           "For healthcare professionals considering international careers, the current shortage creates a rare window of opportunity. Credential recognition — historically the biggest barrier — is being streamlined in many countries as governments prioritize filling gaps. The UK's NHS, Australia's AHPRA, and Germany's nursing recognition programs have all reduced processing times and requirements.",
-          "The financial calculus for international healthcare work has never been more favorable. A nurse from the Philippines earning $4,000-6,000/year can realistically earn $60,000-90,000 in Australia, the UK, or the Middle East within 1-2 years of credential recognition. Even between wealthy nations, the gaps are significant: a nurse earning £35,000 in the UK can earn $80,000+ in Australia or the US.",
-          "The long-term trend is clear: healthcare salaries will continue to rise above inflation for at least the next decade, driven by demographics (aging populations), expanding access (developing nations), and insufficient training pipeline (medical and nursing school capacity). For anyone considering a healthcare career, the global data strongly suggests that this is a profession where demand will outstrip supply for the foreseeable future, and compensation will follow accordingly.",
+          "The financial case for international healthcare work is strong. Nurses from lower-income countries can multiply their earnings by moving to Australia, the UK, the US or the Gulf once their credentials are recognised. Even between wealthy countries the gaps are large: our estimates put a nurse at about $40,600 in the UK against $86,000 in the US.",
+          "The long-term pressures all point the same way: demographics (aging populations), expanding access (developing nations), and insufficient training pipeline (medical and nursing school capacity). For anyone considering a healthcare career, the global data strongly suggests that this is a profession where demand will outstrip supply for the foreseeable future, and compensation will follow accordingly.",
+        ],
+      },
+      {
+        heading: "Sources",
+        paragraphs: [
+          "World Health Organization: health workforce fact sheet and projections. Medscape: 'Physician Compensation Report 2026', as reported by Kaplan and Becker's Hospital Review.",
+          "Salary figures labeled as our estimates come from the Am I Paid Fairly dataset (BLS and OECD baselines, calibrated to national statistics for some countries; see the About page). Purchasing-power figures on this site use Big Mac price ratios.",
         ],
       },
     ],
@@ -1605,9 +1632,9 @@ export const blogPosts: BlogPost[] = [
     slug: "cheapest-cities-highest-salaries-best-value-2026",
     title: "Cheapest Cities with the Highest Salaries: Best Value Cities in 2026",
     description:
-      "Find cities where you earn the most relative to cost of living. Our data reveals the best 'salary-to-cost' ratio cities among 98 global cities.",
+      "How to judge which cities give you the most for your salary, what our 98-city data can and cannot tell you, and the cities often cited as good value.",
     excerpt:
-      "High salary doesn't always mean high savings. We crunched the numbers across 98 cities to find where your paycheck stretches the furthest.",
+      "High salary doesn't always mean high savings. Here is how to compare cities on what your paycheck actually buys.",
     date: "2026-02-11",
     category: "Analysis",
     readTime: 7,
@@ -1622,25 +1649,31 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "Why 'Highest Salary' Is the Wrong Question",
         paragraphs: [
-          "When people search for the highest-paying cities, they typically find San Francisco, New York, Zurich, and London at the top of every list. But this is deeply misleading. A $150,000 salary in San Francisco leaves less disposable income than an $80,000 salary in Austin, Texas — after accounting for housing ($3,500/month vs $1,500/month), state income tax (13.3% vs 0%), and everyday costs.",
-          "The metric that actually matters is 'salary-to-cost ratio' — how much purchasing power your salary provides in each city. Using our database of 98 cities and 175 occupations, we calculated this ratio for every city by dividing the estimated salary by the cost-of-living multiplier. The results challenge conventional wisdom about where to build a career.",
+          "When people search for the highest-paying cities, they typically find San Francisco, New York, Zurich and London at the top of every list. But a high salary can leave less than you would expect: California's top state income tax rate is 13.3%, Texas has no state income tax, and housing costs in the two states differ enormously.",
+          "The metric that matters is salary relative to living costs. One caution about our own data: our city estimates scale each national estimate by the city's cost-of-living multiplier, so within one country, cost-adjusted pay comes out almost the same everywhere. Our data is most useful for comparing cities in different countries, where national pay levels and local costs differ independently.",
           "This analysis is especially valuable for remote workers, who can increasingly choose where to live regardless of where their employer is based. A remote software engineer earning a San Francisco salary while living in a high-value city is the ultimate financial optimization — and it's becoming increasingly common in 2026.",
         ],
       },
       {
         heading: "The Top 10 Best Value Cities",
         paragraphs: [
-          "Austin, Texas tops our value rankings for US-based professionals: strong salaries (tech, business, healthcare all well-above national average), zero state income tax, and a cost of living that remains 15-20% below San Francisco despite rapid growth. The 'Silicon Hills' tech ecosystem includes major offices of Apple, Google, Meta, Tesla, and Oracle.",
-          "Internationally, the standout value cities are: Singapore (high salaries, moderate living costs, minimal income tax — effective rates of 7-15%), Prague (rapidly growing tech scene with salaries catching up to Western Europe at half the cost), and Krakow, Poland (a genuine tech hub with 200+ tech companies, salaries of €30,000-50,000 in a city where a nice apartment costs €500/month).",
-          "The biggest surprises in our data: Seoul, South Korea offers remarkable value for tech professionals — salaries have increased 40% since 2020 while cost of living remains below Tokyo, Singapore, and most Western European capitals. Lisbon, Portugal combines Southern European lifestyle with a growing tech scene and the NHR tax regime (20% flat tax for foreign professionals). And Montreal, Canada offers salaries 90% of Toronto's at 60% of the housing cost.",
+          "Austin, Texas is a popular choice for US professionals: strong demand in tech and business, no state income tax, and a cost-of-living multiplier in our data of 1.04, against 1.38 for San Francisco. Major employers there include Apple, Google, Meta, Tesla and Oracle.",
+          "Internationally, cities often cited for value include Singapore (high salaries and low income tax rates), Prague (a growing tech scene with lower costs than Western Europe) and Kraków, Poland (a genuine tech hub with a cost-of-living multiplier of 0.85 in our data).",
+          "Other cities worth a look: Seoul offers strong tech employers with living costs below Tokyo and Singapore. Lisbon combines a Southern European lifestyle with a growing tech scene; Portugal closed its old NHR tax regime to new applicants in 2024 and replaced it with a narrower 20% flat-tax incentive for qualifying research and tech roles. Montreal has a cost-of-living multiplier of 0.98 in our data against 1.12 for Toronto.",
         ],
       },
       {
         heading: "How to Use This Data for Your Career",
         paragraphs: [
-          "The optimal strategy depends on your career stage and priorities. If you're early career, the value calculation should weight career growth opportunities more heavily than cost of living — a year in an expensive hub like London or San Francisco can accelerate your career by 3-5 years compared to a lower-tier city. The short-term financial sacrifice pays dividends in long-term earning potential.",
-          "For mid-career professionals (5-15 years of experience), value cities become much more attractive. You've built your network and skills; now it's time to optimize financially. The data shows that a 15-year career spent in high-value cities can result in 2-3x more accumulated savings compared to spending the entire career in a high-cost hub, even at lower nominal salaries. This is the power of geographic arbitrage.",
+          "The optimal strategy depends on your career stage and priorities. If you're early career, the value calculation should weight career growth opportunities more heavily than cost of living — time in an expensive hub like London or San Francisco can accelerate a career more than the same time in a smaller market. The short-term financial sacrifice pays dividends in long-term earning potential.",
+          "For mid-career professionals (5-15 years of experience), value cities become much more attractive. You've built your network and skills; now it's time to optimize financially. Over a long career, lower living costs can add up to substantially higher savings, even at lower nominal salaries. This is the power of geographic arbitrage.",
           "Use our Relocation Calculator to model specific scenarios for your occupation and target cities. The results will show not just salary differences, but cost-of-living adjusted purchasing power — the number that actually determines your financial well-being. The city that looks best on a nominal salary chart is rarely the city that makes you the wealthiest over a 20-year career.",
+        ],
+      },
+      {
+        heading: "Sources",
+        paragraphs: [
+          "Salary figures labeled as our estimates come from the Am I Paid Fairly dataset (BLS and OECD baselines, calibrated to national statistics for some countries; see the About page). Purchasing-power figures on this site use Big Mac price ratios.",
         ],
       },
     ],
@@ -1651,7 +1684,7 @@ export const blogPosts: BlogPost[] = [
     description:
       "Base salary is just part of the picture. Understand how stock options, RSUs, bonuses, and benefits vary across countries and why total compensation matters.",
     excerpt:
-      "Your base salary doesn't tell the whole story. Equity compensation varies wildly by country and can double or triple your total pay. Here's the global breakdown.",
+      "Your base salary doesn't tell the whole story. Equity compensation varies widely by country and can add a large share on top of base pay. Here's the global breakdown.",
     date: "2026-02-10",
     category: "Guides",
     readTime: 9,
@@ -1667,8 +1700,8 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "The Total Compensation Gap Between Countries",
         paragraphs: [
-          "When we compare salaries across countries, we're often comparing apples to oranges. In the United States, base salary represents only 40-60% of total compensation for mid-to-senior tech roles. A 'Staff Software Engineer' at Google with a $200,000 base salary might have total compensation of $400,000-500,000 when you add RSUs ($150,000-200,000/year), annual bonus ($30,000-50,000), and benefits ($20,000-30,000 in value).",
-          "Compare this to Germany, where the same level of engineer earns a base of €85,000-110,000, with RSUs worth perhaps €15,000-30,000, a modest bonus of €5,000-15,000, and benefits that are largely government-provided. The base salary gap is about 2x; the total compensation gap is 3-4x. This equity gap is one of the most significant and least discussed aspects of global salary comparison.",
+          "When we compare salaries across countries, we're often comparing apples to oranges. At large US technology companies, restricted stock units (RSUs) and bonuses can make up a large share of total compensation for mid-level and senior engineers, sometimes as much as or more than base salary. Our salary estimates, like most national statistics, describe base pay and leave this out.",
+          "Equity is typically a much smaller part of pay in Germany and most of continental Europe, and many benefits are provided through statutory social insurance rather than by employers. As a result, the gap in total compensation between US and European tech jobs is often wider than the gap in base salaries. This is one of the most significant and least discussed aspects of global salary comparison.",
           "The equity culture varies dramatically by region. The US leads by a wide margin, followed by the UK and Israel. Continental Europe (Germany, France, Netherlands) offers much less equity, partly due to less favorable tax treatment and cultural preferences for stability over risk. Asia is a mixed picture: Chinese tech companies have embraced equity compensation aggressively, while Japan and South Korea offer relatively little.",
         ],
       },
@@ -1677,15 +1710,21 @@ export const blogPosts: BlogPost[] = [
         paragraphs: [
           "RSUs (Restricted Stock Units) are the dominant equity vehicle at large public companies globally. They vest over time (typically 4 years) and are taxed as income upon vesting. RSUs are 'guaranteed' in the sense that they always have value as long as the stock price is above zero. Tax treatment varies: in the US, they're taxed as ordinary income; in the UK, they're subject to income tax plus National Insurance; in Germany, they're taxed as employment income at vesting.",
           "Stock options (ISOs and NSOs in the US) are more common at startups. The potential upside is higher — a well-chosen startup can make options worth millions — but the risk is also much higher. In many countries outside the US, stock option taxation is unfavorable: some countries tax options at grant or exercise rather than sale, creating cash flow problems for employees who owe tax on illiquid shares. This is why US startups have historically had more success using equity as a compensation tool.",
-          "ESPP (Employee Stock Purchase Plans) are an underappreciated benefit at public companies. Typical plans offer a 15% discount on company stock with a lookback provision, creating guaranteed returns of 15-40%. In countries where ESPPs are offered (primarily US, UK, Canada, and select European countries), maximizing ESPP contributions is often the single highest-return investment available to employees. Yet many international employees don't participate due to unfamiliarity.",
+          "ESPPs (employee stock purchase plans) are an underappreciated benefit at many public companies. Many US plans let employees buy shares at up to a 15% discount, and plans with a lookback provision apply that discount to the lower of two prices, which can raise the effective return. Where they are offered, they can be one of the best-value benefits available, yet many international employees don't participate because they are unfamiliar with them.",
         ],
       },
       {
         heading: "How to Factor Equity Into Your Global Salary Comparison",
         paragraphs: [
-          "When comparing offers across countries, convert everything to total compensation and apply a discount rate to equity. A practical rule: value RSUs at public companies at 80-90% of face value (accounting for volatility and vesting risk). Value startup options at 20-30% of 'expected value' for Series A-B companies, and 5-10% for pre-seed/seed (most startups fail). Cash is still king for financial planning.",
+          "When comparing offers across countries, convert everything to total compensation and discount the equity. RSUs at public companies are worth somewhat less than face value because of share-price volatility and vesting risk. Startup options deserve a much steeper discount, because most startups do not reach a profitable exit. Cash is still king for financial planning.",
           "Be aware of the golden handcuffs effect. High equity compensation, especially at growing companies, creates strong incentives to stay — each year you leave money on the table in unvested RSUs. This can paradoxically reduce career mobility and long-term earnings if it prevents you from taking a role that would accelerate your growth. In countries like the US and China where equity is a large portion of compensation, job tenure at big tech tends to align closely with 4-year vesting cycles.",
-          "For international career planning, consider the total compensation trajectory, not just the starting package. The US offers the steepest salary growth curve — total compensation can 3-5x from early career to senior levels. Europe offers flatter but more stable progression. Understanding this trajectory matters more than any single year's comparison, because a career is a 30-40 year financial journey, and the compounding effects of faster early growth are enormous.",
+          "For international career planning, consider the total compensation trajectory, not just the starting package. The US tech market generally offers the steepest pay growth from early career to senior levels. Europe offers flatter but more stable progression. Understanding this trajectory matters more than any single year's comparison, because a career is a 30-40 year financial journey, and the compounding effects of faster early growth are enormous.",
+        ],
+      },
+      {
+        heading: "Sources",
+        paragraphs: [
+          "Salary figures labeled as our estimates come from the Am I Paid Fairly dataset (BLS and OECD baselines, calibrated to national statistics for some countries; see the About page). Purchasing-power figures on this site use Big Mac price ratios.",
         ],
       },
     ],
@@ -1765,25 +1804,31 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "Finance: A Tale of Two Salary Worlds",
         paragraphs: [
-          "The finance industry encompasses an extraordinary salary range. A junior accountant in India earns $5,000-8,000; a managing director at Goldman Sachs in New York earns $1,000,000-3,000,000+. This 200-400x range within the same industry dwarfs the variation in most other professions. Understanding where you sit on this spectrum — and how geography affects your position — is crucial for career planning.",
+          "The finance industry spans an extraordinary salary range. Our estimate for an accountant in India is about $8,200 a year, while senior bankers at top New York firms can earn more than a hundred times that. Understanding where you sit on this spectrum, and how geography affects it, is crucial for career planning.",
           "The geographic premium in finance is driven by a simple factor: proximity to capital. The world's financial centers — New York, London, Hong Kong, Singapore, Zurich — sit at the nexus of capital flows. Being physically present in these hubs provides access to deals, clients, and networks that directly translate to higher compensation. This is why, unlike tech, finance has resisted the remote work trend more stubbornly.",
-          "Within our 42-country dataset, finance salaries show the widest country-to-country variation of any sector. A financial analyst earns $65,000-85,000 in the US but $8,000-15,000 in India, $12,000-20,000 in Brazil, and $35,000-50,000 in Germany. Even PPP-adjusting these figures leaves a 3-4x gap between the highest and lowest countries — compared to 2-3x for engineering and 1.5-2x for healthcare.",
+          "Within our 42-country dataset, a financial analyst is estimated at about $95,000 in the US, $61,500 in Germany, $12,800 in Brazil and $9,300 in India. Our purchasing power adjustment narrows the gap considerably, to about $95,000 in the US against $21,100 in India, but does not close it.",
         ],
       },
       {
         heading: "The Top 10 Countries for Finance Salaries",
         paragraphs: [
-          "The United States leads nominal finance salaries at every level: junior analyst ($70,000-90,000), VP ($150,000-250,000), managing director ($300,000-1,000,000+). New York and Connecticut (hedge fund alley) are the epicenters. The US advantage is amplified by the bonus culture — finance bonuses of 20-100%+ of base salary are standard in the US but less common elsewhere.",
+          "The United States leads nominal finance salaries, with New York and the hedge-fund cluster in Connecticut at the centre. The US advantage is amplified by bonus culture: in investment banking and trading, annual bonuses can be a large share of total pay, while they are smaller in most other countries.",
           "Switzerland (Zurich, Geneva) offers the highest base salaries in Europe for finance, with UBS and Credit Suisse (now part of UBS) anchoring a robust wealth management ecosystem. The UK (London) remains Europe's financial capital with strong salaries but less favorable after-tax outcomes due to 40-45% top marginal rates. Singapore and Hong Kong compete for Asian finance dominance — Singapore has been gaining ground since Hong Kong's political changes, with lower taxes and growing fund management assets.",
-          "The dark horse markets for finance careers: the Netherlands (Amsterdam is an emerging fintech hub with favorable tax treatment for expats), Australia (strong banking sector with high salaries and lifestyle benefits), and the UAE (Dubai's DIFC offers tax-free finance salaries that are competitive in purchasing power terms with any city globally). For early-career finance professionals, Luxembourg offers an interesting play — the country's fund administration industry provides solid salaries at a lower intensity than investment banking.",
+          "The dark horse markets for finance careers: the Netherlands (Amsterdam is an emerging fintech hub with favorable tax treatment for expats), Australia (strong banking sector with high salaries and lifestyle benefits), and the UAE (Dubai, where salaries are not subject to personal income tax). For early-career finance professionals, Luxembourg offers an interesting play — the country's fund administration industry provides solid salaries at a lower intensity than investment banking.",
         ],
       },
       {
         heading: "Maximizing Your Finance Career Across Borders",
         paragraphs: [
           "The optimal international finance career path depends heavily on your sub-specialty. Investment banking rewards early entry into a major hub (New York or London), where 2-3 years of analyst experience at a bulge bracket bank becomes a globally portable credential. Asset management professionals benefit from Singapore or Switzerland exposure for the wealth management networks. Fintech professionals should consider Berlin, Amsterdam, or Singapore, where fintech ecosystems are growing fastest.",
-          "Certifications matter more in finance than almost any other field — and they're globally recognized. The CFA charter, ACCA, CPA, and FRM all provide credentials that transfer across borders. A CFA charterholder earns a 15-20% premium in virtually every country. The investment in these certifications (2-4 years of study) pays for itself quickly through both salary premiums and enhanced mobility.",
-          "Tax planning is disproportionately important for finance professionals due to the high income levels. A finance professional earning $200,000 takes home dramatically different amounts depending on location: approximately $140,000 in Singapore (no capital gains tax, low income tax), $130,000 in Switzerland, $120,000 in the US (varies by state), or $110,000 in the UK. Over a 20-year career, these differences compound to millions of dollars. Smart geographic moves at key career junctures — and understanding the tax treaty network — can make an enormous financial difference.",
+          "Certifications matter more in finance than almost any other field — and they're globally recognized. The CFA charter, ACCA, CPA, and FRM all provide credentials that transfer across borders. They take years of study, but they are widely used as hiring filters and make it easier to move between countries.",
+          "Tax planning is disproportionately important for finance professionals because of their high incomes. Take-home pay on the same salary differs widely between Singapore, Switzerland, the US and the UK, and over a long career those differences compound. Smart geographic moves at key career junctures, and an understanding of tax treaties, can make a large financial difference.",
+        ],
+      },
+      {
+        heading: "Sources",
+        paragraphs: [
+          "Salary figures labeled as our estimates come from the Am I Paid Fairly dataset (BLS and OECD baselines, calibrated to national statistics for some countries; see the About page). Purchasing-power figures on this site use Big Mac price ratios.",
         ],
       },
     ],
@@ -2017,8 +2062,8 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "Why Most People Leave Money on the Table",
         paragraphs: [
-          "Studies consistently show that only 37% of workers ever negotiate their salary. Among those who do, the average successful negotiation yields 7-15% more than the initial offer. Over a 30-year career, failing to negotiate your starting salary alone can cost you over $600,000 in cumulative earnings.",
-          "The reluctance to negotiate is often rooted in fear — fear of seeming greedy, fear of having the offer rescinded, or simply not knowing what to say. But here is the reality: 85% of employers expect candidates to negotiate, and most hiring managers have budget room of 10-20% above their initial offer. Not negotiating is leaving money on the table that was already set aside for you.",
+          "Many workers accept their first offer without negotiating. That matters more than it seems: raises are usually a percentage of current pay, so a lower starting salary compounds over an entire career.",
+          "The reluctance to negotiate is often rooted in fear: of seeming greedy, of having the offer withdrawn, or simply of not knowing what to say. In practice, most employers expect some negotiation, and a polite, well-supported request rarely costs a candidate the offer.",
           "The good news is that salary negotiation is a skill, not a talent. With the right data and preparation, anyone can negotiate effectively. This guide will show you how to use real compensation data to build an unassailable case for the salary you deserve.",
         ],
       },
@@ -2026,14 +2071,14 @@ export const blogPosts: BlogPost[] = [
         heading: "Step 1: Research Your Market Value Thoroughly",
         paragraphs: [
           "The foundation of any successful salary negotiation is knowing your market value. This means gathering data from multiple sources: our salary comparison tool shows you how your target salary compares across 42 countries and against peers in the same occupation. Cross-reference this with Glassdoor, LinkedIn Salary Insights, and industry-specific surveys.",
-          "Pay attention to location-based differences. A software engineer in San Francisco has a median salary of $165,000, while the same role in Austin, Texas averages $135,000. In London, it might be $95,000 (£75,000). Use our PPP-adjusted figures to understand whether a seemingly lower offer in another city actually provides better purchasing power.",
-          "Do not forget to factor in your specific experience, skills, and certifications. If you have 8 years of experience, a specialized skill set (e.g., machine learning, cloud architecture), or in-demand certifications, your market value may be 20-40% above the median for your occupation. Document these differentiators — they are your negotiation ammunition.",
+          "Pay attention to location-based differences. Our city estimates put a software engineer at about $208,700 in San Francisco, $157,200 in Austin and $105,700 (about £83,500) in London. Use our purchasing power figures to see whether a lower offer in another city goes further.",
+          "Do not forget to factor in your specific experience, skills, and certifications. If you have 8 years of experience, a specialized skill set (e.g., machine learning, cloud architecture), or in-demand certifications, your market value may be well above the median for your occupation. Document these differentiators — they are your negotiation ammunition.",
         ],
       },
       {
         heading: "Step 2: Prepare Your Negotiation Strategy",
         paragraphs: [
-          "Never negotiate without a clear strategy. Define three numbers before any conversation: your target (the ideal salary you want), your walk-away point (the minimum you will accept), and your anchor (the first number you put on the table, typically 10-15% above your target).",
+          "Never negotiate without a clear strategy. Define three numbers before any conversation: your target (the ideal salary you want), your walk-away point (the minimum you will accept), and your anchor (the first number you put on the table, set somewhat above your target).",
           "Frame your ask around value, not need. Instead of saying 'I need $120,000 because my rent is expensive,' say 'Based on market data for senior software engineers in this region, and given my track record of delivering projects that generated $2M in revenue, a salary of $130,000 reflects the value I bring to this role.'",
           "Prepare for common objections. When the employer says 'That is above our budget,' respond with 'I understand budget constraints. Could we explore a signing bonus, additional equity, or a structured raise after 6 months to bridge the gap?' Having alternatives ready shows flexibility while maintaining your position.",
         ],
@@ -2049,7 +2094,7 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "Beyond Base Salary: Negotiating Total Compensation",
         paragraphs: [
-          "Base salary is just one component of total compensation. In many roles, equity, bonuses, benefits, and perks can add 20-50% on top of base pay. If the employer cannot move on base salary, explore these alternatives: signing bonuses ($5,000-$50,000 are common in tech), annual performance bonuses (typically 10-25% of base), RSUs or stock options, additional PTO days, remote work flexibility, professional development budgets, or relocation assistance.",
+          "Base salary is just one component of total compensation. In many roles, equity, bonuses, benefits and perks add substantially to base pay. If the employer cannot move on base salary, explore alternatives: a signing bonus, an annual performance bonus, RSUs or stock options, additional paid leave, remote work flexibility, a professional development budget, or relocation assistance.",
           "For international roles, negotiate currency and tax considerations. If you are being hired by a US company to work remotely from Portugal, negotiate whether your salary will be paid in USD or EUR, and whether the company provides tax equalization support. Use our cost-of-living comparison tool to show that a modest salary reduction for a lower cost-of-living location is fair without being excessive.",
           "Finally, negotiate for your future, not just your present. A higher starting salary compounds over time through percentage-based raises and bonuses. Alternatively, a clear promotion timeline with defined salary milestones can be worth more than a higher starting figure. Get whatever is agreed upon in writing as part of your offer letter.",
         ],
@@ -2060,6 +2105,12 @@ export const blogPosts: BlogPost[] = [
           "Knowing when to walk away is as important as knowing how to negotiate. If the final offer is below your walk-away point and no combination of benefits closes the gap, it is better to decline than to accept and feel underpaid from day one. Resentment over compensation is a leading cause of early attrition.",
           "Walking away gracefully preserves relationships. Say something like: 'I really appreciate the offer and the time your team invested. Unfortunately, the compensation does not align with my current market value and financial needs. I hope we can reconnect in the future if circumstances change on either side.'",
           "Remember that negotiation skills improve with practice. Even if a particular negotiation does not yield the result you want, every conversation makes you more confident and effective for the next one. Use our salary comparison data to stay informed about market rates, and revisit your compensation annually — not just when changing jobs.",
+        ],
+      },
+      {
+        heading: "Sources",
+        paragraphs: [
+          "Salary figures labeled as our estimates come from the Am I Paid Fairly dataset (BLS and OECD baselines, calibrated to national statistics for some countries; see the About page). Purchasing-power figures on this site use Big Mac price ratios.",
         ],
       },
     ],
@@ -2145,32 +2196,32 @@ export const blogPosts: BlogPost[] = [
         heading: "Beyond Salary: What Makes a Country Great for Nurses?",
         paragraphs: [
           "When evaluating the best countries for nursing careers, salary is just one dimension. Work-life balance, patient-to-nurse ratios, professional development opportunities, and immigration friendliness all matter. A country paying $90,000 but requiring 60-hour weeks and 1:8 nurse-to-patient ratios may be less attractive than one paying $65,000 with 38-hour weeks and 1:4 ratios.",
-          "We analyzed data across 42 countries to create a holistic ranking that considers compensation (both nominal and PPP-adjusted), working hours, staffing ratios, career advancement opportunities, and visa accessibility for foreign nurses. The results may surprise you — the highest-paying country is not necessarily the best overall.",
+          "Our dataset covers nurse salaries in 42 countries. Working hours, staffing ratios and visa rules come from other sources and differ by employer and region, so treat this article as a guide to the trade-offs rather than a precise ranking. The highest-paying country is not necessarily the best overall.",
           "Use our salary comparison tool to explore nurse salaries across all 42 countries, then factor in the qualitative considerations discussed below to find your ideal destination.",
         ],
       },
       {
         heading: "Top Countries by Nursing Salary",
         paragraphs: [
-          "In nominal terms, the United States leads with an average registered nurse salary of approximately $89,000 per year, though this varies enormously by state — California nurses average $124,000 while Mississippi nurses average $60,000. Luxembourg ($85,000), Switzerland ($82,000), and Australia ($72,000) round out the top four.",
-          "However, PPP-adjusted rankings tell a different story. The US remains strong, but Australia, Canada, and the Netherlands climb higher because their lower cost of living stretches salaries further. Saudi Arabia and the UAE, while offering moderate nominal salaries ($45,000-$60,000), become extremely competitive after tax — both countries charge 0% income tax, and many employers provide housing and flight allowances.",
-          "The biggest salary surprises are in the Gulf states. A nurse in the UAE takes home approximately $55,000 completely tax-free, plus employer-provided housing worth $15,000-$25,000 annually. That effective compensation of $70,000-$80,000 tax-free rivals or exceeds take-home pay in most Western countries.",
+          "In nominal terms, the United States leads, with our estimate for a nurse at about $86,000 a year; pay varies widely by state. Our estimates put Luxembourg at about $55,300, Switzerland at about $54,800 and Australia at about $44,600.",
+          "However, PPP-adjusted rankings tell a different story. The US remains strong, but Australia, Canada, and the Netherlands climb higher because their lower cost of living stretches salaries further. Saudi Arabia and the UAE do not levy personal income tax on salaries, and many employers provide housing and flight allowances, which makes their packages more competitive than the headline figures suggest.",
+          "The biggest surprises are in the Gulf states, where tax-free salaries plus employer-provided housing can leave nurses with more disposable income than many Western jobs.",
         ],
       },
       {
         heading: "Work-Life Balance and Working Conditions",
         paragraphs: [
-          "Scandinavian countries consistently rank highest for nursing work-life balance. In Denmark, Norway, and Sweden, nurses typically work 37-hour weeks, receive 5-6 weeks of paid vacation, enjoy generous parental leave (up to 52 weeks shared between parents), and benefit from strong union protections. Overtime is rare and well-compensated.",
+          "Scandinavian countries consistently rank highest for nursing work-life balance. In Denmark, Norway, and Sweden, nurses typically work around 37 to 40 hours a week, receive five weeks or more of paid vacation, enjoy generous parental leave, and benefit from strong union protections. Overtime is rare and well-compensated.",
           "Australia and New Zealand also score highly. Australian nurses work a standard 38-hour week with penalty rates (time-and-a-half or double-time) for weekends and nights. Four weeks of annual leave is standard, and the healthcare system — while understaffed — maintains reasonable patient ratios compared to the US or UK.",
-          "The United States, despite its high salaries, ranks poorly on work-life balance for nurses. Mandatory overtime, 12-hour shifts as standard, limited paid vacation (typically 2-3 weeks), and high patient-to-nurse ratios contribute to burnout rates that exceed 40%. The UK's NHS faces similar challenges, with chronic understaffing and real-terms pay cuts over the past decade pushing many nurses abroad.",
+          "The United States, despite its high salaries, ranks poorly on work-life balance for nurses. Mandatory overtime, 12-hour shifts as standard, limited paid vacation (typically 2-3 weeks), and high patient-to-nurse ratios contribute to widespread burnout. The UK's NHS faces similar challenges, with chronic understaffing and real-terms pay cuts over the past decade pushing many nurses abroad.",
         ],
       },
       {
         heading: "Immigration Pathways for International Nurses",
         paragraphs: [
-          "Several countries have created fast-track immigration programs specifically for nurses. Australia's Skilled Migration Program includes registered nurses on its priority occupation list, and the processing time is typically 6-12 months. Canada's Express Entry system awards additional points for nursing qualifications, and provincial nominee programs in Alberta, British Columbia, and Ontario actively recruit nurses.",
-          "The UK's Health and Care Worker Visa offers reduced fees and faster processing for nurses. Since Brexit, the UK has significantly expanded international nurse recruitment, with the Philippines, India, and Nigeria being the top source countries. The NMC registration process takes 3-9 months and requires an IELTS score of 7.0 or equivalent.",
-          "Germany is emerging as an attractive destination for nurses willing to learn the language. The country faces a shortage of 500,000 nurses by 2030 and offers streamlined visa processes, employer-sponsored language training, and a path to permanent residency. Nursing salaries in Germany average $45,000-$55,000 with excellent benefits and strong labor protections.",
+          "Several countries have created fast-track immigration programs specifically for nurses. Australia's skilled migration program lists registered nurses among in-demand occupations. Canada has held category-based Express Entry draws for healthcare occupations, and provincial nominee programs in Alberta, British Columbia, and Ontario actively recruit nurses.",
+          "The UK's Health and Care Worker Visa offers reduced fees and faster processing for nurses. Since Brexit, the UK has significantly expanded international nurse recruitment, with the Philippines, India, and Nigeria being the top source countries. NMC registration requires an English test such as IELTS, with an overall score of 7.0.",
+          "Germany is emerging as an attractive destination for nurses willing to learn the language. The country faces a serious nursing shortage and offers recruitment programmes, employer-sponsored language training and a path to permanent residency. Our estimate for a nurse in Germany is about $44,300, with strong labor protections.",
         ],
       },
       {
@@ -2178,7 +2229,13 @@ export const blogPosts: BlogPost[] = [
         paragraphs: [
           "To choose the best country for your nursing career, start by defining your priorities. If maximizing savings is your primary goal, the Gulf states (UAE, Saudi Arabia, Qatar) offer the best combination of tax-free income and employer-provided benefits. Many nurses work 2-5 year contracts in the Gulf, save aggressively, and return home with significant financial security.",
           "If work-life balance and long-term quality of life are paramount, Scandinavia and Australia stand out. These countries offer moderate-to-high salaries combined with excellent working conditions, strong social safety nets, and high overall quality of life. The trade-off is higher cost of living and, in Scandinavia, higher taxes.",
-          "If career advancement and earning potential are your focus, the United States offers unmatched opportunities for specialization. Nurse practitioners, CRNAs, and clinical nurse specialists can earn $120,000-$200,000. The path from RN to advanced practice is well-defined, and the healthcare system's size creates diverse opportunities. Check our salary comparison tool to see how your target country stacks up across all these dimensions.",
+          "If career advancement and earning potential are your focus, the United States offers unmatched opportunities for specialization. Nurse practitioners, nurse anesthetists and clinical nurse specialists can earn well into six figures. The path from RN to advanced practice is well-defined, and the healthcare system's size creates diverse opportunities. Check our salary comparison tool to see how your target country stacks up across all these dimensions.",
+        ],
+      },
+      {
+        heading: "Sources",
+        paragraphs: [
+          "Salary figures labeled as our estimates come from the Am I Paid Fairly dataset (BLS and OECD baselines, calibrated to national statistics for some countries; see the About page). Purchasing-power figures on this site use Big Mac price ratios.",
         ],
       },
     ],
@@ -2249,9 +2306,9 @@ export const blogPosts: BlogPost[] = [
     slug: "gender-pay-gap-2026-global-data-analysis",
     title: "The Gender Pay Gap in 2026: Global Data and Analysis",
     description:
-      "Analyze the gender pay gap across 42 countries in 2026. Explore the latest data, trends, contributing factors, and which countries are making the most progress toward pay equity.",
+      "What the latest OECD and World Economic Forum data say about the gender pay gap in 2026: where it is widest, what drives it, and which policies have narrowed it.",
     excerpt:
-      "The gender pay gap remains one of the most debated topics in global economics. We analyze the latest 2026 data across 42 countries to see where progress is being made — and where it is not.",
+      "The gender pay gap remains one of the most debated topics in economics. We look at the latest OECD and World Economic Forum data to see where progress is being made, and where it is not.",
     date: "2026-02-17",
     category: "Trends",
     readTime: 10,
@@ -2265,43 +2322,50 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "The State of the Global Gender Pay Gap in 2026",
         paragraphs: [
-          "As of 2026, the global gender pay gap stands at approximately 20% — meaning women earn, on average, 80 cents for every dollar earned by men. While this represents progress from the 23% gap measured in 2015, the pace of change has been frustratingly slow. At the current rate, the World Economic Forum estimates full pay parity will not be achieved until 2154 — over 125 years from now.",
-          "The gap varies enormously by country. Iceland leads the world with a pay gap of just 4.8%, partly due to aggressive legislation requiring companies to prove pay equity. South Korea sits at the other extreme among OECD countries, with a gender pay gap exceeding 31%. The United States has a gap of approximately 16%, placing it in the middle of developed nations.",
-          "It is important to note that these figures represent the unadjusted (or raw) pay gap — the difference in median earnings between all working men and all working women. The adjusted pay gap, which controls for occupation, hours, experience, and education, is smaller (typically 5-8% in developed countries) but still significant and harder to explain away.",
+          "Across the OECD, a woman working full time earned about 89 cents for every dollar earned by a man in 2024. Progress is slow: the World Economic Forum's Global Gender Gap Report 2025, which measures economic, educational, health and political gaps together, estimates that full parity is 123 years away at the current pace.",
+          "The gap varies enormously by country. South Korea has had the widest gap in the OECD for decades: OECD data put it at 29.0% in 2024, against an OECD average of about 10%. Among the countries reporting 2025 figures, Korea's gap was 27.8%, Japan's 20.1% and the United States' 17.9%. Iceland has ranked first in the WEF index for 16 consecutive years.",
+          "It is important to note that these figures are unadjusted gaps: the difference in median earnings between men and women working full time. Adjusted gaps, which control for occupation, hours, experience and education, are smaller, but they do not disappear.",
         ],
       },
       {
         heading: "What Drives the Gender Pay Gap?",
         paragraphs: [
-          "The gender pay gap is driven by a complex interplay of factors. Occupational segregation is the largest contributor — women are disproportionately represented in lower-paying sectors like education, healthcare, and social work, while men dominate higher-paying fields like technology, finance, and engineering. This explains roughly 40-50% of the raw pay gap.",
-          "The 'motherhood penalty' is another major factor. Across all 42 countries in our dataset, women's earnings drop an average of 20% after having children, while men's earnings are unaffected or even increase slightly (the 'fatherhood bonus'). This gap persists for 10-15 years after childbirth and is largest in countries with limited parental leave and childcare infrastructure.",
-          "Negotiation disparities also play a role. Research shows that women negotiate salary less frequently than men (31% vs. 46%) and request smaller increases when they do. However, studies also show that women face social penalties for negotiating that men do not — they are perceived as 'aggressive' or 'difficult,' while men are seen as 'assertive.' This creates a structural barrier that individual advice to 'just negotiate' fails to address.",
-          "Unconscious bias in hiring and promotion remains measurable. Identical resumes with female names receive 30% fewer callbacks in certain industries. Women are promoted at lower rates even with equivalent performance reviews. These patterns persist across countries, though their magnitude varies with cultural context.",
+          "The gender pay gap is driven by a complex interplay of factors. Occupational segregation is the largest contributor — women are disproportionately represented in lower-paying sectors like education, healthcare, and social work, while men dominate higher-paying fields like technology, finance, and engineering. Studies consistently find it is one of the largest contributors to the raw gap.",
+          "The 'motherhood penalty' is another major factor. Research using Danish administrative data (Kleven, Landais and Søgaard, 2019) found that women's earnings fall sharply after the birth of a first child and remain about 20% lower in the long run, while men's earnings are largely unaffected. Similar patterns appear in other countries, and the penalty tends to be larger where parental leave and childcare are limited.",
+          "Negotiation differences may also play a role, but research suggests women can face social penalties for negotiating that men do not. That is why advice to 'just negotiate' does not address the structural problem.",
+          "Bias in hiring and promotion has also been measured in field experiments that send otherwise identical applications with different names. The size of the effect varies by country, industry and study.",
         ],
       },
       {
         heading: "Countries Making the Most Progress",
         paragraphs: [
-          "Iceland's approach is the gold standard. Since 2018, companies with 25+ employees must obtain government certification proving they pay men and women equally for equal work. Failure results in daily fines. The result: Iceland's gap has shrunk from 14% to under 5% in less than a decade. Norway, Finland, and Sweden have implemented similar (though less aggressive) transparency requirements.",
+          "Iceland's approach is the best-known model. Since 2018, companies with 25 or more employees must obtain certification showing that they pay men and women equally for work of equal value, with daily fines for non-compliance. Other Nordic countries have also adopted pay transparency measures.",
           "The UK's mandatory gender pay gap reporting (for companies with 250+ employees) has not directly closed the gap but has created powerful public accountability. Companies with wide gaps face reputational damage and increased scrutiny. Several UK firms have voluntarily committed to closing their gaps, with financial services leading the charge.",
-          "Rwanda and the Philippines consistently rank among the top countries globally for gender parity, driven by high female labor force participation, cultural factors, and in Rwanda's case, deliberate post-conflict policies promoting women's economic and political participation. These examples challenge the assumption that only wealthy Western nations can achieve pay equity.",
+          "Several lower- and middle-income economies, including Rwanda and the Philippines, have often ranked high in the WEF's overall gender gap index, which shows that progress is not limited to wealthy Western countries.",
         ],
       },
       {
         heading: "The Pay Gap by Occupation: Where It Is Worst and Best",
         paragraphs: [
-          "The gender pay gap varies significantly by occupation. In financial services, the gap is among the widest — women in finance earn 28-35% less than men globally, driven by underrepresentation in senior roles and commission-based compensation structures that tend to favor men.",
-          "Technology has a moderate gap (15-22%) that is heavily concentrated at senior levels. Entry-level software engineers show near-parity in many countries, but the gap widens with seniority as women leave the industry at higher rates and are promoted less frequently. Only 5% of tech CEOs globally are women.",
-          "Healthcare shows an interesting pattern: female-dominated professions like nursing have minimal within-occupation gaps (2-5%), but the fact that nursing itself pays less than male-dominated medical specialties contributes to the overall sectoral gap. Female doctors earn 20-25% less than male doctors in many countries, partly due to specialization patterns and part-time work rates.",
-          "Education has one of the smallest gaps among major professions (8-12% globally), largely because public-sector pay scales reduce discretionary pay decisions. However, even in education, men disproportionately hold higher-paying leadership positions (principals, superintendents, university professors).",
+          "The gender pay gap varies significantly by occupation and is typically among the widest in financial services, where women are underrepresented in senior roles and bonus-heavy pay structures amplify differences.",
+          "In technology, gaps tend to be smaller at entry level and wider at senior levels, as women leave the industry at higher rates and are promoted less often.",
+          "Healthcare shows an interesting pattern: female-dominated professions such as nursing pay less than male-dominated medical specialties, which widens the sector-level gap even where gaps within an occupation are small. Among doctors, specialty choice and part-time work explain part of the difference between men and women.",
+          "Education tends to have smaller gaps, largely because public-sector pay scales limit discretionary pay decisions. Even so, men disproportionately hold higher-paying leadership positions.",
         ],
       },
       {
         heading: "What Can Be Done? Policy and Individual Action",
         paragraphs: [
-          "At the policy level, the evidence supports several interventions: mandatory pay transparency (as implemented in Iceland, Norway, and the UK), subsidized childcare (which increases female labor force participation by 10-20%), paid parental leave for both parents (which reduces the motherhood penalty), and salary history bans (which prevent past discrimination from compounding).",
-          "At the organizational level, structured pay bands, blind resume screening, standardized promotion criteria, and regular pay equity audits have all shown measurable results. Companies that implement these practices see their internal gaps shrink by 3-8 percentage points within 2-3 years.",
-          "At the individual level, salary comparison tools like ours help identify disparities. If you are a woman and our data shows your salary is below the median for your occupation and country, that is valuable information for negotiation. Knowledge is power, and transparency is the enemy of discrimination. Compare your salary now using our occupation and country comparison tools to see exactly where you stand.",
+          "At the policy level, the evidence supports several interventions: mandatory pay transparency (as implemented in Iceland, Norway, and the UK), subsidized childcare (which tends to raise mothers' labor force participation), paid parental leave for both parents (which reduces the motherhood penalty), and salary history bans (which prevent past discrimination from compounding).",
+          "At the organizational level, structured pay bands, blind resume screening, standardized promotion criteria, and regular pay equity audits have all shown measurable results. Regular audits make gaps visible, which is the first step toward closing them.",
+          "At the individual level, salary comparison tools like ours help identify disparities. Our data does not break salaries down by gender, but if your salary is below our estimate for your occupation and country, that is useful information for a negotiation. Knowledge is power, and transparency is the enemy of discrimination. Compare your salary now using our occupation and country comparison tools to see exactly where you stand.",
+        ],
+      },
+      {
+        heading: "Sources",
+        paragraphs: [
+          "OECD: Family Database, 'Gender pay gaps for full-time workers' (LMF1.5) and OECD Ecoscope, 'Reaching equal pay: a pending job' (September 2025). 2025 country figures as reported by The Korea Herald and Kyunghyang Shinmun from OECD earnings statistics.",
+          "World Economic Forum: Global Gender Gap Report 2025 (June 2025). Kleven, Landais and Søgaard, 'Children and Gender Inequality: Evidence from Denmark', American Economic Journal: Applied Economics (2019).",
         ],
       },
     ],
@@ -2448,17 +2512,17 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "The State of Remote Work Compensation in 2026",
         paragraphs: [
-          "By 2026, approximately 35% of knowledge workers globally work remotely at least three days per week. This massive shift has forced companies to rethink compensation geography. The central question: should a software engineer in Boise, Idaho earn the same as one in San Francisco, if they do identical work for the same company?",
-          "Companies have split into three camps. Location-agnostic companies (about 15% of remote employers) pay the same regardless of where employees live — Spotify, Airbnb, and Basecamp are prominent examples. Location-adjusted companies (about 60%) apply geographic pay bands, reducing salaries by 10-30% for employees in lower cost-of-living areas. Headquarters-anchored companies (about 25%) pay based on their HQ location, which often means premium salaries for all remote workers.",
-          "The data shows that location-adjusted pay is the dominant model, but the specifics vary wildly. Google famously adjusts by up to 25% for employees leaving the Bay Area. GitLab publishes its entire compensation calculator online, showing factors by country and city. Other companies make opaque adjustments that employees discover only during offer negotiations.",
+          "Remote and hybrid work have become a permanent feature for many knowledge workers. That has forced companies to rethink compensation geography. The central question: should a software engineer in Boise, Idaho earn the same as one in San Francisco, if they do identical work for the same company?",
+          "Companies broadly fall into three camps. Location-agnostic companies pay the same wherever employees live; Basecamp is a well-known example. Location-adjusted companies apply geographic pay bands that pay less in lower-cost areas. Headquarters-anchored companies pay based on their HQ location, which can mean premium salaries for remote workers elsewhere.",
+          "The data shows that location-adjusted pay is the dominant model, but the specifics vary wildly. Google was reported in 2021 to cut pay by up to 25% for some employees moving out of high-cost areas. GitLab publishes its entire compensation calculator online, showing factors by country and city. Other companies make opaque adjustments that employees discover only during offer negotiations.",
         ],
       },
       {
         heading: "How Much Are Remote Workers Actually Losing?",
         paragraphs: [
-          "Our analysis of remote work salary data reveals that the average location-based adjustment is 12-18% for workers moving from high-cost to medium-cost areas within the same country. For international remote workers, adjustments can be much larger — 30-50% for moving from the US to Eastern Europe or Southeast Asia.",
-          "However, the math often still works in the remote worker's favor. A San Francisco engineer earning $180,000 who moves to Austin and accepts a 15% pay cut now earns $153,000. But Austin's cost of living is 40% lower than SF. Their purchasing power actually increases by approximately 25%. The 'pay cut' is actually a pay raise in real terms.",
-          "The calculus becomes even more favorable for international movers. A $180,000 SF salary reduced by 30% to $126,000 for living in Lisbon, Portugal still provides extraordinary purchasing power in a city where the median household income is $25,000. The remote worker is in the top 1% of local earners while still earning 70% of their Bay Area peers.",
+          "Location-based adjustments vary widely: modest cuts are common for moves within a country, and adjustments for moves to much lower-cost countries can be far larger.",
+          "However, the math can still work in the remote worker's favour. A San Francisco engineer earning $180,000 who moves to Austin and accepts a 15% pay cut now earns $153,000. Our cost-of-living multipliers put Austin about 25% below San Francisco (1.04 against 1.38), so the engineer's purchasing power rises by about 13%. The 'pay cut' is a raise in real terms.",
+          "The calculus can be even more favourable for international moves. A US salary cut by 30% for living in Lisbon can still put the worker near the top of local earners, while they continue to earn most of what their Bay Area peers make.",
           "Where the adjustment feels unfair is when companies reduce pay based on the employee's location but the employee's contribution remains identical. This has led to legal challenges in several jurisdictions and growing calls for pay-for-value rather than pay-for-location models.",
         ],
       },
@@ -2482,9 +2546,16 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "The Future of Remote Compensation",
         paragraphs: [
-          "The trend is moving toward greater standardization and transparency. Pay transparency laws now cover over 40% of US workers (California, New York, Colorado, Washington, and others require salary ranges in job postings). The EU's Pay Transparency Directive, effective 2026, will require companies to disclose pay ranges and report gender pay gaps across all member states.",
+          "The trend is moving toward greater standardization and transparency. Several US states, including California, New York, Colorado and Washington, require salary ranges in job postings. The EU's Pay Transparency Directive, which member states must apply from June 2026, requires pay ranges for job applicants and gender pay gap reporting for larger employers.",
           "Some economists predict that location-based pay will gradually diminish as remote work matures. The argument: if two workers produce identical output, paying one less because they chose a cheaper place to live is economically irrational and potentially discriminatory. Companies that adopt pay-for-value models may gain a recruiting advantage.",
           "For now, the best strategy for remote workers is to be informed. Understand your market value in multiple locations, negotiate transparently, and choose employers whose compensation philosophy aligns with your values. Our platform helps by showing how salaries for your occupation compare across 42 countries, giving you the data backbone for any negotiation.",
+        ],
+      },
+      {
+        heading: "Sources",
+        paragraphs: [
+          "Google pay-adjustment report: Reuters (2021). EU Pay Transparency Directive (EU) 2023/970.",
+          "Salary figures labeled as our estimates come from the Am I Paid Fairly dataset (BLS and OECD baselines, calibrated to national statistics for some countries; see the About page). Purchasing-power figures on this site use Big Mac price ratios.",
         ],
       },
     ],
@@ -2571,24 +2642,24 @@ export const blogPosts: BlogPost[] = [
         heading: "PPP in Plain English: What Your Money Actually Buys",
         paragraphs: [
           "Purchasing Power Parity is the economic concept that answers a simple but crucial question: if I move from one country to another, what standard of living will my salary actually provide? The core idea is that the same amount of money has different purchasing power in different places.",
-          "Consider this example: $60,000 per year in the United States buys a middle-class lifestyle — a modest apartment, a used car, regular dining out, and moderate savings. That same $60,000 in Mumbai, India buys a luxury apartment, a driver, dining at top restaurants, domestic help, and substantial savings. The PPP conversion factor between the US and India is approximately 0.28, meaning $1 in the US has roughly the same purchasing power as $0.28 worth of rupees in India.",
-          "Conversely, $60,000 in Zurich, Switzerland barely covers basics. The PPP factor for Switzerland is about 1.2, meaning Swiss prices are approximately 20% higher than US prices on average. That $60,000 salary has the effective purchasing power of about $50,000 in US terms. This is why our platform always shows PPP-adjusted salary alongside the nominal figure.",
+          "Consider an example: $60,000 a year in the United States buys a middle-class lifestyle. The same $60,000 earned in India buys far more, because local goods and services cost much less: by World Bank measures, India's price level is roughly a quarter to a third of the US level.",
+          "Conversely, $60,000 goes much less far in Switzerland, where prices are roughly 20% above US levels on average. That salary has the purchasing power of about $50,000 in US terms. This is why our platform shows a purchasing-power-adjusted salary alongside the nominal figure.",
         ],
       },
       {
         heading: "How PPP Is Measured and Why It Matters",
         paragraphs: [
-          "The World Bank and OECD measure PPP through the International Comparison Program, which tracks prices of over 3,000 goods and services across participating countries. These include everything from bread, rice, and gasoline to dental visits, university tuition, and apartment rents. The resulting PPP conversion factors are the most comprehensive tool available for comparing economic well-being across countries.",
+          "The World Bank and OECD measure PPP through the International Comparison Program, which tracks the prices of a large basket of goods and services across participating countries. These include everything from bread, rice, and gasoline to dental visits, university tuition, and apartment rents. The resulting PPP conversion factors are the most comprehensive tool available for comparing economic well-being across countries.",
           "For salary comparisons, PPP is essential because market exchange rates are terrible proxies for cost of living. Exchange rates are driven by trade flows, capital movements, and speculation — not by the price of groceries or rent. The Japanese yen might weaken 20% against the dollar due to interest rate differentials, but grocery prices in Tokyo do not change 20% overnight. PPP provides a more stable and meaningful basis for comparison.",
-          "On our platform, we use World Bank PPP data to convert every salary into US-dollar purchasing power equivalents. When you see a PPP-adjusted salary, it represents the US dollar amount that would provide equivalent purchasing power in the United States. This allows direct, meaningful comparison across all 42 countries in our dataset.",
+          "On our platform, the purchasing-power-adjusted salary is based on Big Mac prices: each nominal salary is scaled by the ratio of the US Big Mac price to the local price. It is a rougher, single-item measure than the World Bank's PPP factors, so it can differ from the examples in this article, but it is transparent and consistent across all 42 countries.",
         ],
       },
       {
         heading: "PPP Surprises: Countries Where Salaries Are Worth More (or Less) Than You Think",
         paragraphs: [
-          "India consistently provides the biggest PPP surprises. A software engineer earning $25,000 in Bangalore has PPP-adjusted purchasing power of approximately $75,000-$85,000 in US terms. This explains why India's tech sector attracts talent despite salaries that look low on paper — the actual standard of living is comfortable upper-middle class.",
-          "Eastern European countries also see dramatic PPP adjustments. A Polish accountant earning $25,000 has purchasing power equivalent to roughly $45,000 in the US. A Czech data analyst at $30,000 is effectively earning $50,000+ in US terms. These countries offer modern cities, fast internet, EU membership, and lifestyles that far exceed what their nominal salaries suggest.",
-          "The reverse is true for traditionally 'expensive' countries. Swiss salaries look astronomical in nominal terms but deflate significantly after PPP adjustment. A Swiss teacher earning $85,000 has purchasing power of about $65,000-$70,000 in US terms. Norway, Denmark, and Iceland see similar deflation. High nominal salaries in these countries partially reflect high prices rather than genuine affluence.",
+          "India consistently provides the biggest PPP surprises. By World Bank price levels, a $25,000 salary in Bangalore would be worth well over $75,000 in US terms. Our Big Mac-based adjustment is more conservative: it lifts our India software engineer estimate from about $13,200 to about $30,100. Either way, salaries that look low on paper go much further locally.",
+          "Central and Eastern European countries also see large adjustments. Prices in Poland and Czechia are well below US levels, so salaries there are worth considerably more in US terms than their dollar value suggests. These countries offer modern cities, fast internet and EU membership.",
+          "The reverse is true for traditionally 'expensive' countries. Swiss salaries look very high in nominal terms but shrink after adjustment: our estimate for a Swiss teacher is about $65,100 nominal and about $48,700 after our Big Mac-based adjustment. Norway, Denmark and Iceland see similar deflation.",
           "Australia, Canada, and Germany sit in a PPP sweet spot — salaries that are moderately below US levels in nominal terms but much closer after PPP adjustment, combined with robust public services that reduce private spending needs.",
         ],
       },
@@ -2596,8 +2667,8 @@ export const blogPosts: BlogPost[] = [
         heading: "Using PPP to Evaluate Job Offers and Relocation Decisions",
         paragraphs: [
           "When comparing job offers across countries, follow this process: first, convert all offers to USD using current exchange rates (nominal comparison). Second, apply PPP conversion factors to each salary to find the real purchasing power. Third, factor in taxes to calculate net purchasing power. The country that looks best after all three steps may be different from the one with the highest nominal salary.",
-          "For example, consider three job offers for a data scientist: $130,000 in the US (Texas), $95,000 in Berlin, and $70,000 in Warsaw. Nominal ranking: US, Germany, Poland. After PPP: US ~$130,000, Germany ~$105,000, Poland ~$120,000. After taxes: US ~$98,000, Germany ~$62,000, Poland ~$90,000. The ranking shifts significantly — Poland's low cost of living and moderate taxes make it surprisingly competitive with the US offer.",
-          "Remember that PPP is a national average. Living costs within a country vary enormously — Munich is 30% more expensive than Berlin, and London is 40% more expensive than Manchester. For the most accurate comparison, combine our PPP-adjusted salary data with city-specific cost-of-living information.",
+          "For example, our estimates for a data scientist are about $130,000 in the US, $79,400 in Germany and $48,600 in Poland. After our purchasing power adjustment, they become about $130,000, $78,600 and $60,500. Poland closes much of the gap, although the US figure stays well ahead; taxes would shift the ranking again.",
+          "Remember that PPP is a national average. Living costs within a country vary: our cost-of-living multipliers put Munich about 9% above Berlin and London about a third above Manchester. For the most accurate comparison, combine national figures with city-specific information.",
         ],
       },
       {
@@ -2606,6 +2677,13 @@ export const blogPosts: BlogPost[] = [
           "PPP is powerful but imperfect. The basket of goods used to calculate PPP may not match your personal spending pattern. If you spend heavily on imported electronics (which are priced globally), PPP overstates your purchasing power in low-cost countries. If you spend primarily on local services and housing, PPP may understate it.",
           "PPP does not capture quality differences. A doctor visit in a developing country might be much cheaper than in the US, but the quality of care, equipment, and outcomes may differ. Similarly, 'affordable' housing in some countries means smaller spaces, older buildings, or less reliable utilities than what the PPP adjustment implies as equivalent.",
           "For the most complete picture, use our platform's three complementary metrics: nominal salary (for direct comparison and international transfers), PPP-adjusted salary (for purchasing power reality), and Big Mac Index (for a quick, intuitive sense check). Together, these three views give you a more complete understanding of what any salary truly means than any single metric can provide.",
+        ],
+      },
+      {
+        heading: "Sources",
+        paragraphs: [
+          "World Bank: International Comparison Program (ICP) and PPP conversion factors.",
+          "Salary figures labeled as our estimates come from the Am I Paid Fairly dataset (BLS and OECD baselines, calibrated to national statistics for some countries; see the About page). Purchasing-power figures on this site use Big Mac price ratios.",
         ],
       },
     ],
@@ -2691,31 +2769,31 @@ export const blogPosts: BlogPost[] = [
         heading: "Before You Accept: Evaluating the Financial Picture",
         paragraphs: [
           "An international job offer is exciting, but before you say yes, you need a clear financial analysis. Start with our salary comparison tool to understand how the offered salary compares to both the local market and your current earnings in PPP-adjusted terms. A salary that sounds like a pay cut in nominal terms might actually represent a significant increase in purchasing power — or vice versa.",
-          "Request a detailed breakdown of the compensation package. Beyond base salary, ask about: relocation allowance (typically $5,000-$30,000), housing assistance (some employers cover 1-3 months of rent or provide housing), tax equalization (the employer covers any additional tax burden from the move), flight allowances (common in Gulf and Asian roles), and cost-of-living adjustments. These elements can add 20-50% to the effective value of the offer.",
-          "Calculate the one-time costs of moving. International relocation typically costs $10,000-$30,000 out of pocket, even with employer assistance. This includes shipping possessions, temporary housing during the transition, visa fees, establishing a new household, and the productivity loss during the adjustment period. Ensure these costs are either covered by the employer or factored into your first-year financial plan.",
+          "Request a detailed breakdown of the compensation package. Beyond base salary, ask about: relocation allowance, housing assistance (some employers cover 1-3 months of rent or provide housing), tax equalization (the employer covers any additional tax burden from the move), flight allowances (common in Gulf and Asian roles), and cost-of-living adjustments. These elements can add a great deal to the effective value of the offer.",
+          "Calculate the one-time costs of moving. International relocation can cost thousands out of pocket, even with employer assistance. This includes shipping possessions, temporary housing during the transition, visa fees, establishing a new household, and the productivity loss during the adjustment period. Ensure these costs are either covered by the employer or factored into your first-year financial plan.",
         ],
       },
       {
         heading: "Tax Planning: The Make-or-Break Factor",
         paragraphs: [
-          "Tax implications can make or break the financial case for international relocation. The first rule: consult a qualified international tax advisor before accepting any offer. The cost ($500-$2,000 for an initial consultation) is negligible compared to the potential tax savings or liabilities at stake.",
-          "Key tax considerations vary by nationality. US citizens are taxed on worldwide income regardless of where they live — a unique situation among major economies. The Foreign Earned Income Exclusion (about $126,500 in 2026) and the Foreign Tax Credit provide relief but do not eliminate US tax obligations entirely. For US citizens, high-tax countries like Scandinavia can result in minimal additional US tax, while low-tax countries like the UAE mean significant ongoing US obligations.",
+          "Tax implications can make or break the financial case for international relocation. The first rule: consult a qualified international tax advisor before accepting any offer. The cost of an initial consultation is small compared to the potential tax savings or liabilities at stake.",
+          "Key tax considerations vary by nationality. US citizens are taxed on worldwide income regardless of where they live — a unique situation among major economies. The Foreign Earned Income Exclusion ($132,900 for 2026) and the Foreign Tax Credit provide relief but do not eliminate US tax obligations entirely. For US citizens, high-tax countries like Scandinavia can result in minimal additional US tax, while low-tax countries like the UAE mean significant ongoing US obligations.",
           "For non-US citizens, the tax picture is typically simpler: you are taxed in the country where you reside and work. However, bilateral tax treaties between countries prevent double taxation and may offer preferential rates. Check whether your home country has a tax treaty with the destination country and understand its provisions. Some treaties include special provisions for short-term assignments (under 183 days) that can be financially advantageous.",
-          "Several countries offer tax incentives specifically for incoming expats: the Netherlands' 30% ruling, Spain's Beckham Law, Portugal's Non-Habitual Resident regime, Italy's 70% income tax exemption for new residents, and Denmark's flat 27% tax rate for researchers and specialists. These programs can reduce your tax burden by 30-50% compared to standard local rates.",
+          "Several countries offer tax incentives for incoming workers, such as the Netherlands' 30% ruling, Spain's Beckham Law, Italy's impatriate regime (cut to a 50% exemption from 2024) and Denmark's researcher scheme, which taxes qualifying salaries at a flat 27% plus labour market contributions. Portugal closed its Non-Habitual Resident regime to new applicants in 2024 and replaced it with a narrower incentive. These programmes can reduce your tax bill substantially, but eligibility rules are strict.",
         ],
       },
       {
         heading: "Currency Management and Banking",
         paragraphs: [
           "Managing money across currencies is a practical challenge. Open a local bank account in your destination country as early as possible — many employers require one for payroll. Consider maintaining your home country bank account for at least a year, as closing it from abroad can be complicated.",
-          "For currency exchange, avoid traditional bank transfers (which typically charge 3-5% in hidden exchange rate markups). Services like Wise (formerly TransferWise), Revolut, and OFX offer exchange rates within 0.3-0.7% of the mid-market rate. Over a year of regular transfers, this difference can save $2,000-$5,000 compared to bank transfers.",
+          "For currency exchange, compare the total cost of a transfer, including the markup in the exchange rate, which banks often hide. Specialist services such as Wise, Revolut and OFX usually charge much less than traditional bank transfers, and over a year of regular transfers the difference adds up.",
           "Consider the currency risk on your salary. If you are paid in a foreign currency but have obligations (mortgage, student loans) in your home currency, exchange rate fluctuations can significantly affect your finances. Some expats negotiate to have a portion of their salary paid in their home currency. Others manage risk by converting monthly rather than accumulating large balances in foreign currency.",
         ],
       },
       {
         heading: "Healthcare, Insurance, and Social Security",
         paragraphs: [
-          "Healthcare arrangements vary dramatically by destination. In countries with universal healthcare (UK, Canada, most of Europe), you will typically be enrolled in the national system through your employer. This usually provides comprehensive coverage at low or no cost. However, waiting times and service levels differ from private care, and many expats choose to supplement with private health insurance ($100-$400/month) for faster access.",
+          "Healthcare arrangements vary dramatically by destination. In countries with universal healthcare (UK, Canada, most of Europe), you will typically be enrolled in the national system through your employer. This usually provides comprehensive coverage at low or no cost. However, waiting times and service levels differ from private care, and many expats choose to supplement with private health insurance for faster access.",
           "In countries without universal healthcare (the US, some Middle Eastern countries), your employer's health insurance plan becomes critically important. Review the coverage thoroughly before accepting an offer, paying attention to deductibles, out-of-pocket maximums, prescription coverage, and whether pre-existing conditions are covered from day one.",
           "Social security agreements (also called totalization agreements) between countries ensure that you do not lose pension credits when working abroad. The US has agreements with about 30 countries. Without such an agreement, you might pay social security taxes in both countries without building adequate benefits in either. Check whether your home and destination countries have a totalization agreement and understand how it affects your long-term pension.",
         ],
@@ -2724,7 +2802,7 @@ export const blogPosts: BlogPost[] = [
         heading: "Retirement Planning Across Borders",
         paragraphs: [
           "International moves create retirement planning complexity. If you have a 401(k) or IRA in the US, these accounts generally remain intact when you move abroad, but contribution rules change. You cannot contribute to a Roth IRA if you exclude all your income under the Foreign Earned Income Exclusion. Traditional 401(k) contributions require US-source earned income from a US employer.",
-          "Your destination country likely has its own retirement system. In the UK, your employer will auto-enroll you in a workplace pension. In Australia, the mandatory Superannuation system requires employer contributions of 11.5% of your salary. In many European countries, state pension contributions are automatically deducted. Understanding whether these benefits transfer if you leave the country (and after how many years they vest) is essential.",
+          "Your destination country likely has its own retirement system. In the UK, your employer will auto-enroll you in a workplace pension. In Australia, the mandatory superannuation system requires employer contributions of 12% of your salary (since July 2025). In many European countries, state pension contributions are automatically deducted. Understanding whether these benefits transfer if you leave the country (and after how many years they vest) is essential.",
           "The most common expat retirement mistake is not planning at all — moving from country to country, paying into various systems, and ending up with fragmented benefits that add up to less than a coherent career in one place. If you anticipate a multi-country career, work with an international financial advisor to create a unified retirement strategy that accounts for all the systems you will encounter.",
         ],
       },
@@ -2733,7 +2811,13 @@ export const blogPosts: BlogPost[] = [
         paragraphs: [
           "Bring everything together into a structured plan. Start with a 12-month cash flow projection: monthly take-home pay (after local taxes and mandatory deductions), monthly living costs (research your destination city specifically, not just the country average), one-time relocation costs (spread over the first year), and ongoing home-country obligations (loans, family support, property).",
           "Build an emergency fund of 3-6 months of local expenses before moving. International emergencies — medical evacuation, urgent flights home, visa complications requiring temporary relocation — are more expensive than domestic ones. Having a liquid cushion in both your home and destination currencies provides crucial flexibility.",
-          "Review your plan quarterly for the first year and adjust as you learn the real cost of living. Most expats find that their initial estimates are off by 10-30%, usually underestimating social spending (making friends in a new country often involves dining, travel, and activities) and overestimating routine costs (they adapt to local shopping patterns and find value). Use our platform's salary and cost-of-living data as your baseline, then refine with real-world experience.",
+          "Review your plan quarterly for the first year and adjust as you learn the real cost of living. Many expats find their initial estimates are off, often underestimating social spending (making friends in a new country often involves dining, travel, and activities) and overestimating routine costs (they adapt to local shopping patterns and find value). Use our platform's salary and cost-of-living data as your baseline, then refine with real-world experience.",
+        ],
+      },
+      {
+        heading: "Sources",
+        paragraphs: [
+          "IRS: foreign earned income exclusion amount for 2026 (Notice 2026-25). Social Security Administration: US international social security agreements.",
         ],
       },
     ],
@@ -2820,8 +2904,8 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "The AI Salary Boom: Who Is Winning?",
         paragraphs: [
-          "The most visible impact of AI on the job market is the explosive growth in compensation for AI-related roles. Machine learning engineers, AI researchers, and prompt engineers command salaries that dwarf traditional software engineering roles. In the US, a senior ML engineer earns $200,000-$400,000 in total compensation, and top AI researchers at companies like OpenAI, Anthropic, Google DeepMind, and Meta FAIR can earn $500,000-$1,000,000+.",
-          "This salary inflation is not limited to the US. London-based AI engineers earn $120,000-$200,000, up 40% from pre-ChatGPT levels in 2022. Singapore, Toronto, and Tel Aviv have seen similar surges. Even in traditionally lower-paying markets like India and Poland, AI specialists earn 2-3x the salary of general software engineers, creating a clear incentive for upskilling.",
+          "The most visible impact of AI on the job market is the pay premium for AI-related roles. Our estimates put an AI engineer in the US at about $165,000 a year, against about $140,000 for a software engineer, and compensation for top researchers at leading AI labs is far higher still.",
+          "The premium is not limited to the US. Our estimates put AI engineers at about $91,200 in the UK and $99,500 in Germany, and London, Singapore, Toronto and Tel Aviv all compete for AI talent. In lower-paying markets such as India and Poland, AI specialists also earn well above local software engineering pay, which creates a clear incentive to upskill.",
           "The demand extends beyond pure research. AI product managers, AI ethicists, data engineers who build ML pipelines, and even AI-specialized salespeople are seeing premium compensation. Companies are willing to pay heavily because AI capabilities translate directly into revenue — a well-implemented recommendation algorithm or predictive model can generate millions in value.",
         ],
       },
@@ -2829,15 +2913,15 @@ export const blogPosts: BlogPost[] = [
         heading: "The Displacement Effect: Jobs Under Pressure",
         paragraphs: [
           "While AI creates high-paying roles, it is simultaneously putting downward pressure on salaries in routine cognitive work. Data entry, basic translation, simple coding tasks, routine legal research, and standardized financial analysis are among the most affected. Companies are not necessarily eliminating these roles but are using AI tools to make each worker more productive — which means fewer workers needed and less bargaining power for those who remain.",
-          "The translation industry illustrates this vividly. Professional translators earned $50,000-$70,000 in major markets before neural machine translation matured. By 2026, many translation agencies have shifted to a 'post-editing' model where humans review AI-generated translations rather than translating from scratch. Rates have dropped 30-40% for standard content, though premium literary and legal translation remains human-dominated and well-compensated.",
-          "Customer service represents another affected sector. AI chatbots now handle 60-80% of routine inquiries at major companies, reducing the need for entry-level agents. However, complex customer service roles (escalation specialists, VIP handlers, technical support for complex products) have actually seen salary increases as the easy work is automated and the remaining roles require higher skill levels.",
-          "Importantly, the impact varies by country. Countries with lower labor costs face less immediate AI displacement because the economic incentive to automate is weaker when human labor is already cheap. India's massive BPO (Business Process Outsourcing) industry, while facing long-term disruption, has been slower to automate than analysts predicted because $5/hour labor is hard for AI to beat on pure cost terms.",
+          "The translation industry illustrates this vividly. As neural machine translation matured, many translation agencies have shifted to a 'post-editing' model where humans review AI-generated translations rather than translating from scratch. Rates for standard content have come under pressure, though literary and legal translation remains largely human work.",
+          "Customer service represents another affected sector. AI chatbots now handle a growing share of routine inquiries at many companies, reducing the need for entry-level agents. However, complex customer service roles (escalation specialists, VIP handlers, technical support for complex products) have actually seen salary increases as the easy work is automated and the remaining roles require higher skill levels.",
+          "Importantly, the impact varies by country. Countries with lower labor costs face less immediate AI displacement because the economic incentive to automate is weaker when human labor is already cheap. India's massive BPO (Business Process Outsourcing) industry, while facing long-term disruption, has been slower to automate than analysts predicted because low-cost labour is harder for AI to beat on pure cost terms.",
         ],
       },
       {
         heading: "The 'AI Augmentation Premium': Jobs That Got More Valuable",
         paragraphs: [
-          "Perhaps the most interesting salary trend is the emergence of an 'AI augmentation premium' — professionals who skillfully use AI tools are earning more, not less. Programmers who leverage GitHub Copilot and similar tools are 30-50% more productive, and those who can wield these tools effectively command premium salaries over those who cannot. The skill is not being replaced by AI; it is being amplified.",
+          "Perhaps the most interesting salary trend is the emergence of an 'AI augmentation premium' — professionals who skillfully use AI tools are earning more, not less. In a controlled experiment run by GitHub, developers using Copilot completed a programming task about 55% faster than those without it, and employers increasingly look for engineers who use these tools well. The skill is not being replaced by AI; it is being amplified.",
           "Creative professionals are experiencing this augmentation effect. Graphic designers who use AI tools like Midjourney and DALL-E to rapidly prototype concepts can take on more clients and charge premium rates for their human judgment and creative direction. Architects using AI for generative design explore more options faster, creating better buildings and justifying higher fees.",
           "In healthcare, doctors who integrate AI diagnostic tools into their practice are seeing productivity improvements that translate into higher earnings in fee-for-service models. Radiologists who use AI-assisted screening can read more scans with greater accuracy. The key insight: AI does not replace expertise — it amplifies it. Professionals who embrace this amplification are pulling ahead of those who resist it.",
         ],
@@ -2846,9 +2930,9 @@ export const blogPosts: BlogPost[] = [
         heading: "Country-Level Effects: How AI Reshapes the Global Salary Map",
         paragraphs: [
           "AI is reshaping which countries are attractive for different types of work. The US, UK, Canada, and Israel are consolidating their positions as AI development hubs with the highest compensation. But AI deployment is democratizing access to advanced capabilities — a small company in Estonia can now use the same AI models as a Fortune 500 firm, leveling the competitive playing field.",
-          "India faces a complex transition. Its $245 billion IT services industry, built on lower-cost human labor for tasks like software testing, data processing, and basic coding, is under pressure from AI. However, India is simultaneously producing world-class AI talent — IIT graduates are among the most sought-after AI researchers globally. The country's future salary trajectory depends on whether it can transition from labor arbitrage to innovation leadership.",
-          "China is pursuing AI independence, with companies like Baidu, SenseTime, and iFlytek developing domestic AI capabilities. Chinese AI engineer salaries have risen dramatically ($80,000-$200,000 at top firms), and government subsidies are accelerating the transition. However, US export controls on advanced AI chips create uncertainty about China's long-term position in the global AI talent market.",
-          "European countries are carving niches. The UK leads in AI research (DeepMind, Stability AI), France in enterprise AI (Mistral AI, Hugging Face), and Germany in industrial AI applications. European AI salaries lag the US by 20-40% but the gap is narrowing as competition for talent intensifies. Use our salary comparison tool to see how AI-adjacent roles pay across all 42 countries in our dataset.",
+          "India faces a complex transition. Its IT services industry, with annual revenue of roughly a quarter of a trillion dollars according to the industry body NASSCOM, built on lower-cost human labor for tasks like software testing, data processing, and basic coding, is under pressure from AI. However, India is simultaneously producing world-class AI talent — IIT graduates are among the most sought-after AI researchers globally. The country's future salary trajectory depends on whether it can transition from labor arbitrage to innovation leadership.",
+          "China is pursuing AI independence, with companies like Baidu, SenseTime, and iFlytek developing domestic AI capabilities. AI engineers at China's top firms earn far above the national average, and government support is accelerating the transition. However, US export controls on advanced AI chips create uncertainty about China's long-term position in the global AI talent market.",
+          "European countries are carving niches. The UK leads in AI research (DeepMind, Stability AI), France in AI models (Mistral AI and the French-founded Hugging Face), and Germany in industrial AI applications. In our estimates, AI engineers in the UK and Germany earn about 40-45% less than in the US. Use our salary comparison tool to see how AI-adjacent roles pay across all 42 countries in our dataset.",
         ],
       },
       {
@@ -2856,7 +2940,14 @@ export const blogPosts: BlogPost[] = [
         paragraphs: [
           "The most resilient career strategy in the age of AI combines three elements: deep domain expertise (understanding a field well enough to know what questions to ask), AI tool proficiency (knowing how to leverage AI to amplify your effectiveness), and uniquely human skills (empathy, creative judgment, ethical reasoning, complex negotiation, physical dexterity).",
           "For professionals in at-risk roles, the advice is not to panic but to evolve. If you are a data analyst, learn to build and interpret machine learning models — move from descriptive analytics to predictive analytics. If you are a writer, become an editor who can refine and direct AI-generated content with human judgment. If you are an accountant, shift toward advisory services that require understanding client needs, not just processing numbers.",
-          "Continuous learning is no longer optional. The half-life of technical skills has dropped from about 10 years to about 5 years, and for AI-adjacent skills, it may be as short as 2-3 years. Invest in ongoing education — online courses, certifications, workshops — and choose employers who invest in their employees' development. The salary premium for staying current with technology is only going to increase.",
+          "Continuous learning is no longer optional. Technical skills, and AI-adjacent skills in particular, go out of date faster than they used to. Invest in ongoing education — online courses, certifications, workshops — and choose employers who invest in their employees' development. The salary premium for staying current with technology is only going to increase.",
+        ],
+      },
+      {
+        heading: "Sources",
+        paragraphs: [
+          "Peng et al., 'The Impact of AI on Developer Productivity: Evidence from GitHub Copilot' (2023). NASSCOM industry reports.",
+          "Salary figures labeled as our estimates come from the Am I Paid Fairly dataset (BLS and OECD baselines, calibrated to national statistics for some countries; see the About page). Purchasing-power figures on this site use Big Mac price ratios.",
         ],
       },
     ],
@@ -3013,14 +3104,14 @@ export const blogPosts: BlogPost[] = [
         paragraphs: [
           "Exchange rates are primarily driven by three factors: interest rate differentials (money flows toward higher-yielding currencies), trade balances (countries that export more than they import see their currency strengthen), and market sentiment (expectations about economic growth, political stability, and monetary policy).",
           "Central bank policies are particularly impactful. When the US Federal Reserve raises interest rates while the European Central Bank holds steady, the dollar typically strengthens against the euro. This is exactly what happened in 2022-2023, causing significant real-income changes for Americans working in Europe and Europeans working in the US.",
-          "For salary planning, the key insight is that exchange rates are inherently unpredictable in the short term. Even professional currency traders are wrong more often than they are right. This means you cannot rely on favorable exchange rate movements to make a salary offer viable. Always evaluate an international offer assuming the exchange rate stays where it is — anything better is a bonus.",
+          "For salary planning, the key insight is that exchange rates are inherently unpredictable in the short term. This means you cannot rely on favorable exchange rate movements to make a salary offer viable. Always evaluate an international offer assuming the exchange rate stays where it is — anything better is a bonus.",
         ],
       },
       {
         heading: "Real-World Impact: Case Studies in Currency Volatility",
         paragraphs: [
           "Consider a US software engineer who accepted a role in London in January 2021 at a salary of £85,000. At the time, this was worth approximately $116,000 (at £1 = $1.37). By September 2022, the pound had crashed to $1.07, making the same salary worth only $91,000 — a 21% pay cut in dollar terms without any change in the employment contract. An engineer who was sending money to a US mortgage or student loan found their obligations suddenly 21% more expensive in pound terms.",
-          "Conversely, a British nurse who moved to Australia in 2020 earning AUD 80,000 saw the Australian dollar strengthen from $0.65 to $0.75 against the pound, making their salary worth more in GBP terms. When they sent money home to family in the UK, each Australian dollar bought more pounds than expected — an effective salary increase driven purely by currency movements.",
+          "Currency moves can also work in your favour. Someone paid in Australian dollars and sending money to the US saw the Australian dollar rise from below $0.60 in March 2020 to around $0.78 in early 2021, so each paycheck converted into many more US dollars.",
           "The most dramatic recent example is Turkey. A professional earning 500,000 Turkish lira in 2020 had a salary worth approximately $65,000. By 2024, massive lira depreciation meant the same 500,000 TRY was worth only $16,000. Even with large nominal salary increases, many Turkish professionals saw their purchasing power (measured in stable foreign currencies) collapse. This extreme case illustrates why currency stability matters enormously for career planning.",
         ],
       },
@@ -3036,9 +3127,15 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "How Our Platform Handles Currency in Salary Comparisons",
         paragraphs: [
-          "On our salary comparison platform, all salaries are presented in US dollars using current exchange rates for the nominal figure. This allows direct comparison across countries but is subject to the exchange rate at the time of viewing. If you check the same occupation a month later, the figures may differ slightly due to currency movements, even if underlying salaries in local currency have not changed.",
-          "Our PPP-adjusted figures provide a more stable comparison because PPP factors change slowly (they are updated annually by the World Bank) and reflect fundamental economic differences rather than short-term currency speculation. When making major career decisions, PPP-adjusted figures are more reliable than nominal dollar conversions.",
+          "On our salary comparison platform, nominal salaries are shown in US dollars using stored exchange rates that we update periodically. That allows direct comparison across countries, but a change in the exchange rate moves the dollar figure even if pay in local currency has not changed.",
+          "Our purchasing-power figures are based on Big Mac prices rather than exchange rates alone, so they say more about what a salary buys locally. They are a rough single-item measure, but for major career decisions they are a useful complement to nominal dollar conversions.",
           "The Big Mac Index on our platform offers yet another perspective on currency valuation. If a country's Big Mac is significantly cheaper than the US price, it suggests the local currency is undervalued — meaning your purchasing power when spending locally may be better than the nominal salary suggests. Conversely, expensive Big Macs suggest an overvalued currency. Use all three metrics together — nominal, PPP-adjusted, and Big Mac count — for the most complete understanding of what any international salary truly offers.",
+        ],
+      },
+      {
+        heading: "Sources",
+        paragraphs: [
+          "Salary figures labeled as our estimates come from the Am I Paid Fairly dataset (BLS and OECD baselines, calibrated to national statistics for some countries; see the About page). Purchasing-power figures on this site use Big Mac price ratios.",
         ],
       },
     ],
