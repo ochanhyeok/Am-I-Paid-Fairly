@@ -5,7 +5,7 @@ import { getCountry, getSalaryEntry } from "@/lib/data-loader";
 const PAGE_URL = "https://amipaidfairly.com/visa-salary-thresholds";
 const TITLE = "Work Visa Salary Thresholds for Software Engineers (2026)";
 const DESCRIPTION =
-  "What a software engineer must earn to get a work visa in 15 countries in 2026, from the UK, Germany and Spain to the Nordics, Switzerland, Australia, Japan and the US, compared with typical local salaries.";
+  "What a software engineer must earn to get a work visa in 16 countries in 2026, from the UK, Germany, France and Spain to the Nordics, Switzerland, Australia, Japan and the US, compared with typical local salaries.";
 
 export const metadata: Metadata = {
   title: `${TITLE} | Am I Paid Fairly?`,
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     type: "article",
     images: [
-      "/api/og?title=Work%20Visa%20Salary%20Thresholds%202026&subtitle=Software%20engineers%20in%2015%20countries",
+      "/api/og?title=Work%20Visa%20Salary%20Thresholds%202026&subtitle=Software%20engineers%20in%2016%20countries",
     ],
   },
   twitter: {
@@ -110,6 +110,14 @@ const ROWS: VisaRow[] = [
     annualThreshold: 3937 * 12,
     catch: "Missing the line by even a little sends the application to the slower ordinary route, where labour market testing can apply.",
     guideSlug: "finland-specialist-permit-eu-blue-card-software-engineer-2026",
+  },
+  {
+    countryCode: "FR",
+    route: "EU Blue Card / Talent – skilled employee",
+    requirement: "€59,373 a year for the Blue Card; €39,582 for the Talent – skilled employee card",
+    annualThreshold: 59373,
+    catch: "Most French developers earn between the two lines, so the national Talent card is the usual route. Our French estimate runs high.",
+    guideSlug: "france-talent-passport-eu-blue-card-salary-software-engineer-2026",
   },
   {
     countryCode: "ES",

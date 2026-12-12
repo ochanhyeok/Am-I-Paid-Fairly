@@ -18,4 +18,5 @@ export const VISA_GUIDES: Record<string, string> = {
   US: "us-h1b-weighted-lottery-software-engineer-2026",
   CH: "switzerland-work-permit-quota-software-engineer-2026",
   ES: "spain-eu-blue-card-highly-qualified-salary-software-engineer-2026",
+  FR: "france-talent-passport-eu-blue-card-salary-software-engineer-2026",
 };
