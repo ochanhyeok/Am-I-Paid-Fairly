@@ -23,6 +23,7 @@
 | #37 | 결과 페이지에 실수령액 카드와 "Keep exploring" 추가 |
 | #38 | 해외 오퍼 비교기(`/offer-comparison`), 연봉 퀴즈(`/salary-quiz`)(EN/KO), 이 인수인계 문서 |
 | #39 | 블로그 한국어 번역 1차: 비자 가이드 7편(일본·독일·네덜란드·영국·싱가포르·캐나다·미국), 한국어 비자 허브가 번역본으로 연결 |
+| #48 | 문체 개선 2차: 한국어 비자 가이드 8편 재작성 |
 | #47 | 문체 개선 1차: CLAUDE.md에 한/영 문체 규칙 추가, 한국어 2편 재작성, 영어 블로그 전체에서 em dash 199개 제거·AI 상투어(landscape, dramatically, compelling, Here's 등) 교체·괄호 부제 헤딩을 콜론형으로 |
 | #46 | 한국어 번역 7차: 과대·과소평가 연봉, 사회초년생 도시, 연봉 백분위. 영어 과대평가 지수 상위국을 데이터에 맞게 수정(스위스·아이슬란드·노르웨이 / 인도·일본·튀르키예·중국) |
 | #45 | 한국어 번역 6차: 유럽 IT 국가 가이드, 10만 달러 생활비, 디지털 노마드, 5만 달러 생활. 영어 덴마크 연봉 범위를 데이터값으로, 5만 달러 글의 독일·서울 세후 수치와 결론 순위를 세금 엔진·본문 계산에 맞춤 |
@@ -48,7 +49,7 @@
 회귀 확인: `npx -y tsx scripts/check-tax.ts` (세금 엔진을 고치면 반드시 실행).
 
 ## 3. 다음 할 일 (우선순위 순)
-0. **한국어 번역 문체 재작성 (진행 중)**: 오너 피드백 "AI 말투 같다". `CLAUDE.md`의 문체 규칙대로 기존 번역 35편을 다시 쓴다. 완료: `software-engineer-salary-south-korea-2026`, `sf-vs-seoul-vs-london-city-salary-showdown`. 방법: `/tmp/ko_rw/replace.py`처럼 slug 단위로 `blog-posts-ko.ts` 항목을 통째로 교체(헬퍼가 없으면 같은 방식으로 다시 작성). 남은 34편 신규 번역도 처음부터 이 문체로.
+0. **한국어 번역 문체 재작성 (진행 중)**: 오너 피드백 "AI 말투 같다". `CLAUDE.md`의 문체 규칙대로 기존 번역 35편을 다시 쓴다. 완료(10편): 한국 개발자 연봉, SF·서울·런던, 비자 가이드 8편(일본·독일·네덜란드·영국·싱가포르·캐나다·미국·아일랜드). 남은 재작성: 비자 가이드 8편(호주·덴마크·스웨덴·노르웨이·핀란드·스위스·스페인·프랑스)과 나머지 17편. 방법: `/tmp/ko_rw/replace.py`처럼 slug 단위로 `blog-posts-ko.ts` 항목을 통째로 교체(헬퍼가 없으면 같은 방식으로 다시 작성). 남은 34편 신규 번역도 처음부터 이 문체로.
 1. **블로그 한국어 번역 배치**: 현재 35편 번역됨, 34편 남음(전체 69편). `ko-translated-slugs.ts` 참고.
    - 다음 순서: 국가 가이드(`working-in-japan-...`, `working-in-germany-...`, `working-in-canada-...`, `software-engineer-salary-china-...`, `working-in-india-...`), 구매력 설명 글(`big-mac-index-...`, `purchasing-power-parity-explained-...`, `how-ppp-...`), 이후 직업별·연봉 협상 글(`node -e`로 blog-posts.ts slug와 ko-translated-slugs.ts를 비교하면 남은 글 목록이 나온다).
    - 블로그 수치를 고칠 때 세금 계산은 `src/lib/tax` 엔진 값과 맞춘다(독일 €92k 실수령 약 €54.3k 등).
