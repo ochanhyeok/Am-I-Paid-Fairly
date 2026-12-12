@@ -1,4 +1,4 @@
-import { redirect } from "next/navigation";
+import { notFound } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
 import {
@@ -66,6 +66,7 @@ export async function generateMetadata({
     title,
     description,
     openGraph: {
+      url: `https://amipaidfairly.com/rankings/${slug}`,
       title,
       description,
       type: "website",
@@ -102,7 +103,7 @@ export default async function RankingsPage({ params }: PageProps) {
 
   // 직업이 유효하지 않으면 홈으로 리다이렉트
   if (!occupation) {
-    redirect("/");
+    notFound();
   }
 
   const salaryEntries = getSalaryEntries(slug);

@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import { redirect } from "next/navigation";
+import { notFound } from "next/navigation";
 import Link from "next/link";
 import {
   getOccupations,
@@ -190,14 +190,14 @@ export default async function OccupationCountryPage({ params }: PageProps) {
 
   // 잘못된 직업 또는 국가 → 홈으로 리다이렉트
   if (!occupation || !country) {
-    redirect("/");
+    notFound();
   }
 
   const salaryEntry = getSalaryEntry(occSlug, country.code);
 
   // 급여 데이터가 없으면 홈으로
   if (!salaryEntry) {
-    redirect("/");
+    notFound();
   }
 
   const insight = getCountryInsight(country.code);

@@ -9,6 +9,13 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "https://amipaidfairly.com/contact",
   },
+  openGraph: {
+    title: "Contact Us | Am I Paid Fairly?",
+    description: "Get in touch with the Am I Paid Fairly? team. Send us questions, feedback, or data correction requests.",
+    url: "https://amipaidfairly.com/contact",
+    siteName: "Am I Paid Fairly?",
+    type: "website",
+  },
 };
 
 export default function ContactPage() {

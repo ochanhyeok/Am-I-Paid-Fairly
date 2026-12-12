@@ -156,7 +156,7 @@ export const blogPosts: BlogPost[] = [
         heading: "How We Use the Big Mac Index on Am I Paid Fairly",
         paragraphs: [
           "On every salary comparison page, you'll see a \"Big Mac Power\" metric alongside the nominal salary and PPP-adjusted salary. This shows how many Big Macs your annual salary could buy in that country, using the latest Big Mac price data from The Economist's open dataset.",
-          "We track Big Mac prices across 42 countries, giving you a consistent comparison framework. When you compare software engineer salaries in Switzerland ($140,000+) versus Thailand ($15,000), the Big Mac count reveals that the purchasing power gap is significantly smaller than the nominal salary gap suggests.",
+          "We track Big Mac prices across 42 countries, giving you a consistent comparison framework. When you compare software engineer salaries in Switzerland (about $108,000) versus India (about $13,200), the Big Mac count reveals that the purchasing power gap is significantly smaller than the nominal salary gap suggests.",
           "Whether you're considering relocating for work, negotiating a salary for a remote position, or simply curious about how your pay compares globally, the Big Mac Index offers a quick, tangible reality check that pure currency conversions can't provide.",
         ],
       },
@@ -453,71 +453,6 @@ export const blogPosts: BlogPost[] = [
           "This compression means the biggest beneficiaries are workers in the bottom 60% of the income distribution. A teacher, nurse, or social worker in Denmark lives a remarkably comfortable life: affordable housing through social housing programs, zero financial stress around healthcare or children's education, five weeks of guaranteed vacation, and a pension system that ensures a dignified retirement. The same workers in the US face financial precarity that their Scandinavian counterparts would find unimaginable.",
           "The 'salary trap' label in this article's title is deliberately provocative. For high earners, Scandinavian taxes do trap a large portion of income. But for the majority of workers, it's the opposite: the system is a safety net that enables financial security and social mobility. The real question isn't whether Scandinavian taxes are too high. It's who benefits from each system, and whether you personally are in the group that gains or the group that pays.",
           "For global salary comparisons, the takeaway is clear: never compare gross salaries across countries without adjusting for taxes and the value of public services. A $60,000 salary in Denmark might provide a better standard of living than $90,000 in the United States, once you account for everything the Danish government provides for free that the American worker must pay for out of pocket.",
-        ],
-      },
-    ],
-  },
-  {
-    slug: "tech-vs-healthcare-salary-global-comparison",
-    title:
-      "The Great Salary Reversal: Countries Where Nurses Earn More Than Software Engineers",
-    description:
-      "An analysis of countries where healthcare workers out-earn tech professionals. Explore why Switzerland pays nurses $123K while developers earn $97-115K, and what this reveals about different economic models.",
-    excerpt:
-      "In the US, a software engineer earns 2-3x what a nurse makes. In Switzerland, Luxembourg, and Scandinavia, nurses actually earn more. Here's why.",
-    date: "2026-02-13",
-    category: "Analysis",
-    readTime: 8,
-    keywords: [
-      "nurse vs software engineer salary",
-      "tech vs healthcare salary",
-      "nursing salary by country",
-      "developer salary comparison",
-      "salary reversal",
-    ],
-    occupationSlug: "software-engineer",
-    sections: [
-      {
-        heading: "The American Assumption: Tech Always Pays More",
-        paragraphs: [
-          "If you're American, you've internalized a salary hierarchy that seems like natural law: software engineers earn more than nurses. Often much more. A mid-level software engineer in the US averages $120,000-$150,000, while a registered nurse averages $77,000-$95,000. At the extremes, a senior engineer at a FAANG company can earn $300,000-$500,000 in total compensation, while even the highest-paid nurse practitioners rarely exceed $130,000. The gap is so wide that it shapes career decisions for an entire generation: study computer science, not nursing.",
-          "But this hierarchy is a peculiarly American phenomenon. In much of the developed world, the salary gap between tech and healthcare is narrow, nonexistent, or actually reversed. The reasons reveal fundamental differences in how countries value labor, structure their economies, and regulate markets. Understanding these differences isn't just academic curiosity. It has practical implications for anyone choosing a career, considering relocation, or wondering whether their salary is fair.",
-          "The data we'll examine challenges one of the most persistent assumptions in career planning: that tech is universally the highest-paying path. In multiple wealthy countries, a nursing degree leads to higher earnings than a computer science degree. The question is why, and what it means for the global economy.",
-        ],
-      },
-      {
-        heading: "The European Reversal: Where Healthcare Workers Win",
-        paragraphs: [
-          "Switzerland presents the most striking example. Swiss nurses earn approximately $123,000 per year on average, while software developers earn $97,000-$115,000, depending on the region and specialization. This isn't a statistical anomaly. It reflects Switzerland's universal healthcare system, strong nursing unions, and the fact that nursing in Switzerland requires a bachelor's degree with rigorous clinical training. Swiss hospitals are also well-funded through a mandatory insurance system that channels significant revenue to staff salaries.",
-          "Luxembourg pushes the reversal even further. Nurses in Luxembourg earn approximately $112,000, while software developers average around $70,000. Luxembourg's small size, wealthy population, and proximity to France, Germany, and Belgium (which supply many of its tech workers at competitive rates) compress tech salaries, while its healthcare system pays top dollar to attract and retain nursing talent from across Europe.",
-          "The pattern repeats across Scandinavia. In Denmark, nurses earn approximately $100,000 while developers average about $87,000. In Norway, nurses earn around $70,000, roughly matching developers at $64,000. These countries share common features: powerful public-sector unions, government-set salary scales that intentionally compress wage differences between professions, and cultural values that prize caring professions alongside technical ones.",
-          "Even in countries where developers still edge out nurses, the gap is often razor-thin. In the Netherlands, Germany, and Austria, the difference is typically 10-20%, far from the 50-100% gap seen in the United States. The European model treats nursing as a skilled profession worthy of professional compensation, while the American model treats it as subordinate to physician labor.",
-        ],
-      },
-      {
-        heading: "Why This Happens: Unions, Strong Regulation, and Public Systems",
-        paragraphs: [
-          "Three structural factors explain the European salary reversal. First, public healthcare systems employ nurses directly, and public-sector unions negotiate salaries that reflect professional qualifications rather than pure market dynamics. Scandinavian nursing unions are among the most powerful labor organizations in those countries, regularly securing above-inflation pay increases. In the US, only about 17% of registered nurses are unionized, compared to 70-90% in Scandinavian countries.",
-          "Second, tech salary inflation in the US is driven by venture capital. American tech companies, fueled by billions in VC funding, engage in salary wars that drive compensation to levels disconnected from the broader labor market. A single engineer at a well-funded startup might cost the company $250,000-$400,000 in total compensation. This dynamic doesn't exist in Europe, where VC funding is 5-10x lower per capita, tech companies are generally smaller, and the cultural expectation of 'reasonable' compensation keeps salaries grounded.",
-          "Third, regulatory frameworks matter. The US has minimal salary regulation beyond the federal minimum wage. European countries, through collective bargaining agreements and sector-wide pay scales, intentionally reduce wage dispersion. When the government sets a pay scale that ensures a nurse with 10 years of experience earns within 30% of an engineer with similar tenure, the market can't create the extreme gaps seen in the US.",
-        ],
-      },
-      {
-        heading:
-          "The US Exception: Why American Tech Salaries Are Global Outliers",
-        paragraphs: [
-          "American tech salaries aren't just higher than European ones. They're higher than everywhere. The median software engineer salary in the US ($120,000-$150,000) is roughly double that of the UK ($65,000-$80,000), triple Germany's ($55,000-$70,000), and 4-5x India's ($15,000-$30,000). No other profession shows this level of American exceptionalism. US doctors earn more than European doctors, but typically only 30-60% more, not 100-200% more.",
-          "The reasons are structural and self-reinforcing. The US hosts the world's largest tech companies (Apple, Microsoft, Google, Amazon, Meta), the deepest venture capital markets, and the most aggressive equity compensation culture. Stock options and RSUs add 30-100% to base salaries at major tech companies, a practice that barely exists in Europe. This creates a flywheel: high salaries attract the best global talent, who create more value, which justifies even higher salaries.",
-          "Here's a provocative data point that illustrates the US tech premium: in the United States, it takes a newly graduated doctor approximately 30+ years to match the cumulative net worth of a software engineer who started working at age 22. By the time a doctor finishes residency at 30-33, carrying $200,000+ in student debt, their engineering peer has been earning $100,000-$200,000 for 8-11 years and potentially holds substantial equity in tech companies. The physician catches up in annual income eventually, but the compounding advantage of the engineer's early earnings and investments is enormous.",
-        ],
-      },
-      {
-        heading: "What This Means for Career Decisions",
-        paragraphs: [
-          "The global salary data demolishes the universal advice to 'go into tech' for financial reasons. If you live in Switzerland, Luxembourg, or Scandinavia, nursing is a financially comparable or superior career choice to software engineering, with the added benefits of job security that's essentially permanent (healthcare demand never declines), meaningful daily work, and in many countries, better pension terms for public-sector healthcare workers.",
-          "For those in the US, the calculus is different. American tech salaries are so far above other professions that the financial argument for a tech career remains strong, even accounting for the higher stress and job instability of the tech industry. However, this gap may be narrowing. The US nursing shortage is pushing nursing salaries up by 5-8% annually, while tech layoffs in 2022-2024 and the maturation of the industry are moderating tech salary growth.",
-          "The deeper lesson is about market structure, not individual talent or difficulty. Software engineering isn't inherently more valuable than nursing. Americans pay engineers more because of specific market conditions: abundant venture capital, winner-take-all dynamics, and weak labor protections. Europeans pay nurses comparably because of different conditions: strong unions, public healthcare funding, and deliberate wage compression policies. Your salary doesn't reflect the objective value of your work. It reflects the economic system you work within.",
-          "For anyone using salary comparison tools like ours, this is essential context. When you see that Country A pays engineers more than Country B, you're not seeing a ranking of how much each country values engineering. You're seeing the output of different economic philosophies, regulatory environments, and historical contingencies. The same applies to every profession in every country.",
         ],
       },
     ],
@@ -879,7 +814,7 @@ export const blogPosts: BlogPost[] = [
     description:
       "Discover which countries have the most overvalued and undervalued salaries using PPP analysis. Japan, Poland, and Switzerland reveal surprising truths about what your paycheck really buys.",
     excerpt:
-      "A $108K salary in Switzerland sounds impressive until you realize its purchasing power is only $81K. Meanwhile, Japan's $61K developer salary buys $116K worth of goods. Here's our full overvaluation analysis.",
+      "A $108K salary in Switzerland sounds impressive until you realize its purchasing power is only $81K. Meanwhile, Japan's $38.8K developer salary buys about $73K worth of goods. Here's our full overvaluation analysis.",
     date: "2026-02-19",
     category: "Analysis",
     readTime: 9,
@@ -906,7 +841,7 @@ export const blogPosts: BlogPost[] = [
         paragraphs: [
           "Switzerland tops our overvaluation list. A Swiss software engineer earns an estimated $108,420 nominally — impressive by any standard and the highest in Europe. But PPP adjustment drops this to approximately $81,100 in US purchasing power terms, a 25% haircut. When you factor in that a one-bedroom apartment in Zurich runs $2,800+/month, a restaurant meal costs $25-40, and a basic grocery run for a week easily tops $150, that six-figure salary starts looking a lot more ordinary. Switzerland is the poster child for nominal salary illusions.",
           "Norway follows a similar pattern. A software engineer earns roughly $86,300, but PPP-adjusted purchasing power is only about $78,500 — a 10% overvaluation that is compounded by income tax rates exceeding 35% for this bracket. Iceland, while boasting the highest OECD average wage at nearly $79,500, faces the same dynamic: extremely high nominal pay offset by extreme living costs. These Nordic countries offer genuine quality of life advantages — healthcare, safety, nature, work-life balance — but purely financially, the headline numbers flatter to deceive.",
-          "Denmark presents an interesting edge case. Software engineers there earn roughly $94,000, and the PPP-adjusted value is actually higher at $105,100. So while the cost of living is high, the salary more than compensates. Denmark breaks the Nordic overvaluation pattern because its tech sector salaries have risen faster than its cost of living, making it one of the few high-cost countries where the nominal figure actually understates reality.",
+          "Denmark presents an interesting edge case. Software engineers there earn roughly $116,800, and the PPP-adjusted value is actually higher at about $130,600. So while the cost of living is high, the salary more than compensates. Denmark breaks the Nordic overvaluation pattern because its tech sector salaries have risen faster than its cost of living, making it one of the few high-cost countries where the nominal figure actually understates reality.",
         ],
       },
       {
@@ -2517,14 +2452,14 @@ export const blogPosts: BlogPost[] = [
         paragraphs: [
           "Germany (Berlin and Munich) offers a unique combination: salaries of $65,000-$110,000, free education (including for expat children), strong labor protections (minimum 20 days vacation, though most employers offer 30), and a cost of living that is 30-50% below London or Zurich. Berlin's vibrant cultural scene and relatively affordable housing ($1,200-$1,800 for a one-bedroom) make it especially popular with younger engineers. The Blue Card visa program provides a straightforward path for non-EU tech workers.",
           "Ireland leverages its status as European HQ for Google, Meta, Apple, Microsoft, and dozens of other US tech companies. Salaries of $70,000-$120,000, an English-speaking environment, and EU membership make it attractive. Dublin's cost of living has risen sharply (rent rivals London), but the social atmosphere and access to rural Ireland's spectacular landscapes provide quality-of-life dividends. The Special Assignee Relief Programme (SARP) offers tax benefits for certain senior employees.",
-          "Denmark consistently ranks as the world's happiest country, and tech workers benefit from high salaries ($70,000-$110,000), a flat organizational culture, and extraordinary work-life balance. The famously high tax rates (up to 55.9%) are offset by comprehensive public services — free healthcare, free education through university, generous parental leave, and one of the strongest social safety nets in the world. Copenhagen's tech scene is growing, with Zendesk, Unity, and several fintech startups anchoring the ecosystem.",
+          "Denmark consistently ranks as the world's happiest country, and tech workers benefit from high salaries (roughly $95,000-$130,000), a flat organizational culture, and extraordinary work-life balance. The famously high tax rates (up to 55.9%) are offset by comprehensive public services — free healthcare, free education through university, generous parental leave, and one of the strongest social safety nets in the world. Copenhagen's tech scene is growing, with Zendesk, Unity, and several fintech startups anchoring the ecosystem.",
         ],
       },
       {
         heading: "Tier 3: Emerging Hubs — Portugal, Spain, Poland, and Estonia",
         paragraphs: [
           "Portugal (Lisbon) has exploded as a tech destination. While salaries are lower ($40,000-$70,000), the Non-Habitual Resident tax regime can reduce income tax to 20% for foreign workers, and the cost of living is remarkably low for Western Europe. Lisbon offers year-round sunshine, world-class food, strong digital infrastructure, and a growing startup scene anchored by the Web Summit conference. Many remote workers earning US salaries choose to base themselves in Lisbon for its lifestyle.",
-          "Spain (Barcelona and Madrid) offers similar appeal to Portugal with a larger market. Tech salaries average $45,000-$80,000, with Barcelona's startup scene particularly vibrant. Spain's Beckham Law allows certain foreign workers to pay a flat 24% tax rate for six years. The Mediterranean lifestyle, excellent healthcare, and affordable cost of living make Spain increasingly attractive for engineers willing to accept lower nominal salaries.",
+          "Spain (Barcelona and Madrid) offers similar appeal to Portugal with a larger market. Tech salaries typically run $40,000-$60,000, with Barcelona's startup scene particularly vibrant. Spain's Beckham Law allows certain foreign workers to pay a flat 24% tax rate for six years. The Mediterranean lifestyle, excellent healthcare, and affordable cost of living make Spain increasingly attractive for engineers willing to accept lower nominal salaries.",
           "Poland (Warsaw and Krakow) offers the best value proposition in the EU. Tech salaries of $35,000-$65,000 go far with a cost of living 55-65% below Western Europe. The Polish tech talent pool is exceptional, and companies like Google, Amazon, and Samsung have significant operations there. For EU citizens, relocation is frictionless; for non-EU citizens, the visa process is improving but still slower than Western European alternatives.",
           "Estonia is a wild card worth watching. As the birthplace of Skype and one of the most digitally advanced governments in the world, Estonia punches far above its weight in tech. Salaries are modest ($30,000-$55,000) but the cost of living is low, the flat 20% income tax is simple, and the e-Residency program makes it uniquely easy to establish a business. Tallinn's tech community is small but tightly connected.",
         ],

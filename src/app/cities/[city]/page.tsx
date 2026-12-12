@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import { redirect } from "next/navigation";
+import { notFound } from "next/navigation";
 import Link from "next/link";
 import {
   getCities,
@@ -48,7 +48,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title,
     description,
-    openGraph: { title, description, type: "website", images: [ogImage] },
+    openGraph: { title, description, type: "website", images: [ogImage], url: `https://amipaidfairly.com/cities/${citySlug}` },
     twitter: { card: "summary_large_image", title, description, images: [ogImage] },
     alternates: {
       canonical: `https://amipaidfairly.com/cities/${citySlug}`,
@@ -63,7 +63,7 @@ export default async function CityAllSalariesPage({ params }: PageProps) {
   const city = getCity(citySlug);
 
   if (!city) {
-    redirect("/cities");
+    notFound();
   }
 
   const country = getCountry(city.countryCode);
@@ -71,7 +71,7 @@ export default async function CityAllSalariesPage({ params }: PageProps) {
   const countryObj = countries.find((c) => c.code === city.countryCode);
 
   if (!country || !countryObj) {
-    redirect("/cities");
+    notFound();
   }
 
   const entries = getCitySalaryEntriesByCity(citySlug);

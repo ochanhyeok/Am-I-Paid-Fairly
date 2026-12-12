@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   description:
     "Compare average wages, GDP per capita, and salary data across 42 countries. See which countries pay the most and explore occupation-specific salaries.",
   openGraph: {
+    url: "https://amipaidfairly.com/countries",
     title: "Salary by Country — 42 Countries Compared | Am I Paid Fairly?",
     description: "Compare average wages and salary data across 42 countries.",
     type: "website",

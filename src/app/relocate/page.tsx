@@ -11,6 +11,7 @@ export const metadata: Metadata = {
     canonical: "https://amipaidfairly.com/relocate",
   },
   openGraph: {
+    url: "https://amipaidfairly.com/relocate",
     title: "Relocation Salary Calculator (2026) | Am I Paid Fairly?",
     description:
       "Should you relocate? Compare your salary, cost of living, and purchasing power between 98 global cities.",

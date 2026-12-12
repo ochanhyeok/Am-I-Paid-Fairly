@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   description:
     "Explore salary data for 175 occupations across 42 countries. Compare salaries by category: Tech, Healthcare, Finance, Engineering, and more.",
   openGraph: {
+    url: "https://amipaidfairly.com/browse",
     title: "Browse All Occupations | Am I Paid Fairly?",
     description: "Explore salary data for 175 occupations across 42 countries.",
     type: "website",
