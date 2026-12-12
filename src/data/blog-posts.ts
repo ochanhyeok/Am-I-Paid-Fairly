@@ -792,7 +792,7 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "Why Most Salary Negotiation Advice Is Wrong",
         paragraphs: [
-          "The standard salary negotiation playbook — research Glassdoor, practice your pitch, ask for 10-15% more — was designed for a world where people worked in the same city as their employer. That world is shrinking. In 2026, over 35% of knowledge workers have some form of remote or hybrid arrangement, and companies routinely hire across borders. Yet virtually all negotiation advice still treats salary as a purely local phenomenon, ignoring the single most powerful dataset available to you: what people doing your exact job earn in other countries.",
+          "The standard salary negotiation playbook — research Glassdoor, practice your pitch, ask for 10-15% more — was designed for a world where people worked in the same city as their employer. That world is shrinking. Remote and hybrid work are now common, and companies routinely hire across borders. Yet virtually all negotiation advice still treats salary as a purely local phenomenon, ignoring the single most powerful dataset available to you: what people doing your exact job earn in other countries.",
           "Here is the uncomfortable truth. Your employer already uses global salary data. Every major company has compensation teams that benchmark against international markets to set pay bands. When a US tech company decides that a software engineer in Poland should earn $54,000 instead of the $140,000 they pay in San Francisco, that decision was not arbitrary — it was informed by detailed cross-country comparisons. The asymmetry is that employers have this data and you typically do not. Closing that information gap is the single highest-leverage move you can make before any negotiation.",
           "The global perspective also destroys a common negotiation myth: that you are being paid 'market rate.' Market rate for whom? A software engineer earns $140,000 in the US, $87,500 in Germany, $38,800 in Japan, and $13,200 in India. The 'market' is not one number — it is a spectrum, and where your employer chooses to place you on that spectrum is a strategic decision you can influence.",
         ],
@@ -809,8 +809,8 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "For Remote Workers (The PPP Argument)",
         paragraphs: [
-          "Remote workers face a unique negotiation challenge: many employers apply location-based pay adjustments that can slash salaries by 20-50% for workers outside expensive metro areas. The standard justification is cost of living. But PPP data reveals that these adjustments are often more aggressive than the actual cost-of-living difference warrants.",
-          "Consider a remote software engineer living in Poland but working for a US company. The US base salary is $140,000. The company offers $54,000, arguing that Poland's cost of living is much lower. On the surface this sounds reasonable. But our data shows the PPP-adjusted value of $54,000 in Poland is approximately $66,700 — meaning the engineer's real purchasing power is less than half of their US counterpart. A fair PPP-based adjustment would bring the salary significantly higher, closer to $80,000-$90,000, to achieve comparable living standards.",
+          "Remote workers face a unique negotiation challenge: many employers apply location-based pay adjustments that can cut salaries sharply for workers outside expensive metro areas. The standard justification is cost of living. But PPP data reveals that these adjustments are often more aggressive than the actual cost-of-living difference warrants.",
+          "Consider a remote software engineer living in Poland but working for a US company. The US base salary is $140,000. The company offers $54,000, arguing that Poland's cost of living is much lower. On the surface this sounds reasonable. But our data shows the PPP-adjusted value of $54,000 in Poland is approximately $66,700 — meaning the engineer's real purchasing power is less than half of their US counterpart. A purchasing-power-based adjustment would justify a noticeably higher salary than a pure cost-of-living cut.",
           "The tactical move for remote workers is to present PPP data alongside a productivity argument. If you ship the same code, close the same deals, or produce the same designs as the team in San Francisco, a cost-based pay cut of 60% does not reflect the value exchange. Frame your request around a PPP-fair rate: 'I understand location adjustments, but the data shows a fair PPP-equivalent salary for my role would be X, which still saves the company Y% compared to hiring locally in the US.' This positions you as reasonable and data-literate rather than simply asking for more money.",
           "One underused tactic: calculate how many hours of equivalent work your salary represents versus the US benchmark. If both engineers work 40-hour weeks but one earns $140,000 and the other earns $54,000 for identical output, the effective hourly rate gap of $67 versus $26 makes the inequity visceral and concrete.",
         ],
@@ -820,7 +820,7 @@ export const blogPosts: BlogPost[] = [
         paragraphs: [
           "If you work in-office, the global data strategy shifts slightly. You cannot use the PPP argument as directly because your employer will correctly note that you are in their local market. Instead, use global comparisons to anchor expectations upward and demonstrate your international mobility — real or implied.",
           "The key insight is that employers in mid-range salary countries are terrified of losing talent to higher-paying markets. A software engineer in Germany ($87,500) who mentions receiving recruiter messages from Swiss companies (where the same role pays $108,400) or US remote positions ($140,000) introduces a credible outside option. You do not need to bluff or lie — simply being informed about what your skills command globally signals that you have options, which shifts bargaining dynamics in your favor.",
-          "Use our platform's data to build a 'competitive landscape' slide for your negotiation. Show the salary for your role in your country, then show the salaries in the three nearest higher-paying markets that you could realistically access. For a UK-based financial analyst, this might mean showing UK at $80,200, then Netherlands at $93,300, Switzerland at $108,400, and US remote roles at $140,000. The visual impact of being at the bottom of a peer group is more persuasive than any verbal argument.",
+          "Use our platform's data to build a 'competitive landscape' slide for your negotiation. Show the salary for your role in your country, then show the salaries in the three nearest higher-paying markets that you could realistically access. For a UK-based software engineer, this might mean showing UK at $80,200, then Netherlands at $93,300, Switzerland at $108,400, and US remote roles at $140,000. The visual impact of being at the bottom of a peer group is more persuasive than any verbal argument.",
         ],
       },
       {
@@ -838,6 +838,12 @@ export const blogPosts: BlogPost[] = [
           "Follow with your specific request tied to a reasonable target. Do not ask for the US salary from a lower-cost country — that reads as unrealistic. Instead, anchor to a PPP-fair rate or the next-nearest market. For example: 'Given my track record and the market data showing similar roles command $X in comparable European markets, I would like to discuss adjusting my total compensation to [specific number], which represents the [Nth] percentile for my role in our region.' Specificity signals preparation.",
           "Close by reaffirming your commitment and opening dialogue: 'I am excited about the work we are doing and plan to be here long-term. I want to make sure our compensation arrangement reflects both the value I deliver and the competitive landscape. I would welcome a conversation about how we can achieve that.' This is not a take-it-or-leave-it demand — it is an invitation to problem-solve together, backed by irrefutable global salary data.",
           "One final tactical note: send this email on a Tuesday or Wednesday morning, not Friday afternoon. Attach a clean one-page summary of your data points rather than embedding dense numbers in the email body. Make it easy for your manager to forward to HR or compensation teams. The goal is not to overwhelm but to make a concise, evidence-based case that is easy to advocate for internally.",
+        ],
+      },
+      {
+        heading: "Sources",
+        paragraphs: [
+          "Salary figures labeled as our estimates come from the Am I Paid Fairly dataset (BLS and OECD baselines, calibrated to national statistics for some countries; see the About page). Purchasing-power figures on this site use Big Mac price ratios.",
         ],
       },
     ],
@@ -1153,7 +1159,7 @@ export const blogPosts: BlogPost[] = [
     description:
       "Explore the highest paying careers that don't require a university degree across 42 countries. From trades to tech, see where non-degree professionals earn the most globally.",
     excerpt:
-      "The college degree premium is shrinking. In Australia, a master plumber can out-earn a junior lawyer. In Germany, apprenticeship-trained professionals earn 85% of graduate salaries. Here's the global picture.",
+      "A degree still pays off on average, but not for every career or in every country. Skilled trades, pilots, sales and parts of tech offer well-paid paths without one. Here's the global picture.",
     date: "2026-02-23",
     category: "Salary Rankings",
     readTime: 8,
@@ -1168,33 +1174,33 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "The Degree Premium Is Shrinking",
         paragraphs: [
-          "For decades, the conventional wisdom was unambiguous: get a university degree and you will earn more. The data supported this — the college wage premium in the US peaked at around 80% in the early 2010s, meaning degree holders earned nearly double what non-degree workers earned on average. But this aggregate statistic masked enormous variation by profession, country, and era. In 2026, the picture is far more nuanced, and in several countries and professions, the degree premium has narrowed to the point where it no longer justifies four years of tuition and foregone earnings.",
-          "Three forces are compressing the degree premium globally. First, degree oversupply: in many OECD countries, 40-50% of young adults now hold degrees, diluting the scarcity value of a credential. Second, skilled trade shortages: decades of pushing young people toward university created severe shortages of electricians, plumbers, welders, and other tradespeople, driving up wages through simple supply and demand. Third, the tech industry's growing acceptance of non-traditional credentials — bootcamps, certifications, portfolio-based hiring — has created high-paying career paths that bypass university entirely.",
-          "Our data across 42 countries allows us to compare non-degree professions against degree-requiring ones in each market. The results challenge the universal assumption that college is always worth it. In several countries, specific non-degree professions match or exceed the median salary for degree holders, especially after accounting for the 3-5 years of lost earnings and potential student debt that a degree requires.",
+          "For decades, the conventional wisdom was unambiguous: get a university degree and you will earn more. On average that remains true, but the average hides enormous variation by profession and country, and in some fields the extra pay no longer clearly justifies years of tuition and lost earnings.",
+          "Three forces are compressing the degree premium globally. First, more graduates: in many OECD countries, close to half of young adults now hold a tertiary degree, which reduces the scarcity value of the credential. Second, skilled trade shortages: decades of pushing young people toward university created severe shortages of electricians, plumbers, welders, and other tradespeople, driving up wages through simple supply and demand. Third, the tech industry's growing acceptance of non-traditional credentials — bootcamps, certifications, portfolio-based hiring — has created high-paying career paths that bypass university entirely.",
+          "Our data covers 175 occupations in 42 countries, which lets you compare non-degree professions with degree-requiring ones in each market. It does not separate workers by education, so treat it as a comparison of occupations rather than a measure of the degree premium itself.",
         ],
       },
       {
         heading: "Trades That Pay Surprisingly Well Globally",
         paragraphs: [
-          "Construction management stands out as one of the highest-paying non-degree paths in our dataset. While many construction managers eventually obtain certifications, the role is accessible through years of trade experience without a university degree. In the US, construction management roles pay $85,000-110,000, competitive with many degree-requiring professions. In Australia, construction managers earn even more relative to the local market, with salaries that place them in the top 20% of earners nationally.",
-          "Commercial pilots represent another path to high earnings without a traditional degree. Our data shows US airline pilots earning approximately $160,000, with Australian pilots at $104,400 and German pilots at $103,600. While pilot training is expensive ($80,000-150,000 for full certification), it takes 2-3 years rather than the 4+ years required for a degree, and the starting salary trajectory is steep. In many countries, experienced pilots out-earn doctors when adjusted for years of training.",
-          "Electricians and plumbers — the 'backbone trades' — earn amounts that would surprise most university graduates. In Switzerland, a licensed electrician can earn the equivalent of $70,000-80,000. In Australia, master plumbers regularly earn $75,000-95,000 AUD ($49,000-62,000 USD), which, after PPP adjustment, represents purchasing power of $57,000-72,000 — competitive with Australian accountants at $54,700 nominal. In Norway, trade professionals benefit from strong union contracts that guarantee wages comparable to many degree-requiring office jobs.",
+          "Skilled trades are a good place to start. Our estimates put electricians at about $62,000 and plumbers at about $61,000 a year in the US, within reach of many office jobs that require a degree, and without years of tuition. Many trades also offer a route to running your own business.",
+          "Commercial pilots represent another path to high earnings without a traditional degree. Our data shows US airline pilots earning approximately $160,000, with Australian pilots at $104,400 and German pilots at $103,600. Pilot training is expensive and takes a couple of years, but it is shorter than most degree programmes, and pay rises steeply with seniority.",
+          "Electricians and plumbers also do well in high-wage economies. Our estimates put a Swiss electrician at about $55,400 and an Australian electrician at about $45,100. In Norway and other countries with strong collective agreements, trade wages are often close to those of many office jobs that require a degree.",
         ],
       },
       {
         heading:
           "The Countries Where Blue-Collar Workers Thrive",
         paragraphs: [
-          "Australia stands out as the best country globally for non-degree professionals. A combination of strong unions, genuine trade shortages (especially in mining and construction), high minimum wages, and a culture that respects trade work creates an environment where a skilled electrician or plumber can genuinely achieve upper-middle-class status. The Australian 'tradie' culture is real — in many regional areas, trade professionals are the highest earners in the community, out-earning teachers, accountants, and even some engineers.",
-          "Germany is the intellectual counterpart to Australia's pragmatic approach. The German dual education system (duales Ausbildungssystem) treats vocational training as a rigorous, respected alternative to university rather than a fallback. German apprentices earn while they learn (typically $800-1,200/month during training), graduate debt-free with recognized qualifications, and enter a labor market where companies are legally committed to the apprenticeship pipeline. The result: German tradespeople earn roughly 85% of what university graduates earn on average, one of the smallest degree premiums in the OECD.",
-          "Switzerland follows Germany's apprenticeship model but with even higher absolute wages, reflecting the country's extreme cost of living. A Swiss-trained mechatronics technician or precision machinist can earn $70,000-90,000 — figures that seem extraordinary for non-degree roles but reflect both the quality of Swiss vocational training and the genuine scarcity of skilled technical workers. Nordic countries (Norway, Denmark, Sweden) also treat trade workers well, with strong union contracts ensuring that wages keep pace with inflation and cost of living increases.",
+          "Australia is often cited as a good country for non-degree professionals. Trade shortages (especially in mining and construction), relatively high minimum wages and a culture that respects trade work let skilled electricians and plumbers earn a solid middle-class living.",
+          "Germany takes a different approach. Its dual vocational training system (duales Ausbildungssystem) treats vocational training as a rigorous, respected alternative to university. Apprentices are paid a training allowance while they learn, finish without tuition debt, and enter a labour market where employers are closely involved in training.",
+          "Switzerland follows a similar apprenticeship model with higher absolute wages, reflecting both its high price level and the quality of its vocational training. Nordic countries also treat trade workers well, with strong collective agreements.",
         ],
       },
       {
         heading: "The German Apprenticeship Advantage",
         paragraphs: [
-          "The German apprenticeship system deserves deeper analysis because it represents the most successful model globally for creating high-earning non-degree career paths. Over 50% of German young people enter the dual education system, splitting their time between vocational school and workplace training for 2-3.5 years. This is not a consolation prize for those who 'could not' attend university — it is a prestigious, deliberately chosen path that includes professions ranging from bank clerks to mechatronics engineers to healthcare specialists.",
-          "The financial case for German apprenticeships versus university is compelling. An apprentice earns $10,000-15,000/year during training, graduates at age 19-21 with zero debt and a recognized qualification, and enters the workforce immediately. A university student spends 3-5 years earning little or nothing (though German universities are largely free), graduates at 22-26, and then must find employment. By the time both are 25, the apprentice has 4-6 years of work experience and earnings, while the graduate is just starting. The crossover point — when the graduate's cumulative lifetime earnings surpass the apprentice's — may not come until the mid-30s or later, and for some professions, it never does.",
+          "The German apprenticeship system deserves deeper analysis because it is one of the best-known models for creating well-paid non-degree careers. A large share of young Germans train in the dual system, splitting their time between vocational school and workplace training for two to three and a half years. It includes professions ranging from bank clerks to mechatronics technicians to healthcare roles.",
+          "The financial case is strong. An apprentice earns a training allowance, finishes in their late teens or early twenties without tuition debt, and starts working immediately. A university student spends three to five years earning little (although German public universities charge no tuition for most programmes) and starts full-time work later. Graduates usually overtake apprentices in cumulative earnings eventually, but in some professions the crossover comes late or not at all.",
           "Other countries are trying to replicate this model with varying success. The UK's revamped apprenticeship levy, Australia's trade training programs, and Singapore's SkillsFuture initiative all draw inspiration from the German system. But replication is difficult because the German model depends on deep cultural respect for vocational work and strong employer participation that took decades to develop. Still, the direction is clear: the most economically successful countries are those that create viable, well-paying alternatives to university education.",
         ],
       },
@@ -1202,18 +1208,24 @@ export const blogPosts: BlogPost[] = [
         heading: "Tech Without a Degree (The Self-Taught Path)",
         paragraphs: [
           "The technology industry is the most accessible high-paying sector for non-degree professionals, but the reality is more nuanced than 'learn to code and earn six figures.' Web development is the most achievable entry point — our data shows US web developers earning approximately $95,000, with strong demand globally. In many countries, a self-taught or bootcamp-trained web developer can reach this level within 2-4 years of professional experience, without any university credential.",
-          "The no-degree premium in tech varies dramatically by country. In the US and UK, where tech hiring increasingly focuses on skills and portfolio over credentials, a talented self-taught developer faces minimal salary penalty. In Germany, Japan, and South Korea, where corporate culture still heavily weighs formal education, non-degree developers may face a 10-20% salary discount and slower promotion paths, even if their technical skills are equivalent. Country matters as much as skill when evaluating the self-taught tech path.",
-          "The most strategic approach for aspiring non-degree tech workers is to target roles and companies that have explicitly deprioritized degree requirements. Google, Apple, IBM, and many startups have publicly removed degree requirements for many roles. Remote work for US-based companies expands this opportunity globally — a self-taught developer in Poland earning $35,000 locally might land a US remote role at $60,000-80,000 by demonstrating skills through open-source contributions, portfolio projects, and competitive coding platforms. The degree matters less when the work speaks for itself.",
+          "The penalty for not having a degree in tech varies by country. In the US and UK, where hiring increasingly focuses on skills and portfolios, a talented self-taught developer can face little penalty. In countries where corporate culture still weighs formal education heavily, non-degree developers may face lower starting pay and slower promotion, even with equivalent skills.",
+          "The most strategic approach for aspiring non-degree tech workers is to target roles and companies that have explicitly deprioritized degree requirements. Google, Apple, IBM, and many startups have publicly removed degree requirements for many roles. Remote work for US-based companies expands this opportunity globally — a self-taught developer outside the US can land a better-paid remote role by demonstrating skills through open-source contributions, portfolio projects and competitive coding platforms. The degree matters less when the work speaks for itself.",
         ],
       },
       {
         heading:
           "Career Paths Where Experience Beats Education",
         paragraphs: [
-          "Real estate is a profession where experience and hustle matter far more than formal education in virtually every country. Our data shows US real estate agents earning approximately $62,000 on average, but this average is misleading — it blends part-time agents earning minimal commissions with top performers earning $200,000+. In booming markets like Australia ($43,700 average, higher for top performers), the career is accessible with a relatively short licensing course and rewards relationship-building skills that no university teaches.",
+          "Real estate is a profession where experience and hustle matter far more than formal education in virtually every country. Our data shows US real estate agents earning approximately $62,000 on average, but this average is misleading — it blends part-time agents earning minimal commissions with top performers earning several times as much. In booming markets like Australia ($43,700 average, higher for top performers), the career is accessible with a relatively short licensing course and rewards relationship-building skills that no university teaches.",
           "Sales management is another experience-driven path to high earnings. Our data shows US sales managers earning approximately $108,000, a figure achieved almost entirely through demonstrated revenue generation rather than educational credentials. In many industries, the top salesperson who gets promoted to sales manager has a more secure career trajectory than an MBA graduate entering the same role — because they have a proven track record that no credential can substitute for.",
           "The broader lesson across all these professions is that the labor market increasingly values demonstrated competence over credentialed potential. Employers in skilled trades, technology, sales, and real estate care about what you can do, not where you studied. This trend is accelerating as hiring managers gain access to better skills-assessment tools, portfolio platforms, and track record data. For career planners, especially in countries where university education is expensive (US, UK, Australia), seriously evaluating non-degree paths is not settling — it is strategic thinking backed by real salary data.",
-          "Use our platform to compare specific non-degree occupations against degree-requiring ones in your country. You may find that the electrician earns within 10% of the accountant, the web developer matches the mechanical engineer, and the construction manager out-earns the junior architect. When the salary gap narrows to single digits and one path requires four years and $50,000+ in debt while the other does not, the 'obvious' choice is not so obvious anymore.",
+          "Use our platform to compare specific non-degree occupations with degree-requiring ones in your country. Our US estimates, for example, put electricians at about $62,000 and accountants at about $82,000, and web developers at about $95,000. When the gap is modest and one path involves years of tuition and debt, the 'obvious' choice is not so obvious anymore.",
+        ],
+      },
+      {
+        heading: "Sources",
+        paragraphs: [
+          "Salary figures labeled as our estimates come from the Am I Paid Fairly dataset (BLS and OECD baselines, calibrated to national statistics for some countries; see the About page). Purchasing-power figures on this site use Big Mac price ratios.",
         ],
       },
     ],
@@ -1651,7 +1663,7 @@ export const blogPosts: BlogPost[] = [
     description:
       "Base salary is just part of the picture. Understand how stock options, RSUs, bonuses, and benefits vary across countries and why total compensation matters.",
     excerpt:
-      "Your base salary doesn't tell the whole story. Equity compensation varies wildly by country and can double or triple your total pay. Here's the global breakdown.",
+      "Your base salary doesn't tell the whole story. Equity compensation varies widely by country and can add a large share on top of base pay. Here's the global breakdown.",
     date: "2026-02-10",
     category: "Guides",
     readTime: 9,
@@ -1667,8 +1679,8 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "The Total Compensation Gap Between Countries",
         paragraphs: [
-          "When we compare salaries across countries, we're often comparing apples to oranges. In the United States, base salary represents only 40-60% of total compensation for mid-to-senior tech roles. A 'Staff Software Engineer' at Google with a $200,000 base salary might have total compensation of $400,000-500,000 when you add RSUs ($150,000-200,000/year), annual bonus ($30,000-50,000), and benefits ($20,000-30,000 in value).",
-          "Compare this to Germany, where the same level of engineer earns a base of €85,000-110,000, with RSUs worth perhaps €15,000-30,000, a modest bonus of €5,000-15,000, and benefits that are largely government-provided. The base salary gap is about 2x; the total compensation gap is 3-4x. This equity gap is one of the most significant and least discussed aspects of global salary comparison.",
+          "When we compare salaries across countries, we're often comparing apples to oranges. At large US technology companies, restricted stock units (RSUs) and bonuses can make up a large share of total compensation for mid-level and senior engineers, sometimes as much as or more than base salary. Our salary estimates, like most national statistics, describe base pay and leave this out.",
+          "Equity is typically a much smaller part of pay in Germany and most of continental Europe, and many benefits are provided through statutory social insurance rather than by employers. As a result, the gap in total compensation between US and European tech jobs is often wider than the gap in base salaries. This is one of the most significant and least discussed aspects of global salary comparison.",
           "The equity culture varies dramatically by region. The US leads by a wide margin, followed by the UK and Israel. Continental Europe (Germany, France, Netherlands) offers much less equity, partly due to less favorable tax treatment and cultural preferences for stability over risk. Asia is a mixed picture: Chinese tech companies have embraced equity compensation aggressively, while Japan and South Korea offer relatively little.",
         ],
       },
@@ -1677,15 +1689,21 @@ export const blogPosts: BlogPost[] = [
         paragraphs: [
           "RSUs (Restricted Stock Units) are the dominant equity vehicle at large public companies globally. They vest over time (typically 4 years) and are taxed as income upon vesting. RSUs are 'guaranteed' in the sense that they always have value as long as the stock price is above zero. Tax treatment varies: in the US, they're taxed as ordinary income; in the UK, they're subject to income tax plus National Insurance; in Germany, they're taxed as employment income at vesting.",
           "Stock options (ISOs and NSOs in the US) are more common at startups. The potential upside is higher — a well-chosen startup can make options worth millions — but the risk is also much higher. In many countries outside the US, stock option taxation is unfavorable: some countries tax options at grant or exercise rather than sale, creating cash flow problems for employees who owe tax on illiquid shares. This is why US startups have historically had more success using equity as a compensation tool.",
-          "ESPP (Employee Stock Purchase Plans) are an underappreciated benefit at public companies. Typical plans offer a 15% discount on company stock with a lookback provision, creating guaranteed returns of 15-40%. In countries where ESPPs are offered (primarily US, UK, Canada, and select European countries), maximizing ESPP contributions is often the single highest-return investment available to employees. Yet many international employees don't participate due to unfamiliarity.",
+          "ESPPs (employee stock purchase plans) are an underappreciated benefit at many public companies. Many US plans let employees buy shares at up to a 15% discount, and plans with a lookback provision apply that discount to the lower of two prices, which can raise the effective return. Where they are offered, they can be one of the best-value benefits available, yet many international employees don't participate because they are unfamiliar with them.",
         ],
       },
       {
         heading: "How to Factor Equity Into Your Global Salary Comparison",
         paragraphs: [
-          "When comparing offers across countries, convert everything to total compensation and apply a discount rate to equity. A practical rule: value RSUs at public companies at 80-90% of face value (accounting for volatility and vesting risk). Value startup options at 20-30% of 'expected value' for Series A-B companies, and 5-10% for pre-seed/seed (most startups fail). Cash is still king for financial planning.",
+          "When comparing offers across countries, convert everything to total compensation and discount the equity. RSUs at public companies are worth somewhat less than face value because of share-price volatility and vesting risk. Startup options deserve a much steeper discount, because most startups do not reach a profitable exit. Cash is still king for financial planning.",
           "Be aware of the golden handcuffs effect. High equity compensation, especially at growing companies, creates strong incentives to stay — each year you leave money on the table in unvested RSUs. This can paradoxically reduce career mobility and long-term earnings if it prevents you from taking a role that would accelerate your growth. In countries like the US and China where equity is a large portion of compensation, job tenure at big tech tends to align closely with 4-year vesting cycles.",
-          "For international career planning, consider the total compensation trajectory, not just the starting package. The US offers the steepest salary growth curve — total compensation can 3-5x from early career to senior levels. Europe offers flatter but more stable progression. Understanding this trajectory matters more than any single year's comparison, because a career is a 30-40 year financial journey, and the compounding effects of faster early growth are enormous.",
+          "For international career planning, consider the total compensation trajectory, not just the starting package. The US tech market generally offers the steepest pay growth from early career to senior levels. Europe offers flatter but more stable progression. Understanding this trajectory matters more than any single year's comparison, because a career is a 30-40 year financial journey, and the compounding effects of faster early growth are enormous.",
+        ],
+      },
+      {
+        heading: "Sources",
+        paragraphs: [
+          "Salary figures labeled as our estimates come from the Am I Paid Fairly dataset (BLS and OECD baselines, calibrated to national statistics for some countries; see the About page). Purchasing-power figures on this site use Big Mac price ratios.",
         ],
       },
     ],
@@ -2017,8 +2035,8 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "Why Most People Leave Money on the Table",
         paragraphs: [
-          "Studies consistently show that only 37% of workers ever negotiate their salary. Among those who do, the average successful negotiation yields 7-15% more than the initial offer. Over a 30-year career, failing to negotiate your starting salary alone can cost you over $600,000 in cumulative earnings.",
-          "The reluctance to negotiate is often rooted in fear — fear of seeming greedy, fear of having the offer rescinded, or simply not knowing what to say. But here is the reality: 85% of employers expect candidates to negotiate, and most hiring managers have budget room of 10-20% above their initial offer. Not negotiating is leaving money on the table that was already set aside for you.",
+          "Many workers accept their first offer without negotiating. That matters more than it seems: raises are usually a percentage of current pay, so a lower starting salary compounds over an entire career.",
+          "The reluctance to negotiate is often rooted in fear: of seeming greedy, of having the offer withdrawn, or simply of not knowing what to say. In practice, most employers expect some negotiation, and a polite, well-supported request rarely costs a candidate the offer.",
           "The good news is that salary negotiation is a skill, not a talent. With the right data and preparation, anyone can negotiate effectively. This guide will show you how to use real compensation data to build an unassailable case for the salary you deserve.",
         ],
       },
@@ -2026,14 +2044,14 @@ export const blogPosts: BlogPost[] = [
         heading: "Step 1: Research Your Market Value Thoroughly",
         paragraphs: [
           "The foundation of any successful salary negotiation is knowing your market value. This means gathering data from multiple sources: our salary comparison tool shows you how your target salary compares across 42 countries and against peers in the same occupation. Cross-reference this with Glassdoor, LinkedIn Salary Insights, and industry-specific surveys.",
-          "Pay attention to location-based differences. A software engineer in San Francisco has a median salary of $165,000, while the same role in Austin, Texas averages $135,000. In London, it might be $95,000 (£75,000). Use our PPP-adjusted figures to understand whether a seemingly lower offer in another city actually provides better purchasing power.",
-          "Do not forget to factor in your specific experience, skills, and certifications. If you have 8 years of experience, a specialized skill set (e.g., machine learning, cloud architecture), or in-demand certifications, your market value may be 20-40% above the median for your occupation. Document these differentiators — they are your negotiation ammunition.",
+          "Pay attention to location-based differences. Our city estimates put a software engineer at about $208,700 in San Francisco, $157,200 in Austin and $105,700 (about £83,500) in London. Use our purchasing power figures to see whether a lower offer in another city goes further.",
+          "Do not forget to factor in your specific experience, skills, and certifications. If you have 8 years of experience, a specialized skill set (e.g., machine learning, cloud architecture), or in-demand certifications, your market value may be well above the median for your occupation. Document these differentiators — they are your negotiation ammunition.",
         ],
       },
       {
         heading: "Step 2: Prepare Your Negotiation Strategy",
         paragraphs: [
-          "Never negotiate without a clear strategy. Define three numbers before any conversation: your target (the ideal salary you want), your walk-away point (the minimum you will accept), and your anchor (the first number you put on the table, typically 10-15% above your target).",
+          "Never negotiate without a clear strategy. Define three numbers before any conversation: your target (the ideal salary you want), your walk-away point (the minimum you will accept), and your anchor (the first number you put on the table, set somewhat above your target).",
           "Frame your ask around value, not need. Instead of saying 'I need $120,000 because my rent is expensive,' say 'Based on market data for senior software engineers in this region, and given my track record of delivering projects that generated $2M in revenue, a salary of $130,000 reflects the value I bring to this role.'",
           "Prepare for common objections. When the employer says 'That is above our budget,' respond with 'I understand budget constraints. Could we explore a signing bonus, additional equity, or a structured raise after 6 months to bridge the gap?' Having alternatives ready shows flexibility while maintaining your position.",
         ],
@@ -2049,7 +2067,7 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "Beyond Base Salary: Negotiating Total Compensation",
         paragraphs: [
-          "Base salary is just one component of total compensation. In many roles, equity, bonuses, benefits, and perks can add 20-50% on top of base pay. If the employer cannot move on base salary, explore these alternatives: signing bonuses ($5,000-$50,000 are common in tech), annual performance bonuses (typically 10-25% of base), RSUs or stock options, additional PTO days, remote work flexibility, professional development budgets, or relocation assistance.",
+          "Base salary is just one component of total compensation. In many roles, equity, bonuses, benefits and perks add substantially to base pay. If the employer cannot move on base salary, explore alternatives: a signing bonus, an annual performance bonus, RSUs or stock options, additional paid leave, remote work flexibility, a professional development budget, or relocation assistance.",
           "For international roles, negotiate currency and tax considerations. If you are being hired by a US company to work remotely from Portugal, negotiate whether your salary will be paid in USD or EUR, and whether the company provides tax equalization support. Use our cost-of-living comparison tool to show that a modest salary reduction for a lower cost-of-living location is fair without being excessive.",
           "Finally, negotiate for your future, not just your present. A higher starting salary compounds over time through percentage-based raises and bonuses. Alternatively, a clear promotion timeline with defined salary milestones can be worth more than a higher starting figure. Get whatever is agreed upon in writing as part of your offer letter.",
         ],
@@ -2060,6 +2078,12 @@ export const blogPosts: BlogPost[] = [
           "Knowing when to walk away is as important as knowing how to negotiate. If the final offer is below your walk-away point and no combination of benefits closes the gap, it is better to decline than to accept and feel underpaid from day one. Resentment over compensation is a leading cause of early attrition.",
           "Walking away gracefully preserves relationships. Say something like: 'I really appreciate the offer and the time your team invested. Unfortunately, the compensation does not align with my current market value and financial needs. I hope we can reconnect in the future if circumstances change on either side.'",
           "Remember that negotiation skills improve with practice. Even if a particular negotiation does not yield the result you want, every conversation makes you more confident and effective for the next one. Use our salary comparison data to stay informed about market rates, and revisit your compensation annually — not just when changing jobs.",
+        ],
+      },
+      {
+        heading: "Sources",
+        paragraphs: [
+          "Salary figures labeled as our estimates come from the Am I Paid Fairly dataset (BLS and OECD baselines, calibrated to national statistics for some countries; see the About page). Purchasing-power figures on this site use Big Mac price ratios.",
         ],
       },
     ],
@@ -2249,9 +2273,9 @@ export const blogPosts: BlogPost[] = [
     slug: "gender-pay-gap-2026-global-data-analysis",
     title: "The Gender Pay Gap in 2026: Global Data and Analysis",
     description:
-      "Analyze the gender pay gap across 42 countries in 2026. Explore the latest data, trends, contributing factors, and which countries are making the most progress toward pay equity.",
+      "What the latest OECD and World Economic Forum data say about the gender pay gap in 2026: where it is widest, what drives it, and which policies have narrowed it.",
     excerpt:
-      "The gender pay gap remains one of the most debated topics in global economics. We analyze the latest 2026 data across 42 countries to see where progress is being made — and where it is not.",
+      "The gender pay gap remains one of the most debated topics in economics. We look at the latest OECD and World Economic Forum data to see where progress is being made, and where it is not.",
     date: "2026-02-17",
     category: "Trends",
     readTime: 10,
@@ -2265,43 +2289,50 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "The State of the Global Gender Pay Gap in 2026",
         paragraphs: [
-          "As of 2026, the global gender pay gap stands at approximately 20% — meaning women earn, on average, 80 cents for every dollar earned by men. While this represents progress from the 23% gap measured in 2015, the pace of change has been frustratingly slow. At the current rate, the World Economic Forum estimates full pay parity will not be achieved until 2154 — over 125 years from now.",
-          "The gap varies enormously by country. Iceland leads the world with a pay gap of just 4.8%, partly due to aggressive legislation requiring companies to prove pay equity. South Korea sits at the other extreme among OECD countries, with a gender pay gap exceeding 31%. The United States has a gap of approximately 16%, placing it in the middle of developed nations.",
-          "It is important to note that these figures represent the unadjusted (or raw) pay gap — the difference in median earnings between all working men and all working women. The adjusted pay gap, which controls for occupation, hours, experience, and education, is smaller (typically 5-8% in developed countries) but still significant and harder to explain away.",
+          "Across the OECD, a woman working full time earned about 89 cents for every dollar earned by a man in 2024. Progress is slow: the World Economic Forum's Global Gender Gap Report 2025, which measures economic, educational, health and political gaps together, estimates that full parity is 123 years away at the current pace.",
+          "The gap varies enormously by country. South Korea has had the widest gap in the OECD for decades: OECD data put it at 29.0% in 2024, against an OECD average of about 10%. Among the countries reporting 2025 figures, Korea's gap was 27.8%, Japan's 20.1% and the United States' 17.9%. Iceland has ranked first in the WEF index for 16 consecutive years.",
+          "It is important to note that these figures are unadjusted gaps: the difference in median earnings between men and women working full time. Adjusted gaps, which control for occupation, hours, experience and education, are smaller, but they do not disappear.",
         ],
       },
       {
         heading: "What Drives the Gender Pay Gap?",
         paragraphs: [
-          "The gender pay gap is driven by a complex interplay of factors. Occupational segregation is the largest contributor — women are disproportionately represented in lower-paying sectors like education, healthcare, and social work, while men dominate higher-paying fields like technology, finance, and engineering. This explains roughly 40-50% of the raw pay gap.",
-          "The 'motherhood penalty' is another major factor. Across all 42 countries in our dataset, women's earnings drop an average of 20% after having children, while men's earnings are unaffected or even increase slightly (the 'fatherhood bonus'). This gap persists for 10-15 years after childbirth and is largest in countries with limited parental leave and childcare infrastructure.",
-          "Negotiation disparities also play a role. Research shows that women negotiate salary less frequently than men (31% vs. 46%) and request smaller increases when they do. However, studies also show that women face social penalties for negotiating that men do not — they are perceived as 'aggressive' or 'difficult,' while men are seen as 'assertive.' This creates a structural barrier that individual advice to 'just negotiate' fails to address.",
-          "Unconscious bias in hiring and promotion remains measurable. Identical resumes with female names receive 30% fewer callbacks in certain industries. Women are promoted at lower rates even with equivalent performance reviews. These patterns persist across countries, though their magnitude varies with cultural context.",
+          "The gender pay gap is driven by a complex interplay of factors. Occupational segregation is the largest contributor — women are disproportionately represented in lower-paying sectors like education, healthcare, and social work, while men dominate higher-paying fields like technology, finance, and engineering. Studies consistently find it is one of the largest contributors to the raw gap.",
+          "The 'motherhood penalty' is another major factor. Research using Danish administrative data (Kleven, Landais and Søgaard, 2019) found that women's earnings fall sharply after the birth of a first child and remain about 20% lower in the long run, while men's earnings are largely unaffected. Similar patterns appear in other countries, and the penalty tends to be larger where parental leave and childcare are limited.",
+          "Negotiation differences may also play a role, but research suggests women can face social penalties for negotiating that men do not. That is why advice to 'just negotiate' does not address the structural problem.",
+          "Bias in hiring and promotion has also been measured in field experiments that send otherwise identical applications with different names. The size of the effect varies by country, industry and study.",
         ],
       },
       {
         heading: "Countries Making the Most Progress",
         paragraphs: [
-          "Iceland's approach is the gold standard. Since 2018, companies with 25+ employees must obtain government certification proving they pay men and women equally for equal work. Failure results in daily fines. The result: Iceland's gap has shrunk from 14% to under 5% in less than a decade. Norway, Finland, and Sweden have implemented similar (though less aggressive) transparency requirements.",
+          "Iceland's approach is the best-known model. Since 2018, companies with 25 or more employees must obtain certification showing that they pay men and women equally for work of equal value, with daily fines for non-compliance. Other Nordic countries have also adopted pay transparency measures.",
           "The UK's mandatory gender pay gap reporting (for companies with 250+ employees) has not directly closed the gap but has created powerful public accountability. Companies with wide gaps face reputational damage and increased scrutiny. Several UK firms have voluntarily committed to closing their gaps, with financial services leading the charge.",
-          "Rwanda and the Philippines consistently rank among the top countries globally for gender parity, driven by high female labor force participation, cultural factors, and in Rwanda's case, deliberate post-conflict policies promoting women's economic and political participation. These examples challenge the assumption that only wealthy Western nations can achieve pay equity.",
+          "Several lower- and middle-income economies, including Rwanda and the Philippines, have often ranked high in the WEF's overall gender gap index, which shows that progress is not limited to wealthy Western countries.",
         ],
       },
       {
         heading: "The Pay Gap by Occupation: Where It Is Worst and Best",
         paragraphs: [
-          "The gender pay gap varies significantly by occupation. In financial services, the gap is among the widest — women in finance earn 28-35% less than men globally, driven by underrepresentation in senior roles and commission-based compensation structures that tend to favor men.",
-          "Technology has a moderate gap (15-22%) that is heavily concentrated at senior levels. Entry-level software engineers show near-parity in many countries, but the gap widens with seniority as women leave the industry at higher rates and are promoted less frequently. Only 5% of tech CEOs globally are women.",
-          "Healthcare shows an interesting pattern: female-dominated professions like nursing have minimal within-occupation gaps (2-5%), but the fact that nursing itself pays less than male-dominated medical specialties contributes to the overall sectoral gap. Female doctors earn 20-25% less than male doctors in many countries, partly due to specialization patterns and part-time work rates.",
-          "Education has one of the smallest gaps among major professions (8-12% globally), largely because public-sector pay scales reduce discretionary pay decisions. However, even in education, men disproportionately hold higher-paying leadership positions (principals, superintendents, university professors).",
+          "The gender pay gap varies significantly by occupation and is typically among the widest in financial services, where women are underrepresented in senior roles and bonus-heavy pay structures amplify differences.",
+          "In technology, gaps tend to be smaller at entry level and wider at senior levels, as women leave the industry at higher rates and are promoted less often.",
+          "Healthcare shows an interesting pattern: female-dominated professions such as nursing pay less than male-dominated medical specialties, which widens the sector-level gap even where gaps within an occupation are small. Among doctors, specialty choice and part-time work explain part of the difference between men and women.",
+          "Education tends to have smaller gaps, largely because public-sector pay scales limit discretionary pay decisions. Even so, men disproportionately hold higher-paying leadership positions.",
         ],
       },
       {
         heading: "What Can Be Done? Policy and Individual Action",
         paragraphs: [
-          "At the policy level, the evidence supports several interventions: mandatory pay transparency (as implemented in Iceland, Norway, and the UK), subsidized childcare (which increases female labor force participation by 10-20%), paid parental leave for both parents (which reduces the motherhood penalty), and salary history bans (which prevent past discrimination from compounding).",
-          "At the organizational level, structured pay bands, blind resume screening, standardized promotion criteria, and regular pay equity audits have all shown measurable results. Companies that implement these practices see their internal gaps shrink by 3-8 percentage points within 2-3 years.",
-          "At the individual level, salary comparison tools like ours help identify disparities. If you are a woman and our data shows your salary is below the median for your occupation and country, that is valuable information for negotiation. Knowledge is power, and transparency is the enemy of discrimination. Compare your salary now using our occupation and country comparison tools to see exactly where you stand.",
+          "At the policy level, the evidence supports several interventions: mandatory pay transparency (as implemented in Iceland, Norway, and the UK), subsidized childcare (which tends to raise mothers' labor force participation), paid parental leave for both parents (which reduces the motherhood penalty), and salary history bans (which prevent past discrimination from compounding).",
+          "At the organizational level, structured pay bands, blind resume screening, standardized promotion criteria, and regular pay equity audits have all shown measurable results. Regular audits make gaps visible, which is the first step toward closing them.",
+          "At the individual level, salary comparison tools like ours help identify disparities. Our data does not break salaries down by gender, but if your salary is below our estimate for your occupation and country, that is useful information for a negotiation. Knowledge is power, and transparency is the enemy of discrimination. Compare your salary now using our occupation and country comparison tools to see exactly where you stand.",
+        ],
+      },
+      {
+        heading: "Sources",
+        paragraphs: [
+          "OECD: Family Database, 'Gender pay gaps for full-time workers' (LMF1.5) and OECD Ecoscope, 'Reaching equal pay: a pending job' (September 2025). 2025 country figures as reported by The Korea Herald and Kyunghyang Shinmun from OECD earnings statistics.",
+          "World Economic Forum: Global Gender Gap Report 2025 (June 2025). Kleven, Landais and Søgaard, 'Children and Gender Inequality: Evidence from Denmark', American Economic Journal: Applied Economics (2019).",
         ],
       },
     ],
@@ -2571,24 +2602,24 @@ export const blogPosts: BlogPost[] = [
         heading: "PPP in Plain English: What Your Money Actually Buys",
         paragraphs: [
           "Purchasing Power Parity is the economic concept that answers a simple but crucial question: if I move from one country to another, what standard of living will my salary actually provide? The core idea is that the same amount of money has different purchasing power in different places.",
-          "Consider this example: $60,000 per year in the United States buys a middle-class lifestyle — a modest apartment, a used car, regular dining out, and moderate savings. That same $60,000 in Mumbai, India buys a luxury apartment, a driver, dining at top restaurants, domestic help, and substantial savings. The PPP conversion factor between the US and India is approximately 0.28, meaning $1 in the US has roughly the same purchasing power as $0.28 worth of rupees in India.",
-          "Conversely, $60,000 in Zurich, Switzerland barely covers basics. The PPP factor for Switzerland is about 1.2, meaning Swiss prices are approximately 20% higher than US prices on average. That $60,000 salary has the effective purchasing power of about $50,000 in US terms. This is why our platform always shows PPP-adjusted salary alongside the nominal figure.",
+          "Consider an example: $60,000 a year in the United States buys a middle-class lifestyle. The same $60,000 earned in India buys far more, because local goods and services cost much less: by World Bank measures, India's price level is roughly a quarter to a third of the US level.",
+          "Conversely, $60,000 goes much less far in Switzerland, where prices are roughly 20% above US levels on average. That salary has the purchasing power of about $50,000 in US terms. This is why our platform shows a purchasing-power-adjusted salary alongside the nominal figure.",
         ],
       },
       {
         heading: "How PPP Is Measured and Why It Matters",
         paragraphs: [
-          "The World Bank and OECD measure PPP through the International Comparison Program, which tracks prices of over 3,000 goods and services across participating countries. These include everything from bread, rice, and gasoline to dental visits, university tuition, and apartment rents. The resulting PPP conversion factors are the most comprehensive tool available for comparing economic well-being across countries.",
+          "The World Bank and OECD measure PPP through the International Comparison Program, which tracks the prices of a large basket of goods and services across participating countries. These include everything from bread, rice, and gasoline to dental visits, university tuition, and apartment rents. The resulting PPP conversion factors are the most comprehensive tool available for comparing economic well-being across countries.",
           "For salary comparisons, PPP is essential because market exchange rates are terrible proxies for cost of living. Exchange rates are driven by trade flows, capital movements, and speculation — not by the price of groceries or rent. The Japanese yen might weaken 20% against the dollar due to interest rate differentials, but grocery prices in Tokyo do not change 20% overnight. PPP provides a more stable and meaningful basis for comparison.",
-          "On our platform, we use World Bank PPP data to convert every salary into US-dollar purchasing power equivalents. When you see a PPP-adjusted salary, it represents the US dollar amount that would provide equivalent purchasing power in the United States. This allows direct, meaningful comparison across all 42 countries in our dataset.",
+          "On our platform, the purchasing-power-adjusted salary is based on Big Mac prices: each nominal salary is scaled by the ratio of the US Big Mac price to the local price. It is a rougher, single-item measure than the World Bank's PPP factors, so it can differ from the examples in this article, but it is transparent and consistent across all 42 countries.",
         ],
       },
       {
         heading: "PPP Surprises: Countries Where Salaries Are Worth More (or Less) Than You Think",
         paragraphs: [
-          "India consistently provides the biggest PPP surprises. A software engineer earning $25,000 in Bangalore has PPP-adjusted purchasing power of approximately $75,000-$85,000 in US terms. This explains why India's tech sector attracts talent despite salaries that look low on paper — the actual standard of living is comfortable upper-middle class.",
-          "Eastern European countries also see dramatic PPP adjustments. A Polish accountant earning $25,000 has purchasing power equivalent to roughly $45,000 in the US. A Czech data analyst at $30,000 is effectively earning $50,000+ in US terms. These countries offer modern cities, fast internet, EU membership, and lifestyles that far exceed what their nominal salaries suggest.",
-          "The reverse is true for traditionally 'expensive' countries. Swiss salaries look astronomical in nominal terms but deflate significantly after PPP adjustment. A Swiss teacher earning $85,000 has purchasing power of about $65,000-$70,000 in US terms. Norway, Denmark, and Iceland see similar deflation. High nominal salaries in these countries partially reflect high prices rather than genuine affluence.",
+          "India consistently provides the biggest PPP surprises. By World Bank price levels, a $25,000 salary in Bangalore would be worth well over $75,000 in US terms. Our Big Mac-based adjustment is more conservative: it lifts our India software engineer estimate from about $13,200 to about $30,100. Either way, salaries that look low on paper go much further locally.",
+          "Central and Eastern European countries also see large adjustments. Prices in Poland and Czechia are well below US levels, so salaries there are worth considerably more in US terms than their dollar value suggests. These countries offer modern cities, fast internet and EU membership.",
+          "The reverse is true for traditionally 'expensive' countries. Swiss salaries look very high in nominal terms but shrink after adjustment: our estimate for a Swiss teacher is about $65,100 nominal and about $48,700 after our Big Mac-based adjustment. Norway, Denmark and Iceland see similar deflation.",
           "Australia, Canada, and Germany sit in a PPP sweet spot — salaries that are moderately below US levels in nominal terms but much closer after PPP adjustment, combined with robust public services that reduce private spending needs.",
         ],
       },
@@ -2596,8 +2627,8 @@ export const blogPosts: BlogPost[] = [
         heading: "Using PPP to Evaluate Job Offers and Relocation Decisions",
         paragraphs: [
           "When comparing job offers across countries, follow this process: first, convert all offers to USD using current exchange rates (nominal comparison). Second, apply PPP conversion factors to each salary to find the real purchasing power. Third, factor in taxes to calculate net purchasing power. The country that looks best after all three steps may be different from the one with the highest nominal salary.",
-          "For example, consider three job offers for a data scientist: $130,000 in the US (Texas), $95,000 in Berlin, and $70,000 in Warsaw. Nominal ranking: US, Germany, Poland. After PPP: US ~$130,000, Germany ~$105,000, Poland ~$120,000. After taxes: US ~$98,000, Germany ~$62,000, Poland ~$90,000. The ranking shifts significantly — Poland's low cost of living and moderate taxes make it surprisingly competitive with the US offer.",
-          "Remember that PPP is a national average. Living costs within a country vary enormously — Munich is 30% more expensive than Berlin, and London is 40% more expensive than Manchester. For the most accurate comparison, combine our PPP-adjusted salary data with city-specific cost-of-living information.",
+          "For example, our estimates for a data scientist are about $130,000 in the US, $79,400 in Germany and $48,600 in Poland. After our purchasing power adjustment, they become about $130,000, $78,600 and $60,500. Poland closes much of the gap, although the US figure stays well ahead; taxes would shift the ranking again.",
+          "Remember that PPP is a national average. Living costs within a country vary: our cost-of-living multipliers put Munich about 9% above Berlin and London about a third above Manchester. For the most accurate comparison, combine national figures with city-specific information.",
         ],
       },
       {
@@ -2606,6 +2637,13 @@ export const blogPosts: BlogPost[] = [
           "PPP is powerful but imperfect. The basket of goods used to calculate PPP may not match your personal spending pattern. If you spend heavily on imported electronics (which are priced globally), PPP overstates your purchasing power in low-cost countries. If you spend primarily on local services and housing, PPP may understate it.",
           "PPP does not capture quality differences. A doctor visit in a developing country might be much cheaper than in the US, but the quality of care, equipment, and outcomes may differ. Similarly, 'affordable' housing in some countries means smaller spaces, older buildings, or less reliable utilities than what the PPP adjustment implies as equivalent.",
           "For the most complete picture, use our platform's three complementary metrics: nominal salary (for direct comparison and international transfers), PPP-adjusted salary (for purchasing power reality), and Big Mac Index (for a quick, intuitive sense check). Together, these three views give you a more complete understanding of what any salary truly means than any single metric can provide.",
+        ],
+      },
+      {
+        heading: "Sources",
+        paragraphs: [
+          "World Bank: International Comparison Program (ICP) and PPP conversion factors.",
+          "Salary figures labeled as our estimates come from the Am I Paid Fairly dataset (BLS and OECD baselines, calibrated to national statistics for some countries; see the About page). Purchasing-power figures on this site use Big Mac price ratios.",
         ],
       },
     ],
@@ -3013,14 +3051,14 @@ export const blogPosts: BlogPost[] = [
         paragraphs: [
           "Exchange rates are primarily driven by three factors: interest rate differentials (money flows toward higher-yielding currencies), trade balances (countries that export more than they import see their currency strengthen), and market sentiment (expectations about economic growth, political stability, and monetary policy).",
           "Central bank policies are particularly impactful. When the US Federal Reserve raises interest rates while the European Central Bank holds steady, the dollar typically strengthens against the euro. This is exactly what happened in 2022-2023, causing significant real-income changes for Americans working in Europe and Europeans working in the US.",
-          "For salary planning, the key insight is that exchange rates are inherently unpredictable in the short term. Even professional currency traders are wrong more often than they are right. This means you cannot rely on favorable exchange rate movements to make a salary offer viable. Always evaluate an international offer assuming the exchange rate stays where it is — anything better is a bonus.",
+          "For salary planning, the key insight is that exchange rates are inherently unpredictable in the short term. This means you cannot rely on favorable exchange rate movements to make a salary offer viable. Always evaluate an international offer assuming the exchange rate stays where it is — anything better is a bonus.",
         ],
       },
       {
         heading: "Real-World Impact: Case Studies in Currency Volatility",
         paragraphs: [
           "Consider a US software engineer who accepted a role in London in January 2021 at a salary of £85,000. At the time, this was worth approximately $116,000 (at £1 = $1.37). By September 2022, the pound had crashed to $1.07, making the same salary worth only $91,000 — a 21% pay cut in dollar terms without any change in the employment contract. An engineer who was sending money to a US mortgage or student loan found their obligations suddenly 21% more expensive in pound terms.",
-          "Conversely, a British nurse who moved to Australia in 2020 earning AUD 80,000 saw the Australian dollar strengthen from $0.65 to $0.75 against the pound, making their salary worth more in GBP terms. When they sent money home to family in the UK, each Australian dollar bought more pounds than expected — an effective salary increase driven purely by currency movements.",
+          "Currency moves can also work in your favour. Someone paid in Australian dollars and sending money to the US saw the Australian dollar rise from below $0.60 in March 2020 to around $0.78 in early 2021, so each paycheck converted into many more US dollars.",
           "The most dramatic recent example is Turkey. A professional earning 500,000 Turkish lira in 2020 had a salary worth approximately $65,000. By 2024, massive lira depreciation meant the same 500,000 TRY was worth only $16,000. Even with large nominal salary increases, many Turkish professionals saw their purchasing power (measured in stable foreign currencies) collapse. This extreme case illustrates why currency stability matters enormously for career planning.",
         ],
       },
@@ -3036,9 +3074,15 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "How Our Platform Handles Currency in Salary Comparisons",
         paragraphs: [
-          "On our salary comparison platform, all salaries are presented in US dollars using current exchange rates for the nominal figure. This allows direct comparison across countries but is subject to the exchange rate at the time of viewing. If you check the same occupation a month later, the figures may differ slightly due to currency movements, even if underlying salaries in local currency have not changed.",
-          "Our PPP-adjusted figures provide a more stable comparison because PPP factors change slowly (they are updated annually by the World Bank) and reflect fundamental economic differences rather than short-term currency speculation. When making major career decisions, PPP-adjusted figures are more reliable than nominal dollar conversions.",
+          "On our salary comparison platform, nominal salaries are shown in US dollars using stored exchange rates that we update periodically. That allows direct comparison across countries, but a change in the exchange rate moves the dollar figure even if pay in local currency has not changed.",
+          "Our purchasing-power figures are based on Big Mac prices rather than exchange rates alone, so they say more about what a salary buys locally. They are a rough single-item measure, but for major career decisions they are a useful complement to nominal dollar conversions.",
           "The Big Mac Index on our platform offers yet another perspective on currency valuation. If a country's Big Mac is significantly cheaper than the US price, it suggests the local currency is undervalued — meaning your purchasing power when spending locally may be better than the nominal salary suggests. Conversely, expensive Big Macs suggest an overvalued currency. Use all three metrics together — nominal, PPP-adjusted, and Big Mac count — for the most complete understanding of what any international salary truly offers.",
+        ],
+      },
+      {
+        heading: "Sources",
+        paragraphs: [
+          "Salary figures labeled as our estimates come from the Am I Paid Fairly dataset (BLS and OECD baselines, calibrated to national statistics for some countries; see the About page). Purchasing-power figures on this site use Big Mac price ratios.",
         ],
       },
     ],
