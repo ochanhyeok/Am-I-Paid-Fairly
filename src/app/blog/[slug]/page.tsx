@@ -2,6 +2,16 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { KO_POST_SLUGS } from "@/data/blog-posts-ko";
+
+const TAX_POSTS = new Set([
+  "tax-rates-100k-salary-6-countries",
+  "understanding-tax-brackets-what-your-salary-really-means",
+  "scandinavian-salary-trap-high-tax-countries",
+  "cost-of-living-vs-salary-why-100k-isnt-always-better",
+  "50000-salary-lifestyle-10-countries",
+  "sf-vs-seoul-vs-london-city-salary-showdown",
+  "software-engineer-salary-south-korea-2026",
+]);
 import { blogPosts, getBlogPost, getAllBlogPosts, AUTHORS } from "@/data/blog-posts";
 import {
   getOccupation,
@@ -245,6 +255,18 @@ export default async function BlogPostPage({ params }: PageProps) {
             <EditorialContent sections={post.sections} />
           ) : null}
         </article>
+
+        {(TAX_POSTS.has(post.slug) || post.category === "Relocation" || post.category === "Finance") && (
+          <Link
+            href="/take-home-pay-calculator"
+            className="mt-8 block rounded-xl border border-emerald-800/60 bg-emerald-950/20 p-5 hover:border-emerald-600 transition-colors"
+          >
+            <p className="font-semibold text-slate-100">How much would you actually keep?</p>
+            <p className="text-sm text-slate-400 mt-1">
+              Try the take-home pay calculator: income tax and social insurance in 7 countries, side by side. →
+            </p>
+          </Link>
+        )}
 
         {post.category === "Relocation" && (
           <Link

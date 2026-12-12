@@ -3,6 +3,7 @@ import LangToggle from "@/components/LangToggle";
 
 const NAV: [string, string][] = [
   ["직업별 연봉", "/ko/salary/software-engineer"],
+  ["실수령 계산기", "/ko/take-home-pay-calculator"],
   ["국가", "/ko/countries"],
   ["비자 기준", "/ko/visa-salary-thresholds"],
   ["블로그", "/ko/blog"],

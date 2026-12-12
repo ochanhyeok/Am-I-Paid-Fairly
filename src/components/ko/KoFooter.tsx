@@ -37,6 +37,7 @@ export default function KoFooter() {
             <ul className="space-y-1.5">
               {[
                 ["홈", "/ko"],
+                ["실수령액 계산기", "/ko/take-home-pay-calculator"],
                 ["국가별 연봉", "/ko/countries"],
                 ["비자 연봉 기준", "/ko/visa-salary-thresholds"],
                 ["소개", "/ko/about"],
