@@ -84,7 +84,7 @@ const ROWS: VisaRow[] = [
     route: "Pay Limit Scheme",
     requirement: "DKK 552,000 a year; DKK 446,000 under the stricter Supplementary scheme",
     annualThreshold: 552000,
-    catch: "The line rises every January 1, by DKK 38,000 in 2026. Web developers fall short of both thresholds.",
+    catch: "The line rises every January 1, by DKK 38,000 in 2026. Web developers miss the main line and need the stricter supplementary route.",
     guideSlug: "denmark-pay-limit-scheme-software-engineer-2026",
   },
   {

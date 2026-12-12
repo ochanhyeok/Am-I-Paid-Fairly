@@ -3889,7 +3889,7 @@ export const blogPosts: BlogPost[] = [
     description:
       "Denmark's Pay Limit Scheme requires DKK 552,000 a year from January 1, 2026, and the Supplementary Pay Limit Scheme DKK 446,000. We compare both with typical Danish tech salaries and explain the stricter conditions on the lower route.",
     excerpt:
-      "A typical Danish software engineer clears the DKK 552,000 Pay Limit by about 17%. Web developers fall short of both the main and the supplementary thresholds.",
+      "A typical Danish software engineer clears the DKK 552,000 Pay Limit by a wide margin. Web developers miss it and land on the stricter supplementary route.",
     date: "2026-12-11",
     category: "Relocation",
     readTime: 5,
@@ -3913,9 +3913,9 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "Do Typical Danish Tech Salaries Clear the Bar?",
         paragraphs: [
-          "Our model estimates a software engineer in Denmark at about DKK 646,800 a year, roughly DKK 53,900 a month, about 17% above the main Pay Limit. A DevOps engineer, at about DKK 616,400, and a data scientist, at about DKK 586,500, also clear it, and software architects, at about DKK 753,400, do so comfortably.",
-          "The roles that fall short are the lower-paid ones. A web developer, at about DKK 423,400, misses both the main and the supplementary threshold. A QA engineer, at about DKK 452,800, clears only the supplementary DKK 446,000, so it would need the stricter route or a higher offer.",
-          "These are model estimates converted at the rate our comparison tool uses (DKK 6.88 per dollar), not offers. Copenhagen generally pays above the national figure.",
+          "Our estimates, calibrated in December 2026 to Statistics Denmark pay data, put a software engineer in Denmark at about DKK 803,800 a year, roughly DKK 67,000 a month and about 46% above the main Pay Limit. A DevOps engineer, at about DKK 766,000, a data scientist, at about DKK 728,900, and a software architect, at about DKK 936,200, all clear it comfortably.",
+          "The tight cases are the lower-paid roles. A QA engineer, at about DKK 562,700, clears the main line by only about 2%, so a below-average offer can miss it. A web developer, at about DKK 526,200, falls short of the main scheme but clears the supplementary DKK 446,000, which means the stricter route or a higher offer.",
+          "How we got these numbers: Statistics Denmark puts the 2024 average for software developers at DKK 66,986 a month, with a median of DKK 64,181. That figure includes pension contributions, so a contract's base salary is lower. Our earlier model sat about 20% below it, so we scaled all Danish tech estimates up by the same factor. These are estimates converted at DKK 6.88 per dollar, not offers, and Copenhagen generally pays above the national figure.",
         ],
       },
       {
@@ -3927,7 +3927,7 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "Sources",
         paragraphs: [
-          "Danish Agency for International Recruitment and Integration (SIRI), nyidanmark.dk: 'The Pay Limit Scheme's minimum amount', 'The Supplementary Pay Limit Scheme's minimum amount' and the December 2025 business newsletter announcing the 2026 amounts. Thresholds also confirmed by Deloitte Denmark and KPMG Denmark (January 2026).",
+          "Danish Agency for International Recruitment and Integration (SIRI), nyidanmark.dk: 'The Pay Limit Scheme's minimum amount', 'The Supplementary Pay Limit Scheme's minimum amount' and the December 2025 business newsletter announcing the 2026 amounts. Thresholds also confirmed by Deloitte Denmark and KPMG Denmark (January 2026). Statistics Denmark: wage structure statistics 2024 (LONS20), software developers, as published by Loen.dk.",
           "Salary figures are Am I Paid Fairly model estimates converted at the site's stored exchange rate. Confirm current amounts on nyidanmark.dk before applying.",
         ],
       },
@@ -4114,16 +4114,16 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "Do Typical Spanish Tech Salaries Clear the Bar?",
         paragraphs: [
-          "Our model estimates a software engineer in Spain at about €55,500 a year, a DevOps engineer at about €52,900 and a data scientist at about €50,400, all above €41,356. A cybersecurity analyst, at about €46,500, clears it with less room.",
-          "A web developer, at about €36,400, falls below the standard line but above the reduced one, so whether the role qualifies for the reduced track decides the application. A QA engineer, at about €38,900, is in the same position.",
-          "A caution on our Spanish figures: they run high. In INE's 2022 wage structure survey, the median for ICT professionals, the group that includes software analysts, designers and web developers, was €41,846 a year, and the median for ICT technicians, where programmers are classified, was €30,243. Average pay in job ads on Indeed is about €32,500 for a software developer. Even allowing for roughly 10% wage growth since 2022, a median ICT professional sits only just above €41,356, and many programmers are closer to the reduced €33,085 line than our estimates suggest.",
+          "Our estimates, calibrated in December 2026 to INE data, put a software engineer in Spain at about €45,900 a year, about 11% above €41,356. A DevOps engineer, at about €43,700, also clears it, and a data scientist, at about €41,600, does so by a few hundred euros.",
+          "A cybersecurity analyst, at about €38,400, falls below the standard line but above the reduced one, so whether the role qualifies for the reduced track decides the application. A QA engineer, at about €32,100, and a web developer, at about €30,000, fall below even the reduced €33,085.",
+          "How we got these numbers: in INE's 2022 wage structure survey, the median for ICT professionals, the group that includes software analysts, designers and web developers, was €41,846 a year. The national average wage rose about 9.6% from 2022 to 2024, which puts that median near €45,900. Our earlier model sat about 21% above it, so we scaled all Spanish tech estimates down by the same factor. For comparison, the 2022 median for ICT technicians, where programmers are classified, was €30,243, and average pay in job ads on Indeed is about €32,500 for a software developer.",
           "That changes the practical reading. A developer with a few years of experience at an international company or in Madrid's tech hubs usually clears the standard threshold. A programmer at a typical Spanish consultancy may not, and should check early whether the role qualifies for the reduced track.",
         ],
       },
       {
         heading: "Sources",
         paragraphs: [
-          "Orden PJC/44/2026 (January 27, 2026), as summarized by KPMG (GMS Flash Alert 2026-054) and Newland Chase; June 2026 threshold update as reported by T&S Law and Jobbatical. INE: Encuesta Anual de Estructura Salarial 2024 (May 28, 2026). INE: Encuesta Cuatrienal de Estructura Salarial 2022, occupation groups 27 and 38, as reported by ThePower Education. Indeed Spain software developer salaries (November 2026).",
+          "Orden PJC/44/2026 (January 27, 2026), as summarized by KPMG (GMS Flash Alert 2026-054) and Newland Chase; June 2026 threshold update as reported by T&S Law and Jobbatical. INE: Encuesta Anual de Estructura Salarial 2024 (May 28, 2026). INE: Encuesta de Estructura Salarial 2022 (national average €26,948.87) and occupation groups 27 and 38, as reported by ThePower Education. Indeed Spain software developer salaries (November 2026).",
           "Salary figures are Am I Paid Fairly model estimates converted at €0.92 per dollar. Confirm current thresholds with the UGE-CE before applying.",
         ],
       },

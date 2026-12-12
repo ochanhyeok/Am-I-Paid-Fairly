@@ -252,7 +252,10 @@ export default function AboutPage() {
                 Welfare&apos;s 2025 wage census figure for software developers (about ¥5.8 million),
                 and Swedish ones to Statistics Sweden&apos;s 2025 average for software and systems
                 developers (about SEK 55,500 a month), and Finnish ones to Statistics Finland&apos;s 2024
-                private-sector average for software developers (about €4,445 a month). In each of these countries, software architects
+                private-sector average for software developers (about €4,445 a month). Danish tech occupations are
+                calibrated to Statistics Denmark&apos;s 2024 average for software developers (about DKK 67,000 a
+                month including pension), and Spanish ones to INE&apos;s 2022 median for ICT professionals, updated
+                for national wage growth to about €45,900 a year. In each of these countries, software architects
                 are scaled by the same factor.
               </p>
             </div>
