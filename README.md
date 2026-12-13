@@ -4,6 +4,8 @@
 
 **[amipaidfairly.com](https://amipaidfairly.com)**
 
+> **현재 상태 (2026-12-13)**: Vercel Hobby 무료 한도(CDN 요청 월 100만 건) 초과로 팀이 정지돼 사이트가 내려가 있습니다. Oracle Cloud VM 자가 호스팅으로 옮기는 중이며 계획과 오너 작업은 [`docs/MIGRATION-ORACLE.md`](docs/MIGRATION-ORACLE.md)에 있습니다. 작업 이어받기는 [`docs/HANDOFF.md`](docs/HANDOFF.md)부터 읽으세요.
+
 42개국 175개 직업의 연봉을 비교하고, 글로벌 백분위를 확인하고, 다른 나라에서 같은 직업으로 얼마를 받을 수 있는지 알아보세요. 로그인 없이, 완전 무료.
 
 ---
@@ -13,7 +15,19 @@
 ### 연봉 비교
 - 직업 + 국가 + 연봉 입력 → 글로벌 상위 몇 % 인지 즉시 확인
 - 42개국 동일 직업 연봉을 세계 지도와 함께 비교
-- PPP(구매력평가) 보정 + 빅맥 지수로 실질 구매력 비교
+- 빅맥 가격 비율(미국 빅맥 ÷ 현지 빅맥)로 구매력 보정 (사이트의 "PPP"는 세계은행 PPP가 아니라 이 비율)
+- 결과 페이지에 세후 실수령액 표시
+
+### 도구
+- 실수령액 계산기 (`/take-home-pay-calculator`): 미국(무세·CA·NYC), 영국, 독일, 일본, 한국, 싱가포르, 호주 2026년 세법
+- 해외 오퍼 비교기 (`/offer-comparison`): 두 나라 오퍼를 세후·구매력으로 비교
+- 연봉 퀴즈 (`/salary-quiz`)
+- 개발자 비자 연봉 기준 허브 (`/visa-salary-thresholds`)
+
+### 한국어판 (`/ko`)
+- 홈, 175개 직업 페이지, 국가, 비자 기준, 소개, 계산기·오퍼 비교기·퀴즈
+- 블로그 번역 35/69편 (자연스러운 존댓말로 전부 재작성 완료, 나머지 34편 번역 중)
+- 영↔한 hreflang, 언어 전환 버튼
 
 ### 국가 비교 (40쌍 × 175직업 = 7,000페이지)
 - US vs India, UK vs Germany, Korea vs Japan 등 40개 인기 비교 쌍
@@ -31,7 +45,7 @@
 - 5단계 판정: Strong Yes / Yes / Neutral / No / Strong No
 - COL 보정, PPP, 빅맥 지수 종합 분석
 
-### 블로그 (50개)
+### 블로그 (영어 69편)
 - 국가별 연봉 가이드 (인도, 중국, 독일, 캐나다, 일본, 유럽 테크)
 - 직종별 분석 (간호사, 의사, 교사, 변호사, 회계사, 파일럿, AI 엔지니어)
 - 재정 가이드 (연봉 협상, 세금, PPP, 환율, 해외이직 재정 계획)
@@ -58,10 +72,11 @@
 | 지도 | react-simple-maps (SVG Choropleth) |
 | 차트 | Recharts |
 | 애니메이션 | Framer Motion |
-| 배포 | Vercel |
+| 배포 | Vercel (정지됨) → Oracle Cloud VM + Caddy로 이전 중 (`deploy/oracle/`) |
 | 데이터 | JSON 정적 파일 (DB 없음) |
 | Analytics | Google Analytics 4 |
-| 광고 | Google AdSense (승인 대기 중) |
+| 광고 | Google AdSense (1월 중순 재신청 예정) |
+| 제보 API | `server/` Spring Boot 3.5 / Java 21 / Neon Postgres (미배포, 기본 꺼짐) |
 
 ---
 
@@ -93,7 +108,8 @@
 | Relocation (`/relocate/[occ]/[pair]`) | 4,375 |
 | 랭킹 (`/rankings/[occ]`) | 175 |
 | 도시 브라우즈 (`/cities/[city]`) | 98 |
-| 블로그 (`/blog/[slug]`) | 50 |
+| 블로그 (`/blog/[slug]`) | 69 |
+| 한국어판 (`/ko/...`) | 홈·직업 175·블로그 35 외 |
 | 기타 (홈, browse, about 등) | ~21 |
 
 > SSG 최적화: Vercel 75MB 배포 크기 제한으로 상위 10개 직업만 빌드타임 생성 (~2,802 SSG).
@@ -132,7 +148,19 @@ node scripts/generate-city-salaries.mjs
 
 # 파비콘 재생성
 node scripts/generate-favicon.mjs
+
+# 타입 검사 (PR 전 필수, CI에서도 실행)
+npx tsc --noEmit -p .
+
+# 세금 엔진 회귀 테스트
+npx -y tsx scripts/check-tax.ts
 ```
+
+## 배포
+
+- PR을 열면 GitHub Actions `CI`가 타입 검사와 `next build`를 돌립니다.
+- main에 머지되면 `Deploy to Oracle VM` 워크플로가 VM에서 `apf-deploy`를 실행합니다(저장소 Secrets `ORACLE_HOST`, `ORACLE_SSH_KEY` 설정 후).
+- VM 최초 설정: `deploy/oracle/setup.sh`. 자세한 절차는 `docs/MIGRATION-ORACLE.md`.
 
 ---
 
