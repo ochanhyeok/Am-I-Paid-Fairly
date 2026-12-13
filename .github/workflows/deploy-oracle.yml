@@ -1,0 +1,37 @@
+name: Deploy to Oracle VM
+
+# main에 머지되면 Oracle VM에서 apf-deploy를 실행한다.
+# 필요한 저장소 Secrets(오너가 설정): ORACLE_HOST(공인 IP), ORACLE_SSH_KEY(apf 사용자 개인 키)
+# Secrets가 없으면 아무것도 하지 않는다.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-oracle
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Check secrets
+        id: check
+        env:
+          HOST: ${{ secrets.ORACLE_HOST }}
+        run: |
+          if [ -z "$HOST" ]; then echo "skip=true" >> "$GITHUB_OUTPUT"; echo "ORACLE_HOST 미설정, 건너뜀"; else echo "skip=false" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Deploy over SSH
+        if: steps.check.outputs.skip == 'false'
+        env:
+          HOST: ${{ secrets.ORACLE_HOST }}
+          KEY: ${{ secrets.ORACLE_SSH_KEY }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$KEY" > ~/.ssh/id_deploy
+          chmod 600 ~/.ssh/id_deploy
+          ssh-keyscan -H "$HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          ssh -i ~/.ssh/id_deploy -o ServerAliveInterval=30 "apf@$HOST" "apf-deploy main"

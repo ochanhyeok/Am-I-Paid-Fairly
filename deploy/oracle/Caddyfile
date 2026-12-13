@@ -1,0 +1,29 @@
+# /etc/caddy/Caddyfile
+# DNS가 이 VM 공인 IP를 가리키면 Caddy가 Let's Encrypt 인증서를 자동 발급·갱신한다.
+# (Cloudflare 프록시를 앞에 둘 경우 docs/MIGRATION-ORACLE.md의 "Cloudflare를 앞에 둘 때" 참고)
+
+amipaidfairly.com {
+	encode zstd gzip
+
+	# Next.js 빌드 산출물은 파일명에 해시가 있어 영구 캐시해도 된다 (Next가 이미 immutable 헤더를 붙임)
+	@static path /_next/static/* /favicon.ico /icon* /apple-icon* /robots.txt
+	header @static Cache-Control "public, max-age=31536000, immutable"
+
+	reverse_proxy 127.0.0.1:3000
+
+	log {
+		output file /var/log/caddy/apf-access.log {
+			roll_size 50mb
+			roll_keep 5
+		}
+	}
+}
+
+www.amipaidfairly.com {
+	redir https://amipaidfairly.com{uri} permanent
+}
+
+# 연봉 제보 API (server/README.md). 배포 전에는 주석 그대로 둔다.
+# api.amipaidfairly.com {
+# 	reverse_proxy 127.0.0.1:8080
+# }
