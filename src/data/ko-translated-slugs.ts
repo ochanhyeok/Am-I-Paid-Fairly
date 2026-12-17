@@ -36,4 +36,9 @@ export const KO_TRANSLATED_SLUGS: string[] = [
   "most-overvalued-undervalued-salaries-world",
   "best-cities-for-young-professionals-salary-vs-quality-of-life",
   "why-your-salary-percentile-matters-more-than-amount",
+  "working-in-japan-salary-culture-living-guide-2026",
+  "working-in-germany-salary-guide-expats-2026",
+  "working-in-canada-tech-immigration-salary-guide-2026",
+  "software-engineer-salary-china-2026-beijing-shanghai-shenzhen",
+  "working-in-india-salary-guide-top-professions-2026",
 ];

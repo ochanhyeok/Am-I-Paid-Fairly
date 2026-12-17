@@ -29,6 +29,7 @@
 | #37 | 결과 페이지에 실수령액 카드와 "Keep exploring" 추가 |
 | #38 | 해외 오퍼 비교기(`/offer-comparison`), 연봉 퀴즈(`/salary-quiz`)(EN/KO), 이 인수인계 문서 |
 | #39 | 블로그 한국어 번역 1차: 비자 가이드 7편(일본·독일·네덜란드·영국·싱가포르·캐나다·미국), 한국어 비자 허브가 번역본으로 연결 |
+| #56 | 한국어 번역: 일본·독일·캐나다·중국·인도 국가 가이드 5편 |
 | #53 | 호스팅 이전 준비: Oracle VM 배포 스크립트, CI/배포 워크플로, 이전 계획 문서, README 갱신 |
 | #52 | 문체 개선 6차: 나머지 7편 재작성, 문체 재작성 완료 |
 | #51 | 문체 개선 5차: 실리콘밸리·아시아·해외 이주·원격 연봉 재작성 |
@@ -61,7 +62,7 @@
 
 ## 3. 다음 할 일 (우선순위 순)
 0. **한국어 번역 문체 재작성 (완료, PR #48~#52)**: 오너 피드백 "AI 말투 같다"에 따라 기존 번역 35편을 `CLAUDE.md` 문체 규칙대로 전부 다시 썼다(숫자·출처는 그대로). 다음 작업은 남은 34편 신규 번역이며 처음부터 이 문체로 쓴다. 방법: slug 단위로 `blog-posts-ko.ts` 항목을 통째로 추가·교체하고 `ko-translated-slugs.ts`도 같이 고친다.
-1. **블로그 한국어 번역 배치**: 현재 35편 번역됨, 34편 남음(전체 69편). `ko-translated-slugs.ts` 참고.
+1. **블로그 한국어 번역 배치**: 현재 40편 번역됨, 29편 남음(전체 69편). `ko-translated-slugs.ts` 참고.
    - 다음 순서: 국가 가이드(`working-in-japan-...`, `working-in-germany-...`, `working-in-canada-...`, `software-engineer-salary-china-...`, `working-in-india-...`), 구매력 설명 글(`big-mac-index-...`, `purchasing-power-parity-explained-...`, `how-ppp-...`), 이후 직업별·연봉 협상 글(`node -e`로 blog-posts.ts slug와 ko-translated-slugs.ts를 비교하면 남은 글 목록이 나온다).
    - 블로그 수치를 고칠 때 세금 계산은 `src/lib/tax` 엔진 값과 맞춘다(독일 €92k 실수령 약 €54.3k 등).
    - 방법: `blog-posts-ko.ts`에 `{slug,title,description,excerpt,sections}`를 추가하고 `ko-translated-slugs.ts`에도 slug를 추가한다. 숫자와 출처는 원문 그대로 옮긴다.
