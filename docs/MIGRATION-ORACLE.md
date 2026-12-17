@@ -30,6 +30,7 @@
 
 ## 오너가 할 일 (계정·결제·DNS)
 
+0. **재고 부족(Out of capacity)일 때**: 2026-12-17 오사카에서 실제로 났다. 콘솔에서 VCN Wizard로 "Create VCN with Internet Connectivity"를 먼저 만들고, 맥에서 `deploy/oracle/oci-launch-retry.sh <공개 키.pub>`를 돌리면 재고가 생길 때까지 90초마다 다시 시도한다(OCI CLI·API 키 필요). 공인 IP도 이 스크립트가 붙인다.
 1. **VM 만들기**: Oracle 콘솔에서 VM.Standard.A1.Flex, Ubuntu 24.04, **1 OCPU · 6 GB**(나머지는 salary-api용). 부트 볼륨 기본 47 GB. 공인 IP 할당. 한국 리전에 재고가 없으면 다른 리전.
 2. **VCN Security List**에 TCP 80, 443 인바운드 허용.
 3. VM에 SSH로 들어가서:

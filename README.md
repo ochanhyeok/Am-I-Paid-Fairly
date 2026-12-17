@@ -160,6 +160,7 @@ npx -y tsx scripts/check-tax.ts
 
 - PR을 열면 GitHub Actions `CI`가 타입 검사와 `next build`를 돌립니다.
 - main에 머지되면 `Deploy to Oracle VM` 워크플로가 VM에서 `apf-deploy`를 실행합니다(저장소 Secrets `ORACLE_HOST`, `ORACLE_SSH_KEY` 설정 후).
+- VM 생성(재고 부족 시 자동 재시도): `deploy/oracle/oci-launch-retry.sh`
 - VM 최초 설정: `deploy/oracle/setup.sh`. 자세한 절차는 `docs/MIGRATION-ORACLE.md`.
 
 ---
