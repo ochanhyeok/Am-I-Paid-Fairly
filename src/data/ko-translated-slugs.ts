@@ -49,4 +49,6 @@ export const KO_TRANSLATED_SLUGS: string[] = [
   "teacher-salary-global-crisis-opportunity",
   "teacher-salaries-around-the-world-who-values-education-most",
   "how-much-do-accountants-earn-worldwide-2026",
+  "accountant-salaries-worldwide-big-four-to-local-firms",
+  "best-countries-for-engineers-salary-2026",
 ];
