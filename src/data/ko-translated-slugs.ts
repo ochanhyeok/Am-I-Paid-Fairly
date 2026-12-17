@@ -45,4 +45,8 @@ export const KO_TRANSLATED_SLUGS: string[] = [
   "purchasing-power-parity-explained-salary-guide",
   "how-ppp-purchasing-power-parity-affects-your-real-salary",
   "how-currency-exchange-rates-impact-your-international-salary",
+  "how-much-do-doctors-earn-around-the-world-2026",
+  "teacher-salary-global-crisis-opportunity",
+  "teacher-salaries-around-the-world-who-values-education-most",
+  "how-much-do-accountants-earn-worldwide-2026",
 ];

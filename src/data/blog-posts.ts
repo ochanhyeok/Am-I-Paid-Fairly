@@ -1339,7 +1339,7 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "Accountants vs. Engineers",
         paragraphs: [
-          "In our estimates, software engineers earn more than accountants in every one of the 42 countries. In economies built around financial services, however, accounting is a much larger and more central profession than elsewhere.",
+          "In our estimates, software engineers earn more than accountants in 41 of the 42 countries. The exception is South Korea, where we calibrate developer pay down to verified payroll data (about $41,900), leaving it below our uncalibrated accountant estimate (about $45,100). In economies built around financial services, accounting is also a much larger and more central profession than elsewhere.",
           "Consider Luxembourg, where our data shows accountants earning about $67,900. The country hosts more than 100 banks and a very large investment fund industry, which creates steady demand for accounting and audit professionals. Ireland shows a related pattern: European headquarters of large tech companies push tech pay up, while the Big 4 and fund administrators keep demand for accountants strong.",
           "The comparison also changes over a career. Senior accountants who become CFOs, audit partners or financial controllers can earn as much as senior engineers, especially outside the US tech sector, where engineering pay tends to plateau earlier. Accounting's pay curve is often flatter at first but extends further in traditional industries.",
         ],
