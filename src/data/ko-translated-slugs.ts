@@ -55,4 +55,8 @@ export const KO_TRANSLATED_SLUGS: string[] = [
   "best-cities-for-data-scientists-2026",
   "healthcare-worker-shortage-driving-salaries-2026",
   "best-countries-for-nurses-salary-benefits-work-life-balance",
+  "salary-negotiation-global-data-strategy",
+  "how-to-negotiate-your-salary-data-driven-guide-2026",
+  "5-salary-negotiation-lessons-from-our-data",
+  "remote-work-salary-adjustments-do-companies-really-pay-less",
 ];
