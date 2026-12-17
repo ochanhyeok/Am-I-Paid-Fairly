@@ -18,6 +18,13 @@ if [[ -d "$REL/.next" && -L "$APP_DIR/current" && "$(readlink -f "$APP_DIR/curre
   echo "이미 $SHA 배포됨"; exit 0
 fi
 
+# 디스크가 85% 넘게 차 있으면 빌드 전에 멈춘다 (ISR 캐시가 쌓이면 디스크가 찰 수 있음)
+USED=$(df --output=pcent "$APP_DIR" | tail -1 | tr -dc '0-9')
+if [[ "${USED:-0}" -ge 85 ]]; then
+  echo "디스크 사용률 ${USED}%: 정리 후 다시 배포하세요 (du -sh $APP_DIR/releases/*)" >&2
+  exit 1
+fi
+
 rm -rf "$REL"
 git clone --depth 1 --branch "$REF" "$REPO_URL" "$REL" 2>/dev/null || {
   git clone "$REPO_URL" "$REL" && git -C "$REL" checkout "$REF"
@@ -34,8 +41,13 @@ ln -sfn "$REL" "$APP_DIR/current.new"
 mv -Tf "$APP_DIR/current.new" "$APP_DIR/current"
 sudo /usr/bin/systemctl restart amipaidfairly
 
-# 오래된 릴리스 정리
+# 오래된 릴리스 정리 (최근 KEEP개만 남김)
 ls -1dt "$APP_DIR"/releases/*/ | tail -n +$((KEEP + 1)) | xargs -r rm -rf
+# 현재 릴리스가 아닌 것의 ISR 캐시는 지운다 (롤백용 빌드만 남기고 디스크 절약)
+for d in "$APP_DIR"/releases/*/; do
+  [[ "$(readlink -f "$d")" == "$(readlink -f "$REL")" ]] && continue
+  rm -rf "$d/.next/cache"
+done
 
 # 헬스체크
 for i in $(seq 1 30); do
