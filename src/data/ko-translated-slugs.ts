@@ -41,4 +41,8 @@ export const KO_TRANSLATED_SLUGS: string[] = [
   "working-in-canada-tech-immigration-salary-guide-2026",
   "software-engineer-salary-china-2026-beijing-shanghai-shenzhen",
   "working-in-india-salary-guide-top-professions-2026",
+  "big-mac-index-salary-comparison-guide",
+  "purchasing-power-parity-explained-salary-guide",
+  "how-ppp-purchasing-power-parity-affects-your-real-salary",
+  "how-currency-exchange-rates-impact-your-international-salary",
 ];
