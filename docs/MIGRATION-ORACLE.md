@@ -46,7 +46,8 @@
    - 반영 후 Caddy가 인증서를 자동 발급한다. `https://amipaidfairly.com` 확인.
 5. **자동 배포 연결**(선택): VM에서 `sudo -u apf ssh-keygen -t ed25519 -f /home/apf/.ssh/deploy -N ""`, 공개 키를 `/home/apf/.ssh/authorized_keys`에 추가하고, 개인 키를 GitHub 저장소 Secrets `ORACLE_SSH_KEY`, 공인 IP를 `ORACLE_HOST`에 넣는다.
 6. **환경 변수**: 필요해지면 `/opt/apf/env`(권한 600)에 쓴다. 지금은 비워 둬도 된다. 연봉 제보를 켤 때 `NEXT_PUBLIC_SALARY_SUBMISSIONS`, `SALARY_API_URL`, `SALARY_API_TOKEN`.
-7. 이전이 끝나면 Vercel 프로젝트의 Git 연결을 끊거나 프로젝트를 지운다(다시 정지 메일이 오지 않게).
+7. DNS 전환 후 저장소 Settings → Variables에 `UPTIME_CHECK=on`을 추가해 가동 확인을 켠다.
+8. 이전이 끝나면 Vercel 프로젝트의 Git 연결을 끊거나 프로젝트를 지운다(다시 정지 메일이 오지 않게).
 
 ## Cloudflare를 앞에 둘 때 (나중에, 선택)
 

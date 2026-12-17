@@ -1,0 +1,31 @@
+name: Uptime check
+
+# 30분마다 주요 페이지가 200을 내는지 확인한다. 실패하면 워크플로가 빨간색이 되고 GitHub가 메일로 알려 준다.
+# 이전 전에는 사이트가 내려가 있으므로, 저장소 변수 UPTIME_CHECK=on 을 설정해야만 실행된다.
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+
+jobs:
+  check:
+    if: vars.UPTIME_CHECK == 'on' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check pages
+        run: |
+          fail=0
+          for path in / /ko /blog /salary/software-engineer /sitemap.xml /robots.txt; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' -m 20 "https://amipaidfairly.com${path}?uptime=$(date +%s)")
+            echo "${code} ${path}"
+            [ "$code" = "200" ] || fail=1
+          done
+          cert_days=$(echo | openssl s_client -servername amipaidfairly.com -connect amipaidfairly.com:443 2>/dev/null \
+            | openssl x509 -noout -enddate 2>/dev/null | cut -d= -f2 | xargs -I{} date -d {} +%s 2>/dev/null)
+          if [ -n "$cert_days" ]; then
+            left=$(( (cert_days - $(date +%s)) / 86400 ))
+            echo "TLS 인증서 남은 기간: ${left}일"
+            [ "$left" -ge 10 ] || fail=1
+          fi
+          exit $fail
