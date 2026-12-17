@@ -51,4 +51,8 @@ export const KO_TRANSLATED_SLUGS: string[] = [
   "how-much-do-accountants-earn-worldwide-2026",
   "accountant-salaries-worldwide-big-four-to-local-firms",
   "best-countries-for-engineers-salary-2026",
+  "ai-engineer-salary-boom-2026",
+  "best-cities-for-data-scientists-2026",
+  "healthcare-worker-shortage-driving-salaries-2026",
+  "best-countries-for-nurses-salary-benefits-work-life-balance",
 ];
