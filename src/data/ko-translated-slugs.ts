@@ -59,4 +59,8 @@ export const KO_TRANSLATED_SLUGS: string[] = [
   "how-to-negotiate-your-salary-data-driven-guide-2026",
   "5-salary-negotiation-lessons-from-our-data",
   "remote-work-salary-adjustments-do-companies-really-pay-less",
+  "highest-paying-jobs-no-degree-global-comparison",
+  "cheapest-cities-highest-salaries-best-value-2026",
+  "equity-vs-salary-global-compensation-comparison",
+  "top-paying-countries-finance-professionals-2026",
 ];
