@@ -4453,6 +4453,70 @@ export const blogPosts: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: "software-engineer-take-home-pay-7-countries-2026",
+    title: "Software Engineer Take-Home Pay in 7 Countries (2026)",
+    description:
+      "What a typical software engineer keeps after income tax and social insurance in the US, UK, Germany, Japan, South Korea, Singapore and Australia, calculated with 2026 rules.",
+    excerpt:
+      "We ran each country's typical software engineer salary through our 2026 tax engine. Germany takes the biggest share, Singapore the smallest, and Japan ends up below Korea in dollars but above it in purchasing power.",
+    date: "2026-12-18",
+    category: "Guides",
+    readTime: 7,
+    keywords: [
+      "software engineer take home pay by country",
+      "developer salary after tax",
+      "software engineer net salary comparison",
+      "take home pay germany japan korea",
+      "singapore software engineer tax",
+    ],
+    occupationSlug: "software-engineer",
+    sections: [
+      {
+        heading: "How We Calculated It",
+        paragraphs: [
+          "Gross salaries in most comparisons hide the part that matters for your budget. For each country we took our estimate of a typical software engineer's salary in local currency and ran it through the same 2026 tax engine that powers our take-home pay calculator.",
+          "The engine assumes a single person with no dependants and only employment income. It applies 2026 income tax rates and the employee share of mandatory social insurance. Germany uses tax class I, no children and no church tax. Japan uses Tokyo health insurance rates for an employee under 40. Singapore uses resident tax rates without CPF, which applies to foreign Employment Pass holders. The US figure assumes a state with no income tax, such as Texas, and we show California separately.",
+          "Dollar figures use the exchange rates in our dataset. The purchasing-power column scales the dollar figure by the ratio of the US Big Mac price ($5.69) to the local price, as everywhere else on this site.",
+        ],
+      },
+      {
+        heading: "The Results",
+        paragraphs: [
+          "United States: $140,000 gross, $106,956 net, an effective rate of 23.6% (federal income tax, Social Security and Medicare). In California the same salary leaves $96,208 (31.3%) after state income tax and SDI.",
+          "Singapore: S$124,398 gross ($92,834), S$115,938 net ($86,521), an effective rate of 6.8%. Purchasing power: about $103,900, close to the US.",
+          "Australia: A$135,009 gross ($88,241), A$101,018 net ($66,025), 25.2% including the 2% Medicare levy. Purchasing power: about $77,100.",
+          "United Kingdom: £63,347 gross ($80,186), £47,298 net ($59,871), 25.3% (income tax and National Insurance, England). Purchasing power: about $64,300.",
+          "Germany: €80,542 gross ($87,546), €48,324 net ($52,526), an effective rate of 40.0%. Income tax is €15,904; the other €16,314 is pension, health, long-term care and unemployment insurance. Purchasing power: about $52,000.",
+          "South Korea: ₩55.26 million gross ($41,864), ₩46.23 million net ($35,020), 16.3% (income tax, local income tax, national pension, health and employment insurance). Purchasing power: about $40,500.",
+          "Japan: ¥5.79 million gross ($38,826), ¥4.46 million net ($29,926), 22.9%. More than half of the deductions are employee pension (¥529,000) and health insurance (¥287,000). Purchasing power: about $56,400.",
+        ],
+      },
+      {
+        heading: "What Stands Out",
+        paragraphs: [
+          "Germany has the highest effective rate in this group, and most of it is social insurance rather than income tax. That money buys statutory health cover and a pension entitlement, so it is not lost in the way the headline rate suggests, but it is not spendable either.",
+          "Singapore leaves the most of a high salary. A 6.8% effective rate on about $93,000 is far below every other country here. Housing is the catch: rent in Singapore is among the highest in Asia, and this calculation does not include it.",
+          "Japan comes out below South Korea in dollar terms, about $29,900 net against $35,000. The order flips once prices are taken into account: a Big Mac costs $3.02 in Japan in our data against $4.92 in Korea, so Japanese take-home pay is worth about $56,400 in purchasing power and Korean take-home pay about $40,500. Japan's figure also moves a lot with the yen exchange rate.",
+          "The US gap is large even after tax. A typical US engineer keeps three to three and a half times the Korean or Japanese take-home in dollars. Health insurance premiums and retirement contributions are not deducted in this calculation, and both can be significant in the US.",
+        ],
+      },
+      {
+        heading: "How to Use These Numbers",
+        paragraphs: [
+          "Treat them as a starting point. Our salary figures are national estimates, so your own offer may be well above or below them, and the tax result changes with your salary. Enter your actual offer in the take-home pay calculator to see the breakdown for your number.",
+          "When you compare offers across countries, compare net pay first, then adjust for rent in the specific city, and only then look at purchasing power. A large gross number in a high-tax, high-rent city can leave less than a smaller one elsewhere.",
+        ],
+      },
+      {
+        heading: "Sources",
+        paragraphs: [
+          "Tax rules: IRS Rev. Proc. 2025-32, SSA, California FTB and EDD (US); HMRC income tax and National Insurance rates for England (UK); §32a EStG 2026 tariff and 2026 social insurance rates and ceilings (Germany); National Tax Agency, Japan Health Insurance Association (Tokyo) and Japan Pension Service (Japan); National Tax Service, National Pension Service and NHIS 2026 rates (South Korea); IRAS resident tax rates and CPF Board (Singapore); Australian Taxation Office 2025-26 resident rates (Australia).",
+          "Salary figures labeled as our estimates come from the Am I Paid Fairly dataset (BLS and OECD baselines, calibrated to national statistics for some countries; see the About page). Purchasing-power figures on this site use Big Mac price ratios.",
+        ],
+      },
+    ],
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
