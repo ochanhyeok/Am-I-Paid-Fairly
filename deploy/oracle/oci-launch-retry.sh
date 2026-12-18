@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# 오라클 Always Free A1 VM을 재고가 생길 때까지 자동으로 다시 만들어 보는 스크립트 (맥/리눅스).
+# 오라클 Always Free VM을 재고가 생길 때까지 자동으로 다시 만들어 보는 스크립트 (맥/리눅스).
+# 기본은 Arm A1(1 OCPU·6GB). SHAPE=VM.Standard.E2.1.Micro 로 AMD 마이크로(1GB)도 만들 수 있다.
 #
 # 준비물
 #   1) OCI CLI 설치:            brew install oci-cli
@@ -10,14 +11,17 @@
 #
 # 사용
 #   caffeinate -i ./oci-launch-retry.sh ~/Downloads/ssh-key-2026-12-17.key.pub
+#   AMD 마이크로(이름을 꼭 다르게: 같은 이름이면 A1 재시도 스크립트가 '이미 있음'으로 멈춘다):
+#   SHAPE=VM.Standard.E2.1.Micro NAME=apf-micro ./oci-launch-retry.sh ~/.ssh/apf-web.key.pub
 #   (caffeinate: 맥이 잠들지 않게 함. 끝나면 Ctrl+C로 멈출 수 있음)
 #
 # 하는 일: 같은 이름(apf-web) 인스턴스가 이미 있으면 아무것도 안 함.
-#          없으면 A1.Flex 1 OCPU · 6GB로 생성 시도 → 재고 부족이면 INTERVAL초 뒤 재시도.
+#          없으면 SHAPE로 생성 시도(A1.Flex는 OCPUS·MEM_GB 적용) → 재고 부족이면 INTERVAL초 뒤 재시도.
 #          성공하면 RUNNING까지 기다렸다가 공인 IP를 출력하고 끝남.
 set -uo pipefail
 
 PUB_KEY="${1:-}"
+SHAPE="${SHAPE:-VM.Standard.A1.Flex}"
 NAME="${NAME:-apf-web}"
 OCPUS="${OCPUS:-1}"
 MEM_GB="${MEM_GB:-6}"
@@ -39,20 +43,26 @@ SUBNET=$($OCI network subnet list --compartment-id "$TENANCY" --all \
   --query 'data[?"prohibit-public-ip-on-vnic"==`false`] | [0].id' --raw-output) || exit 1
 IMAGE=$($OCI compute image list --compartment-id "$TENANCY" \
   --operating-system "Canonical Ubuntu" --operating-system-version "24.04" \
-  --shape VM.Standard.A1.Flex --sort-by TIMECREATED --sort-order DESC --all \
+  --shape "$SHAPE" --sort-by TIMECREATED --sort-order DESC --all \
   --query 'data[?!contains("display-name", `Minimal`)] | [0].id' --raw-output) || exit 1
 
 if [[ -z "$SUBNET" || "$SUBNET" == "null" ]]; then
   echo "공인 IP를 붙일 수 있는 서브넷이 없습니다. 콘솔에서 VCN Wizard로 'Create VCN with Internet Connectivity'를 먼저 만드세요."; exit 1
 fi
 if [[ -z "$IMAGE" || "$IMAGE" == "null" ]]; then
-  echo "Ubuntu 24.04 Arm 이미지를 못 찾았습니다."; exit 1
+  echo "$SHAPE용 Ubuntu 24.04 이미지를 못 찾았습니다."; exit 1
 fi
 
 echo "AD:     $AD"
 echo "서브넷: ${SUBNET:0:40}..."
 echo "이미지: ${IMAGE:0:40}..."
-echo "사양:   VM.Standard.A1.Flex, ${OCPUS} OCPU, ${MEM_GB}GB, 이름 ${NAME}"
+SHAPE_ARGS=()
+if [[ "$SHAPE" == *.Flex ]]; then
+  SHAPE_ARGS=(--shape-config "{\"ocpus\":${OCPUS},\"memoryInGBs\":${MEM_GB}}")
+  echo "사양:   $SHAPE, ${OCPUS} OCPU, ${MEM_GB}GB, 이름 ${NAME}"
+else
+  echo "사양:   $SHAPE, 이름 ${NAME}"
+fi
 echo
 
 existing() {
@@ -88,8 +98,8 @@ while true; do
   out=$($OCI compute instance launch \
     --compartment-id "$TENANCY" \
     --availability-domain "$AD" \
-    --shape VM.Standard.A1.Flex \
-    --shape-config "{\"ocpus\":${OCPUS},\"memoryInGBs\":${MEM_GB}}" \
+    --shape "$SHAPE" \
+    ${SHAPE_ARGS[@]+"${SHAPE_ARGS[@]}"} \
     --display-name "$NAME" \
     --image-id "$IMAGE" \
     --subnet-id "$SUBNET" \
@@ -101,7 +111,7 @@ while true; do
   if [[ $rc -eq 0 && "$out" == ocid1.instance* ]]; then
     echo "성공!"
     show_ip "$out"
-    command -v osascript >/dev/null && osascript -e 'display notification "오라클 VM 생성 성공" with title "apf-web"' 2>/dev/null
+    command -v osascript >/dev/null && osascript -e 'display notification "오라클 VM 생성 성공" with title "'"$NAME"'"' 2>/dev/null
     exit 0
   fi
 
@@ -110,7 +120,7 @@ while true; do
   elif grep -qiE 'TooManyRequests|429' <<<"$out"; then
     echo "요청 제한. $((INTERVAL * 2))초 뒤 재시도"; sleep "$INTERVAL"
   elif grep -qiE 'LimitExceeded' <<<"$out"; then
-    echo; echo "무료 한도를 넘는 요청입니다(이미 A1을 쓰고 있을 수 있음). 멈춥니다."; echo "$out" | tail -5; exit 1
+    echo; echo "무료 한도를 넘는 요청입니다(같은 종류 무료 VM을 이미 쓰고 있을 수 있음). 멈춥니다."; echo "$out" | tail -5; exit 1
   else
     echo; echo "예상하지 못한 오류라 멈춥니다:"; echo "$out" | tail -15; exit 1
   fi

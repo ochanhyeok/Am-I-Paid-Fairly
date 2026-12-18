@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
-# Oracle Cloud VM(Ubuntu 22.04/24.04, Arm) 최초 1회 설정 스크립트.
+# Oracle Cloud VM(Ubuntu 22.04/24.04, AMD 마이크로 또는 Arm A1) 최초 1회 설정 스크립트.
 # 사용: sudo bash setup.sh
-# 하는 일: Node 20, git, Caddy 설치 / apf 사용자 생성 / 80·443 방화벽 열기 / systemd·Caddy 설정 복사.
+# 하는 일: Node 20, git, Caddy 설치 / 메모리 2GB 미만이면 스왑 2GB / apf 사용자 생성(ubuntu의 SSH 키 복사)
+#         / 80·443 방화벽 열기 / systemd·Caddy 설정 복사. 빌드는 GitHub Actions가 하고 서버는 결과물만 받는다.
 # 비밀값은 다루지 않는다. 환경 변수는 /opt/apf/env 에 오너가 직접 쓴다.
 set -euo pipefail
 
@@ -27,9 +28,26 @@ if ! command -v caddy >/dev/null; then
   apt-get install -y caddy
 fi
 
+# 메모리가 작으면(AMD 마이크로 1GB) 스왑을 만든다
+MEM_KB=$(awk '/MemTotal/{print $2}' /proc/meminfo)
+if [[ "$MEM_KB" -lt 2000000 && ! -f /swapfile ]]; then
+  fallocate -l 2G /swapfile
+  chmod 600 /swapfile
+  mkswap /swapfile
+  swapon /swapfile
+  echo '/swapfile none swap sw 0 0' >> /etc/fstab
+  sysctl -w vm.swappiness=10
+  echo 'vm.swappiness=10' > /etc/sysctl.d/99-apf-swap.conf
+fi
+
 # 서비스 계정과 디렉터리
 id apf >/dev/null 2>&1 || useradd --system --create-home --home-dir /home/apf --shell /bin/bash apf
-mkdir -p "$APP_DIR/releases"
+# GitHub Actions가 apf로 접속해 배포한다: VM을 만들 때 넣은 ubuntu의 SSH 공개 키를 그대로 쓴다
+install -d -m 700 -o apf -g apf /home/apf/.ssh
+if [[ -f /home/ubuntu/.ssh/authorized_keys ]]; then
+  install -m 600 -o apf -g apf /home/ubuntu/.ssh/authorized_keys /home/apf/.ssh/authorized_keys
+fi
+mkdir -p "$APP_DIR/releases" "$APP_DIR/incoming"
 touch "$APP_DIR/env"
 chmod 600 "$APP_DIR/env"
 chown -R apf:apf "$APP_DIR"
@@ -58,4 +76,4 @@ systemctl daemon-reload
 systemctl enable amipaidfairly
 systemctl reload caddy || systemctl restart caddy
 
-echo "설정 완료. 다음: sudo -u apf apf-deploy  (첫 빌드, 10~20분)"
+echo "설정 완료. 다음: GitHub 저장소 Secrets(ORACLE_HOST, ORACLE_SSH_KEY)를 넣고 Actions에서 'Deploy to Oracle VM'을 실행하세요."

@@ -1,5 +1,5 @@
 [Unit]
-Description=amipaidfairly.com (Next.js)
+Description=amipaidfairly.com (Next.js standalone)
 After=network-online.target
 Wants=network-online.target
 
@@ -9,10 +9,13 @@ WorkingDirectory=/opt/apf/current
 EnvironmentFile=-/opt/apf/env
 Environment=NODE_ENV=production
 Environment=NEXT_TELEMETRY_DISABLED=1
-ExecStart=/usr/bin/node /opt/apf/current/node_modules/next/dist/bin/next start -H 127.0.0.1 -p 3000
+Environment=HOSTNAME=127.0.0.1
+Environment=PORT=3000
+# AMD 마이크로(1GB)에서도 돌도록 힙을 제한한다. A1(6GB)이면 /opt/apf/env에서 NODE_OPTIONS로 늘려도 된다.
+Environment=NODE_OPTIONS=--max-old-space-size=640
+ExecStart=/usr/bin/node /opt/apf/current/server.js
 Restart=always
 RestartSec=3
-MemoryMax=3G
 
 [Install]
 WantedBy=multi-user.target

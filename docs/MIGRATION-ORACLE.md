@@ -18,35 +18,46 @@
 ## 구성
 
 ```
-방문자 ──HTTPS──▶ Caddy(443, 자동 인증서) ──▶ next start(127.0.0.1:3000)
-                   Oracle VM (Ubuntu Arm)        /opt/apf/current → releases/<sha>
+GitHub Actions ──빌드(next build, standalone)──▶ apf.tgz ──scp──▶ VM:/opt/apf/incoming
+방문자 ──HTTPS──▶ Caddy(443, 자동 인증서) ──▶ node server.js(127.0.0.1:3000)
+                   Oracle VM (Ubuntu)            /opt/apf/current → releases/<sha>
                          └──▶ salary-api(127.0.0.1:8080)  ← 나중에 api.amipaidfairly.com
 ```
 
-- 빌드와 실행은 VM에서 한다(`deploy/oracle/deploy.sh`). 새 릴리스 폴더에서 빌드가 성공한 뒤에만 링크를 바꾸고 재시작하므로, 빌드가 실패해도 기존 사이트는 계속 돈다.
-- ISR(첫 방문 때 생성되는 페이지)은 VM 디스크(`.next/cache`)에 저장된다. 배포하면 새 릴리스에서 다시 생성된다.
-- main에 머지하면 `.github/workflows/deploy-oracle.yml`이 SSH로 `apf-deploy main`을 실행한다(Secrets가 있을 때만).
-- 75MB 배포 용량 제한이 없어지므로, 나중에 `src/lib/ssg-config.ts`의 사전 생성 범위를 넓힐 수 있다(빌드 시간과 디스크만 보면 됨).
+- **빌드는 GitHub Actions에서 한다(2026-12-18 변경).** 오사카 A1 재고가 16시간 넘게 없어 메모리 1GB인 AMD 마이크로로 먼저 띄우기로 했고, 1GB로는 `next build`가 안 돌아가기 때문이다. `next.config.mjs`의 `output: "standalone"` 결과물(서버 + 필요한 node_modules + static + public)만 묶어서 보낸다. A1으로 옮겨도 같은 방식을 쓴다(Arm이면 저장소 변수 `ORACLE_ARCH=arm64`).
+- 서버의 `apf-deploy <묶음> <sha>`는 새 릴리스 폴더에 풀고 링크를 바꾼 뒤 헬스체크를 한다. 응답이 없으면 **이전 릴리스로 자동으로 되돌린다.**
+- ISR(첫 방문 때 생성되는 페이지)은 VM 디스크(`releases/<sha>/.next/cache`)에 저장된다. 배포하면 새 릴리스에서 다시 생성된다.
+- CI는 PR마다 같은 standalone 서버를 띄워 주요 페이지 응답, 404, 색인 정책(noindex)과 메모리 사용량을 확인한다.
 
-## 오너가 할 일 (계정·결제·DNS)
+## 오너가 할 일 (계정·DNS·비밀값)
 
-0. **재고 부족(Out of capacity)일 때**: 2026-12-17 오사카에서 실제로 났다. 콘솔에서 VCN Wizard로 "Create VCN with Internet Connectivity"를 먼저 만들고, 맥에서 `deploy/oracle/oci-launch-retry.sh <공개 키.pub>`를 돌리면 재고가 생길 때까지 90초마다 다시 시도한다(OCI CLI·API 키 필요). 공인 IP도 이 스크립트가 붙인다.
-1. **VM 만들기**: Oracle 콘솔에서 VM.Standard.A1.Flex, Ubuntu 24.04, **1 OCPU · 6 GB**(나머지는 salary-api용). 부트 볼륨 기본 47 GB. 공인 IP 할당. 한국 리전에 재고가 없으면 다른 리전.
-2. **VCN Security List**에 TCP 80, 443 인바운드 허용.
-3. VM에 SSH로 들어가서:
+0. **VM 만들기 (맥 터미널)**
+   - A1(Arm, 6GB): `caffeinate -i ./oci-launch-retry.sh ~/.ssh/apf-web.key.pub` (재고가 생길 때까지 재시도, 2026-12-17부터 돌고 있음)
+   - **AMD 마이크로(1GB, 보통 바로 생성됨)**: 새 스크립트를 받아서 이름을 다르게 실행한다. 같은 이름이면 A1 재시도 스크립트가 "이미 있음"으로 멈춘다.
+     ```bash
+     curl -fsSL -o ~/oci-launch-retry-v2.sh https://raw.githubusercontent.com/ochanhyeok/Am-I-Paid-Fairly/main/deploy/oracle/oci-launch-retry.sh
+     chmod +x ~/oci-launch-retry-v2.sh
+     SHAPE=VM.Standard.E2.1.Micro NAME=apf-micro INTERVAL=60 ~/oci-launch-retry-v2.sh ~/.ssh/apf-web.key.pub
+     ```
+   - 둘 다 Always Free다. A1이 나중에 잡히면 그쪽으로 옮기고 마이크로는 지우거나 예비로 둔다.
+1. **VCN Security List**에 TCP 80, 443 인바운드 허용 (2026-12-17 완료).
+2. **VM 최초 설정**: SSH로 들어가서
    ```bash
+   ssh -i ~/.ssh/apf-web.key ubuntu@<공인 IP>
    curl -fsSLO https://raw.githubusercontent.com/ochanhyeok/Am-I-Paid-Fairly/main/deploy/oracle/setup.sh
    sudo bash setup.sh
-   sudo -u apf apf-deploy      # 첫 빌드 10~20분
-   curl -I http://127.0.0.1:3000/   # 200이면 성공
    ```
-4. **DNS 바꾸기**: 도메인 DNS가 지금 Vercel에 있다.
-   - 방법 A(간단): Vercel 대시보드 Domains에서 `amipaidfairly.com`과 `www`의 A 레코드를 VM 공인 IP로 바꾼다(기존 Vercel 레코드는 삭제). 팀이 정지된 상태에서 DNS 편집이 되는지 먼저 확인.
-   - 방법 B: 편집이 안 되면 네임서버를 Cloudflare(무료)로 옮기고 거기서 A 레코드를 만든다. 처음에는 프록시(주황 구름)를 **끄고** 회색 구름(DNS only)으로 시작한다.
+   Node 20, Caddy, 방화벽, 스왑(메모리 2GB 미만일 때 2GB), `apf` 계정을 만들고, VM을 만들 때 넣은 SSH 공개 키를 `apf`에도 등록한다.
+3. **GitHub 저장소 설정** (Settings → Secrets and variables → Actions)
+   - Secrets: `ORACLE_HOST` = 공인 IP, `ORACLE_SSH_KEY` = `~/.ssh/apf-web.key` 파일 내용 전체. **채팅에 붙여넣지 말고 GitHub 화면에 직접 넣는다.**
+   - Variables: `NEXT_PUBLIC_GA_ID`, `NEXT_PUBLIC_ADSENSE_ID` (예전 Vercel 환경 변수와 같은 공개 값)
+   - 그다음 Actions → `Deploy to Oracle VM` → Run workflow. 끝나면 VM에서 `curl -I http://127.0.0.1:3000/`이 200이어야 한다.
+4. **DNS 바꾸기**: 도메인 DNS가 지금 Vercel에 있다(정지 중에도 레코드 편집은 됨).
+   - Vercel 프로젝트에서 `amipaidfairly.com`과 `www`를 떼고(잠긴 ALIAS 레코드가 사라짐), Vercel DNS에 `A @` → 공인 IP, `A www` → 공인 IP를 추가한다.
    - 반영 후 Caddy가 인증서를 자동 발급한다. `https://amipaidfairly.com` 확인.
-5. **자동 배포 연결**(선택): VM에서 `sudo -u apf ssh-keygen -t ed25519 -f /home/apf/.ssh/deploy -N ""`, 공개 키를 `/home/apf/.ssh/authorized_keys`에 추가하고, 개인 키를 GitHub 저장소 Secrets `ORACLE_SSH_KEY`, 공인 IP를 `ORACLE_HOST`에 넣는다.
-6. **환경 변수**: 필요해지면 `/opt/apf/env`(권한 600)에 쓴다. 지금은 비워 둬도 된다. 연봉 제보를 켤 때 `NEXT_PUBLIC_SALARY_SUBMISSIONS`, `SALARY_API_URL`, `SALARY_API_TOKEN`.
-7. DNS 전환 후 저장소 Settings → Variables에 `UPTIME_CHECK=on`을 추가해 가동 확인을 켠다.
+5. **환경 변수**: 필요해지면 `/opt/apf/env`(권한 600)에 쓴다. 지금은 비워 둬도 된다. 연봉 제보를 켤 때 `SALARY_API_URL`, `SALARY_API_TOKEN`(서버), `NEXT_PUBLIC_SALARY_SUBMISSIONS`(저장소 변수, 빌드에 들어감).
+6. DNS 전환 후 저장소 Variables에 `UPTIME_CHECK=on`을 추가해 가동 확인을 켠다.
+7. Search Console: 사이트맵 다시 제출, 핵심 URL 색인 요청 (`docs/TRAFFIC-PLAN.md` 2단계).
 8. 이전이 끝나면 Vercel 프로젝트의 Git 연결을 끊거나 프로젝트를 지운다(다시 정지 메일이 오지 않게).
 
 ## Cloudflare를 앞에 둘 때 (나중에, 선택)

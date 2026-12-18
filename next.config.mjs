@@ -1,6 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  // Oracle VM 배포: GitHub Actions에서 빌드한 standalone 결과물만 서버로 보낸다 (deploy/oracle/)
+  output: "standalone",
   async headers() {
     return [
       {

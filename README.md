@@ -161,8 +161,9 @@ npx -y tsx scripts/check-tax.ts
 ## 배포
 
 - PR을 열면 GitHub Actions `CI`가 타입 검사와 `next build`를 돌립니다.
-- main에 머지되면 `Deploy to Oracle VM` 워크플로가 VM에서 `apf-deploy`를 실행합니다(저장소 Secrets `ORACLE_HOST`, `ORACLE_SSH_KEY` 설정 후).
-- VM 생성(재고 부족 시 자동 재시도): `deploy/oracle/oci-launch-retry.sh`
+- main에 머지되면 `Deploy to Oracle VM` 워크플로가 **GitHub Actions에서 빌드**(Next.js `output: "standalone"`)하고, 결과물만 VM으로 보내 `apf-deploy`로 설치합니다. 헬스체크가 실패하면 이전 릴리스로 자동 복구. 서버는 빌드하지 않으므로 메모리 1GB인 Always Free AMD 마이크로에서도 돕니다(저장소 Secrets `ORACLE_HOST`, `ORACLE_SSH_KEY`, Variables `NEXT_PUBLIC_GA_ID`, `NEXT_PUBLIC_ADSENSE_ID` 설정 후).
+- PR CI는 같은 standalone 서버를 띄워 주요 페이지·404·색인 정책을 확인합니다.
+- VM 생성(재고 부족 시 자동 재시도): `deploy/oracle/oci-launch-retry.sh` (기본 Arm A1, `SHAPE=VM.Standard.E2.1.Micro`로 AMD 마이크로)
 - VM 최초 설정: `deploy/oracle/setup.sh`.
 - 가동 확인: `Uptime check` 워크플로가 30분마다 주요 페이지와 TLS 만료를 확인(저장소 변수 `UPTIME_CHECK=on`일 때). 배포 스크립트는 디스크 85% 이상이면 멈추고, 이전 릴리스의 ISR 캐시를 지운다. 자세한 절차는 `docs/MIGRATION-ORACLE.md`.
 
