@@ -1,8 +1,13 @@
 name: Deploy to Oracle VM
 
-# main에 머지되면 Oracle VM에서 apf-deploy를 실행한다.
-# 필요한 저장소 Secrets(오너가 설정): ORACLE_HOST(공인 IP), ORACLE_SSH_KEY(apf 사용자 개인 키)
-# Secrets가 없으면 아무것도 하지 않는다.
+# main에 머지되면 여기서 빌드하고, standalone 결과물만 Oracle VM으로 보내 설치한다.
+# 서버에서는 빌드하지 않는다 (Always Free AMD 마이크로는 메모리 1GB).
+#
+# 오너가 설정할 것
+#   Secrets:   ORACLE_HOST(공인 IP), ORACLE_SSH_KEY(VM 만들 때 쓴 SSH 개인 키 전체)
+#   Variables: NEXT_PUBLIC_GA_ID, NEXT_PUBLIC_ADSENSE_ID (HTML에 들어가는 공개 값)
+#              ORACLE_ARCH = arm64 (A1 서버일 때만. 비우면 x64 = AMD 마이크로)
+# ORACLE_HOST가 없으면 빌드만 하고 배포는 건너뛴다.
 on:
   push:
     branches: [main]
@@ -14,17 +19,43 @@ concurrency:
 
 jobs:
   deploy:
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.ORACLE_ARCH == 'arm64' && 'ubuntu-24.04-arm' || 'ubuntu-latest' }}
     timeout-minutes: 40
     steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Build
+        env:
+          NEXT_TELEMETRY_DISABLED: 1
+          NODE_OPTIONS: --max-old-space-size=6144
+          NEXT_PUBLIC_GA_ID: ${{ vars.NEXT_PUBLIC_GA_ID }}
+          NEXT_PUBLIC_ADSENSE_ID: ${{ vars.NEXT_PUBLIC_ADSENSE_ID }}
+          NEXT_PUBLIC_SALARY_SUBMISSIONS: ${{ vars.NEXT_PUBLIC_SALARY_SUBMISSIONS }}
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+
+      - name: Package standalone
+        run: |
+          test -f .next/standalone/server.js
+          cp -r .next/static .next/standalone/.next/static
+          cp -r public .next/standalone/public
+          tar -czf apf.tgz -C .next/standalone .
+          ls -lh apf.tgz
+
       - name: Check secrets
         id: check
         env:
           HOST: ${{ secrets.ORACLE_HOST }}
         run: |
-          if [ -z "$HOST" ]; then echo "skip=true" >> "$GITHUB_OUTPUT"; echo "ORACLE_HOST 미설정, 건너뜀"; else echo "skip=false" >> "$GITHUB_OUTPUT"; fi
+          if [ -z "$HOST" ]; then echo "skip=true" >> "$GITHUB_OUTPUT"; echo "ORACLE_HOST 미설정: 빌드만 하고 배포는 건너뜀"; else echo "skip=false" >> "$GITHUB_OUTPUT"; fi
 
-      - name: Deploy over SSH
+      - name: Upload and install on the VM
         if: steps.check.outputs.skip == 'false'
         env:
           HOST: ${{ secrets.ORACLE_HOST }}
@@ -34,4 +65,6 @@ jobs:
           printf '%s\n' "$KEY" > ~/.ssh/id_deploy
           chmod 600 ~/.ssh/id_deploy
           ssh-keyscan -H "$HOST" >> ~/.ssh/known_hosts 2>/dev/null
-          ssh -i ~/.ssh/id_deploy -o ServerAliveInterval=30 "apf@$HOST" "apf-deploy main"
+          SHA=${GITHUB_SHA::12}
+          scp -i ~/.ssh/id_deploy apf.tgz "apf@$HOST:/opt/apf/incoming/$SHA.tgz"
+          ssh -i ~/.ssh/id_deploy -o ServerAliveInterval=30 "apf@$HOST" "apf-deploy /opt/apf/incoming/$SHA.tgz $SHA"
