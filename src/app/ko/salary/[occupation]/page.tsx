@@ -9,6 +9,7 @@ import {
 } from "@/lib/data-loader";
 import { KO_OCCUPATIONS, koCountry, koCategory, koOccupation, SITE } from "@/i18n/ko";
 import { formatKRW, formatUSD, formatLocal, josa } from "@/i18n/ko-format";
+import { isIndexableOccupation, NOINDEX_FOLLOW } from "@/lib/ssg-config";
 
 export function generateStaticParams() {
   return getOccupations()
@@ -42,6 +43,7 @@ export async function generateMetadata({ params }: PageParams): Promise<Metadata
   const url = `${SITE}/ko/salary/${slug}`;
   const og = `/api/og?${new URLSearchParams({ title: `${name} 연봉 국가별 비교`, subtitle: "42개국 비교 · 2026" })}`;
   return {
+    ...(isIndexableOccupation(slug) ? {} : { robots: NOINDEX_FOLLOW }),
     title,
     description,
     openGraph: { title, description, url, type: "website", locale: "ko_KR", siteName: "Am I Paid Fairly?", images: [og] },
