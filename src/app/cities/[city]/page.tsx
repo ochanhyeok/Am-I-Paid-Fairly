@@ -11,6 +11,7 @@ import {
   getCitiesByCountry,
 } from "@/lib/data-loader";
 import { formatCurrency, formatNumber, formatUSDShort } from "@/lib/format";
+import { NOINDEX_FOLLOW } from "@/lib/ssg-config";
 
 // --- Static Params ---
 
@@ -48,6 +49,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const ogImage = `/api/og?${ogParams.toString()}`;
 
   return {
+    // 도시별 페이지는 국가 추정치 × 생활비 계수로 만든 템플릿: 색인 제외, 링크는 유지
+    robots: NOINDEX_FOLLOW,
     title,
     description,
     openGraph: { title, description, type: "website", images: [ogImage], url: `https://amipaidfairly.com/cities/${citySlug}` },

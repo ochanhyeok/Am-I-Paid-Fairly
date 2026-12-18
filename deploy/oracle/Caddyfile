@@ -5,8 +5,18 @@
 amipaidfairly.com {
 	encode zstd gzip
 
-	# Next.js 빌드 산출물은 파일명에 해시가 있어 영구 캐시해도 된다 (Next가 이미 immutable 헤더를 붙임)
-	@static path /_next/static/* /favicon.ico /icon* /apple-icon* /robots.txt
+	# robots.txt를 무시하는 SEO·스크래핑 봇은 서버에서 막는다 (src/app/robots.ts의 BAD_BOTS와 같은 목록).
+	# Vercel 무료 한도를 넘긴 요청 대부분이 이런 봇이었다. robots.txt는 읽을 수 있게 남겨 둔다.
+	# 업타임 체크(curl)와 구글·빙 검색 봇은 막지 않는다.
+	@badbots {
+		header_regexp User-Agent (?i)(AhrefsBot|SemrushBot|MJ12bot|DotBot|BLEXBot|SearchmetricsBot|serpstatbot|Bytespider|PetalBot|MegaIndex|SEOkicks|Seekport|BomboraBot|Linguee|DataForSeoBot|Sogou|YandexBot|zoominfobot|Scrapy|CCBot|ClaudeBot|GPTBot|anthropic-ai|FacebookBot|Amazonbot|Applebot-Extended)
+		not path /robots.txt
+	}
+	respond @badbots 403
+
+	# Next.js 빌드 산출물은 파일명에 해시가 있어 영구 캐시해도 된다 (Next가 이미 immutable 헤더를 붙임).
+	# robots.txt는 바뀔 수 있으므로 영구 캐시 대상에서 뺐다.
+	@static path /_next/static/* /favicon.ico /icon* /apple-icon*
 	header @static Cache-Control "public, max-age=31536000, immutable"
 
 	reverse_proxy 127.0.0.1:3000

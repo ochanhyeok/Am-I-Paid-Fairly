@@ -21,6 +21,7 @@ import SpecializationsGrid from "@/components/SpecializationsGrid";
 import { blogPosts } from "@/data/blog-posts";
 import type { SalaryEntry } from "@/types";
 import { KO_OCCUPATIONS } from "@/i18n/ko";
+import { isIndexableOccupation, NOINDEX_FOLLOW } from "@/lib/ssg-config";
 
 // ---------- SSG ----------
 export function generateStaticParams() {
@@ -61,6 +62,7 @@ export async function generateMetadata({
   const ogImage = `/api/og?${ogParams.toString()}`;
 
   return {
+    ...(isIndexableOccupation(occupation.slug) ? {} : { robots: NOINDEX_FOLLOW }),
     title,
     description,
     openGraph: {

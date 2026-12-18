@@ -1,7 +1,7 @@
 import { MetadataRoute } from "next";
 import { getOccupations, getCountries, getCities } from "@/lib/data-loader";
 import { blogPosts } from "@/data/blog-posts";
-import { TOP_OCCUPATIONS_FOR_SITEMAP } from "@/lib/ssg-config";
+import { TOP_OCCUPATIONS_FOR_SITEMAP, isIndexableOccupation } from "@/lib/ssg-config";
 import { KO_OCCUPATIONS } from "@/i18n/ko";
 import { koBlogPosts, KO_POST_SLUGS } from "@/data/blog-posts-ko";
 import { KO_TRANSLATED_SLUGS } from "@/data/ko-translated-slugs";
@@ -39,7 +39,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   // /salary/[occupation] 페이지 (30개)
-  const occupationPages: MetadataRoute.Sitemap = occupations.map((occ) => ({
+  const occupationPages: MetadataRoute.Sitemap = occupations.filter((occ) => isIndexableOccupation(occ.slug)).map((occ) => ({
     url: `${BASE_URL}/salary/${occ.slug}`,
     lastModified: DATA_UPDATED,
     changeFrequency: "monthly" as const,
@@ -58,7 +58,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   );
 
   // /rankings/[occupation] 페이지 (30개)
-  const rankingPages: MetadataRoute.Sitemap = occupations.map((occ) => ({
+  const rankingPages: MetadataRoute.Sitemap = occupations.filter((occ) => isIndexableOccupation(occ.slug)).map((occ) => ({
     url: `${BASE_URL}/rankings/${occ.slug}`,
     lastModified: DATA_UPDATED,
     changeFrequency: "monthly" as const,
@@ -263,7 +263,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // 조합형 페이지(/salary/[occ]/[country](/[city]), /compare, /compare-cities, /relocate/[occ]/[pair])는
   // noindex 처리했으므로 사이트맵에서 제외한다. 위 배열 정의는 재포함 시를 위해 남겨둠.
-  void [occupationCountryPages, comparePages, cityDetailPages, compareCityPages, relocatePages];
+  // 2026-12: 도시별 페이지(/cities/[city])도 noindex. 직업 허브·순위·한국어 직업은 상위 30개만 포함.
+  void [occupationCountryPages, comparePages, cityDetailPages, compareCityPages, relocatePages, cityPages];
 
   // 한국어판 페이지와 hreflang 대응 (en ↔ ko)
   const pair = (en: string, ko: string) => ({
@@ -289,7 +290,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     { url: `${BASE_URL}/ko/countries`, lastModified: DATA_UPDATED, changeFrequency: "monthly" as const, priority: 0.6, alternates: pair("/countries", "/ko/countries") },
     ...occupations
-      .filter((occ) => KO_OCCUPATIONS[occ.slug])
+      .filter((occ) => KO_OCCUPATIONS[occ.slug] && isIndexableOccupation(occ.slug))
       .map((occ) => ({
         url: `${BASE_URL}/ko/salary/${occ.slug}`,
         lastModified: DATA_UPDATED,
@@ -324,7 +325,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...blogCategoryPages,
     ...blogPostPages,
     ...citiesBrowsePage,
-    ...cityPages,
     ...relocatePage,
   ];
 }

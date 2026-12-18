@@ -109,11 +109,13 @@
 | 랭킹 (`/rankings/[occ]`) | 175 |
 | 도시 브라우즈 (`/cities/[city]`) | 98 |
 | 블로그 (`/blog/[slug]`) | 69 |
-| 한국어판 (`/ko/...`) | 홈·직업 175·블로그 35 외 |
+| 한국어판 (`/ko/...`) | 홈·직업 175·블로그 69 외 |
 | 기타 (홈, browse, about 등) | ~21 |
 
 > SSG 최적화: Vercel 75MB 배포 크기 제한으로 상위 10개 직업만 빌드타임 생성 (~2,802 SSG).
-> 나머지는 on-demand ISR로 첫 방문 시 자동 생성. 사이트맵은 전체 40,752 URL 포함.
+> 나머지는 on-demand ISR로 첫 방문 시 자동 생성.
+>
+> **검색 색인 정책 (2026-12)**: 조합형 템플릿 페이지(직업+국가, 도시 상세, 국가·도시 비교, Relocation 쌍, 도시 브라우즈)와 상위 30개 밖의 직업·랭킹·한국어 직업 페이지는 `noindex, follow`. 페이지는 그대로 열리고 내부 링크도 유지된다. 사이트맵은 색인 대상 **255개 URL**만 포함한다. 근거와 계획은 [`docs/TRAFFIC-PLAN.md`](docs/TRAFFIC-PLAN.md).
 
 ---
 
@@ -204,11 +206,12 @@ src/
 
 ## SEO
 
-- 40,752 정적 페이지 전부 `generateMetadata` + canonical URL
+- 모든 페이지 `generateMetadata` + canonical URL
+- 색인 대상 축소: 템플릿 페이지는 `noindex, follow`, 사이트맵은 255개 URL (`src/lib/ssg-config.ts`의 `isIndexableOccupation`)
 - JSON-LD 구조화 데이터 (Organization, WebSite, WebApplication, FAQPage)
 - OG Image 동적 생성 (`/api/og` Edge route)
 - sitemap.xml 자동 생성
-- robots.txt
+- robots.txt + 서버(Caddy)에서 SEO·스크래핑 봇 User-Agent 403 차단
 - PWA manifest
 
 ---

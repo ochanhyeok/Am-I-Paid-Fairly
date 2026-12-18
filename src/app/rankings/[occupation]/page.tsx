@@ -14,6 +14,7 @@ import { getCountryInsight } from "@/data/country-insights";
 import { calculateBigMacCount } from "@/lib/salary-calculator";
 import { blogPosts } from "@/data/blog-posts";
 import type { SalaryEntry, Country, BigMacEntry } from "@/types";
+import { isIndexableOccupation, NOINDEX_FOLLOW } from "@/lib/ssg-config";
 
 // --- 정적 파라미터 생성 (30개 직업 전부) ---
 export function generateStaticParams() {
@@ -65,6 +66,7 @@ export async function generateMetadata({
   const ogImage = `/api/og?${ogParams.toString()}`;
 
   return {
+    ...(isIndexableOccupation(slug) ? {} : { robots: NOINDEX_FOLLOW }),
     title,
     description,
     openGraph: {
