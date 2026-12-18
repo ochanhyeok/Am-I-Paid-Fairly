@@ -31,15 +31,16 @@ GitHub Actions ──빌드(next build, standalone)──▶ apf.tgz ──scp�
 
 ## 오너가 할 일 (계정·DNS·비밀값)
 
-0. **VM 만들기 (맥 터미널)**
-   - A1(Arm, 6GB): `caffeinate -i ./oci-launch-retry.sh ~/.ssh/apf-web.key.pub` (재고가 생길 때까지 재시도, 2026-12-17부터 돌고 있음)
-   - **AMD 마이크로(1GB, 보통 바로 생성됨)**: 새 스크립트를 받아서 이름을 다르게 실행한다. 같은 이름이면 A1 재시도 스크립트가 "이미 있음"으로 멈춘다.
-     ```bash
-     curl -fsSL -o ~/oci-launch-retry-v2.sh https://raw.githubusercontent.com/ochanhyeok/Am-I-Paid-Fairly/main/deploy/oracle/oci-launch-retry.sh
-     chmod +x ~/oci-launch-retry-v2.sh
-     SHAPE=VM.Standard.E2.1.Micro NAME=apf-micro INTERVAL=60 ~/oci-launch-retry-v2.sh ~/.ssh/apf-web.key.pub
-     ```
-   - 둘 다 Always Free다. A1이 나중에 잡히면 그쪽으로 옮기고 마이크로는 지우거나 예비로 둔다.
+0. **VM 만들기 (맥 터미널, 스크립트는 하나만)**
+   ```bash
+   curl -fsSL -o ~/oci-launch-retry-v3.sh https://raw.githubusercontent.com/ochanhyeok/Am-I-Paid-Fairly/main/deploy/oracle/oci-launch-retry.sh
+   chmod +x ~/oci-launch-retry-v3.sh
+   caffeinate -i ~/oci-launch-retry-v3.sh ~/.ssh/apf-web.key.pub
+   ```
+   - 프로세스 하나로 Arm A1(6GB, 이름 `apf-web`)과 AMD 마이크로(1GB, 이름 `apf-micro`)를 번갈아 시도하고, 하나라도 잡히면 IP를 출력하고 끝난다.
+   - **두 개를 따로 띄우지 않는다.** 2026-12-18에 A1·마이크로 스크립트를 같이 돌렸더니 같은 계정의 API 한도를 나눠 써서 시도의 절반 이상이 429(요청 제한)였다. 이 스크립트는 429가 나면 대기 시간을 두 배씩 늘리고(최대 10분), 확인용 목록 조회는 10번에 한 번만 한다.
+   - 한 종류만: `SHAPES=VM.Standard.A1.Flex ~/oci-launch-retry-v3.sh ~/.ssh/apf-web.key.pub`
+   - 둘 다 Always Free다. 마이크로가 먼저 잡히면 그걸로 띄우고, 나중에 A1이 잡히면 옮긴다.
 1. **VCN Security List**에 TCP 80, 443 인바운드 허용 (2026-12-17 완료).
 2. **VM 최초 설정**: SSH로 들어가서
    ```bash
