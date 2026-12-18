@@ -4586,6 +4586,66 @@ export const blogPosts: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: "visa-minimum-salary-take-home-pay-2026",
+    title: "Work Visa Minimum Salaries After Tax: UK, Germany, Australia and Singapore (2026)",
+    description:
+      "What a software engineer actually keeps when paid the minimum salary for a UK Skilled Worker visa, an EU Blue Card in Germany, an Australian Skills in Demand visa or a Singapore Employment Pass, calculated with 2026 tax rules.",
+    excerpt:
+      "A German Blue Card at the IT minimum of €45,934 leaves about €30,100 after tax and social insurance. A Singapore Employment Pass at the entry minimum leaves 96% of the salary. Here is the take-home pay at each visa floor.",
+    date: "2026-12-18",
+    category: "Guides",
+    readTime: 6,
+    keywords: [
+      "blue card minimum salary after tax",
+      "skilled worker visa salary take home",
+      "employment pass salary after tax",
+      "visa salary threshold net pay",
+      "software engineer visa minimum salary 2026",
+    ],
+    sections: [
+      {
+        heading: "Why Look at the Floor After Tax",
+        paragraphs: [
+          "Visa rules set a gross salary floor. If an offer only just clears it, the number that matters for rent and savings is what is left after income tax and social insurance, and that varies a lot between countries.",
+          "We took the 2026 software engineer thresholds from our visa salary guide and ran each one through our 2026 tax engine. Assumptions: single, no dependants, salary income only. Germany uses tax class I without church tax. Singapore uses resident tax rates without CPF, which applies to Employment Pass holders. Won figures use our dataset's exchange rates at ₩1,320 to the dollar.",
+        ],
+      },
+      {
+        heading: "Take-Home Pay at Each Visa Floor",
+        paragraphs: [
+          "Germany, EU Blue Card for IT specialists, €45,934: about €30,144 net a year (€2,512 a month). Deductions 34.4%, most of it social insurance. The IT threshold rises to €48,109 in 2027.",
+          "United Kingdom, Skilled Worker at the developer going rate, £54,700: about £42,283 net (£3,524 a month), 22.7% in income tax and National Insurance. At the £40,000 new-entrant rate the figure is about £32,320 (£2,693 a month).",
+          "Australia, Skills in Demand Core Skills stream, A$79,423: about A$63,220 net (A$5,268 a month), 20.4%. At the A$146,576 Specialist Skills line the figure is about A$108,073 (A$9,006 a month).",
+          "Singapore, Employment Pass entry minimum of S$5,600 a month (S$67,200 a year): about S$64,816 net, 3.5%. At the S$10,700 a month required at age 45 and over, about S$119,340, 7.1%. The thresholds rise to S$6,000 and S$11,500 from 2027.",
+        ],
+      },
+      {
+        heading: "What Stands Out",
+        paragraphs: [
+          "The German floor is the thinnest once deductions are taken out. €30,144 is about ₩43.3 million, slightly below what our estimate says a typical software engineer keeps in South Korea (about ₩46.2 million). The Blue Card is a good route to residence, but an offer at the minimum is not a pay rise for an engineer moving from Seoul.",
+          "Singapore keeps almost all of the entry salary: 3.5% in tax. The constraint there is the threshold itself, which nearly doubles with age, and rent, which this calculation does not include.",
+          "The UK going rate leaves more in absolute terms than the German floor, about $53,500 against $32,800 net. Both are below the typical engineer salaries in those countries, so most real offers sit well above these lines.",
+          "Japan and the United States have no fixed salary floor for the main engineer visas. Japan requires pay at least equal to a Japanese national's in the same role; the US H-1B requires at least the Level I prevailing wage for the area.",
+        ],
+      },
+      {
+        heading: "Before You Accept an Offer Near the Line",
+        paragraphs: [
+          "Check the threshold for the year your application is decided, not the year you sign. Germany, Singapore and other countries adjust their figures annually, and an offer that clears this year's line can fall below next year's.",
+          "Then put the actual offer into the take-home pay calculator and subtract rent for the specific city. That is the number to compare with what you earn now.",
+        ],
+      },
+      {
+        heading: "Sources",
+        paragraphs: [
+          "Visa thresholds as set out in our 2026 visa guides: GOV.UK Skilled Worker going rates (SOC 2134); Make it in Germany EU Blue Card fact sheet 2026, with the 2027 figure tied to the pension contribution ceiling; Department of Home Affairs income thresholds from July 1, 2026, as reported by KPMG; Singapore Ministry of Manpower Employment Pass eligibility pages and its March 2026 factsheet for 2027.",
+          "Tax rules: HMRC income tax and National Insurance rates (England); §32a EStG 2026 tariff and 2026 social insurance rates and ceilings; Australian Taxation Office 2025-26 resident rates; IRAS resident tax rates. Korean comparison: National Tax Service, National Pension Service and NHIS 2026 rates.",
+          "Salary figures labeled as our estimates come from the Am I Paid Fairly dataset (BLS and OECD baselines, calibrated to national statistics for some countries; see the About page).",
+        ],
+      },
+    ],
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
