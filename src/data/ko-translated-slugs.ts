@@ -70,4 +70,5 @@ export const KO_TRANSLATED_SLUGS: string[] = [
   "lawyer-salaries-worldwide-magic-circle-to-main-street",
   "my-journey-building-a-global-salary-comparison-tool",
   "what-i-learned-analyzing-salaries-in-42-countries",
+  "software-engineer-take-home-pay-7-countries-2026",
 ];
