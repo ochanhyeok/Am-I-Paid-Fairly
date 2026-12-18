@@ -6,6 +6,7 @@ import { koBlogPosts, getKoPost, KO_BLOG_CATEGORIES } from "@/data/blog-posts-ko
 import { SITE, koCountry, KO_OCCUPATIONS } from "@/i18n/ko";
 import { getSalaryEntries, getCountries } from "@/lib/data-loader";
 import { formatUSD } from "@/i18n/ko-format";
+import { showCalculatorLink, showVisaLink, relatedPostSlugs } from "@/lib/blog-links";
 
 // 직업 순위 글: 상위 10개국 표(한국어 국가명)
 function topTen(occupationSlug: string) {
@@ -77,7 +78,9 @@ export default async function KoBlogPostPage({ params }: PageParams) {
     mainEntityOfPage: `${SITE}/ko/blog/${slug}`,
   };
 
-  const others = koBlogPosts.filter((p) => p.slug !== slug).slice(0, 4);
+  // 같은 분류의 최신 번역 글 우선 (예전에는 모든 글에서 같은 4편이 나왔다)
+  const koSlugs = new Set(koBlogPosts.map((p) => p.slug));
+  const others = relatedPostSlugs(en, blogPosts, 4, koSlugs).map((s) => getKoPost(s)!);
 
   return (
     <main className="max-w-3xl mx-auto px-4 py-12">
@@ -142,13 +145,23 @@ export default async function KoBlogPostPage({ params }: PageParams) {
           </section>
         ))}
       </article>
-      {(en.category === "Relocation" || en.category === "Finance" || slug.startsWith("tax-") || slug === "software-engineer-salary-south-korea-2026") && (
+      {(showCalculatorLink(en) || slug.startsWith("tax-")) && (
         <Link
           href="/ko/take-home-pay-calculator"
           className="mt-10 block rounded-xl border border-emerald-800/60 bg-emerald-950/20 p-5 hover:border-emerald-600 transition-colors"
         >
           <p className="font-semibold text-slate-100">내 연봉이면 실제로 얼마가 남을까?</p>
           <p className="text-sm text-slate-400 mt-1">실수령액 계산기로 7개국 세후 금액을 나란히 비교해 보세요. →</p>
+        </Link>
+      )}
+
+      {showVisaLink(en) && (
+        <Link
+          href="/ko/visa-salary-thresholds"
+          className="mt-6 block rounded-xl border border-slate-700 bg-slate-900/40 p-5 hover:border-emerald-600 transition-colors"
+        >
+          <p className="font-semibold text-slate-100">나라별 취업비자 연봉 기준 한눈에 보기</p>
+          <p className="text-sm text-slate-400 mt-1">영국, 독일, 네덜란드, 호주, 싱가포르, 캐나다, 일본, 미국 등 16개국 개발자 비자 기준을 비교했어요. →</p>
         </Link>
       )}
 
@@ -160,7 +173,7 @@ export default async function KoBlogPostPage({ params }: PageParams) {
       </p>
       {others.length > 0 && (
         <section className="mt-12 border-t border-slate-800 pt-8">
-          <h2 className="text-lg font-bold text-slate-100 mb-4">다른 글</h2>
+          <h2 className="text-lg font-bold text-slate-100 mb-4">함께 읽으면 좋은 글</h2>
           <ul className="space-y-2">
             {others.map((p) => (
               <li key={p.slug}>
