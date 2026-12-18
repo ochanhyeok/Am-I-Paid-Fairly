@@ -72,4 +72,5 @@ export const KO_TRANSLATED_SLUGS: string[] = [
   "what-i-learned-analyzing-salaries-in-42-countries",
   "software-engineer-take-home-pay-7-countries-2026",
   "japan-take-home-pay-by-salary-2026",
+  "visa-minimum-salary-take-home-pay-2026",
 ];
