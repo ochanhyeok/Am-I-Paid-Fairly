@@ -3,16 +3,8 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { KO_POST_SLUGS } from "@/data/blog-posts-ko";
 
-const TAX_POSTS = new Set([
-  "tax-rates-100k-salary-6-countries",
-  "understanding-tax-brackets-what-your-salary-really-means",
-  "scandinavian-salary-trap-high-tax-countries",
-  "cost-of-living-vs-salary-why-100k-isnt-always-better",
-  "50000-salary-lifestyle-10-countries",
-  "sf-vs-seoul-vs-london-city-salary-showdown",
-  "software-engineer-salary-south-korea-2026",
-]);
 import { blogPosts, getBlogPost, getAllBlogPosts, AUTHORS } from "@/data/blog-posts";
+import { showCalculatorLink, showVisaLink, relatedPostSlugs } from "@/lib/blog-links";
 import {
   getOccupation,
   getSalaryEntries,
@@ -131,13 +123,9 @@ export default async function BlogPostPage({ params }: PageProps) {
   const author = AUTHORS[post.authorKey || "chanhyeok"];
 
   const allPosts = getAllBlogPosts();
-  const sameCategoryPosts = allPosts.filter(
-    (p) => p.slug !== slug && p.category === post.category
-  );
-  const otherPosts = allPosts.filter(
-    (p) => p.slug !== slug && p.category !== post.category
-  );
-  const relatedPosts = [...sameCategoryPosts, ...otherPosts].slice(0, 3);
+  const relatedPosts = relatedPostSlugs(post, allPosts, 3)
+    .map((s) => allPosts.find((p) => p.slug === s)!)
+    .filter(Boolean);
 
   // JSON-LD
   const jsonLd = {
@@ -256,7 +244,7 @@ export default async function BlogPostPage({ params }: PageProps) {
           ) : null}
         </article>
 
-        {(TAX_POSTS.has(post.slug) || post.category === "Relocation" || post.category === "Finance") && (
+        {showCalculatorLink(post) && (
           <Link
             href="/take-home-pay-calculator"
             className="mt-8 block rounded-xl border border-emerald-800/60 bg-emerald-950/20 p-5 hover:border-emerald-600 transition-colors"
@@ -268,7 +256,7 @@ export default async function BlogPostPage({ params }: PageProps) {
           </Link>
         )}
 
-        {post.category === "Relocation" && (
+        {showVisaLink(post) && (
           <Link
             href="/visa-salary-thresholds"
             className="mt-8 block bg-emerald-500/10 border border-emerald-500/30 rounded-2xl p-5 hover:border-emerald-400/60 transition-colors"
