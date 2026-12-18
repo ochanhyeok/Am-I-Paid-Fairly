@@ -66,4 +66,8 @@ export const KO_TRANSLATED_SLUGS: string[] = [
   "pilot-salary-worldwide-india-us-comparison-2026",
   "gender-pay-gap-2026-global-data-analysis",
   "moving-abroad-for-work-complete-financial-planning-guide",
+  "rise-of-ai-impact-on-global-salaries-2026",
+  "lawyer-salaries-worldwide-magic-circle-to-main-street",
+  "my-journey-building-a-global-salary-comparison-tool",
+  "what-i-learned-analyzing-salaries-in-42-countries",
 ];
