@@ -194,7 +194,7 @@ function buildFaqJsonLd(
     },
     {
       question: `Which regions offer the best work-life balance for ${occupationTitle}s?`,
-      answer: `European countries, particularly the Nordics (Sweden, Norway, Denmark, Finland) and Western Europe (Germany, Netherlands, France), typically offer ${occupationTitle}s stronger work-life balance through generous vacation policies, shorter working hours, and robust labor protections — though salaries may be lower than in the United States.`,
+      answer: `European countries, particularly the Nordics (Sweden, Norway, Denmark, Finland) and Western Europe (Germany, Netherlands, France), typically offer ${occupationTitle}s stronger work-life balance through generous vacation policies, shorter working hours, and strong labor protections, though salaries may be lower than in the United States.`,
     },
   ];
 

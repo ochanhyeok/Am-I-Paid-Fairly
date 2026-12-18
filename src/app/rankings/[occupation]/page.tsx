@@ -506,7 +506,7 @@ export default async function RankingsPage({ params }: PageProps) {
                       </strong>
                       , offers an estimated salary of{" "}
                       {formatCurrency(rankedCountries[0].salaryEntry.estimatedSalary)}{" "}
-                      USD per year — roughly{" "}
+                      USD per year, roughly{" "}
                       {rankedCountries[rankedCountries.length - 1].salaryEntry.estimatedSalary > 0
                         ? `${Math.round(
                             rankedCountries[0].salaryEntry.estimatedSalary /
@@ -643,12 +643,12 @@ export default async function RankingsPage({ params }: PageProps) {
                     {occupation.title} salaries vary dramatically across the {rankedCountries.length} countries in our dataset.
                     The gap between the highest-paying country ({rankedCountries.length > 0 ? rankedCountries[0].country.name : "N/A"} at {formatCurrency(highest)}) and the lowest
                     ({rankedCountries.length > 0 ? rankedCountries[rankedCountries.length - 1].country.name : "N/A"} at {formatCurrency(lowest)}) represents
-                    a {ratio}:1 ratio — meaning the top-paying market offers roughly {ratio} times the compensation of the lowest.
+                    a {ratio}:1 ratio, so the top-paying market offers roughly {ratio} times the compensation of the lowest.
                   </p>
                   <p className="text-slate-300 text-sm leading-relaxed mb-3">
                     Several structural factors explain these disparities. <strong className="text-slate-100">Economic development</strong> is the most significant driver:
                     wealthier nations with higher GDP per capita tend to offer higher nominal salaries. <strong className="text-slate-100">Industry demand</strong> also
-                    plays a critical role — countries with thriving sectors that employ {occupation.title}s naturally bid up wages through
+                    plays a large role: countries with thriving sectors that employ {occupation.title}s naturally bid up wages through
                     competition for talent. Only {aboveAvgCount} out of {rankedCountries.length} countries pay above the global average of {formatCurrency(avgSalary)},
                     highlighting how salary distribution is skewed toward a handful of high-income economies.
                   </p>

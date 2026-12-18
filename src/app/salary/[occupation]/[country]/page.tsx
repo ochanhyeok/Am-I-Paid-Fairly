@@ -1086,7 +1086,7 @@ export default async function OccupationCountryPage({ params }: PageProps) {
                   to consider net income rather than gross salary when evaluating a compensation
                   offer, as the gap between the two can vary substantially depending on {country.name}&apos;s
                   tax brackets and social contribution requirements. Additionally, the benefits
-                  funded by these taxes — such as healthcare, pension, and social security —
+                  funded by these taxes (such as healthcare, pensions and social security)
                   should be factored into the overall value of the compensation package.
                 </p>
               </div>
@@ -1099,8 +1099,8 @@ export default async function OccupationCountryPage({ params }: PageProps) {
                 <p className="text-slate-300 text-sm leading-relaxed">
                   {insight.costOfLiving} Beyond raw numbers, quality of life for a{" "}
                   {occupation.title} in {country.name} is also influenced by work culture
-                  and lifestyle norms. {insight.workCulture} These factors combined — from
-                  housing and food costs to working hours and vacation policies — paint a
+                  and lifestyle norms. {insight.workCulture} Together, these factors (from
+                  housing and food costs to working hours and vacation policies) give a
                   more complete picture of what it truly means to earn a {occupation.title}{" "}
                   salary in {country.name}.
                 </p>

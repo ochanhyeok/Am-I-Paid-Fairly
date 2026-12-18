@@ -466,7 +466,7 @@ function DataDrivenContent({
             <strong className="text-slate-200">
               {formatCurrency(globalAvg)} USD
             </strong>{" "}
-            per year. However, this average masks enormous variation — the
+            per year. However, this average hides wide variation. The
             highest-paying country offers{" "}
             <strong className="text-slate-200">
               {formatCurrency(top10[0].salary)} USD
@@ -562,14 +562,14 @@ function DataDrivenContent({
               {top10[0].ppp < top10[0].salary ? (
                 <>
                   the top-paying country {top10[0].name} has a purchasing power-adjusted
-                  salary of {formatCurrency(top10[0].ppp)} USD — actually{" "}
+                  salary of {formatCurrency(top10[0].ppp)} USD, which is{" "}
                   <strong className="text-red-400">lower</strong> than the
                   nominal figure, indicating a relatively high cost of living
                 </>
               ) : (
                 <>
                   the top-paying country {top10[0].name} has a purchasing power-adjusted
-                  salary of {formatCurrency(top10[0].ppp)} USD —{" "}
+                  salary of {formatCurrency(top10[0].ppp)} USD, which is{" "}
                   <strong className="text-emerald-400">higher</strong> than
                   the nominal figure, indicating relatively affordable living
                   costs
