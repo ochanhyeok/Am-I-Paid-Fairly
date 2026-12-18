@@ -63,4 +63,7 @@ export const KO_TRANSLATED_SLUGS: string[] = [
   "cheapest-cities-highest-salaries-best-value-2026",
   "equity-vs-salary-global-compensation-comparison",
   "top-paying-countries-finance-professionals-2026",
+  "pilot-salary-worldwide-india-us-comparison-2026",
+  "gender-pay-gap-2026-global-data-analysis",
+  "moving-abroad-for-work-complete-financial-planning-guide",
 ];
