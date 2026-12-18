@@ -4517,6 +4517,75 @@ export const blogPosts: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: "japan-take-home-pay-by-salary-2026",
+    title: "Japan Take-Home Pay by Salary in 2026, from ¥3 Million to ¥12 Million",
+    description:
+      "How much of a Japanese salary you keep after income tax, resident tax, pension, health and employment insurance in 2026, at eight salary levels, with a comparison to South Korea.",
+    excerpt:
+      "A ¥5 million salary in Tokyo leaves about ¥3.89 million a year, or ¥324,000 a month. Social insurance takes more than income tax at every level up to ¥10 million. Full table below.",
+    date: "2026-12-18",
+    category: "Guides",
+    readTime: 6,
+    keywords: [
+      "japan take home pay calculator",
+      "japan salary after tax 2026",
+      "5 million yen salary take home",
+      "japan net salary table",
+      "japan resident tax first year",
+    ],
+    sections: [
+      {
+        heading: "Assumptions",
+        paragraphs: [
+          "Every figure below comes from our 2026 tax engine, the same one behind the take-home pay calculator. It assumes a single employee under 40 with no dependants and only salary income, health insurance at the Japan Health Insurance Association rate for Tokyo, employees' pension at 9.15% up to the monthly cap, employment insurance, national income tax including the reconstruction surtax, and 10% resident tax.",
+          "The annual salary is spread evenly over twelve months. Many Japanese employers pay part of the salary as summer and winter bonuses, which are assessed for social insurance slightly differently, so treat these as close estimates rather than payslip figures. Employees aged 40 and over also pay long-term care insurance, which is not included here.",
+        ],
+      },
+      {
+        heading: "Take-Home Pay at Eight Salary Levels",
+        paragraphs: [
+          "¥3 million: about ¥2,389,000 net a year, ¥199,000 a month. Deductions 20.4%.",
+          "¥4 million: about ¥3,153,000 net, ¥263,000 a month. Deductions 21.2%.",
+          "¥5 million: about ¥3,893,000 net, ¥324,000 a month. Deductions 22.1%.",
+          "¥6 million: about ¥4,614,000 net, ¥385,000 a month. Deductions 23.1%.",
+          "¥7 million: about ¥5,297,000 net, ¥441,000 a month. Deductions 24.3%.",
+          "¥8 million: about ¥5,934,000 net, ¥495,000 a month. Deductions 25.8%.",
+          "¥10 million: about ¥7,264,000 net, ¥605,000 a month. Deductions 27.4%.",
+          "¥12 million: about ¥8,544,000 net, ¥712,000 a month. Deductions 28.8%.",
+          "Our estimate for a typical software engineer in Japan is about ¥5.79 million, between the ¥5 million and ¥6 million rows.",
+        ],
+      },
+      {
+        heading: "Where the Money Goes",
+        paragraphs: [
+          "At ¥5 million, total deductions are about ¥1.11 million. Pension is the largest item at ¥457,500, followed by health insurance (¥247,750), resident tax (¥244,725), national income tax (¥129,897) and employment insurance (¥27,500). Social insurance is about two thirds of the total.",
+          "Income tax only overtakes pension near the top of the table. At ¥10 million, national income tax is about ¥831,000 against ¥714,000 of pension, because pension contributions stop rising once monthly pay passes the ¥650,000 cap.",
+        ],
+      },
+      {
+        heading: "Your First Year in Japan: No Resident Tax Yet",
+        paragraphs: [
+          "Resident tax is charged by the municipality where you live on 1 January, on the previous year's income. If you move to Japan during the year, you owe no resident tax for that year, and the tax on your first year's Japanese income is collected from the following year.",
+          "In practice your first-year take-home pay is higher than the table suggests by roughly the resident tax figure, about ¥245,000 at ¥5 million. Plan for the drop when resident tax starts in your second year.",
+        ],
+      },
+      {
+        heading: "Compared With South Korea",
+        paragraphs: [
+          "Converted at the rates in our dataset, ¥5 million is about ₩44.3 million. In Japan that salary leaves about ₩34.5 million; the same won amount earned in South Korea leaves about ₩37.9 million, because Korea's deduction rate at that level is 14.5% against Japan's 22.1%. The gap is similar across the table: at ¥10 million (about ₩88.6 million) Japan leaves about ₩64.4 million and Korea about ₩70.5 million.",
+          "The main difference is pension. Japan's employee rate is 9.15%; Korea's is 4.75% in 2026. Prices pull in the other direction: in our data a Big Mac costs $3.02 in Japan and $4.92 in Korea, so the same net yen goes further in daily spending.",
+        ],
+      },
+      {
+        heading: "Sources",
+        paragraphs: [
+          "National Tax Agency (income tax and reconstruction surtax); Japan Health Insurance Association, Tokyo rates; Japan Pension Service (employees' pension rate and standard monthly remuneration cap); Tokyo Metropolitan Government Bureau of Taxation, individual inhabitant tax (assessed on 1 January residence, on prior-year income). Korean comparison: National Tax Service, National Pension Service and NHIS 2026 rates.",
+          "Salary figures labeled as our estimates come from the Am I Paid Fairly dataset (BLS and OECD baselines, calibrated to national statistics for some countries; see the About page). Purchasing-power figures on this site use Big Mac price ratios.",
+        ],
+      },
+    ],
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
