@@ -2,11 +2,12 @@
 
 마지막 갱신: 2026-12-18. 새 세션은 이 문서의 **"다음 할 일"** 부터 이어가면 된다. 작업 규칙은 루트 `CLAUDE.md`를 따른다. 작업을 마치면 이 문서를 갱신해 PR에 포함한다.
 
-## 0. 긴급: 사이트 다운 (2026-12-13~)
-- Vercel이 Hobby 팀을 정지했다(CDN 요청 월 100만 건의 249%). 사이트 전체가 응답하지 않는다.
-- 오너 결정: **Oracle Cloud VM 자가 호스팅으로 이전**. 준비물(`deploy/oracle/`, CI·배포 워크플로, `docs/MIGRATION-ORACLE.md`)은 PR #53에 있다.
-- 남은 일은 오너 몫: VM 생성 → `setup.sh` → `apf-deploy` → DNS A 레코드 변경 → GitHub Secrets. 진행 상황을 오너에게 확인하고, DNS 전환 후 라이브 점검(홈, /ko, 블로그, /api/og, sitemap)을 한다.
-- 이전 전까지 머지한 PR은 배포되지 않는다. 검증은 GitHub Actions `CI` 결과로 한다.
+## 0. 서버 이전 완료 (2026-12-19)
+- 12/13 Vercel Hobby 정지(CDN 요청 249%) → 12/19 Oracle Cloud Always Free **AMD 마이크로**(`apf-micro`, x86, 1GB+스왑 2GB, 공인 IP 129.225.205.151)로 복구. 오사카 A1은 재고 부족으로 못 잡았다(재시도 202번째에 마이크로가 먼저 잡힘).
+- 배포: main 머지 → `Deploy to Oracle VM`이 Actions에서 standalone 빌드 → VM `apf-deploy` 설치(헬스체크 실패 시 롤백). 저장소 Secrets `ORACLE_HOST`, `ORACLE_SSH_KEY`, Variables `NEXT_PUBLIC_GA_ID`, `NEXT_PUBLIC_ADSENSE_ID` 설정 완료. `ORACLE_ARCH`는 비워 둠(x86).
+- DNS: Vercel DNS에 `A @`, `A www` → 129.225.205.151. 프로젝트에서 도메인을 뗐고, Vercel이 남기는 기본 ALIAS보다 A 레코드가 우선 적용됨(구글 DNS로 확인). TXT(Search Console)·CAA는 유지.
+- 라이브 확인(12/19 23시): 홈, /ko, www→루트 리디렉션, 새 한국어 글과 내부 링크, `/cities/seoul` noindex, sitemap 261 URL.
+- 남은 일: Search Console 사이트맵 재제출·핵심 URL 색인 요청(TRAFFIC-PLAN 2단계), 저장소 변수 `UPTIME_CHECK=on`, A1이 잡히면 이전(`ORACLE_ARCH=arm64`), 1월 Cloudflare 도메인 이전(오너).
 
 ## 0-1. 트래픽 점검 결과 (2026-12-18)
 - Search Console: 색인 1개, '크롤링됨 - 색인 안 됨' 972, 검색 클릭 0. GA4 6월~: 세션 228(자연 검색 0, 참여 4). 실제 방문자는 사실상 0이었다.
