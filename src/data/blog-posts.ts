@@ -4470,8 +4470,7 @@ export const blogPosts: BlogPost[] = [
       "take home pay germany japan korea",
       "singapore software engineer tax",
     ],
-    occupationSlug: "software-engineer",
-    sections: [
+        sections: [
       {
         heading: "How We Calculated It",
         paragraphs: [
