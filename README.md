@@ -4,7 +4,7 @@
 
 **[amipaidfairly.com](https://amipaidfairly.com)**
 
-> **현재 상태 (2026-12-13)**: Vercel Hobby 무료 한도(CDN 요청 월 100만 건) 초과로 팀이 정지돼 사이트가 내려가 있습니다. Oracle Cloud VM 자가 호스팅으로 옮기는 중이며 계획과 오너 작업은 [`docs/MIGRATION-ORACLE.md`](docs/MIGRATION-ORACLE.md)에 있습니다. 작업 이어받기는 [`docs/HANDOFF.md`](docs/HANDOFF.md)부터 읽으세요.
+> **현재 상태 (2026-12-19)**: Vercel Hobby 무료 한도 초과로 12/13부터 내려가 있던 사이트를 **Oracle Cloud Always Free VM(AMD 마이크로)으로 옮겨 복구**했습니다. 빌드는 GitHub Actions, 서빙은 VM의 Caddy + Next.js standalone입니다. 자세한 구성은 [`docs/MIGRATION-ORACLE.md`](docs/MIGRATION-ORACLE.md), 작업 이어받기는 [`docs/HANDOFF.md`](docs/HANDOFF.md)부터 읽으세요.
 
 42개국 175개 직업의 연봉을 비교하고, 글로벌 백분위를 확인하고, 다른 나라에서 같은 직업으로 얼마를 받을 수 있는지 알아보세요. 로그인 없이, 완전 무료.
 
@@ -72,7 +72,7 @@
 | 지도 | react-simple-maps (SVG Choropleth) |
 | 차트 | Recharts |
 | 애니메이션 | Framer Motion |
-| 배포 | Vercel (정지됨) → Oracle Cloud VM + Caddy로 이전 중 (`deploy/oracle/`) |
+| 배포 | Oracle Cloud Always Free VM(AMD 마이크로, `apf-micro`) + Caddy, GitHub Actions에서 빌드 (`deploy/oracle/`). Vercel은 2026-12 정지 후 도메인 DNS만 사용 |
 | 데이터 | JSON 정적 파일 (DB 없음) |
 | Analytics | Google Analytics 4 |
 | 광고 | Google AdSense (1월 중순 재신청 예정) |
