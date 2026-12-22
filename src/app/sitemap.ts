@@ -277,6 +277,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/take-home-pay-calculator`, lastModified: DATA_UPDATED, changeFrequency: "monthly" as const, priority: 0.9, alternates: pair("/take-home-pay-calculator", "/ko/take-home-pay-calculator") },
     { url: `${BASE_URL}/ko/offer-comparison`, lastModified: DATA_UPDATED, changeFrequency: "monthly" as const, priority: 0.8, alternates: pair("/offer-comparison", "/ko/offer-comparison") },
     { url: `${BASE_URL}/offer-comparison`, lastModified: DATA_UPDATED, changeFrequency: "monthly" as const, priority: 0.8, alternates: pair("/offer-comparison", "/ko/offer-comparison") },
+    { url: `${BASE_URL}/ko/savings-simulator`, lastModified: DATA_UPDATED, changeFrequency: "monthly" as const, priority: 0.8, alternates: pair("/savings-simulator", "/ko/savings-simulator") },
+    { url: `${BASE_URL}/savings-simulator`, lastModified: DATA_UPDATED, changeFrequency: "monthly" as const, priority: 0.8, alternates: pair("/savings-simulator", "/ko/savings-simulator") },
     { url: `${BASE_URL}/ko/salary-quiz`, lastModified: DATA_UPDATED, changeFrequency: "monthly" as const, priority: 0.7, alternates: pair("/salary-quiz", "/ko/salary-quiz") },
     { url: `${BASE_URL}/salary-quiz`, lastModified: DATA_UPDATED, changeFrequency: "monthly" as const, priority: 0.7, alternates: pair("/salary-quiz", "/ko/salary-quiz") },
     { url: `${BASE_URL}/ko/about`, lastModified: DATA_UPDATED, changeFrequency: "yearly" as const, priority: 0.4, alternates: pair("/about", "/ko/about") },
