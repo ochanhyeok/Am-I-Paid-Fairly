@@ -36,6 +36,16 @@ export default function TakeHomePage() {
       </p>
       <TakeHomeCalculator locale="en" countries={countries} usBigMac={usBigMac} />
 
+      <Link
+        href="/savings-simulator"
+        className="mt-8 block rounded-2xl border border-emerald-800/60 bg-emerald-950/20 p-5 hover:border-emerald-500 transition-colors"
+      >
+        <p className="font-semibold text-emerald-200">How much would you save in 10 years?</p>
+        <p className="text-sm text-slate-400 mt-1">
+          Take-home pay is one year. The savings simulator adds living costs, pay rises and returns, and compares ten years in seven countries. →
+        </p>
+      </Link>
+
       <section className="mt-12 text-sm text-slate-400 leading-relaxed space-y-3">
         <h2 className="text-lg font-bold text-slate-100">How the estimate works</h2>
         <p>

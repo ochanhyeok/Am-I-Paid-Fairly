@@ -37,6 +37,16 @@ export default function KoTakeHomePage() {
       </p>
       <TakeHomeCalculator locale="ko" countries={countries} usBigMac={usBigMac} />
 
+      <Link
+        href="/ko/savings-simulator"
+        className="mt-8 block rounded-2xl border border-emerald-800/60 bg-emerald-950/20 p-5 hover:border-emerald-500 transition-colors"
+      >
+        <p className="font-semibold text-emerald-200">10년이면 얼마나 모일까?</p>
+        <p className="text-sm text-slate-400 mt-1">
+          실수령액은 1년 치 숫자예요. 10년 자산 시뮬레이터는 생활비, 연봉 인상, 투자 수익까지 넣어서 7개국 10년을 비교해요. →
+        </p>
+      </Link>
+
       <section className="mt-12 text-sm text-slate-400 leading-relaxed space-y-3">
         <h2 className="text-lg font-bold text-slate-100">계산 방법</h2>
         <p>
