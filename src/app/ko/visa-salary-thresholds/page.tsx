@@ -75,7 +75,46 @@ export default function KoVisaHubPage() {
         </header>
 
         <section className="mb-12 overflow-x-auto">
-          <table className="w-full text-sm border-collapse">
+          {/* 모바일: 표 대신 나라별 카드 (좁은 화면에서 4열 표는 글자가 한 자씩 끊긴다) */}
+          <div className="space-y-3 sm:hidden">
+            {rows.map((row) => (
+              <Link
+                key={row.countryCode}
+                href={row.href}
+                hrefLang={row.translated ? "ko" : "en"}
+                className="block rounded-xl border border-dark-border bg-dark-card p-4"
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <p className="font-semibold text-slate-100">
+                      {row.country.flag}&nbsp;{row.name}
+                    </p>
+                    <p className="mt-0.5 text-xs text-slate-500">{row.ko.route}</p>
+                  </div>
+                  {row.margin === null ? (
+                    <span className="shrink-0 text-xs text-slate-500">고정 기준 없음</span>
+                  ) : (
+                    <span
+                      className={`shrink-0 text-sm font-bold ${
+                        row.margin >= 20 ? "text-emerald-400" : row.margin >= 0 ? "text-amber-400" : "text-red-400"
+                      }`}
+                    >
+                      여유 {row.margin >= 0 ? "+" : ""}
+                      {row.margin}%
+                    </span>
+                  )}
+                </div>
+                <p className="mt-3 text-sm leading-relaxed text-slate-300">{row.ko.requirement}</p>
+                <p className="mt-2 text-xs text-slate-500">
+                  일반 연봉*{" "}
+                  <span className="font-semibold text-slate-200">
+                    {formatLocal(row.estimate, row.country.currencySymbol, row.country.currency)}
+                  </span>
+                </p>
+              </Link>
+            ))}
+          </div>
+          <table className="hidden w-full text-sm border-collapse sm:table">
             <thead>
               <tr className="text-left text-slate-400 border-b border-dark-border">
                 <th className="py-3 pr-4 font-semibold">국가</th>

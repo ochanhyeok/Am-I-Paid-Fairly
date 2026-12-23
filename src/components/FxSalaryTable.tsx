@@ -34,8 +34,8 @@ function fmtBase(v: number, base: "KRW" | "USD"): string {
   if (base === "KRW") {
     const man = Math.round(v / 10000);
     return man >= 10000
-      ? `${Math.floor(man / 10000)}억${man % 10000 ? ` ${(man % 10000).toLocaleString("ko-KR")}만` : ""} 원`
-      : `${man.toLocaleString("ko-KR")}만 원`;
+      ? `${Math.floor(man / 10000)}억${man % 10000 ? `\u00a0${(man % 10000).toLocaleString("ko-KR")}만` : ""}\u00a0원`
+      : `${man.toLocaleString("ko-KR")}만\u00a0원`;
   }
   return `$${Math.round(v).toLocaleString("en-US")}`;
 }
@@ -95,7 +95,7 @@ export default function FxSalaryTable({ locale, base, rows, occupations, nowLabe
             {table.map(({ r, local, now, change }) => (
               <tr key={r.code} className={`border-t border-slate-800 ${r.currency === base ? "bg-emerald-950/30" : ""}`}>
                 <td className="px-3 py-2 text-slate-200">
-                  {r.flag} {r.name}
+                  <span className="whitespace-nowrap">{r.flag}&nbsp;{r.name}</span>
                 </td>
                 <td className="px-3 py-2 text-right text-slate-400 tabular-nums hidden sm:table-cell">{fmtLocal(local, r.currency)}</td>
                 <td className="px-3 py-2 text-right text-slate-100 tabular-nums">{fmtBase(now, base)}</td>

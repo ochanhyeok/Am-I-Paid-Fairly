@@ -13,7 +13,7 @@ const NAV: [string, string][] = [
 
 export default function KoHeader() {
   return (
-    <header className="border-b border-dark-border bg-slate-950/80 backdrop-blur-sm sticky top-0 z-50">
+    <header className="break-keep border-b border-dark-border bg-slate-950/80 backdrop-blur-sm sticky top-0 z-50">
       <div className="max-w-5xl mx-auto px-4 h-14 flex items-center justify-between">
         <Link href="/ko" className="flex items-center gap-2 group shrink-0">
           <span className="text-lg font-extrabold bg-gradient-to-r from-blue-400 to-emerald-400 bg-clip-text text-transparent">

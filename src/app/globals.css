@@ -61,3 +61,9 @@
     display: none;
   }
 }
+
+/* 한국어 표: 셀 안의 숫자·단어가 중간에서 끊기지 않게 한다 (표는 모두 가로 스크롤 상자 안에 있다) */
+[lang="ko"] td,
+[lang="ko"] th {
+  overflow-wrap: normal;
+}

@@ -14,7 +14,7 @@ const POPULAR = [
 
 export default function KoFooter() {
   return (
-    <footer className="border-t border-dark-border bg-slate-950 mt-auto">
+    <footer className="break-keep border-t border-dark-border bg-slate-950 mt-auto">
       <div className="max-w-5xl mx-auto px-4 py-8">
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 sm:gap-6 text-sm mb-8">
           <div>

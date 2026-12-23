@@ -75,7 +75,7 @@ const usd = (v: number) => `$${Math.round(v).toLocaleString("en-US")}`;
 function money(v: number, c: CountryMeta, locale: "en" | "ko") {
   if (locale === "ko" && c.currency === "KRW") {
     const man = Math.round(v / 10000);
-    return man >= 10000 ? `${Math.floor(man / 10000)}억 ${(man % 10000).toLocaleString("ko-KR")}만 원` : `${man.toLocaleString("ko-KR")}만 원`;
+    return man >= 10000 ? `${Math.floor(man / 10000)}억\u00a0${(man % 10000).toLocaleString("ko-KR")}만\u00a0원` : `${man.toLocaleString("ko-KR")}만\u00a0원`;
   }
   const n = Math.round(v).toLocaleString("en-US");
   return /^[A-Z]{2,}$/.test(c.symbol) || c.symbol === "kr" ? `${c.currency} ${n}` : `${c.symbol}${n}`;

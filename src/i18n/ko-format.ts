@@ -6,9 +6,10 @@ export function formatKRW(amount: number): string {
   if (man >= 10_000) {
     const eok = Math.floor(man / 10_000);
     const rest = man % 10_000;
-    return rest > 0 ? `${eok}억 ${rest.toLocaleString("ko-KR")}만 원` : `${eok}억 원`;
+    // 줄바꿈 때 "만 / 원"처럼 단위가 떨어지지 않도록 줄바꿈 없는 공백(\u00a0)을 쓴다
+    return rest > 0 ? `${eok}억\u00a0${rest.toLocaleString("ko-KR")}만\u00a0원` : `${eok}억\u00a0원`;
   }
-  return `${man.toLocaleString("ko-KR")}만 원`;
+  return `${man.toLocaleString("ko-KR")}만\u00a0원`;
 }
 
 // 달러: "$140,000"
