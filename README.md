@@ -78,7 +78,7 @@
 | 데이터 | JSON 정적 파일 (DB 없음) |
 | Analytics | Google Analytics 4 |
 | 광고 | Google AdSense (1월 중순 재신청 예정) |
-| 제보 API | `server/` Spring Boot 3.5 / Java 21 / Neon Postgres (미배포, 기본 꺼짐) |
+| 제보 API | `server/` Spring Boot 3.5 / Java 21 / Neon Postgres. 사이트와 같은 VM의 127.0.0.1:8080, Next.js만 호출 (`deploy/oracle/setup-salary-api.sh`). Neon 연결 전까지 기본 꺼짐 |
 
 ---
 

@@ -87,6 +87,7 @@ export default function SalarySubmissionCard({
   const [companySize, setCompanySize] = useState<CompanySizeBand | "">("");
   const [companyType, setCompanyType] = useState<CompanyType | "">("");
   const [consent, setConsent] = useState(false);
+  const [website, setWebsite] = useState(""); // 봇 함정용 숨김 필드
   const [phase, setPhase] = useState<Phase>("idle");
   const [message, setMessage] = useState("");
 
@@ -122,6 +123,7 @@ export default function SalarySubmissionCard({
           companySizeBand: companySize || undefined,
           companyType: companyType || undefined,
           consent,
+          website,
         }),
       });
       const data = await res.json().catch(() => ({}));
@@ -189,6 +191,16 @@ export default function SalarySubmissionCard({
         </button>
       ) : (
         <form onSubmit={handleSubmit} className="mt-4 flex flex-col gap-3">
+          <input
+            type="text"
+            name="website"
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+            value={website}
+            onChange={(e) => setWebsite(e.target.value)}
+            className="absolute -left-[9999px] h-px w-px opacity-0"
+          />
           <label className="text-xs text-slate-400">
             Years of experience
             <select

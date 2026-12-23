@@ -35,6 +35,7 @@
 | #37 | 결과 페이지에 실수령액 카드와 "Keep exploring" 추가 |
 | #38 | 해외 오퍼 비교기(`/offer-comparison`), 연봉 퀴즈(`/salary-quiz`)(EN/KO), 이 인수인계 문서 |
 | #39 | 블로그 한국어 번역 1차: 비자 가이드 7편(일본·독일·네덜란드·영국·싱가포르·캐나다·미국), 한국어 비자 허브가 번역본으로 연결 |
+| #77 | 연봉 제보 배포 준비: Vercel BotID 제거(Vercel 밖에서 동작 안 함) → 숨김 필드 + IP당 시간당 5건 제한. salary-api를 사이트와 같은 VM에 올리는 systemd 유닛(-Xmx192m)·설치 스크립트·`Deploy salary-api` 워크플로. INTERNAL_TOKEN은 VM에서 생성. API는 외부 비공개(api 서브도메인 불필요) |
 | #76 | 새 콘텐츠: 월간 환율 리포트(`/fx-salary-report`, `/ko/fx-salary-report`). ECB 기준환율 90일 XML을 하루 한 번 서버에서 받아(ISR revalidate 86400) 월평균을 내고, 30개 직업 연봉(현지 통화)을 원화·달러로 환산해 지난달과 비교. 실패 시 `src/data/fx-snapshot.json` 사용. 사이트 고정 환율(countries.json)은 보정 때문에 건드리지 않음 |
 | #75 | 새 도구: 10년 자산 시뮬레이터(`/savings-simulator`, `/ko/savings-simulator`). 세금 엔진 + 빅맥 물가 비율로 7개국 10년 누적 저축, 두 가지 연봉 가정, 결과 링크 공유 |
 | #74 | 7개국 실수령액 글에서 occupationSlug 제거(직업 랭킹 템플릿이 글 위에 붙던 문제) |
@@ -96,7 +97,7 @@
 2. **참여 지표 확인(1~2주 후)**: GA 이벤트 `take_home_country`, `result_take_home_click`, `result_next_click`, `offer_country`, `quiz_start`, `quiz_complete`, `quiz_share`
 3. **세금 엔진 확장**: 캐나다, 네덜란드(30% 룰 옵션), 아일랜드, 프랑스, 스페인 순. 각국 공식 세율로 기준값을 먼저 검증한다.
 4. **한국어판 확장 후보**: `/ko/rankings/[직업]`, `/ko/cities`, 한국어 퍼센타일 계산기(현재는 영어판 `/result`로 안내함)
-5. **연봉 제보 기능 오픈**: Oracle VM 배포는 오너가 한다(`server/README.md` 참고). 배포 후 Vercel에 `NEXT_PUBLIC_SALARY_SUBMISSIONS=on`, `SALARY_API_URL`, `SALARY_API_TOKEN`을 설정한다.
+5. **연봉 제보 기능 오픈** (오너): Neon 무료 프로젝트 생성 → VM에서 `sudo bash /opt/apf/repo/deploy/oracle/setup-salary-api.sh` → `/opt/salary-api/env`에 `DATABASE_URL`·`DATABASE_USERNAME`·`DATABASE_PASSWORD` → Actions `Deploy salary-api` 실행 → `curl 127.0.0.1:8080/actuator/health`가 UP → 저장소 Variables `NEXT_PUBLIC_SALARY_SUBMISSIONS=on` → `Deploy to Oracle VM` 재실행. 자세한 건 `server/README.md`. 테스트 제보는 REJECTED, 시드 데이터 금지
 6. **프랑스 데이터**: 모델값 €72.1k가 높아 보이지만 직업별 공식 출처가 없어 보정을 보류했다. 출처를 찾으면 보정한다.
 
 ## 4. 오너가 할 일 (Claude가 대신하지 않음)

@@ -1,0 +1,30 @@
+[Unit]
+Description=salary-api (익명 연봉 제보 API, Spring Boot)
+After=network-online.target
+Wants=network-online.target
+# DB 접속 정보가 들어가기 전에는 띄우지 않는다 (setup-salary-api.sh 참고)
+ConditionPathExists=/opt/salary-api/current.jar
+
+[Service]
+User=apf
+WorkingDirectory=/opt/salary-api
+# DATABASE_URL이 비어 있으면 기동하지 않는다 (재시작 루프 방지)
+ExecCondition=/bin/grep -q ^DATABASE_URL=. /opt/salary-api/env
+EnvironmentFile=/opt/salary-api/env
+Environment=PORT=8080
+Environment=BIND_ADDRESS=127.0.0.1
+# AMD 마이크로(RAM 1GB + 스왑 2GB)에서 Next.js(최대 640MB 힙)와 같이 돈다.
+# 트래픽이 적으니 힙을 작게 잡고, GC·JIT도 메모리를 덜 쓰는 쪽으로 고른다.
+ExecStart=/usr/bin/java \
+  -Xms64m -Xmx192m \
+  -XX:MaxMetaspaceSize=128m -XX:ReservedCodeCacheSize=48m -Xss512k \
+  -XX:+UseSerialGC -XX:TieredStopAtLevel=1 \
+  -XX:+ExitOnOutOfMemoryError \
+  -jar /opt/salary-api/current.jar
+Restart=always
+RestartSec=5
+# 첫 기동(Flyway 마이그레이션 + Neon 콜드 스타트)이 느릴 수 있다
+TimeoutStartSec=180
+
+[Install]
+WantedBy=multi-user.target

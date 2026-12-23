@@ -70,7 +70,7 @@ GitHub Actions ──빌드(next build, standalone)──▶ apf.tgz ──scp�
 
 ## 코드에서 확인할 것 (Vercel 전용 기능)
 
-- `botid`(Vercel BotID): 연봉 제보 API에서만 쓴다. 기능이 꺼져 있어(`NEXT_PUBLIC_SALARY_SUBMISSIONS` 미설정) 당장은 영향 없음. 제보를 켜기 전에 Cloudflare Turnstile 같은 대안으로 바꿔야 한다.
+- `botid`(Vercel BotID): Vercel 밖에서는 동작하지 않아 2026-12-23 제거했다. 연봉 제보 API는 숨김 필드 + IP당 시간당 5건 제한 + API 중복 해시·수동 검수로 막는다(`src/app/api/submissions/route.ts`).
 - `/api/og`(edge runtime, `@vercel/og`): `next start`에서도 동작한다. 이전 후 OG 이미지 확인.
 - Vercel 프리뷰 배포가 없어진다. PR 검증은 `npx tsc --noEmit -p .`와 GitHub Actions 빌드(추가 예정)로 대신한다.
 
