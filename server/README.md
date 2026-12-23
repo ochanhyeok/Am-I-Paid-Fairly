@@ -56,7 +56,7 @@ INTERNAL_TOKEN=dev-token ./gradlew bootRun
 순서 (오너):
 
 1. **Neon 프로젝트 만들기**: neon.tech에서 무료 프로젝트를 만들고(리전은 가까운 곳), 연결 정보를 확인합니다.
-2. **VM에서 1회 설정**: `sudo bash /opt/apf/repo/deploy/oracle/setup-salary-api.sh`
+2. **VM에서 1회 설정**: `sudo -u apf git -C /opt/apf/repo pull --ff-only && sudo bash /opt/apf/repo/deploy/oracle/setup-salary-api.sh`
 3. **DB 접속 정보 넣기**: `sudo nano /opt/salary-api/env`에 `DATABASE_URL=jdbc:postgresql://<호스트>/neondb?sslmode=require`, `DATABASE_USERNAME`, `DATABASE_PASSWORD` 3줄. 비밀값은 VM 안에서만 다룹니다(채팅·깃 금지).
 4. **배포**: GitHub Actions에서 `Deploy salary-api` 실행. 첫 기동 때 Flyway가 테이블을 만듭니다.
 5. **확인**: VM에서 `curl -s http://127.0.0.1:8080/actuator/health` → `{"status":"UP"}`
