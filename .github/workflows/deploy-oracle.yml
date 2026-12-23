@@ -65,6 +65,8 @@ jobs:
           printf '%s\n' "$KEY" > ~/.ssh/id_deploy
           chmod 600 ~/.ssh/id_deploy
           ssh-keyscan -H "$HOST" >> ~/.ssh/known_hosts 2>/dev/null
-          SHA=${GITHUB_SHA::12}
+          # 같은 커밋을 다시 배포해도(변수만 바꾼 수동 실행 등) 새로 설치되도록 실행 번호를 붙인다.
+          # apf-deploy가 12자로 자르므로 커밋 7자 + "-r" + 실행 번호(최대 3자리)로 맞춘다.
+          SHA="${GITHUB_SHA::7}-r$(( GITHUB_RUN_NUMBER % 1000 ))"
           scp -i ~/.ssh/id_deploy apf.tgz "apf@$HOST:/opt/apf/incoming/$SHA.tgz"
           ssh -i ~/.ssh/id_deploy -o ServerAliveInterval=30 "apf@$HOST" "apf-deploy /opt/apf/incoming/$SHA.tgz $SHA"
