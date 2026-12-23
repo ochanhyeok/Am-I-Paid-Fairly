@@ -279,6 +279,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/offer-comparison`, lastModified: DATA_UPDATED, changeFrequency: "monthly" as const, priority: 0.8, alternates: pair("/offer-comparison", "/ko/offer-comparison") },
     { url: `${BASE_URL}/ko/savings-simulator`, lastModified: DATA_UPDATED, changeFrequency: "monthly" as const, priority: 0.8, alternates: pair("/savings-simulator", "/ko/savings-simulator") },
     { url: `${BASE_URL}/savings-simulator`, lastModified: DATA_UPDATED, changeFrequency: "monthly" as const, priority: 0.8, alternates: pair("/savings-simulator", "/ko/savings-simulator") },
+    { url: `${BASE_URL}/ko/fx-salary-report`, lastModified: new Date(), changeFrequency: "daily" as const, priority: 0.8, alternates: pair("/fx-salary-report", "/ko/fx-salary-report") },
+    { url: `${BASE_URL}/fx-salary-report`, lastModified: new Date(), changeFrequency: "daily" as const, priority: 0.8, alternates: pair("/fx-salary-report", "/ko/fx-salary-report") },
     { url: `${BASE_URL}/ko/salary-quiz`, lastModified: DATA_UPDATED, changeFrequency: "monthly" as const, priority: 0.7, alternates: pair("/salary-quiz", "/ko/salary-quiz") },
     { url: `${BASE_URL}/salary-quiz`, lastModified: DATA_UPDATED, changeFrequency: "monthly" as const, priority: 0.7, alternates: pair("/salary-quiz", "/ko/salary-quiz") },
     { url: `${BASE_URL}/ko/about`, lastModified: DATA_UPDATED, changeFrequency: "yearly" as const, priority: 0.4, alternates: pair("/about", "/ko/about") },

@@ -42,6 +42,8 @@ jobs:
           check /take-home-pay-calculator 200
           check /savings-simulator 200
           check /ko/savings-simulator 200
+          check /fx-salary-report 200
+          check /ko/fx-salary-report 200
           check /blog/visa-minimum-salary-take-home-pay-2026 200
           check /ko/blog/japan-take-home-pay-by-salary-2026 200
           check /sitemap.xml 200
