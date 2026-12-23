@@ -134,6 +134,19 @@ export default function ResultClient({
           occupationTitle={result.occupation.title}
         />
 
+        {/* Anonymous salary reports (feature flag) — 결과 바로 아래, 가장 눈에 띄는 자리 */}
+        {SUBMISSIONS_ENABLED && (
+          <SalarySubmissionCard
+            occupationSlug={result.occupation.slug}
+            occupationTitle={result.occupation.title}
+            countryCode={result.userCountry.code}
+            countryName={result.userCountry.name}
+            currency={result.userCountry.currency}
+            currencySymbol={result.userCountry.currencySymbol}
+            salaryLocal={result.userSalaryLocal}
+          />
+        )}
+
         {/* Take-home pay + next steps */}
         <ResultTakeHome
           countryCode={result.userCountry.code}
@@ -178,19 +191,6 @@ export default function ResultClient({
             )?.bigMacCount ?? 0
           }
         />
-
-        {/* Anonymous salary reports (feature flag) */}
-        {SUBMISSIONS_ENABLED && (
-          <SalarySubmissionCard
-            occupationSlug={result.occupation.slug}
-            occupationTitle={result.occupation.title}
-            countryCode={result.userCountry.code}
-            countryName={result.userCountry.name}
-            currency={result.userCountry.currency}
-            currencySymbol={result.userCountry.currencySymbol}
-            salaryLocal={result.userSalaryLocal}
-          />
-        )}
 
         {/* What if you moved? — City suggestions */}
         {citySuggestions.length > 0 && (

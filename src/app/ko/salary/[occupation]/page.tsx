@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import ReportCta from "@/components/ReportCta";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -161,6 +162,8 @@ export default async function KoOccupationPage({ params }: PageParams) {
           </p>
         </Link>
       )}
+
+      <ReportCta locale="ko" job={slug} country="KR" className="mb-10" />
 
       <h2 className="text-2xl font-bold text-slate-100 mb-3">국가별 {name} 연봉 순위</h2>
       <p className="text-sm text-slate-400 mb-4">

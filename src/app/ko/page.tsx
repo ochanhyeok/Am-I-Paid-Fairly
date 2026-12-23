@@ -4,6 +4,7 @@ import { getOccupations, getSalaryEntry, getCountry } from "@/lib/data-loader";
 import { KO_OCCUPATIONS, KO_CATEGORIES, koCategory, SITE } from "@/i18n/ko";
 import { formatKRW, formatUSD } from "@/i18n/ko-format";
 import KoOccupationPicker from "@/components/ko/KoOccupationPicker";
+import ReportCta from "@/components/ReportCta";
 
 const title = "내 연봉, 세계 기준으로는? — 42개국 직업별 연봉 비교 | AIPF";
 const description =
@@ -56,6 +57,7 @@ export default function KoHome() {
           175개 직업의 연봉을 42개국과 비교합니다. 국가별 순위와 원화 환산, 빅맥 가격으로 본 구매력까지 확인하세요. 무료이며 로그인도 필요 없습니다.
         </p>
         <KoOccupationPicker items={items} />
+        <ReportCta locale="ko" country="KR" className="mx-auto mt-6 max-w-xl" />
       </section>
 
       <section className="mb-12">

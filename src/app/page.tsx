@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import SalaryForm from "@/components/SalaryForm";
+import ReportCta from "@/components/ReportCta";
 import RecentSearches from "@/components/RecentSearches";
 import { getOccupations, getCountries } from "@/lib/data-loader";
 
@@ -154,6 +155,7 @@ export default function Home() {
         {/* Form */}
         <div className="w-full max-w-md">
           <SalaryForm occupations={occupations} countries={countries} />
+          <ReportCta locale="en" className="mt-4" />
         </div>
 
         {/* Stats banner */}

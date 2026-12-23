@@ -22,6 +22,7 @@
 - 실수령액 계산기 (`/take-home-pay-calculator`): 미국(무세·CA·NYC), 영국, 독일, 일본, 한국, 싱가포르, 호주 2026년 세법
 - 해외 오퍼 비교기 (`/offer-comparison`): 두 나라 오퍼를 세후·구매력으로 비교
 - 월간 환율 리포트 (`/fx-salary-report`, `/ko/fx-salary-report`): 유럽중앙은행 기준환율 월평균으로 39개국 직업별 연봉을 원화·달러로 환산해 지난달과 비교. 하루 한 번 자동 갱신(ISR), 실패 시 저장된 스냅샷
+- 익명 연봉 제보 (`/report-salary`, `/ko/report-salary`, 결과 화면 백분위 바로 아래 카드): 필수는 경력·연봉 두 개, 회사 정보는 선택. 승인 제보 5건 이상인 칸만 중앙값·사분위 공개. 헤더 강조 메뉴, 홈·직업별 연봉 페이지 배너로 진입 (`NEXT_PUBLIC_SALARY_SUBMISSIONS=on`일 때만)
 - 10년 자산 시뮬레이터 (`/savings-simulator`, `/ko/savings-simulator`): 직업·연봉·생활비·인상률·수익률을 넣으면 7개국에서 세후 실수령과 물가(빅맥 비율)를 반영해 10년 누적 저축을 비교. "현지 시장 위치 유지"/"같은 연봉(원격)" 두 가정, 입력값이 주소에 남아 결과 링크 공유 가능
 - 연봉 퀴즈 (`/salary-quiz`)
 - 개발자 비자 연봉 기준 허브 (`/visa-salary-thresholds`)
