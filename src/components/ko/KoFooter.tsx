@@ -37,6 +37,7 @@ export default function KoFooter() {
             <ul className="space-y-1.5">
               {[
                 ["홈", "/ko"],
+                ["연봉 익명 제보", "/ko/report-salary"],
                 ["실수령액 계산기", "/ko/take-home-pay-calculator"],
                 ["10년 자산 시뮬레이터", "/ko/savings-simulator"],
                 ["이번 달 환율로 본 해외 연봉", "/ko/fx-salary-report"],

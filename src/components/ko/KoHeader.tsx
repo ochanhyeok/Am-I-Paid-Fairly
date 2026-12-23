@@ -23,12 +23,20 @@ export default function KoHeader() {
             내 연봉, 세계 기준으로는?
           </span>
         </Link>
-        <nav className="flex items-center gap-0.5 sm:gap-1 text-xs sm:text-sm">
+        <nav className="-mr-4 flex min-w-0 items-center gap-0.5 overflow-x-auto whitespace-nowrap pr-4 text-xs sm:mr-0 sm:gap-1 sm:pr-0 sm:text-sm [scrollbar-width:none]">
+          {process.env.NEXT_PUBLIC_SALARY_SUBMISSIONS === "on" && (
+            <Link
+              href="/ko/report-salary"
+              className="shrink-0 px-2 sm:px-3 py-1.5 rounded-lg bg-emerald-500/15 text-emerald-300 hover:bg-emerald-500/25 font-semibold transition-colors"
+            >
+              연봉 제보
+            </Link>
+          )}
           {NAV.map(([label, href]) => (
             <Link
               key={href}
               href={href}
-              className="px-2 sm:px-3 py-1.5 text-slate-400 hover:text-slate-100 hover:bg-slate-800 rounded-lg transition-colors"
+              className="shrink-0 px-2 sm:px-3 py-1.5 text-slate-400 hover:text-slate-100 hover:bg-slate-800 rounded-lg transition-colors"
             >
               {label}
             </Link>

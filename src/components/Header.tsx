@@ -14,46 +14,54 @@ export default function Header() {
           </span>
         </Link>
 
-        <nav className="flex items-center gap-0.5 sm:gap-1 text-xs sm:text-sm">
+        <nav className="-mr-4 flex min-w-0 items-center gap-0.5 overflow-x-auto whitespace-nowrap pr-4 text-xs sm:mr-0 sm:gap-1 sm:pr-0 sm:text-sm [scrollbar-width:none]">
+          {process.env.NEXT_PUBLIC_SALARY_SUBMISSIONS === "on" && (
+            <Link
+              href="/report-salary"
+              className="shrink-0 px-2 sm:px-3 py-1.5 rounded-lg bg-emerald-500/15 text-emerald-300 hover:bg-emerald-500/25 font-semibold transition-colors"
+            >
+              Share salary
+            </Link>
+          )}
           <Link
             href="/browse"
-            className="px-2 sm:px-3 py-1.5 text-slate-400 hover:text-slate-100 hover:bg-slate-800 rounded-lg transition-colors"
+            className="shrink-0 px-2 sm:px-3 py-1.5 text-slate-400 hover:text-slate-100 hover:bg-slate-800 rounded-lg transition-colors"
           >
             Jobs
           </Link>
           <Link
             href="/countries"
-            className="px-2 sm:px-3 py-1.5 text-slate-400 hover:text-slate-100 hover:bg-slate-800 rounded-lg transition-colors"
+            className="shrink-0 px-2 sm:px-3 py-1.5 text-slate-400 hover:text-slate-100 hover:bg-slate-800 rounded-lg transition-colors"
           >
             Countries
           </Link>
           <Link
             href="/cities"
-            className="px-2 sm:px-3 py-1.5 text-slate-400 hover:text-slate-100 hover:bg-slate-800 rounded-lg transition-colors"
+            className="shrink-0 px-2 sm:px-3 py-1.5 text-slate-400 hover:text-slate-100 hover:bg-slate-800 rounded-lg transition-colors"
           >
             Cities
           </Link>
           <Link
             href="/relocate"
-            className="px-2 sm:px-3 py-1.5 text-slate-400 hover:text-slate-100 hover:bg-slate-800 rounded-lg transition-colors"
+            className="shrink-0 px-2 sm:px-3 py-1.5 text-slate-400 hover:text-slate-100 hover:bg-slate-800 rounded-lg transition-colors"
           >
             Relocate
           </Link>
           <Link
             href="/top-paying-jobs"
-            className="px-2 sm:px-3 py-1.5 text-slate-400 hover:text-slate-100 hover:bg-slate-800 rounded-lg transition-colors"
+            className="shrink-0 px-2 sm:px-3 py-1.5 text-slate-400 hover:text-slate-100 hover:bg-slate-800 rounded-lg transition-colors"
           >
             Rankings
           </Link>
           <Link
             href="/blog"
-            className="px-2 sm:px-3 py-1.5 text-slate-400 hover:text-slate-100 hover:bg-slate-800 rounded-lg transition-colors"
+            className="shrink-0 px-2 sm:px-3 py-1.5 text-slate-400 hover:text-slate-100 hover:bg-slate-800 rounded-lg transition-colors"
           >
             Blog
           </Link>
           <Link
             href="/about"
-            className="px-2 sm:px-3 py-1.5 text-slate-400 hover:text-slate-100 hover:bg-slate-800 rounded-lg transition-colors"
+            className="shrink-0 px-2 sm:px-3 py-1.5 text-slate-400 hover:text-slate-100 hover:bg-slate-800 rounded-lg transition-colors"
           >
             About
           </Link>

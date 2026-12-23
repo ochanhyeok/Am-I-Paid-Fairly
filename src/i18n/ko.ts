@@ -266,6 +266,7 @@ export function koPathFor(enPath: string): string | null {
   if (enPath === "/offer-comparison") return "/ko/offer-comparison";
   if (enPath === "/savings-simulator") return "/ko/savings-simulator";
   if (enPath === "/fx-salary-report") return "/ko/fx-salary-report";
+  if (enPath === "/report-salary") return "/ko/report-salary";
   if (enPath === "/salary-quiz") return "/ko/salary-quiz";
   if (enPath === "/blog") return "/ko/blog";
   const b = enPath.match(/^\/blog\/([a-z0-9-]+)$/);

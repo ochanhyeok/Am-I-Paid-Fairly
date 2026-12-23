@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import ReportCta from "@/components/ReportCta";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import {
@@ -437,6 +438,8 @@ export default async function OccupationSalaryPage({
         >
           <span className="font-semibold text-slate-100">Gross isn&apos;t what you keep.</span> See take-home pay after tax in 7 countries →
         </Link>
+
+        <ReportCta locale="en" job={occupation.slug} />
 
         {/* Stats row */}
         <div className="grid grid-cols-3 gap-3">
