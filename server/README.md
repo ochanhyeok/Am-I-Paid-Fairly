@@ -7,12 +7,13 @@ Am I Paid Fairly 사이트의 익명 연봉 제보·집계 API입니다. Spring 
 ## 구조
 
 ```
-브라우저 ──▶ Next.js (Vercel) ──X-Internal-Token──▶ Caddy(443) ──▶ salary-api(127.0.0.1:8080) ──▶ Neon Postgres
-            BotID 검사                               Oracle Cloud VM
+브라우저 ──▶ Caddy(443) ──▶ Next.js(127.0.0.1:3000) ──X-Internal-Token──▶ salary-api(127.0.0.1:8080) ──▶ Neon Postgres
+                       └──────────── Oracle Cloud VM 한 대 (AMD 마이크로, RAM 1GB + 스왑 2GB) ────────────┘
 ```
 
-- 브라우저는 이 API를 직접 부르지 않습니다. Next.js 서버가 BotID 검사 후 공유 비밀 헤더를 붙여 전달합니다.
-- 방문자 IP는 Next.js가 `X-Client-IP` 헤더로 넘기고, API는 당일 중복 방지 해시에만 씁니다(원본 IP 저장 안 함).
+- 브라우저는 이 API를 직접 부르지 않습니다. Next.js 서버(`/api/submissions`, `/api/stats`)가 공유 비밀 헤더를 붙여 localhost로 전달합니다. API 포트는 외부에 열지 않습니다.
+- 봇 방지: Vercel BotID는 Vercel 밖에서 동작하지 않아 뺐습니다. 대신 Next.js에서 숨김 필드(honeypot)와 IP당 시간당 5건 제한을 걸고, API의 당일 중복 해시와 초기 전량 수동 검수가 뒤를 받칩니다.
+- 방문자 IP는 Caddy가 넣는 `X-Forwarded-For`에서 꺼내 `X-Client-IP`로 넘기고, API는 당일 중복 방지 해시에만 씁니다(원본 IP 저장 안 함).
 
 | 엔드포인트 | 설명 |
 | --- | --- |
@@ -37,42 +38,31 @@ INTERNAL_TOKEN=dev-token ./gradlew bootRun
 | --- | --- | --- |
 | `DATABASE_URL` | `jdbc:postgresql://<neon-host>/neondb?sslmode=require` | Neon 연결 문자열(JDBC 형식) |
 | `DATABASE_USERNAME` / `DATABASE_PASSWORD` | | Neon 계정 |
-| `INTERNAL_TOKEN` | 32바이트 이상 무작위 문자열 | Vercel에도 같은 값. 비어 있으면 모든 요청 거부 |
+| `INTERNAL_TOKEN` | 32바이트 이상 무작위 문자열 | Next.js의 `SALARY_API_TOKEN`과 같은 값. `setup-salary-api.sh`가 만들어 넣음. 비어 있으면 모든 요청 거부 |
 | `MANUAL_REVIEW_ALL` | `true` | 초기 300건까지 전부 수동 검수 |
-| `PORT` / `BIND_ADDRESS` | `8080` / `127.0.0.1` | Caddy 뒤에서만 접근 |
+| `PORT` / `BIND_ADDRESS` | `8080` / `127.0.0.1` | 같은 VM의 Next.js만 접근 |
 
-## Oracle Cloud VM 배포 (Ubuntu, Arm)
+## Oracle Cloud VM 배포 (사이트와 같은 VM)
 
-1. **VM 생성**: VM.Standard.A1.Flex, 1 OCPU · 6 GB면 충분합니다(2026년 6월부터 Always Free Arm 한도는 합계 2 OCPU · 12 GB). 한국 리전에 재고가 없으면 다른 리전을 씁니다.
-2. **포트 열기**: VCN Security List에 TCP 80, 443 인바운드를 추가하고, Ubuntu 이미지의 iptables 규칙에도 80·443을 허용합니다(Oracle 이미지는 기본으로 막혀 있음).
-3. **Java 21 설치**: `sudo apt install -y openjdk-21-jre-headless`
-4. **배포**: 로컬에서 `./gradlew bootJar` 후 `build/libs/salary-api-0.1.0.jar`를 VM의 `/opt/salary-api/`로 복사합니다.
-5. **systemd 등록** (`/etc/systemd/system/salary-api.service`):
-   ```ini
-   [Unit]
-   Description=salary-api
-   After=network-online.target
+사이트(Next.js)가 이미 도는 VM에 같이 올립니다. 파일은 `deploy/oracle/`에 있습니다.
 
-   [Service]
-   User=salary
-   EnvironmentFile=/opt/salary-api/env
-   ExecStart=/usr/bin/java -Xmx512m -jar /opt/salary-api/salary-api-0.1.0.jar
-   Restart=always
+| 파일 | 역할 |
+| --- | --- |
+| `setup-salary-api.sh` | 1회 설정. Java 21 설치, `/opt/salary-api/env` 생성, INTERNAL_TOKEN을 VM 안에서 생성해 두 env 파일에 넣음, systemd·sudoers 등록 |
+| `salary-api.service` | systemd 유닛. `-Xmx192m`, SerialGC, C1만 사용. `DATABASE_URL`이 없으면 기동하지 않음 |
+| `salary-api-deploy.sh` | Actions가 보낸 jar 설치, 헬스체크 실패 시 이전 jar로 롤백 |
+| `.github/workflows/deploy-salary-api.yml` | `server/**`가 main에 들어오면 jar 빌드 후 배포 (수동 실행도 가능) |
 
-   [Install]
-   WantedBy=multi-user.target
-   ```
-   `/opt/salary-api/env`에 위 환경 변수를 적고 권한을 600으로 둡니다.
-6. **HTTPS (Caddy)**: Vercel DNS에 `api` A 레코드를 VM 공인 IP로 추가한 뒤 `/etc/caddy/Caddyfile`:
-   ```
-   api.amipaidfairly.com {
-       reverse_proxy 127.0.0.1:8080
-   }
-   ```
-   Caddy가 인증서를 자동으로 발급·갱신합니다.
-7. **확인**: `curl https://api.amipaidfairly.com/actuator/health`
+순서 (오너):
 
-> 도메인 DNS가 Vercel에 있어서 Cloudflare Tunnel(이름 있는 터널)은 쓰지 않습니다. 터널은 호스트 이름의 영역이 Cloudflare에 있어야 합니다. 집 PC로 옮길 때만 터널을 다시 검토합니다.
+1. **Neon 프로젝트 만들기**: neon.tech에서 무료 프로젝트를 만들고(리전은 가까운 곳), 연결 정보를 확인합니다.
+2. **VM에서 1회 설정**: `sudo bash /opt/apf/repo/deploy/oracle/setup-salary-api.sh`
+3. **DB 접속 정보 넣기**: `sudo nano /opt/salary-api/env`에 `DATABASE_URL=jdbc:postgresql://<호스트>/neondb?sslmode=require`, `DATABASE_USERNAME`, `DATABASE_PASSWORD` 3줄. 비밀값은 VM 안에서만 다룹니다(채팅·깃 금지).
+4. **배포**: GitHub Actions에서 `Deploy salary-api` 실행. 첫 기동 때 Flyway가 테이블을 만듭니다.
+5. **확인**: VM에서 `curl -s http://127.0.0.1:8080/actuator/health` → `{"status":"UP"}`
+6. **제보 켜기**: 저장소 Variables에 `NEXT_PUBLIC_SALARY_SUBMISSIONS=on`을 넣고 `Deploy to Oracle VM` 재실행.
+
+메모리: Next.js(힙 상한 640MB, 실사용 200~300MB)와 salary-api(실사용 250~300MB 예상)를 합치면 RAM 1GB를 넘을 수 있어 스왑 2GB에 기댑니다. 트래픽이 적어 문제는 없을 것으로 보지만, `free -m`에서 스왑이 1GB 넘게 계속 차 있으면 `-Xmx`를 낮추거나 A1(Arm) 서버로 옮깁니다.
 
 ## 검수
 

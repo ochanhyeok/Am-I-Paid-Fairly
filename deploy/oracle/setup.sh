@@ -68,7 +68,7 @@ install -m 755 "$APP_DIR/repo/deploy/oracle/deploy.sh" /usr/local/bin/apf-deploy
 
 # apf 사용자가 서비스 재시작만 할 수 있게 허용 (GitHub Actions 배포용)
 cat > /etc/sudoers.d/apf-deploy <<'EOF'
-apf ALL=(root) NOPASSWD: /usr/bin/systemctl restart amipaidfairly, /usr/bin/systemctl reload caddy
+apf ALL=(root) NOPASSWD: /usr/bin/systemctl restart amipaidfairly, /usr/bin/systemctl reload caddy, /usr/bin/systemctl restart salary-api
 EOF
 chmod 440 /etc/sudoers.d/apf-deploy
 

@@ -28,7 +28,7 @@ export async function callSalaryApi(
   });
 }
 
-/** Vercel이 넣어주는 헤더에서 방문자 IP를 꺼낸다. 중복 방지 해시에만 쓰이고 저장되지 않는다. */
+/** Caddy가 넣어 주는 X-Forwarded-For에서 방문자 IP를 꺼낸다. 중복 방지 해시와 제출 횟수 제한에만 쓰이고 저장되지 않는다. */
 export function clientIpFrom(headers: Headers): string {
   const forwarded = headers.get("x-forwarded-for");
   if (forwarded) return forwarded.split(",")[0].trim();

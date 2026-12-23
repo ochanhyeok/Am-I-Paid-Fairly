@@ -19,7 +19,7 @@ spring:
 
 server:
   port: ${PORT:8080}
-  # Cloudflare Tunnel만 접근하므로 로컬 인터페이스에만 바인딩한다
+  # 같은 VM의 Next.js 서버만 부르므로 로컬 인터페이스에만 바인딩한다 (외부 공개 안 함)
   address: ${BIND_ADDRESS:127.0.0.1}
 
 management:
