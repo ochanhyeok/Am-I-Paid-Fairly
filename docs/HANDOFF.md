@@ -35,6 +35,7 @@
 | #37 | 결과 페이지에 실수령액 카드와 "Keep exploring" 추가 |
 | #38 | 해외 오퍼 비교기(`/offer-comparison`), 연봉 퀴즈(`/salary-quiz`)(EN/KO), 이 인수인계 문서 |
 | #39 | 블로그 한국어 번역 1차: 비자 가이드 7편(일본·독일·네덜란드·영국·싱가포르·캐나다·미국), 한국어 비자 허브가 번역본으로 연결 |
+| #80 | 배포 릴리스 이름에 실행 번호를 붙임. 변수만 바꾸고 같은 커밋을 다시 배포하면 `이미 배포됨`으로 건너뛰던 문제(제보 기능 on이 반영 안 됨) |
 | #77 | 연봉 제보 배포 준비: Vercel BotID 제거(Vercel 밖에서 동작 안 함) → 숨김 필드 + IP당 시간당 5건 제한. salary-api를 사이트와 같은 VM에 올리는 systemd 유닛(-Xmx192m)·설치 스크립트·`Deploy salary-api` 워크플로. INTERNAL_TOKEN은 VM에서 생성. API는 외부 비공개(api 서브도메인 불필요) |
 | #76 | 새 콘텐츠: 월간 환율 리포트(`/fx-salary-report`, `/ko/fx-salary-report`). ECB 기준환율 90일 XML을 하루 한 번 서버에서 받아(ISR revalidate 86400) 월평균을 내고, 30개 직업 연봉(현지 통화)을 원화·달러로 환산해 지난달과 비교. 실패 시 `src/data/fx-snapshot.json` 사용. 사이트 고정 환율(countries.json)은 보정 때문에 건드리지 않음 |
 | #75 | 새 도구: 10년 자산 시뮬레이터(`/savings-simulator`, `/ko/savings-simulator`). 세금 엔진 + 빅맥 물가 비율로 7개국 10년 누적 저축, 두 가지 연봉 가정, 결과 링크 공유 |
