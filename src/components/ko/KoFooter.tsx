@@ -39,6 +39,7 @@ export default function KoFooter() {
                 ["홈", "/ko"],
                 ["실수령액 계산기", "/ko/take-home-pay-calculator"],
                 ["10년 자산 시뮬레이터", "/ko/savings-simulator"],
+                ["이번 달 환율로 본 해외 연봉", "/ko/fx-salary-report"],
                 ["해외 오퍼 비교기", "/ko/offer-comparison"],
                 ["연봉 퀴즈", "/ko/salary-quiz"],
                 ["국가별 연봉", "/ko/countries"],
