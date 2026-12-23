@@ -79,8 +79,8 @@ function fmt(amount: number, symbol: string, currency: string, locale: "en" | "k
   if (locale === "ko" && currency === "KRW") {
     const man = Math.round(amount / 10000);
     return man >= 10000
-      ? `${Math.floor(man / 10000)}억 ${(man % 10000).toLocaleString("ko-KR")}만 원`
-      : `${man.toLocaleString("ko-KR")}만 원`;
+      ? `${Math.floor(man / 10000)}억\u00a0${(man % 10000).toLocaleString("ko-KR")}만\u00a0원`
+      : `${man.toLocaleString("ko-KR")}만\u00a0원`;
   }
   const n = Math.round(amount).toLocaleString("en-US");
   return /^[A-Z]{2,}$/.test(symbol) || symbol === "kr" ? `${currency} ${n}` : `${symbol}${n}`;

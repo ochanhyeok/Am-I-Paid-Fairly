@@ -153,9 +153,9 @@ function formatManwon(value: number) {
   if (man >= 10_000) {
     const eok = Math.floor(man / 10_000);
     const rest = man % 10_000;
-    return rest ? `${eok}억 ${rest.toLocaleString("en-US")}만 원` : `${eok}억 원`;
+    return rest ? `${eok}억\u00a0${rest.toLocaleString("en-US")}만\u00a0원` : `${eok}억\u00a0원`;
   }
-  return `${man.toLocaleString("en-US")}만 원`;
+  return `${man.toLocaleString("en-US")}만\u00a0원`;
 }
 
 function Chip({

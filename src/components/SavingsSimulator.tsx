@@ -99,10 +99,10 @@ function fmtHome(v: number, c: CountryMeta, locale: "en" | "ko"): string {
     const man = Math.round(a / 10000);
     s =
       man >= 10000
-        ? `${Math.floor(man / 10000)}억${man % 10000 ? ` ${(man % 10000).toLocaleString("ko-KR")}만` : ""} 원`
-        : `${man.toLocaleString("ko-KR")}만 원`;
+        ? `${Math.floor(man / 10000)}억${man % 10000 ? ` ${(man % 10000).toLocaleString("ko-KR")}만` : ""}\u00a0원`
+        : `${man.toLocaleString("ko-KR")}만\u00a0원`;
   } else if (c.currency === "JPY") {
-    s = locale === "ko" ? `${Math.round(a / 10000).toLocaleString("ko-KR")}만 엔` : `¥${Math.round(a).toLocaleString("en-US")}`;
+    s = locale === "ko" ? `${Math.round(a / 10000).toLocaleString("ko-KR")}만\u00a0엔` : `¥${Math.round(a).toLocaleString("en-US")}`;
   } else {
     s = `${/^[A-Z]{2,}$/.test(c.symbol) ? c.currency + " " : c.symbol}${Math.round(a).toLocaleString("en-US")}`;
   }
@@ -110,7 +110,7 @@ function fmtHome(v: number, c: CountryMeta, locale: "en" | "ko"): string {
 }
 
 function fmtLocal(v: number, c: CountryMeta): string {
-  if (c.currency === "KRW") return `${Math.round(v / 10000).toLocaleString("ko-KR")}만 원`;
+  if (c.currency === "KRW") return `${Math.round(v / 10000).toLocaleString("ko-KR")}만\u00a0원`;
   return `${/^[A-Z]{2,}$/.test(c.symbol) ? c.currency + " " : c.symbol}${Math.round(v).toLocaleString("en-US")}`;
 }
 
@@ -347,7 +347,7 @@ export default function SavingsSimulator({ locale, countries, occupations }: Pro
               return (
                 <tr key={r.code} className={`border-t border-slate-800 ${r.code === homeCode ? "bg-emerald-950/30" : ""}`}>
                   <td className="px-3 py-2 text-slate-200">
-                    {c.flag} {c.name}
+                    <span className="whitespace-nowrap">{c.flag}&nbsp;{c.name}</span>
                   </td>
                   <td className="px-3 py-2 text-right text-slate-400 tabular-nums hidden sm:table-cell">{fmtLocal(r.grossLocal, c)}</td>
                   <td className="px-3 py-2 text-right text-slate-200 tabular-nums">{fmtHome(r.netMonthlyHome, home, locale)}</td>

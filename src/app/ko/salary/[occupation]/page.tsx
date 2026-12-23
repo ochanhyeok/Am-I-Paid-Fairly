@@ -189,7 +189,7 @@ export default async function KoOccupationPage({ params }: PageParams) {
                 <td className="px-3 py-2 text-slate-500">{i + 1}</td>
                 <td className="px-3 py-2 text-slate-200">
                   <Link href={`/salary/${slug}/${r.slug}`} hrefLang="en" className="hover:text-white">
-                    {r.flag} {r.name}
+                    <span className="whitespace-nowrap">{r.flag}&nbsp;{r.name}</span>
                   </Link>
                 </td>
                 <td className="px-3 py-2 text-right text-slate-100 tabular-nums">{formatUSD(r.usd)}</td>

@@ -53,7 +53,7 @@ export default function KoCountriesPage() {
             {rows.map(({ c, name, swe, bigmac }) => (
               <tr key={c.code} className={`border-t border-slate-800 ${c.code === "KR" ? "bg-blue-950/40" : ""}`}>
                 <td className="px-3 py-2 text-slate-200">
-                  {c.flag} {name} <span className="text-slate-600 text-xs">{c.currency}</span>
+                  <span className="whitespace-nowrap">{c.flag}&nbsp;{name}</span> <span className="text-slate-600 text-xs">{c.currency}</span>
                 </td>
                 <td className="px-3 py-2 text-right tabular-nums text-slate-100">{formatUSD(c.oecdAvgWage)}</td>
                 <td className="px-3 py-2 text-right tabular-nums text-slate-400 hidden sm:table-cell">{formatUSD(c.gdpPerCapita)}</td>
