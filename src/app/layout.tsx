@@ -22,6 +22,8 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
+  // Vercel 밖에서는 VERCEL_URL이 없어 상대 경로 OG 이미지가 localhost:3000으로 풀린다. 정규 주소로 고정.
+  metadataBase: new URL("https://amipaidfairly.com"),
   title: "Am I Paid Fairly? — Global Salary Comparison",
   description:
     "Compare your salary with the same job in 42 countries. See your global percentile, world salary map, and Big Mac purchasing power. Free, no login required.",

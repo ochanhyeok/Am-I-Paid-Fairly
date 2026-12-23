@@ -52,6 +52,8 @@ jobs:
           # 색인 정책: 상위 30 직업은 index, 도시 페이지는 noindex
           curl -s http://127.0.0.1:3100/salary/nurse | grep -q 'name="robots" content="noindex' && { echo "nurse가 noindex"; fail=1; }
           curl -s http://127.0.0.1:3100/cities/seoul | grep -q 'name="robots" content="noindex' || { echo "seoul 도시 페이지에 noindex 없음"; fail=1; }
+          # OG 이미지가 정규 주소로 나가야 한다 (metadataBase)
+          curl -s http://127.0.0.1:3100/ | grep -q 'content="http://localhost' && { echo "OG/메타 URL이 localhost"; fail=1; }
           echo "sitemap URLs: $(curl -s http://127.0.0.1:3100/sitemap.xml | grep -c '<loc>')"
           ps -o rss=,cmd= -C node | head -3
           [ $fail = 0 ] || { tail -50 /tmp/server.log; exit 1; }
