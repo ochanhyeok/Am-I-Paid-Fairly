@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # 익명 연봉 제보 API(salary-api)를 같은 VM에 올리기 위한 1회 설정. setup.sh를 먼저 돌린 VM에서 실행한다.
-#   sudo bash /opt/apf/repo/deploy/oracle/setup-salary-api.sh
+# 웹 배포는 /opt/apf/repo를 갱신하지 않으므로, 이 파일이 없으면 먼저 git pull 한다 (아래 명령 그대로).
+#   sudo -u apf git -C /opt/apf/repo pull --ff-only && sudo bash /opt/apf/repo/deploy/oracle/setup-salary-api.sh
 #
 # 하는 일
 #   - Java 21(JRE) 설치, /opt/salary-api 디렉터리와 env 파일(600) 만들기

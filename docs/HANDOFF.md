@@ -97,7 +97,7 @@
 2. **참여 지표 확인(1~2주 후)**: GA 이벤트 `take_home_country`, `result_take_home_click`, `result_next_click`, `offer_country`, `quiz_start`, `quiz_complete`, `quiz_share`
 3. **세금 엔진 확장**: 캐나다, 네덜란드(30% 룰 옵션), 아일랜드, 프랑스, 스페인 순. 각국 공식 세율로 기준값을 먼저 검증한다.
 4. **한국어판 확장 후보**: `/ko/rankings/[직업]`, `/ko/cities`, 한국어 퍼센타일 계산기(현재는 영어판 `/result`로 안내함)
-5. **연봉 제보 기능 오픈** (오너): Neon 무료 프로젝트 생성 → VM에서 `sudo bash /opt/apf/repo/deploy/oracle/setup-salary-api.sh` → `/opt/salary-api/env`에 `DATABASE_URL`·`DATABASE_USERNAME`·`DATABASE_PASSWORD` → Actions `Deploy salary-api` 실행 → `curl 127.0.0.1:8080/actuator/health`가 UP → 저장소 Variables `NEXT_PUBLIC_SALARY_SUBMISSIONS=on` → `Deploy to Oracle VM` 재실행. 자세한 건 `server/README.md`. 테스트 제보는 REJECTED, 시드 데이터 금지
+5. **연봉 제보 기능 오픈** (오너): Neon 무료 프로젝트 생성 → VM에서 `sudo -u apf git -C /opt/apf/repo pull --ff-only && sudo bash /opt/apf/repo/deploy/oracle/setup-salary-api.sh` → `/opt/salary-api/env`에 `DATABASE_URL`·`DATABASE_USERNAME`·`DATABASE_PASSWORD` → Actions `Deploy salary-api` 실행 → `curl 127.0.0.1:8080/actuator/health`가 UP → 저장소 Variables `NEXT_PUBLIC_SALARY_SUBMISSIONS=on` → `Deploy to Oracle VM` 재실행. 자세한 건 `server/README.md`. 테스트 제보는 REJECTED, 시드 데이터 금지
 6. **프랑스 데이터**: 모델값 €72.1k가 높아 보이지만 직업별 공식 출처가 없어 보정을 보류했다. 출처를 찾으면 보정한다.
 
 ## 4. 오너가 할 일 (Claude가 대신하지 않음)

@@ -56,7 +56,7 @@ jobs:
           ssh-keyscan -H "$HOST" >> ~/.ssh/known_hosts 2>/dev/null
           SHA=${GITHUB_SHA::12}
           if ! ssh -i ~/.ssh/id_deploy "apf@$HOST" 'command -v salary-api-deploy >/dev/null'; then
-            echo "::warning::VM에 salary-api-deploy가 없습니다. 먼저 VM에서 sudo bash /opt/apf/repo/deploy/oracle/setup-salary-api.sh 를 실행하세요."
+            echo "::warning::VM에 salary-api-deploy가 없습니다. 먼저 VM에서 sudo -u apf git -C /opt/apf/repo pull --ff-only && sudo bash /opt/apf/repo/deploy/oracle/setup-salary-api.sh 를 실행하세요."
             exit 0
           fi
           scp -i ~/.ssh/id_deploy salary-api.jar "apf@$HOST:/opt/salary-api/incoming/$SHA.jar"
