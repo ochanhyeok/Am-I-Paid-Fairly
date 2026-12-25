@@ -1,3 +1,4 @@
+import { keepNumbers } from "@/lib/keep-numbers";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getCountries, getSalaryEntry, getBigMacEntry } from "@/lib/data-loader";
@@ -29,7 +30,7 @@ export default function KoCountriesPage() {
     .sort((a, b) => b.c.oecdAvgWage - a.c.oecdAvgWage);
   const kr = getCountries().find((c) => c.code === "KR");
 
-  return (
+  return keepNumbers(
     <main className="max-w-5xl mx-auto px-4 py-10">
       <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-100 mb-3">국가별 평균 연봉 비교 (42개국)</h1>
       <p className="text-slate-300 leading-relaxed mb-8">

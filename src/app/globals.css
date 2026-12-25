@@ -67,3 +67,11 @@
 [lang="ko"] th {
   overflow-wrap: normal;
 }
+
+/* 한국어 제목은 줄 길이를 고르게, 본문은 마지막 줄에 한 단어만 남지 않게 (지원하지 않는 브라우저는 무시) */
+[lang="ko"] :is(h1, h2, h3) {
+  text-wrap: balance;
+}
+[lang="ko"] p {
+  text-wrap: pretty;
+}

@@ -70,8 +70,8 @@ export default function CityCombobox({ cities, countries, value, onChange, place
         }
       }
     }
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
+    document.addEventListener("pointerdown", handleClickOutside);
+    return () => document.removeEventListener("pointerdown", handleClickOutside);
   }, [selected, selectedCountry]);
 
   function handleSelect(city: City) {
@@ -91,9 +91,9 @@ export default function CityCombobox({ cities, countries, value, onChange, place
     } else if (e.key === "ArrowUp") {
       e.preventDefault();
       setHighlightIndex((prev) => Math.max(prev - 1, 0));
-    } else if (e.key === "Enter" && highlightIndex >= 0) {
+    } else if (e.key === "Enter" && (highlightIndex >= 0 || (query.length > 0 && !isSelectedText))) {
       e.preventDefault();
-      handleSelect(displayList[highlightIndex]);
+      handleSelect(displayList[Math.max(0, highlightIndex)]);
     } else if (e.key === "Escape") {
       setIsOpen(false);
       if (selected && selectedCountry) {
@@ -118,7 +118,14 @@ export default function CityCombobox({ cities, countries, value, onChange, place
   }
 
   return (
-    <div ref={wrapperRef} className="relative">
+    <div
+      ref={wrapperRef}
+      className="relative"
+      onBlur={(e) => {
+        // 키보드의 "다음"이나 Tab으로 다른 칸에 가면 목록을 닫는다 (목록을 누를 때는 relatedTarget이 없다)
+        if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget as Node)) setIsOpen(false);
+      }}
+    >
       <input
         ref={inputRef}
         type="text"

@@ -11,6 +11,7 @@ import ShareCard from "@/components/ShareCard";
 import SalarySubmissionCard from "@/components/SalarySubmissionCard";
 
 const SUBMISSIONS_ENABLED = process.env.NEXT_PUBLIC_SALARY_SUBMISSIONS === "on";
+import MoneyInput, { symbolPadding } from "@/components/MoneyInput";
 import AdUnit from "@/components/AdUnit";
 import Link from "next/link";
 
@@ -61,7 +62,7 @@ export default function ResultClient({
   citySuggestions = [],
 }: Props) {
   const [showRecompare, setShowRecompare] = useState(false);
-  const [newSalary, setNewSalary] = useState("");
+  const [newSalary, setNewSalary] = useState(0);
 
   return (
     <main className="min-h-screen bg-gradient-to-br from-slate-950 to-slate-900 px-4 py-8">
@@ -94,15 +95,14 @@ export default function ResultClient({
                 <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-sm">
                   {result.userCountry.currencySymbol}
                 </span>
-                <input
-                  type="number"
-                  name="salary"
-                  placeholder="Enter new salary"
+                <input type="hidden" name="salary" value={newSalary} />
+                <MoneyInput
+                  placeholder={`Yearly salary (${result.userCountry.currency})`}
                   value={newSalary}
-                  onChange={(e) => setNewSalary(e.target.value)}
-                  className="w-full bg-slate-800 rounded-lg pl-8 pr-3 py-2.5 text-sm text-slate-200 border border-dark-border focus:outline-none focus:border-accent-blue focus:ring-1 focus:ring-accent-blue"
+                  onValueChange={(n) => setNewSalary(n)}
+                  style={{ paddingLeft: symbolPadding(result.userCountry.currencySymbol, 12) }}
+                  className="w-full bg-slate-800 rounded-lg pr-3 py-2.5 text-sm text-slate-200 border border-dark-border focus:outline-none focus:border-accent-blue focus:ring-1 focus:ring-accent-blue"
                   required
-                  min="1"
                 />
               </div>
               <button

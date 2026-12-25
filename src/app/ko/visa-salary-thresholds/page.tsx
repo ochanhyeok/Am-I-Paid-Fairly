@@ -1,3 +1,4 @@
+import { keepNumbers } from "@/lib/keep-numbers";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getCountry, getSalaryEntry } from "@/lib/data-loader";
@@ -54,7 +55,7 @@ export default function KoVisaHubPage() {
     mainEntityOfPage: PAGE_URL,
   };
 
-  return (
+  return keepNumbers(
     <main className="min-h-screen bg-gradient-to-br from-slate-950 to-slate-900 px-4 py-12">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <div className="max-w-5xl mx-auto">

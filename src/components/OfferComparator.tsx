@@ -1,6 +1,8 @@
 "use client";
 
+import { keepNumbers } from "@/lib/keep-numbers";
 import { useMemo, useState } from "react";
+import { formatKRW } from "@/i18n/ko-format";
 import MoneyInput from "@/components/MoneyInput";
 import { calcTakeHome, type TaxCountry } from "@/lib/tax";
 import type { CountryMeta } from "@/components/TakeHomeCalculator";
@@ -75,8 +77,7 @@ const num = (s: string) => Math.max(0, Number(s.replace(/[^0-9]/g, "")) || 0);
 const usd = (v: number) => `$${Math.round(v).toLocaleString("en-US")}`;
 function money(v: number, c: CountryMeta, locale: "en" | "ko") {
   if (locale === "ko" && c.currency === "KRW") {
-    const man = Math.round(v / 10000);
-    return man >= 10000 ? `${Math.floor(man / 10000)}억\u00a0${(man % 10000).toLocaleString("ko-KR")}만\u00a0원` : `${man.toLocaleString("ko-KR")}만\u00a0원`;
+    return formatKRW(v);
   }
   const n = Math.round(v).toLocaleString("en-US");
   return /^[A-Z]{2,}$/.test(c.symbol) || c.symbol === "kr" ? `${c.currency} ${n}` : `${c.symbol}${n}`;
@@ -103,10 +104,13 @@ export default function OfferComparator({ locale, countries, usBigMac, visaThres
         ? { kind: "home" as const }
         : line === undefined || line === null
           ? { kind: "none" as const }
-          : { kind: num(o.base) >= line ? ("pass" as const) : ("fail" as const), pct: Math.round(Math.abs((num(o.base) - line) / line) * 100) };
+          : { kind: num(o.base) >= line ? ("pass" as const) : ("fail" as const), pct: num(o.base) >= line
+                ? Math.floor(((num(o.base) - line) / line) * 100)
+                : Math.max(1, Math.round(((line - num(o.base)) / line) * 100)) };
     return { o, c, gross, r, netUSD, ppp, visa };
   });
-  const best = rows.reduce((a, b) => (b.ppp > a.ppp ? b : a), rows[0]);
+  const top = rows.reduce((a, b) => (b.ppp > a.ppp ? b : a), rows[0]);
+  const best = top.ppp > 0 ? top : null; // 연봉을 다 지웠을 때 1위 표시가 뜨지 않게
 
   function update(i: number, patch: Partial<Offer>) {
     setOffers((prev) => prev.map((o, j) => (j === i ? { ...o, ...patch } : o)));
@@ -119,7 +123,7 @@ export default function OfferComparator({ locale, countries, usBigMac, visaThres
 
   const input = "mt-1 w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-slate-100 tabular-nums";
 
-  return (
+  return keepNumbers(
     <div className="space-y-8">
       <div className={`grid gap-4 ${offers.length === 3 ? "lg:grid-cols-3" : "sm:grid-cols-2"}`}>
         {offers.map((o, i) => {
@@ -183,7 +187,7 @@ export default function OfferComparator({ locale, countries, usBigMac, visaThres
                   <th key={i} className="px-3 py-2 text-right">
                     {t.offer} {String.fromCharCode(65 + i)}
                     <span className="block text-slate-300 font-normal">
-                      {r.c.flag} {r.c.name}
+                      {r.c.flag}&nbsp;{r.c.name}
                     </span>
                   </th>
                 ))}

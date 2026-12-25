@@ -330,6 +330,7 @@ export default async function OccupationSalaryPage({
     name: c.name,
     slug: c.slug,
     flag: c.flag,
+    currency: c.currency,
   }));
 
   const totalCountries = rows.length;
@@ -442,7 +443,7 @@ export default async function OccupationSalaryPage({
         <ReportCta locale="en" job={occupation.slug} />
 
         {/* Stats row */}
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
           <div className="bg-dark-card rounded-2xl p-4 border border-dark-border text-center">
             <p className="text-slate-500 text-xs mb-1">US Salary (BLS)</p>
             <SalaryPeriodToggle
@@ -451,7 +452,7 @@ export default async function OccupationSalaryPage({
               hourly={formatHourly(toHourly(occupation.baseUSA))}
             />
           </div>
-          <div className="bg-dark-card rounded-2xl p-4 border border-dark-border text-center">
+          <div className="order-last col-span-2 sm:order-none sm:col-span-1 bg-dark-card rounded-2xl p-4 border border-dark-border text-center">
             <p className="text-slate-500 text-xs mb-1">Countries</p>
             <p className="text-xl md:text-2xl font-bold text-emerald-400">
               {totalCountries}

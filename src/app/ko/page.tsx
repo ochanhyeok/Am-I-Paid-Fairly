@@ -1,3 +1,4 @@
+import { keepNumbers } from "@/lib/keep-numbers";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getOccupations, getSalaryEntry, getCountry } from "@/lib/data-loader";
@@ -46,7 +47,7 @@ export default function KoHome() {
   const krRate = getCountry("KR")?.exchangeRate ?? 1320;
   const categories = Object.keys(KO_CATEGORIES).filter((c) => occupations.some((o) => o.category === c));
 
-  return (
+  return keepNumbers(
     <main className="max-w-5xl mx-auto px-4 py-12">
       <section className="text-center mb-12">
         <h1 className="text-3xl sm:text-5xl font-extrabold text-slate-100 mb-4 leading-tight">

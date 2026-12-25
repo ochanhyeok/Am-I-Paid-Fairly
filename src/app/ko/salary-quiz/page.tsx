@@ -1,3 +1,4 @@
+import { keepNumbers } from "@/lib/keep-numbers";
 import type { Metadata } from "next";
 import Link from "next/link";
 import SalaryQuiz from "@/components/SalaryQuiz";
@@ -18,7 +19,7 @@ export const metadata: Metadata = {
 
 export default function KoSalaryQuizPage() {
   const { countries, occupations } = buildQuizData("ko");
-  return (
+  return keepNumbers(
     <main className="max-w-2xl mx-auto px-4 py-10">
       <nav className="text-sm text-slate-500 mb-6">
         <Link href="/ko" className="hover:text-slate-300">홈</Link>

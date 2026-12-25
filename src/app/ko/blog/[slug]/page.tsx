@@ -1,3 +1,4 @@
+import { keepNumbers } from "@/lib/keep-numbers";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -82,7 +83,7 @@ export default async function KoBlogPostPage({ params }: PageParams) {
   const koSlugs = new Set(koBlogPosts.map((p) => p.slug));
   const others = relatedPostSlugs(en, blogPosts, 4, koSlugs).map((s) => getKoPost(s)!);
 
-  return (
+  return keepNumbers(
     <main className="max-w-3xl mx-auto px-4 py-12">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <nav className="text-sm text-slate-500 mb-6">
@@ -113,7 +114,7 @@ export default async function KoBlogPostPage({ params }: PageParams) {
                   <tr key={r.code} className="border-t border-slate-800">
                     <td className="px-3 py-2 text-slate-500">{i + 1}</td>
                     <td className="px-3 py-2 text-slate-200">
-                      {r.flag} {r.name}
+                      <span className="whitespace-nowrap">{r.flag}&nbsp;{r.name}</span>
                     </td>
                     <td className="px-3 py-2 text-right tabular-nums text-slate-100">{formatUSD(r.usd)}</td>
                     <td className="px-3 py-2 text-right tabular-nums text-emerald-400">{formatUSD(r.ppp)}</td>

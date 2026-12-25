@@ -1,6 +1,8 @@
 "use client";
 
+import { keepNumbers } from "@/lib/keep-numbers";
 import { useEffect, useMemo, useState } from "react";
+import { formatKRW } from "@/i18n/ko-format";
 import MoneyInput from "@/components/MoneyInput";
 import { calcTakeHome, TAX_COUNTRIES, type TaxCountry, type UsState } from "@/lib/tax";
 import { trackEvent } from "@/lib/analytics";
@@ -41,7 +43,7 @@ const T = {
     total: "Total deductions",
     compareTitle: "The same salary in 7 countries",
     compareNote: (usd: string) =>
-      `Your gross salary converted to ${usd} and applied in each country (US: no state tax; Singapore: foreign employee). Purchasing power uses Big Mac price ratios.`,
+      `Your gross salary converted to ${usd} and applied in each country (other countries assume no US state tax and a foreign employee in Singapore). Purchasing power uses Big Mac price ratios.`,
     colCountry: "Country",
     colGross: "Gross",
     colNet: "Take-home",
@@ -66,7 +68,7 @@ const T = {
     total: "공제 합계",
     compareTitle: "같은 연봉이라면 7개국에서 얼마 남을까?",
     compareNote: (usd: string) =>
-      `입력한 연봉을 ${usd}로 환산해 나라별로 적용했습니다(미국은 주세 없음, 싱가포르는 외국인 근로자 기준). 구매력은 빅맥 가격 비율로 계산합니다.`,
+      `입력한 연봉을 ${usd}로 환산해 나라별로 적용했습니다(위에서 따로 고르지 않으면 미국은 주세 없음, 싱가포르는 외국인 근로자 기준). 구매력은 빅맥 가격 비율로 계산합니다.`,
     colCountry: "국가",
     colGross: "세전",
     colNet: "실수령",
@@ -78,10 +80,7 @@ const T = {
 
 function fmt(amount: number, symbol: string, currency: string, locale: "en" | "ko"): string {
   if (locale === "ko" && currency === "KRW") {
-    const man = Math.round(amount / 10000);
-    return man >= 10000
-      ? `${Math.floor(man / 10000)}억\u00a0${(man % 10000).toLocaleString("ko-KR")}만\u00a0원`
-      : `${man.toLocaleString("ko-KR")}만\u00a0원`;
+    return formatKRW(amount);
   }
   const n = Math.round(amount).toLocaleString("en-US");
   return /^[A-Z]{2,}$/.test(symbol) || symbol === "kr" ? `${currency} ${n}` : `${symbol}${n}`;
@@ -95,6 +94,8 @@ export default function TakeHomeCalculator({ locale, countries, usBigMac, initia
   const [code, setCode] = useState<TaxCountry>(initialCountry ?? (locale === "ko" ? "KR" : "US"));
   const meta = byCode.get(code)!;
   const [salaryText, setSalaryText] = useState(String(meta.defaultSalary));
+  // 나라를 바꿀 때 쓰는 정확한 달러 값. 반올림한 금액을 다시 환산하면 한국→미국→한국에서 55,000,000이 55,000,440이 된다
+  const [exactUSD, setExactUSD] = useState<number | null>(null);
   const [usState, setUsState] = useState<UsState>("none");
   const [sgResident, setSgResident] = useState(false);
 
@@ -102,39 +103,45 @@ export default function TakeHomeCalculator({ locale, countries, usBigMac, initia
   useEffect(() => {
     const p = new URLSearchParams(window.location.search);
     const qc = p.get("country")?.toUpperCase() as TaxCountry | undefined;
-    const qs = Number(p.get("salary"));
-    if (qc && TAX_COUNTRIES.includes(qc)) setCode(qc);
+    const qs = Number((p.get("salary") ?? "").replace(/[,\s]/g, ""));
+    if (qc && TAX_COUNTRIES.includes(qc)) {
+      setCode(qc);
+      // 나라만 있으면 그 나라 기본 연봉으로 (원화 금액이 달러로 읽히지 않게)
+      setSalaryText(String(byCode.get(qc)!.defaultSalary));
+    }
     if (qs > 0) setSalaryText(String(Math.round(qs)));
-  }, []);
+  }, [byCode]);
 
   const gross = Math.max(0, Number(salaryText.replace(/[^0-9]/g, "")) || 0);
   const result = useMemo(() => calcTakeHome(code, gross, { usState, sgResident }), [code, gross, usState, sgResident]);
 
-  const grossUSD = gross / meta.rate;
+  const grossUSD = exactUSD ?? gross / meta.rate;
   const compare = useMemo(
     () =>
       countries
         .map((c) => {
           const local = grossUSD * c.rate;
-          const r = calcTakeHome(c.code, local);
+          // 고른 나라는 위에서 정한 조건(주세·CPF)을 그대로 써야 위아래 숫자가 같다
+          const r = calcTakeHome(c.code, c.code === code ? gross : local, c.code === code ? { usState, sgResident } : undefined);
           const netUSD = r.net / c.rate;
           return { c, local, r, netUSD, ppp: netUSD * (usBigMac / c.bigMacUSD) };
         })
         .sort((a, b) => b.netUSD - a.netUSD),
-    [countries, grossUSD, usBigMac]
+    [countries, grossUSD, usBigMac, code, gross, usState, sgResident]
   );
 
   function changeCountry(next: TaxCountry) {
     const n = byCode.get(next)!;
     // 연봉 수준을 유지하도록 환율로 환산해 옮긴다
-    setSalaryText(String(Math.round((gross / meta.rate) * n.rate)));
+    setExactUSD(grossUSD);
+    setSalaryText(String(Math.round(grossUSD * n.rate)));
     setCode(next);
     trackEvent("take_home_country", { country: next });
   }
 
   const maxLine = Math.max(1, ...result.lines.map((l) => l.amount));
 
-  return (
+  return keepNumbers(
     <div className="space-y-8">
       <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-5 sm:p-6 grid gap-4 sm:grid-cols-2">
         <label className="block">
@@ -157,7 +164,10 @@ export default function TakeHomeCalculator({ locale, countries, usBigMac, initia
           </span>
           <MoneyInput
             value={gross}
-            onValueChange={(n) => setSalaryText(n ? String(n) : "")}
+            onValueChange={(n) => {
+              setExactUSD(null);
+              setSalaryText(n ? String(n) : "");
+            }}
             className="mt-1 w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2.5 text-slate-100 tabular-nums"
           />
         </label>
@@ -251,7 +261,7 @@ export default function TakeHomeCalculator({ locale, countries, usBigMac, initia
                       className="text-slate-200 hover:text-white text-left"
                       title={t.pick}
                     >
-                      {c.flag} {c.name}
+                      <span className="whitespace-nowrap">{c.flag}&nbsp;{c.name}</span>
                     </button>
                   </td>
                   <td className="px-3 py-2 text-right text-slate-400 tabular-nums hidden sm:table-cell">

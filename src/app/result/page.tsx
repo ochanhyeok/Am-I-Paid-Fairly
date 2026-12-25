@@ -18,7 +18,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
   // 퍼센타일 계산 (OG 이미지에 표시)
   let percentile: number | undefined;
   if (occ && cty && salary) {
-    const salaryNum = parseInt(salary, 10);
+    const salaryNum = parseInt(salary.replace(/[,\s]/g, ""), 10);
     if (!isNaN(salaryNum) && salaryNum > 0) {
       const result = calculateSalaryResult(job!, country!, salaryNum);
       if (result) percentile = result.globalPercentile;
@@ -63,7 +63,7 @@ export default async function ResultPage({ searchParams }: Props) {
     redirect("/");
   }
 
-  const salaryNum = parseInt(salary, 10);
+  const salaryNum = parseInt(salary.replace(/[,\s]/g, ""), 10);
   if (isNaN(salaryNum) || salaryNum <= 0) {
     redirect("/");
   }

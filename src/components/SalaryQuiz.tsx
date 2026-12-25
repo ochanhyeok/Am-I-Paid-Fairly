@@ -36,7 +36,7 @@ const T = {
     start: "Start the quiz",
     intro: "10 rounds. Each round shows a job and two countries: pick the one where it pays more (gross salary in US dollars).",
     round: (n: number) => `Round ${n} of ${ROUNDS}`,
-    question: (job: string) => `Where does ${/^[AEIOU]/.test(job) ? "an" : "a"} ${job} earn more?`,
+    question: (job: string) => `Where does ${/^(?!U[XI]\b)[AEIOU]/.test(job) ? "an" : "a"} ${job} earn more?`,
     correct: "Correct!",
     wrong: "Not this time.",
     next: "Next",

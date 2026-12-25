@@ -1,5 +1,6 @@
 "use client";
 
+import { keepNumbers } from "@/lib/keep-numbers";
 import { useMemo, useState } from "react";
 import type { FxCountryRow, FxOccupation } from "@/lib/fx-report";
 import { trackEvent } from "@/lib/analytics";
@@ -62,7 +63,7 @@ export default function FxSalaryTable({ locale, base, rows, occupations, nowLabe
     [rows, occ]
   );
 
-  return (
+  return keepNumbers(
     <div className="space-y-4">
       <label className="block max-w-sm">
         <span className="text-xs text-slate-400">{t.job}</span>

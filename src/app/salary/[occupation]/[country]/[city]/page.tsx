@@ -143,6 +143,7 @@ export default async function CityDetailPage({ params }: PageProps) {
     name: c.name,
     slug: c.slug,
     flag: c.flag,
+    currency: c.currency,
   }));
 
   // 같은 나라의 다른 도시

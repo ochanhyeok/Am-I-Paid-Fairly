@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { trackEvent } from "@/lib/analytics";
 import Link from "next/link";
@@ -31,7 +31,8 @@ export default function RelocationClient({
   const [fromCity, setFromCity] = useState(initialResult?.fromCity?.slug ?? "");
   const [toCity, setToCity] = useState(initialResult?.toCity?.slug ?? "");
   const [showErrors, setShowErrors] = useState(false);
-  const [loading, setLoading] = useState(false);
+  // 같은 조건으로 다시 누르면 화면 이동이 없어 직접 켠 로딩 표시가 안 꺼진다 → 이동 상태를 그대로 쓴다
+  const [loading, startTransition] = useTransition();
 
   const result = initialResult;
 
@@ -44,7 +45,6 @@ export default function RelocationClient({
       return;
     }
 
-    setLoading(true);
     const params = new URLSearchParams();
     params.set("job", selectedOccupation!.slug);
     params.set("from", fromCity);
@@ -54,7 +54,7 @@ export default function RelocationClient({
       from: fromCity,
       to: toCity,
     });
-    router.push(`/relocate?${params.toString()}`);
+    startTransition(() => router.push(`/relocate?${params.toString()}`));
   }
 
   // 판정 배너 설정
@@ -205,11 +205,11 @@ export default function RelocationClient({
         {/* Submit */}
         <button
           type="submit"
-          disabled={!isValid || loading}
+          disabled={loading}
           className={`w-full py-3 rounded-lg font-bold text-white transition-all mt-1 ${
             isValid && !loading
               ? "bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-500 hover:to-emerald-400 active:scale-[0.98]"
-              : "bg-slate-700 cursor-not-allowed text-slate-400"
+              : "bg-slate-700 text-slate-300"
           }`}
         >
           {loading ? "Calculating..." : "Calculate Relocation"}

@@ -1,7 +1,8 @@
 "use client";
 
+import { keepNumbers } from "@/lib/keep-numbers";
 import { useEffect, useState, FormEvent } from "react";
-import MoneyInput from "@/components/MoneyInput";
+import MoneyInput, { symbolPadding } from "@/components/MoneyInput";
 import { trackEvent } from "@/lib/analytics";
 
 // 익명 연봉 제보 카드. NEXT_PUBLIC_SALARY_SUBMISSIONS=on 일 때만 노출한다.
@@ -95,7 +96,7 @@ const T = {
     trust: ["이름·이메일·회사명·IP는 저장하지 않아요", "개별 제보는 절대 공개되지 않아요", "검수 후 통계에 반영돼요"],
     open: "내 연봉 익명으로 제보하기",
     experience: "경력",
-    experienceOptions: ["0~1년", "2~4년", "5~9년", "10년 이상"],
+    experienceOptions: ["0~1년", "2~4년", "5~9년", "10년+"],
     base: (cur: string) => `세전 기본 연봉 (${cur})`,
     tooLow: () => "연봉치고는 너무 적어요. 단위를 확인해 주세요.",
     manwon: (v: string) => `만원 단위로 넣으셨나요? ${v}`,
@@ -305,7 +306,7 @@ export default function SalarySubmissionCard({
   const inputClass =
     "mt-1.5 w-full rounded-xl border border-slate-700 bg-slate-900/70 px-3.5 py-2.5 text-sm text-slate-100 placeholder-slate-600 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500";
 
-  return (
+  return keepNumbers(
     <section className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-emerald-500/40 via-slate-700/40 to-sky-500/40 p-px">
       <div className="relative rounded-2xl bg-slate-950/95 p-5 sm:p-6">
         <div
@@ -415,7 +416,8 @@ export default function SalarySubmissionCard({
                   placeholder={currency === "KRW" ? "50,000,000" : "60,000"}
                   value={base}
                   onValueChange={(n) => setBaseSalary(n ? String(n) : "")}
-                  className={`${inputClass} pl-8`}
+                  style={{ paddingLeft: symbolPadding(currencySymbol, 14) }}
+                  className={inputClass}
                 />
               </div>
               {currency === "KRW" && base >= lowThreshold && (
@@ -482,7 +484,8 @@ export default function SalarySubmissionCard({
                   <MoneyInput
                     value={total ?? 0}
                     onValueChange={(n) => setTotalComp(n ? String(n) : "")}
-                    className={`${inputClass} pl-8 font-normal`}
+                    style={{ paddingLeft: symbolPadding(currencySymbol, 14) }}
+                    className={`${inputClass} font-normal`}
                   />
                 </div>
               </label>
