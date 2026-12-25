@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, FormEvent } from "react";
+import MoneyInput from "@/components/MoneyInput";
 import { trackEvent } from "@/lib/analytics";
 
 // 익명 연봉 제보 카드. NEXT_PUBLIC_SALARY_SUBMISSIONS=on 일 때만 노출한다.
@@ -409,13 +410,11 @@ export default function SalarySubmissionCard({
                 <span className="pointer-events-none absolute left-3.5 top-1/2 mt-[3px] -translate-y-1/2 text-sm text-slate-500">
                   {currencySymbol}
                 </span>
-                <input
+                <MoneyInput
                   id={`base-${occupationSlug}`}
-                  inputMode="numeric"
-                  autoComplete="off"
                   placeholder={currency === "KRW" ? "50,000,000" : "60,000"}
-                  value={base ? base.toLocaleString("en-US") : ""}
-                  onChange={(e) => setBaseSalary(e.target.value)}
+                  value={base}
+                  onValueChange={(n) => setBaseSalary(n ? String(n) : "")}
                   className={`${inputClass} pl-8`}
                 />
               </div>
@@ -480,11 +479,9 @@ export default function SalarySubmissionCard({
                   <span className="pointer-events-none absolute left-3.5 top-1/2 mt-[3px] -translate-y-1/2 text-sm font-normal text-slate-500">
                     {currencySymbol}
                   </span>
-                  <input
-                    inputMode="numeric"
-                    autoComplete="off"
-                    value={total ? total.toLocaleString("en-US") : ""}
-                    onChange={(e) => setTotalComp(e.target.value)}
+                  <MoneyInput
+                    value={total ?? 0}
+                    onValueChange={(n) => setTotalComp(n ? String(n) : "")}
                     className={`${inputClass} pl-8 font-normal`}
                   />
                 </div>

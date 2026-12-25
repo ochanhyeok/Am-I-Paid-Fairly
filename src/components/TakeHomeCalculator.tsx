@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import MoneyInput from "@/components/MoneyInput";
 import { calcTakeHome, TAX_COUNTRIES, type TaxCountry, type UsState } from "@/lib/tax";
 import { trackEvent } from "@/lib/analytics";
 
@@ -154,10 +155,9 @@ export default function TakeHomeCalculator({ locale, countries, usBigMac, initia
           <span className="text-xs text-slate-400">
             {t.salary} ({meta.currency})
           </span>
-          <input
-            inputMode="numeric"
-            value={gross ? gross.toLocaleString("en-US") : ""}
-            onChange={(e) => setSalaryText(e.target.value)}
+          <MoneyInput
+            value={gross}
+            onValueChange={(n) => setSalaryText(n ? String(n) : "")}
             className="mt-1 w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2.5 text-slate-100 tabular-nums"
           />
         </label>

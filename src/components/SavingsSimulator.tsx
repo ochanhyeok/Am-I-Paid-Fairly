@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import MoneyInput from "@/components/MoneyInput";
 import Link from "next/link";
 import { calcTakeHome, TAX_COUNTRIES, type TaxCountry } from "@/lib/tax";
 import { simulate, type SalaryMode } from "@/lib/savings";
@@ -253,10 +254,9 @@ export default function SavingsSimulator({ locale, countries, occupations }: Pro
           <span className="text-xs text-slate-400">
             {t.salary} ({home.currency})
           </span>
-          <input
-            inputMode="numeric"
-            value={mySalary ? mySalary.toLocaleString("en-US") : ""}
-            onChange={(e) => setSalaryText(e.target.value)}
+          <MoneyInput
+            value={mySalary}
+            onValueChange={(n) => setSalaryText(n ? String(n) : "")}
             className={`${input} tabular-nums`}
           />
         </label>
@@ -264,10 +264,10 @@ export default function SavingsSimulator({ locale, countries, occupations }: Pro
           <span className="text-xs text-slate-400">
             {t.cost} ({home.currency})
           </span>
-          <input
-            inputMode="numeric"
-            value={monthlyCost ? monthlyCost.toLocaleString("en-US") : ""}
-            onChange={(e) => setCostText(e.target.value)}
+          <MoneyInput
+            value={costText ? monthlyCost : 0}
+            placeholder={defaultCost ? `${Math.round(defaultCost).toLocaleString("en-US")}` : undefined}
+            onValueChange={(n) => setCostText(n ? String(n) : "")}
             className={`${input} tabular-nums`}
           />
           <span className="text-xs text-slate-500">{t.costHint}</span>
