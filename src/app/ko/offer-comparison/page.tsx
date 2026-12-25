@@ -1,3 +1,4 @@
+import { keepNumbers } from "@/lib/keep-numbers";
 import type { Metadata } from "next";
 import Link from "next/link";
 import OfferComparator from "@/components/OfferComparator";
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
 
 export default function KoOfferComparisonPage() {
   const { countries, usBigMac } = buildTaxCountryMeta("ko");
-  return (
+  return keepNumbers(
     <main className="max-w-5xl mx-auto px-4 py-10">
       <nav className="text-sm text-slate-500 mb-6">
         <Link href="/ko" className="hover:text-slate-300">홈</Link>

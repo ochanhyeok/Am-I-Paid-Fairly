@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import MoneyInput from "@/components/MoneyInput";
+import MoneyInput, { symbolPadding } from "@/components/MoneyInput";
 import { useRouter } from "next/navigation";
 import type { Occupation, Country } from "@/types";
 import AutocompleteInput from "./AutocompleteInput";
@@ -27,7 +27,6 @@ export default function SalaryForm({ occupations, countries }: Props) {
     [countries, countryCode]
   );
 
-  // 숫자 입력 포맷 (콤마 추가)
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!selectedOccupation || !countryCode || !salary) {
@@ -112,7 +111,8 @@ export default function SalaryForm({ occupations, countries }: Props) {
             placeholder="e.g. 55,000,000"
             aria-invalid={showErrors && !salary ? true : undefined}
             aria-describedby={showErrors && !isValid ? "form-error" : undefined}
-            className="w-full bg-dark-card border border-dark-border rounded-lg pl-10 pr-4 py-3 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-accent-blue focus:ring-1 focus:ring-accent-blue transition-colors"
+            style={{ paddingLeft: symbolPadding(selectedCountry?.currencySymbol ?? "$", 16) }}
+            className="w-full bg-dark-card border border-dark-border rounded-lg pr-4 py-3 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-accent-blue focus:ring-1 focus:ring-accent-blue transition-colors"
           />
         </div>
       </div>
@@ -131,12 +131,10 @@ export default function SalaryForm({ occupations, countries }: Props) {
       {/* Submit */}
       <button
         type="submit"
-        disabled={!isValid}
-        aria-label={isValid ? "Compare my salary globally" : "Fill in all fields to compare"}
         className={`w-full py-3 rounded-lg font-bold text-white transition-all mt-1 ${
           isValid
             ? "bg-accent-blue hover:bg-blue-600 active:scale-[0.98]"
-            : "bg-slate-700 cursor-not-allowed text-slate-400"
+            : "bg-slate-700 text-slate-300"
         }`}
       >
         Compare My Salary →

@@ -1,3 +1,4 @@
+import { keepNumbers } from "@/lib/keep-numbers";
 import type { Metadata } from "next";
 import Link from "next/link";
 import FxSalaryTable from "@/components/FxSalaryTable";
@@ -57,7 +58,7 @@ export default async function KoFxReportPage() {
   const names = (m: (typeof moves)[number]) =>
     m.countries.length > 3 ? `${m.countries.slice(0, 3).map((c) => c.name).join("·")} 등` : m.countries.map((c) => c.name).join("·");
 
-  return (
+  return keepNumbers(
     <main className="max-w-4xl mx-auto px-4 py-10">
       <nav className="text-sm text-slate-500 mb-6">
         <Link href="/ko" className="hover:text-slate-300">홈</Link>

@@ -28,7 +28,7 @@ export default function SalaryPeriodToggle({ yearly, monthly, hourly }: Props) {
 
   return (
     <div>
-      <div className="flex gap-1 mb-2">
+      <div className="flex flex-wrap gap-1 mb-2">
         {(["yearly", "monthly", "hourly"] as Period[]).map((p) => (
           <button
             key={p}
@@ -43,7 +43,7 @@ export default function SalaryPeriodToggle({ yearly, monthly, hourly }: Props) {
           </button>
         ))}
       </div>
-      <p className="text-2xl font-bold text-slate-50" style={{ fontVariantNumeric: "tabular-nums" }}>
+      <p className="text-xl sm:text-2xl font-bold text-slate-50 whitespace-nowrap" style={{ fontVariantNumeric: "tabular-nums" }}>
         {values[period]}
         <span className="text-sm text-slate-500 ml-1">{SUFFIXES[period]}</span>
       </p>

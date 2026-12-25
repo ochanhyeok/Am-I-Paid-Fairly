@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -9,10 +9,12 @@ import KoFooter from "@/components/ko/KoFooter";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
 import AdSenseScript from "@/components/AdSense";
 
-const dmSans = DM_Sans({
-  subsets: ["latin"],
+const dmSans = localFont({
+  // 구글에서 받지 않고 저장소에 둔다. 빌드 중 다운로드가 자주 실패해 CI와 배포가 멈췄다
+  src: "./fonts/dm-sans-latin-wght-normal.woff2",
   variable: "--font-dm-sans",
-  weight: ["400", "500", "600", "700", "800"],
+  weight: "100 1000",
+  display: "swap",
 });
 
 export const viewport: Viewport = {

@@ -1,3 +1,4 @@
+import { keepNumbers } from "@/lib/keep-numbers";
 import type { Metadata } from "next";
 import Link from "next/link";
 import ReportSalaryPicker from "@/components/ReportSalaryPicker";
@@ -21,7 +22,7 @@ const ENABLED = process.env.NEXT_PUBLIC_SALARY_SUBMISSIONS === "on";
 
 export default function KoReportSalaryPage() {
   const { occupations, countries } = buildReportMeta("ko");
-  return (
+  return keepNumbers(
     <main className="max-w-xl mx-auto px-4 py-10">
       <nav className="text-sm text-slate-500 mb-6">
         <Link href="/ko" className="hover:text-slate-300">홈</Link>

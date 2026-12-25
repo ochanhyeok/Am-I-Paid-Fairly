@@ -1,10 +1,11 @@
 "use client";
 
+import { keepNumbers } from "@/lib/keep-numbers";
 import { useEffect, useMemo, useState } from "react";
 import MoneyInput from "@/components/MoneyInput";
 import Link from "next/link";
 import { calcTakeHome, TAX_COUNTRIES, type TaxCountry } from "@/lib/tax";
-import { simulate, type SalaryMode } from "@/lib/savings";
+import { simulate, type SalaryMode, type SimRow } from "@/lib/savings";
 import type { CountryMeta } from "@/components/TakeHomeCalculator";
 import type { SimOccupation } from "@/lib/savings-meta";
 import { trackEvent } from "@/lib/analytics";
@@ -115,7 +116,92 @@ function fmtLocal(v: number, c: CountryMeta): string {
   return `${/^[A-Z]{2,}$/.test(c.symbol) ? c.currency + " " : c.symbol}${Math.round(v).toLocaleString("en-US")}`;
 }
 
+// 퍼센트 칸: 숫자와 소수점 하나만 남기고(쉼표 소수점도 허용) 20%를 넘으면 20으로 보여 준다
+const MAX_PCT = 20;
+function cleanPct(s: string): string {
+  const [head, ...rest] = s.replace(/,/g, ".").replace(/[^0-9.]/g, "").split(".");
+  const v = rest.length ? `${head}.${rest.join("").slice(0, 2)}` : head;
+  return Number(v) > MAX_PCT ? String(MAX_PCT) : v;
+}
+
 const num = (s: string) => Math.max(0, Number(s.replace(/[^0-9.]/g, "")) || 0);
+
+// 좁은 화면용 짧은 금액: "15.1억", "8,200만", "$1.2M"
+function fmtShort(v: number, c: CountryMeta, locale: "en" | "ko"): string {
+  const sign = v < 0 ? "-" : "";
+  const a = Math.abs(v);
+  if (locale === "ko" && (c.currency === "KRW" || c.currency === "JPY")) {
+    const man = Math.round(a / 10000);
+    return sign + (man >= 10000 ? `${(man / 10000).toFixed(1)}억` : `${man.toLocaleString("ko-KR")}만`);
+  }
+  const sym = /^[A-Z]{2,}$/.test(c.symbol) ? `${c.currency} ` : c.symbol;
+  if (a >= 1e9) return `${sign}${sym}${(a / 1e9).toFixed(1)}B`;
+  return sign + sym + (a >= 1e6 ? `${(a / 1e6).toFixed(1)}M` : `${Math.round(a / 1000)}K`);
+}
+
+function SavingsChart({
+  rows,
+  homeCode,
+  byCode,
+  locale,
+  title,
+  yearLabel,
+  compact = false,
+}: {
+  rows: SimRow[];
+  homeCode: TaxCountry;
+  byCode: Map<TaxCountry, CountryMeta>;
+  locale: "en" | "ko";
+  title: string;
+  yearLabel: string;
+  compact?: boolean;
+}) {
+  const home = byCode.get(homeCode)!;
+  const W = compact ? 340 : 640;
+  const H = compact ? 260 : 300;
+  const pad = compact ? { l: 12, r: 82, t: 12, b: 26 } : { l: 14, r: 128, t: 12, b: 26 };
+  const gap = 15;
+  const all = rows.flatMap((r) => r.assets);
+  const maxV = Math.max(1, ...all);
+  const minV = Math.min(0, ...all);
+  const x = (i: number) => pad.l + (i / 10) * (W - pad.l - pad.r);
+  const y = (v: number) => pad.t + (1 - (v - minV) / (maxV - minV)) * (H - pad.t - pad.b);
+  // 끝점 라벨이 겹치면 아래로 밀고, 바닥을 넘으면 아래에서부터 다시 위로 올린다
+  const labels = rows
+    .map((r) => ({ code: r.code, y: y(r.assets[10]), v: r.assets[10] }))
+    .sort((a, b) => a.y - b.y);
+  for (let i = 1; i < labels.length; i++) labels[i].y = Math.max(labels[i].y, labels[i - 1].y + gap);
+  let floor = H - pad.b;
+  for (let i = labels.length - 1; i >= 0; i--) {
+    labels[i].y = Math.min(labels[i].y, floor);
+    floor = labels[i].y - gap;
+  }
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className={`h-auto w-full ${compact ? "sm:hidden" : "hidden sm:block"}`} role="img" aria-label={title}>
+      {minV < 0 && <line x1={pad.l} x2={W - pad.r} y1={y(0)} y2={y(0)} stroke="#334155" strokeDasharray="4 4" />}
+      {[0, 2, 4, 6, 8, 10].map((i) => (
+        <text key={i} x={x(i)} y={H - 6} fontSize="11" fill="#64748b" textAnchor="middle">
+          {locale === "ko" ? `${i}${yearLabel}` : i}
+        </text>
+      ))}
+      {rows.map((r) => (
+        <polyline
+          key={r.code}
+          fill="none"
+          stroke={COLORS[r.code]}
+          strokeWidth={r.code === homeCode ? 3.5 : 2}
+          strokeOpacity={r.code === homeCode ? 1 : 0.85}
+          points={r.assets.map((v, i) => `${x(i)},${y(v)}`).join(" ")}
+        />
+      ))}
+      {labels.map((l) => (
+        <text key={l.code} x={x(10) + 6} y={l.y + 4} fontSize="12" fill={COLORS[l.code]} fontWeight={l.code === homeCode ? 700 : 500}>
+          {byCode.get(l.code)!.flag} {compact ? fmtShort(l.v, home, locale) : fmtHome(l.v, home, locale)}
+        </text>
+      ))}
+    </svg>
+  );
+}
 
 export default function SavingsSimulator({ locale, countries, occupations }: Props) {
   const t = T[locale];
@@ -135,15 +221,22 @@ export default function SavingsSimulator({ locale, countries, occupations }: Pro
   useEffect(() => {
     const p = new URLSearchParams(window.location.search);
     const h = p.get("home")?.toUpperCase() as TaxCountry | undefined;
-    if (h && TAX_COUNTRIES.includes(h)) setHomeCode(h);
     const j = p.get("job");
-    if (j && occupations.some((o) => o.slug === j)) setJob(j);
+    const nextHome = h && TAX_COUNTRIES.includes(h) ? h : null;
+    const nextOcc = occupations.find((o) => o.slug === j);
+    if (nextHome) setHomeCode(nextHome);
+    if (nextOcc) setJob(nextOcc.slug);
+    // 나라·직업만 있고 연봉이 없으면 그 나라 평균으로 (원화 금액이 달러로 읽히지 않게)
+    if (nextHome || nextOcc) {
+      const o = nextOcc ?? occupations.find((x) => x.slug === "software-engineer") ?? occupations[0];
+      setSalaryText(String(o.avg[nextHome ?? (locale === "ko" ? "KR" : "US")]));
+    }
     if (num(p.get("salary") ?? "") > 0) setSalaryText(p.get("salary")!);
-    if (num(p.get("cost") ?? "") > 0) setCostText(p.get("cost")!);
-    if (p.get("raise")) setRaiseText(p.get("raise")!);
-    if (p.get("ret")) setRetText(p.get("ret")!);
+    if (/\d/.test(p.get("cost") ?? "")) setCostText(p.get("cost")!);
+    if (p.get("raise") !== null) setRaiseText(cleanPct(p.get("raise")!));
+    if (p.get("ret") !== null) setRetText(cleanPct(p.get("ret")!));
     if (p.get("mode") === "same") setMode("same");
-  }, [occupations]);
+  }, [occupations, locale]);
 
   const mySalary = num(salaryText);
   const myNetMonthly = useMemo(() => calcTakeHome(homeCode, mySalary).net / 12, [homeCode, mySalary]);
@@ -206,28 +299,9 @@ export default function SavingsSimulator({ locale, countries, occupations }: Pro
     }
   }
 
-  // 차트 (SVG 직접 그림)
-  const W = 640;
-  const H = 300;
-  const pad = { l: 8, r: 92, t: 12, b: 26 };
-  const all = rows.flatMap((r) => r.assets);
-  const maxV = Math.max(1, ...all);
-  const minV = Math.min(0, ...all);
-  const x = (i: number) => pad.l + (i / 10) * (W - pad.l - pad.r);
-  const y = (v: number) => pad.t + (1 - (v - minV) / (maxV - minV)) * (H - pad.t - pad.b);
-  // 끝점 라벨이 겹치지 않게 아래로 밀어낸다
-  const labels = rows
-    .map((r) => ({ code: r.code, y: y(r.assets[10]), v: r.assets[10] }))
-    .sort((a, b) => a.y - b.y)
-    .reduce<{ code: TaxCountry; y: number; v: number }[]>((acc, l) => {
-      const prev = acc[acc.length - 1];
-      acc.push({ ...l, y: prev && l.y - prev.y < 14 ? prev.y + 14 : l.y });
-      return acc;
-    }, []);
-
   const input = "mt-1 w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2.5 text-slate-100";
 
-  return (
+  return keepNumbers(
     <div className="space-y-8">
       <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-5 sm:p-6 grid gap-4 sm:grid-cols-2">
         <label className="block">
@@ -265,20 +339,21 @@ export default function SavingsSimulator({ locale, countries, occupations }: Pro
             {t.cost} ({home.currency})
           </span>
           <MoneyInput
-            value={costText ? monthlyCost : 0}
+            allowZero
+            value={costText ? monthlyCost : null}
             placeholder={defaultCost ? `${Math.round(defaultCost).toLocaleString("en-US")}` : undefined}
-            onValueChange={(n) => setCostText(n ? String(n) : "")}
+            onValueChange={(n, empty) => setCostText(empty ? "" : String(n))}
             className={`${input} tabular-nums`}
           />
           <span className="text-xs text-slate-500">{t.costHint}</span>
         </label>
         <label className="block">
           <span className="text-xs text-slate-400">{t.raise} (%)</span>
-          <input inputMode="decimal" value={raiseText} onChange={(e) => setRaiseText(e.target.value)} className={`${input} tabular-nums`} />
+          <input inputMode="decimal" value={raiseText} onChange={(e) => setRaiseText(cleanPct(e.target.value))} className={`${input} tabular-nums`} />
         </label>
         <label className="block">
           <span className="text-xs text-slate-400">{t.ret} (%)</span>
-          <input inputMode="decimal" value={retText} onChange={(e) => setRetText(e.target.value)} className={`${input} tabular-nums`} />
+          <input inputMode="decimal" value={retText} onChange={(e) => setRetText(cleanPct(e.target.value))} className={`${input} tabular-nums`} />
         </label>
         <fieldset className="sm:col-span-2">
           <legend className="text-xs text-slate-400 mb-1">{t.mode}</legend>
@@ -301,32 +376,9 @@ export default function SavingsSimulator({ locale, countries, occupations }: Pro
 
       <div className="rounded-2xl border border-slate-800 bg-slate-900/40 p-4 sm:p-5">
         <h2 className="text-lg font-bold text-slate-100 mb-3">{t.chartTitle}</h2>
-        <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" role="img" aria-label={t.chartTitle}>
-          {minV < 0 && <line x1={pad.l} x2={W - pad.r} y1={y(0)} y2={y(0)} stroke="#334155" strokeDasharray="4 4" />}
-          {[0, 2, 4, 6, 8, 10].map((i) => (
-            <text key={i} x={x(i)} y={H - 6} fontSize="11" fill="#64748b" textAnchor="middle">
-              {locale === "ko" ? `${i}${t.year}` : i === 0 ? t.year + " 0" : i}
-            </text>
-          ))}
-          {rows.map((r) => (
-            <polyline
-              key={r.code}
-              fill="none"
-              stroke={COLORS[r.code]}
-              strokeWidth={r.code === homeCode ? 3.5 : 2}
-              strokeOpacity={r.code === homeCode ? 1 : 0.85}
-              points={r.assets.map((v, i) => `${x(i)},${y(v)}`).join(" ")}
-            />
-          ))}
-          {labels.map((l) => {
-            const c = byCode.get(l.code)!;
-            return (
-              <text key={l.code} x={x(10) + 6} y={l.y + 4} fontSize="11" fill={COLORS[l.code]} fontWeight={l.code === homeCode ? 700 : 500}>
-                {c.flag} {fmtHome(l.v, home, locale)}
-              </text>
-            );
-          })}
-        </svg>
+        {/* 휴대폰에서 640 폭 그림을 줄이면 글자가 5px대로 작아져 못 읽는다. 좁은 화면용을 따로 그린다 */}
+        <SavingsChart rows={rows} homeCode={homeCode} byCode={byCode} locale={locale} title={t.chartTitle} yearLabel={t.year} compact />
+        <SavingsChart rows={rows} homeCode={homeCode} byCode={byCode} locale={locale} title={t.chartTitle} yearLabel={t.year} />
       </div>
 
       <div className="overflow-x-auto rounded-xl border border-slate-800">
@@ -358,7 +410,7 @@ export default function SavingsSimulator({ locale, countries, occupations }: Pro
                     {fmtHome(r.saveMonthlyHome, home, locale)}
                     {r.saveMonthlyHome < 0 && <span className="block text-xs">{t.deficit}</span>}
                   </td>
-                  <td className="px-3 py-2 text-right tabular-nums font-semibold text-emerald-300">{fmtHome(r.assets[10], home, locale)}</td>
+                  <td className={`px-3 py-2 text-right tabular-nums font-semibold ${r.assets[10] < 0 ? "text-rose-400" : "text-emerald-300"}`}>{fmtHome(r.assets[10], home, locale)}</td>
                 </tr>
               );
             })}

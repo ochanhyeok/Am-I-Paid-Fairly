@@ -1,3 +1,4 @@
+import { keepNumbers } from "@/lib/keep-numbers";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SITE } from "@/i18n/ko";
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
 };
 
 export default function KoAboutPage() {
-  return (
+  return keepNumbers(
     <main className="max-w-3xl mx-auto px-4 py-12 text-slate-300 leading-relaxed">
       <nav className="text-sm text-slate-500 mb-8">
         <Link href="/ko" className="hover:text-slate-300">홈</Link>

@@ -1,3 +1,4 @@
+import { keepNumbers } from "@/lib/keep-numbers";
 import type { Metadata } from "next";
 import ReportCta from "@/components/ReportCta";
 import Link from "next/link";
@@ -106,7 +107,7 @@ export default async function KoOccupationPage({ params }: PageParams) {
     ],
   };
 
-  return (
+  return keepNumbers(
     <main className="max-w-4xl mx-auto px-4 py-10">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <nav className="text-xs text-slate-500 mb-4">

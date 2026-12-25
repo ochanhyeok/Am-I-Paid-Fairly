@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useRef, type ChangeEvent, type InputHTMLAttributes } from "react";
+import { useLayoutEffect, useReducer, useRef, type ChangeEvent, type InputHTMLAttributes } from "react";
 
 // 천 단위 쉼표가 붙는 금액 입력칸.
 // 예전 방식(value={n.toLocaleString()})은 두 가지가 깨졌다:
@@ -8,20 +8,26 @@ import { useLayoutEffect, useRef, type ChangeEvent, type InputHTMLAttributes } f
 //  2) 가운데를 고치면 커서가 맨 끝으로 튀었다
 // 여기서는 쉼표를 지우면 그 앞 숫자를 지우고, 고친 뒤에도 커서를 같은 숫자 위치에 둔다.
 type Props = Omit<InputHTMLAttributes<HTMLInputElement>, "value" | "onChange" | "type" | "inputMode"> & {
-  value: number;
-  onValueChange: (value: number) => void;
+  /** null이면 빈칸. allowZero가 없으면 0도 빈칸으로 보인다 */
+  value: number | null;
+  /** empty: 칸을 완전히 비웠는지(0을 넣은 것과 구분) */
+  onValueChange: (value: number, empty: boolean) => void;
+  /** 0이 뜻있는 칸(예: 생활비 0원) */
+  allowZero?: boolean;
 };
 
 const MAX_DIGITS = 13; // 9조까지. 그 이상은 계산이 의미 없다
 
-function format(n: number) {
-  return n ? n.toLocaleString("en-US") : "";
+function format(n: number | null, allowZero?: boolean) {
+  return n || (allowZero && n === 0) ? n.toLocaleString("en-US") : "";
 }
 
-export default function MoneyInput({ value, onValueChange, ...rest }: Props) {
+export default function MoneyInput({ value, onValueChange, allowZero, ...rest }: Props) {
   const ref = useRef<HTMLInputElement>(null);
   const caretDigits = useRef<number | null>(null); // 커서 왼쪽에 있어야 할 숫자 개수
-  const text = format(value);
+  const text = format(value, allowZero);
+  // 값이 그대로여도(글자를 치거나 자릿수 한도를 넘긴 경우) 다시 그려 커서를 제자리에 둔다
+  const [, redraw] = useReducer((x: number) => x + 1, 0);
 
   useLayoutEffect(() => {
     const el = ref.current;
@@ -38,7 +44,9 @@ export default function MoneyInput({ value, onValueChange, ...rest }: Props) {
   });
 
   function handleChange(e: ChangeEvent<HTMLInputElement>) {
-    const raw = e.target.value;
+    let raw = e.target.value;
+    // "$55,000.50"처럼 소수점이 있는 금액을 붙여 넣으면 소수점 아래는 버린다 (5,500,050이 되지 않게)
+    raw = raw.replace(/\.\d{1,2}(?!\d)/, "");
     const caret = e.target.selectionStart ?? raw.length;
     const inputType = (e.nativeEvent as InputEvent).inputType ?? "";
     let digits = raw.replace(/\D/g, "");
@@ -54,9 +62,12 @@ export default function MoneyInput({ value, onValueChange, ...rest }: Props) {
       }
     }
 
-    digits = digits.replace(/^0+/, "").slice(0, MAX_DIGITS);
-    caretDigits.current = Math.min(left, digits.length);
-    onValueChange(digits ? Number(digits) : 0);
+    const trimmed = digits.replace(allowZero ? /^0+(?=\d)/ : /^0+/, "");
+    left -= digits.length - trimmed.length;
+    digits = trimmed.slice(0, MAX_DIGITS);
+    caretDigits.current = Math.max(0, Math.min(left, digits.length));
+    onValueChange(digits ? Number(digits) : 0, digits === "");
+    redraw();
   }
 
   return (
@@ -70,4 +81,9 @@ export default function MoneyInput({ value, onValueChange, ...rest }: Props) {
       onChange={handleChange}
     />
   );
+}
+
+/** 입력칸 안 왼쪽에 놓인 통화 기호("CHF", "COL$" 등)와 숫자가 겹치지 않을 왼쪽 여백(px) */
+export function symbolPadding(symbol: string, left: number): number {
+  return left + Math.max(12, symbol.length * 10) + 8;
 }

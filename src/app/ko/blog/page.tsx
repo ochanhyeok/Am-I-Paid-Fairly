@@ -1,3 +1,4 @@
+import { keepNumbers } from "@/lib/keep-numbers";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { blogPosts } from "@/data/blog-posts";
@@ -24,7 +25,7 @@ export default function KoBlogIndex() {
     .filter((p) => p.en)
     .sort((a, b) => b.en.date.localeCompare(a.en.date));
 
-  return (
+  return keepNumbers(
     <main className="max-w-4xl mx-auto px-4 py-12">
       <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-100 mb-3">블로그</h1>
       <p className="text-slate-400 mb-10">

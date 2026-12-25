@@ -14,7 +14,7 @@ export default function Header() {
           </span>
         </Link>
 
-        <nav className="-mr-4 flex min-w-0 items-center gap-0.5 overflow-x-auto whitespace-nowrap pr-4 text-xs sm:mr-0 sm:gap-1 sm:pr-0 sm:text-sm [scrollbar-width:none]">
+        <nav className="-mr-4 ml-3 flex min-w-0 items-center gap-0.5 overflow-x-auto whitespace-nowrap pr-4 text-xs sm:mr-0 sm:gap-1 sm:pr-0 sm:text-sm [scrollbar-width:none]">
           {process.env.NEXT_PUBLIC_SALARY_SUBMISSIONS === "on" && (
             <Link
               href="/report-salary"

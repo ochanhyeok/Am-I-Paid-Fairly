@@ -23,14 +23,14 @@ export default function AutocompleteInput({
 
   // Popular jobs to show when input is empty
   const popularSlugs = [
-    "software-developers-applications",
-    "data-scientists",
-    "registered-nurses",
-    "secondary-school-teachers",
-    "lawyers",
-    "accountants-and-auditors",
-    "general-and-operations-managers",
-    "marketing-managers",
+    "software-engineer",
+    "data-scientist",
+    "nurse",
+    "teacher",
+    "lawyer",
+    "accountant",
+    "product-manager",
+    "marketing-manager",
   ];
 
   const popularJobs = occupations.filter((o) => popularSlugs.includes(o.slug));
@@ -68,8 +68,8 @@ export default function AutocompleteInput({
         setIsOpen(false);
       }
     }
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
+    document.addEventListener("pointerdown", handleClickOutside);
+    return () => document.removeEventListener("pointerdown", handleClickOutside);
   }, []);
 
   function handleSelect(occ: Occupation) {
@@ -87,9 +87,9 @@ export default function AutocompleteInput({
     } else if (e.key === "ArrowUp") {
       e.preventDefault();
       setHighlightIndex((prev) => Math.max(prev - 1, 0));
-    } else if (e.key === "Enter" && highlightIndex >= 0) {
+    } else if (e.key === "Enter" && (highlightIndex >= 0 || query.length > 0)) {
       e.preventDefault();
-      handleSelect(flatResults[highlightIndex]);
+      handleSelect(flatResults[Math.max(0, highlightIndex)]);
     } else if (e.key === "Escape") {
       setIsOpen(false);
     }
@@ -119,13 +119,22 @@ export default function AutocompleteInput({
   }
 
   return (
-    <div ref={wrapperRef} className="relative">
+    <div
+      ref={wrapperRef}
+      className="relative"
+      onBlur={(e) => {
+        // 키보드의 "다음"이나 Tab으로 다른 칸에 가면 목록을 닫는다 (목록을 누를 때는 relatedTarget이 없다)
+        if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget as Node)) setIsOpen(false);
+      }}
+    >
       <input
         type="text"
         value={query}
         onChange={(e) => {
           setQuery(e.target.value);
-          onChange(null, e.target.value);
+          // 목록을 누르지 않고 직업명을 끝까지 쳐도 고른 것으로 본다
+          const typed = e.target.value.trim().toLowerCase();
+          onChange(occupations.find((o) => o.title.toLowerCase() === typed) ?? null, e.target.value);
           setIsOpen(true);
           setHighlightIndex(-1);
         }}

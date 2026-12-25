@@ -2,6 +2,7 @@
 
 import { useState, FormEvent } from "react";
 import { useRouter } from "next/navigation";
+import MoneyInput from "@/components/MoneyInput";
 import { trackEvent } from "@/lib/analytics";
 
 interface CountryOption {
@@ -9,6 +10,7 @@ interface CountryOption {
   name: string;
   slug: string;
   flag: string;
+  currency: string;
 }
 
 interface QuickCompareFormProps {
@@ -28,7 +30,9 @@ export default function QuickCompareForm({
 }: QuickCompareFormProps) {
   const router = useRouter();
   const [selectedCountry, setSelectedCountry] = useState(countrySlug || "");
-  const [salary, setSalary] = useState("");
+  // /result 는 연봉을 고른 나라의 통화로 읽는다. 예전에는 "USD"라고 안내해 한국을 고르고 100,000을 넣으면 10만 원으로 계산됐다
+  const [salary, setSalary] = useState(0);
+  const currency = countries.find((c) => c.slug === selectedCountry)?.currency;
 
   function handleSubmit(e: FormEvent) {
     e.preventDefault();
@@ -39,7 +43,7 @@ export default function QuickCompareForm({
     const params = new URLSearchParams();
     params.set("job", occupationSlug);
     params.set("country", country.code);
-    params.set("salary", salary);
+    params.set("salary", String(salary));
 
     trackEvent("compare_salary", {
       source: "quick_form",
@@ -73,13 +77,12 @@ export default function QuickCompareForm({
         </select>
 
         {/* Salary input */}
-        <input
-          type="number"
+        <MoneyInput
           value={salary}
-          onChange={(e) => setSalary(e.target.value)}
-          placeholder="Your salary (USD)"
-          min={1}
-          className="flex-1 min-w-0 bg-slate-900/80 border border-dark-border rounded-lg px-3 py-2 text-sm text-slate-300 placeholder:text-slate-600 focus:outline-none focus:ring-1 focus:ring-accent-blue focus:border-accent-blue [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+          onValueChange={(n) => setSalary(n)}
+          placeholder={currency ? `Yearly salary (${currency})` : "Yearly salary"}
+          aria-label={currency ? `Yearly gross salary in ${currency}` : "Yearly gross salary"}
+          className="flex-1 min-w-0 bg-slate-900/80 border border-dark-border rounded-lg px-3 py-2 text-sm text-slate-300 placeholder:text-slate-600 focus:outline-none focus:ring-1 focus:ring-accent-blue focus:border-accent-blue"
           required
         />
 

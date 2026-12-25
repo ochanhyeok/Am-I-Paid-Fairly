@@ -214,6 +214,7 @@ export default async function OccupationCountryPage({ params }: PageProps) {
     name: c.name,
     slug: c.slug,
     flag: c.flag,
+    currency: c.currency,
   }));
 
   // 국가별 급여 정보를 합쳐서 정렬
