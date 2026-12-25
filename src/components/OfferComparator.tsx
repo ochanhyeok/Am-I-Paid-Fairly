@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import MoneyInput from "@/components/MoneyInput";
 import { calcTakeHome, type TaxCountry } from "@/lib/tax";
 import type { CountryMeta } from "@/components/TakeHomeCalculator";
 import { trackEvent } from "@/lib/analytics";
@@ -150,10 +151,9 @@ export default function OfferComparator({ locale, countries, usBigMac, visaThres
                   <span className="text-xs text-slate-400">
                     {t[k]} ({c.currency})
                   </span>
-                  <input
-                    inputMode="numeric"
-                    value={num(o[k]) ? num(o[k]).toLocaleString("en-US") : ""}
-                    onChange={(e) => update(i, { [k]: e.target.value })}
+                  <MoneyInput
+                    value={num(o[k])}
+                    onValueChange={(n) => update(i, { [k]: n ? String(n) : "" })}
                     className={input}
                   />
                 </label>

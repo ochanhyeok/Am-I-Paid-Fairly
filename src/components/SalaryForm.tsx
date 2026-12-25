@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
+import MoneyInput from "@/components/MoneyInput";
 import { useRouter } from "next/navigation";
 import type { Occupation, Country } from "@/types";
 import AutocompleteInput from "./AutocompleteInput";
@@ -27,16 +28,6 @@ export default function SalaryForm({ occupations, countries }: Props) {
   );
 
   // 숫자 입력 포맷 (콤마 추가)
-  function handleSalaryChange(raw: string) {
-    const digits = raw.replace(/[^0-9]/g, "");
-    if (digits === "") {
-      setSalary("");
-      return;
-    }
-    const num = parseInt(digits, 10);
-    setSalary(num.toLocaleString("en-US"));
-  }
-
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!selectedOccupation || !countryCode || !salary) {
@@ -114,12 +105,10 @@ export default function SalaryForm({ occupations, countries }: Props) {
           <span className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm" aria-hidden="true">
             {selectedCountry?.currencySymbol ?? "$"}
           </span>
-          <input
+          <MoneyInput
             id="salary"
-            type="text"
-            inputMode="numeric"
-            value={salary}
-            onChange={(e) => handleSalaryChange(e.target.value)}
+            value={Number(salary.replace(/[^0-9]/g, "")) || 0}
+            onValueChange={(n) => setSalary(n ? n.toLocaleString("en-US") : "")}
             placeholder="e.g. 55,000,000"
             aria-invalid={showErrors && !salary ? true : undefined}
             aria-describedby={showErrors && !isValid ? "form-error" : undefined}
