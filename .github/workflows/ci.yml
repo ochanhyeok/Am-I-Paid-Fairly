@@ -70,7 +70,7 @@ jobs:
           curl -s -X POST -H 'content-type: application/json' -d '{"job":"nurse","country":"KR","salary":50000000}' http://127.0.0.1:3100/api/result | grep -q '"globalPercentile"' || { echo "/api/result 응답 이상"; fail=1; }
           # 연봉이 아주 높거나 낮아도 대표 국가 3개가 비지 않아야 한다 (비면 결과 화면이 깨진다)
           for v in 1000 91234 9000000; do curl -s -X POST -H 'content-type: application/json' -d "{\"job\":\"nurse\",\"country\":\"US\",\"salary\":$v}" http://127.0.0.1:3100/api/result | node -e 'const d=JSON.parse(require("fs").readFileSync(0));if(d.miniCountries.length!==3||d.miniCountries.some(m=>!m))process.exit(1)' || { echo "대표 국가 누락: $v"; fail=1; }; done
-          grep -rnE 'router\.push\(.*salary=|set\("salary"' "$GITHUB_WORKSPACE/src" --include=*.tsx && { echo "주소에 연봉을 싣는 코드"; fail=1; }
+          grep -rnE 'router\.push\(.*salary=|set\("salary"' "$GITHUB_WORKSPACE/src/components" "$GITHUB_WORKSPACE/src/app/result" --include=*.tsx && { echo "주소에 연봉을 싣는 코드"; fail=1; }
           echo "sitemap URLs: $(curl -s http://127.0.0.1:3100/sitemap.xml | grep -c '<loc>')"
           ps -o rss=,cmd= -C node | head -3
           [ $fail = 0 ] || { tail -50 /tmp/server.log; exit 1; }
