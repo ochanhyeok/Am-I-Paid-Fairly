@@ -60,29 +60,47 @@ const US_BRACKETS: Bracket[] = [
   [640600, 0.35],
   [Infinity, 0.37],
 ];
-// 캘리포니아 2025년 구간(2026년 물가 조정 전 최신 공표치)
+// 캘리포니아 2026년 구간·표준공제 5,900·인적공제 세액 158 (FTB Tax News 2026년 10월)
 const CA_BRACKETS: Bracket[] = [
-  [11079, 0.01],
-  [26264, 0.02],
-  [41452, 0.04],
-  [57542, 0.06],
-  [72724, 0.08],
-  [371479, 0.093],
-  [445771, 0.103],
-  [742953, 0.113],
+  [11456, 0.01],
+  [27157, 0.02],
+  [42861, 0.04],
+  [59498, 0.06],
+  [75197, 0.08],
+  [384109, 0.093],
+  [460927, 0.103],
+  [768213, 0.113],
   [Infinity, 0.123],
 ];
+// 뉴욕주 2026년: 아래 다섯 구간 세율이 0.1%p씩 내렸다
 const NY_BRACKETS: Bracket[] = [
-  [8500, 0.04],
-  [11700, 0.045],
-  [13900, 0.0525],
-  [80650, 0.055],
-  [215400, 0.06],
+  [8500, 0.039],
+  [11700, 0.044],
+  [13900, 0.0515],
+  [80650, 0.054],
+  [215400, 0.059],
   [1077550, 0.0685],
   [5000000, 0.0965],
   [25000000, 0.103],
   [Infinity, 0.109],
 ];
+// 뉴욕주는 소득이 107,650달러를 넘으면 낮은 세율 구간의 혜택을 5만 달러에 걸쳐 회수한다(tax benefit recapture)
+function nyStateTax(agi: number, taxable: number): number {
+  let tax = progressive(taxable, NY_BRACKETS);
+  if (agi <= 107650) return tax;
+  const phase = (from: number) => Math.min(1, Math.max(0, (agi - from) / 50000));
+  if (taxable <= 215400) {
+    // 5.9% 단일세율까지 끌어올린다. 과세소득이 80,650 이하인 경우는 AGI 107,650 초과에서 생기지 않는다
+    return tax + (taxable * 0.059 - tax) * phase(107650);
+  }
+  tax += 215400 * 0.059 - progressive(215400, NY_BRACKETS);
+  for (let i = 5; i < NY_BRACKETS.length; i++) {
+    const lower = NY_BRACKETS[i - 1][0];
+    if (taxable <= lower) break;
+    tax += lower * (NY_BRACKETS[i][1] - NY_BRACKETS[i - 1][1]) * phase(lower);
+  }
+  return tax;
+}
 const NYC_BRACKETS: Bracket[] = [
   [12000, 0.03078],
   [25000, 0.03762],
@@ -100,11 +118,14 @@ export function calcUS(gross: number, state: UsState = "none"): TaxResult {
     { key: "medicare", en: "Medicare (1.45%+)", ko: "메디케어(1.45%+)", amount: medicare },
   ];
   if (state === "CA") {
-    const ca = progressive(Math.max(0, gross - 5706), CA_BRACKETS) + Math.max(0, gross - 1000000) * 0.01;
+    const taxable = Math.max(0, gross - 5900);
+    // 인적공제 세액은 고소득에서 줄어든다. 25만 달러를 넘으면 빼지 않는 쪽으로 단순화
+    const credit = gross <= 250000 ? 158 : 0;
+    const ca = Math.max(0, progressive(taxable, CA_BRACKETS) - credit) + Math.max(0, taxable - 1000000) * 0.01;
     lines.push({ key: "state", en: "California income tax", ko: "캘리포니아 주 소득세", amount: ca });
     lines.push({ key: "sdi", en: "California SDI (1.3%)", ko: "캘리포니아 장애보험 SDI(1.3%)", amount: gross * 0.013 });
   } else if (state === "NYC") {
-    const ny = progressive(Math.max(0, gross - 8000), NY_BRACKETS);
+    const ny = nyStateTax(gross, Math.max(0, gross - 8000));
     const nyc = progressive(Math.max(0, gross - 8000), NYC_BRACKETS);
     lines.push({ key: "state", en: "New York State income tax", ko: "뉴욕주 소득세", amount: ny });
     lines.push({ key: "city", en: "New York City income tax", ko: "뉴욕시 소득세", amount: nyc });
@@ -164,13 +185,31 @@ export function calcDE(gross: number): TaxResult {
   ]);
 }
 
-// ---------------- 일본 2026 (협회건보 도쿄 기준, 40세 미만) ----------------
+// ---------------- 일본 2026 (레이와 8년분, 협회건보 도쿄 기준, 40세 미만) ----------------
+// 근거: 국세청 '令和8年4月 源泉所得税の改正のあらまし', 재무성 세제 팸플릿, 협회건보 令和8年度 요율, 후생노동성 고용보험 요율
 function jpEmploymentDeduction(g: number): number {
-  if (g <= 1900000) return 650000;
+  if (g <= 2200000) return 740000;
   if (g <= 3600000) return g * 0.3 + 80000;
   if (g <= 6600000) return g * 0.2 + 440000;
   if (g <= 8500000) return g * 0.1 + 1100000;
   return 1950000;
+}
+// 소득세 기초공제: 합계소득에 따라 달라진다 (2026·2027년분)
+function jpBasicDeduction(totalIncome: number): number {
+  if (totalIncome <= 4890000) return 1040000;
+  if (totalIncome <= 6550000) return 670000;
+  if (totalIncome <= 23500000) return 620000;
+  if (totalIncome <= 24000000) return 480000;
+  if (totalIncome <= 24500000) return 320000;
+  if (totalIncome <= 25000000) return 160000;
+  return 0;
+}
+// 주민세 기초공제는 43만 엔에서 시작해 고소득에서 줄어든다
+function jpResidentBasicDeduction(totalIncome: number): number {
+  if (totalIncome <= 24000000) return 430000;
+  if (totalIncome <= 24500000) return 290000;
+  if (totalIncome <= 25000000) return 150000;
+  return 0;
 }
 function jpIncomeTax(t: number): number {
   let tax: number;
@@ -186,15 +225,15 @@ function jpIncomeTax(t: number): number {
 
 export function calcJP(gross: number): TaxResult {
   const monthly = gross / 12;
-  const health = Math.min(monthly, 1390000) * 12 * 0.04955;
+  const health = Math.min(monthly, 1390000) * 12 * (0.0985 / 2 + 0.0023 / 2); // 도쿄 9.85% + 육아지원금 0.23%, 노사 절반씩
   const pension = Math.min(monthly, 650000) * 12 * 0.0915;
-  const employment = gross * 0.0055;
+  const employment = gross * 0.005;
   const social = health + pension + employment;
   const income = Math.max(0, gross - jpEmploymentDeduction(gross));
-  const taxableNational = Math.max(0, income - social - 580000);
-  const taxableLocal = Math.max(0, income - social - 430000);
+  const taxableNational = Math.max(0, income - social - jpBasicDeduction(income));
+  const taxableLocal = Math.max(0, income - social - jpResidentBasicDeduction(income));
   const incomeTax = jpIncomeTax(taxableNational);
-  const resident = taxableLocal > 0 ? taxableLocal * 0.1 + 5000 : 0;
+  const resident = taxableLocal > 0 ? Math.max(0, taxableLocal * 0.1 - (income <= 25000000 ? 2500 : 0)) + 5000 : 0; // 조정공제 2,500엔, 균등분 5,000엔
   return finish("JP", gross, [
     { key: "income", en: "Income tax", ko: "소득세", amount: incomeTax },
     { key: "resident", en: "Resident tax (10%)", ko: "주민세(10%)", amount: resident },
@@ -204,7 +243,7 @@ export function calcJP(gross: number): TaxResult {
   ]);
 }
 
-// ---------------- 한국 2026 ----------------
+// ---------------- 한국 2026 (국민연금 상한은 2026년 7월부터 적용된 월 659만 원) ----------------
 function krEarnedDeduction(g: number): number {
   let d: number;
   if (g <= 5000000) d = g * 0.7;
@@ -225,20 +264,28 @@ const KR_BRACKETS: Bracket[] = [
   [Infinity, 0.45],
 ];
 
-export function calcKR(gross: number): TaxResult {
-  const pension = Math.min(gross / 12, 6370000) * 12 * 0.0475;
-  const health = gross * 0.03595;
-  const ltc = health * 0.1314;
-  const employment = gross * 0.009;
-  const taxBase = Math.max(0, gross - krEarnedDeduction(gross) - 1500000 - pension - health - ltc - employment);
-  const computed = progressive(taxBase, KR_BRACKETS);
-  let credit = computed <= 1300000 ? computed * 0.55 : 715000 + (computed - 1300000) * 0.3;
+function krIncomeTax(gross: number, taxBase: number, standardCredit: number): number {
+  const computed = progressive(Math.max(0, taxBase), KR_BRACKETS);
+  const credit = computed <= 1300000 ? computed * 0.55 : 715000 + (computed - 1300000) * 0.3;
+  // 근로소득세액공제 한도 (소득세법 59조, 국세청 안내)
   let cap: number;
   if (gross <= 33000000) cap = 740000;
   else if (gross <= 70000000) cap = Math.max(740000 - (gross - 33000000) * 0.008, 660000);
-  else cap = Math.max(660000 - (gross - 70000000) * 0.5, 500000);
-  credit = Math.min(credit, cap);
-  const incomeTax = Math.max(0, computed - credit - 130000); // 표준세액공제 13만 원
+  else if (gross <= 120000000) cap = Math.max(660000 - (gross - 70000000) * 0.5, 500000);
+  else cap = Math.max(500000 - (gross - 120000000) * 0.5, 200000);
+  return Math.max(0, computed - Math.min(credit, cap) - standardCredit);
+}
+
+export function calcKR(gross: number): TaxResult {
+  const pension = Math.min(gross / 12, 6590000) * 12 * 0.0475;
+  const health = gross * 0.03595;
+  const ltc = health * 0.1314;
+  const employment = gross * 0.009;
+  const base = gross - krEarnedDeduction(gross) - 1500000 - pension;
+  // 건강·고용보험료 소득공제와 표준세액공제 13만 원은 함께 받을 수 없어(소득세법 59조의4 9항) 유리한 쪽을 고른다
+  const withInsurance = krIncomeTax(gross, base - health - ltc - employment, 0);
+  const withStandard = krIncomeTax(gross, base, 130000);
+  const incomeTax = Math.min(withInsurance, withStandard);
   return finish("KR", gross, [
     { key: "income", en: "Income tax", ko: "근로소득세", amount: incomeTax },
     { key: "local", en: "Local income tax (10%)", ko: "지방소득세(10%)", amount: incomeTax * 0.1 },
@@ -275,19 +322,21 @@ export function calcSG(gross: number, resident = false): TaxResult {
   return finish("SG", gross, lines);
 }
 
-// ---------------- 호주 2025-26 (거주자) ----------------
+// ---------------- 호주 2026-27 (거주자) ----------------
+// 2026년 7월부터 둘째 구간 16% → 15%, 근로 관련 비용 표준공제 1,000달러 자동 적용 (ATO)
 const AU_BRACKETS: Bracket[] = [
   [18200, 0],
-  [45000, 0.16],
+  [45000, 0.15],
   [135000, 0.3],
   [190000, 0.37],
   [Infinity, 0.45],
 ];
 
 export function calcAU(gross: number): TaxResult {
+  const taxable = Math.max(0, gross - 1000);
   return finish("AU", gross, [
-    { key: "income", en: "Income tax", ko: "소득세", amount: progressive(gross, AU_BRACKETS) },
-    { key: "medicare", en: "Medicare levy (2%)", ko: "메디케어 부담금(2%)", amount: gross * 0.02 },
+    { key: "income", en: "Income tax", ko: "소득세", amount: progressive(taxable, AU_BRACKETS) },
+    { key: "medicare", en: "Medicare levy (2%)", ko: "메디케어 부담금(2%)", amount: taxable * 0.02 },
   ]);
 }
 
@@ -317,5 +366,5 @@ export const TAX_SOURCES: { country: TaxCountry; en: string; ko: string }[] = [
   { country: "JP", en: "National Tax Agency; Japan Health Insurance Association (Tokyo); Japan Pension Service", ko: "일본 국세청, 전국건강보험협회(도쿄), 일본연금기구" },
   { country: "KR", en: "National Tax Service; National Pension Service; NHIS (2026 rates)", ko: "국세청, 국민연금공단, 국민건강보험공단(2026년 요율)" },
   { country: "SG", en: "IRAS resident tax rates; CPF Board", ko: "싱가포르 국세청(IRAS) 거주자 세율, CPF 위원회" },
-  { country: "AU", en: "Australian Taxation Office 2025-26 resident rates", ko: "호주 국세청(ATO) 2025-26 거주자 세율" },
+  { country: "AU", en: "Australian Taxation Office 2026-27 resident rates and standard deduction", ko: "호주 국세청(ATO) 2026-27 거주자 세율·표준공제" },
 ];

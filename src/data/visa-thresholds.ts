@@ -34,7 +34,7 @@ export const ROWS: VisaRow[] = [
     route: "EU Blue Card",
     requirement: "€45,934 a year for IT specialists (€48,109 in 2027)",
     annualThreshold: 45934,
-    catch: "Most guides quote €50,700. IT roles use the reduced threshold, and permanent residence can follow in 21 months.",
+    catch: "Most guides quote €50,700. IT roles use the reduced threshold, and permanent residence can follow in 21 months with B1 German (27 with A1).",
     guideSlug: "germany-eu-blue-card-software-engineer-2026",
   },
   {
@@ -114,7 +114,7 @@ export const ROWS: VisaRow[] = [
     route: "Global Talent Stream and Express Entry",
     requirement: "Prevailing wage for the role and region (national median C$56.49 an hour in Job Bank's 2025 data)",
     annualThreshold: null,
-    catch: "Express Entry job-offer points now follow the occupation code: 70 for software engineers, 50 for web developers, 100 for IT managers.",
+    catch: "Since November 3, 2026, Express Entry job-offer points depend on the occupation's national median wage, not on your own offer: 70 for software engineers, 50 for web developers, 100 for IT managers.",
     guideSlug: "canada-work-visa-software-engineer-2026",
   },
   {
@@ -159,7 +159,7 @@ export const ROWS_KO: Record<string, { route: string; requirement: string; catch
   DE: {
     route: "EU 블루카드",
     requirement: "IT 전문가 연 €45,934 (2027년 €48,109)",
-    catch: "대부분의 가이드는 €50,700을 인용하지만 IT 직군은 낮은 기준이 적용되고, 21개월 만에 영주권을 받을 수도 있습니다.",
+    catch: "대부분의 가이드는 €50,700을 인용하지만 IT 직군은 낮은 기준이 적용되고, 독일어 B1이 있으면 21개월(A1은 27개월) 만에 영주권을 받을 수도 있습니다.",
   },
   IE: {
     route: "핵심 기술 고용허가(Critical Skills)",
@@ -209,7 +209,7 @@ export const ROWS_KO: Record<string, { route: string; requirement: string; catch
   CA: {
     route: "Global Talent Stream / Express Entry",
     requirement: "직무·지역별 시세 임금 (Job Bank 2025년 자료 기준 전국 중위 시급 C$56.49)",
-    catch: "Express Entry의 잡오퍼 가점은 이제 직업 코드를 따릅니다. 소프트웨어 엔지니어 70점, 웹 개발자 50점, IT 매니저 100점.",
+    catch: "2026년 11월 3일부터 Express Entry 잡오퍼 가점은 내 오퍼 금액이 아니라 그 직업의 전국 중위임금으로 정해집니다. 소프트웨어 엔지니어 70점, 웹 개발자 50점, IT 매니저 100점.",
   },
   CH: {
     route: "B / L 허가(비EU 쿼터)",

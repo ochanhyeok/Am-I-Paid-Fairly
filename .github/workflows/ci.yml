@@ -22,6 +22,7 @@ jobs:
           cache: npm
       - run: npm ci --no-audit --no-fund
       - run: npx tsc --noEmit -p .
+      - run: npx -y tsx@4 scripts/check-tax.ts
       - run: npm run build
         env:
           NEXT_TELEMETRY_DISABLED: 1
