@@ -1,314 +1,143 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import Link from "next/link";
+import ConsentButton from "@/components/ConsentButton";
 import ContactModal from "@/components/ContactModal";
+import { SITE } from "@/i18n/ko";
+
+const title = "Privacy Policy | Am I Paid Fairly?";
+const description =
+  "What Am I Paid Fairly? stores and what it doesn't: salary comparisons, anonymous salary reports, server logs, cookies, Google Analytics and AdSense.";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | Am I Paid Fairly?",
-  description:
-    "Privacy Policy for Am I Paid Fairly? — Learn how we handle your data, cookies, and third-party services.",
+  title,
+  description,
   alternates: {
-    canonical: "https://amipaidfairly.com/privacy",
+    canonical: `${SITE}/privacy`,
+    languages: { en: `${SITE}/privacy`, ko: `${SITE}/ko/privacy`, "x-default": `${SITE}/privacy` },
   },
-  openGraph: {
-    title: "Privacy Policy | Am I Paid Fairly?",
-    description: "Privacy Policy for Am I Paid Fairly? — Learn how we handle your data, cookies, and third-party services.",
-    url: "https://amipaidfairly.com/privacy",
-    siteName: "Am I Paid Fairly?",
-    type: "website",
-  },
+  openGraph: { title, description, url: `${SITE}/privacy`, siteName: "Am I Paid Fairly?", type: "website" },
 };
+
+const link = "text-emerald-400 underline hover:text-emerald-300";
+
+function Section({ id, title, children }: { id?: string; title: string; children: ReactNode }) {
+  return (
+    <section id={id} className="scroll-mt-20">
+      <h2 className="mb-3 text-xl font-bold text-slate-100">{title}</h2>
+      <div className="space-y-3 rounded-xl border border-dark-border bg-dark-card p-5 text-sm leading-relaxed text-slate-300 [&_ul]:list-disc [&_ul]:space-y-1.5 [&_ul]:pl-5">
+        {children}
+      </div>
+    </section>
+  );
+}
 
 export default function PrivacyPolicyPage() {
   return (
     <main className="min-h-screen bg-gradient-to-br from-slate-950 to-slate-900 px-4 py-12">
-      <div className="max-w-3xl mx-auto">
-        {/* Breadcrumb */}
-        <nav className="text-sm text-slate-500 mb-8">
-          <Link href="/" className="hover:text-slate-300 transition-colors">
-            Home
-          </Link>
+      <div className="mx-auto max-w-3xl">
+        <nav className="mb-8 text-sm text-slate-500">
+          <Link href="/" className="hover:text-slate-300">Home</Link>
           <span className="mx-2">/</span>
           <span className="text-slate-300">Privacy Policy</span>
         </nav>
-
-        {/* Header */}
         <header className="mb-10">
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-50 leading-tight">
-            Privacy Policy
-          </h1>
-          <p className="text-slate-500 text-sm mt-3">
-            Last updated: March 2026
+          <h1 className="text-3xl font-extrabold leading-tight text-slate-50 sm:text-4xl">Privacy Policy</h1>
+          <p className="mt-3 text-sm text-slate-500">Last updated: December 28, 2026</p>
+          <p className="mt-4 text-sm leading-relaxed text-slate-300">
+            amipaidfairly.com is run by one developer in South Korea. There are no accounts, and we never ask for your name or employer.
+            This page lists what is stored, where, and for how long.
           </p>
         </header>
 
-        {/* Content */}
         <div className="flex flex-col gap-8">
-          {/* Introduction */}
-          <section>
-            <p className="text-slate-300 text-sm leading-relaxed">
-              Welcome to Am I Paid Fairly? (&quot;we,&quot; &quot;us,&quot; or
-              &quot;our&quot;). We are committed to protecting your privacy. This
-              Privacy Policy explains how we collect, use, and safeguard
-              information when you visit our website at amipaidfairly.com (the
-              &quot;Service&quot;).
+          <Section title="Salary comparisons and calculators">
+            <p>
+              When you compare your salary, the job, country and amount are sent to our server, used to work out your result, and not saved.
+              The take-home, offer and savings calculators run in your browser.
             </p>
-          </section>
+            <p>
+              Your browser keeps the amount in the open tab, and the home page keeps your last five comparisons in your browser&apos;s local
+              storage so you can reopen them. Clearing site data removes both. Amounts are not put in the page address. The one exception is the
+              savings simulator&apos;s &quot;copy link&quot; button, which adds your numbers to the link you copy so the person you send it to can see them.
+            </p>
+          </Section>
 
-          {/* Information We Collect */}
-          <section>
-            <h2 className="text-xl font-bold text-slate-100 mb-3">
-              Information We Collect
-            </h2>
-            <div className="bg-dark-card rounded-xl border border-dark-border p-5">
-              <p className="text-slate-300 text-sm leading-relaxed">
-                We do not collect personal information. Our Service does not
-                require registration, login, or any form of account creation.
-                The salary information you enter (job title, country, and salary
-                amount) is processed entirely in your browser and on our servers
-                at request time. We do not store, log, or retain the salary
-                data you input.
-              </p>
-            </div>
-          </section>
+          <Section id="salary-reports" title="Anonymous salary reports">
+            <p>Reporting your salary is optional. If you do, we store:</p>
+            <ul>
+              <li>Job, country, years-of-experience range, base salary and currency</li>
+              <li>Total compensation, type of company and company size, if you add them</li>
+              <li>The month you reported (not the day) and whether the report was approved</li>
+              <li>
+                A one-way code made from your IP address, job and country, used to block repeat reports on the same day. The random key behind it is
+                thrown away daily, so the code can&apos;t be turned back into an address, even by us
+              </li>
+            </ul>
+            <p>
+              We use reports only to publish group statistics (the median and the 25th to 75th percentile range), and only for groups with at
+              least five approved reports. We don&apos;t sell or share individual reports.
+            </p>
+            <p>
+              Reports are deleted three years after the month they were made. Nothing in a report tells us who sent it, so we usually can&apos;t find
+              yours later. If you want one removed, email us its exact details soon after sending it and we&apos;ll delete it if we can match it.
+            </p>
+          </Section>
 
-          {/* Cookies & Analytics */}
-          <section>
-            <h2 className="text-xl font-bold text-slate-100 mb-3">
-              Cookies &amp; Analytics
-            </h2>
-            <div className="bg-dark-card rounded-xl border border-dark-border p-5">
-              <p className="text-slate-300 text-sm leading-relaxed mb-3">
-                We use Google Analytics 4 (GA4) to understand how visitors use
-                our Service. GA4 may use cookies and similar technologies to
-                collect non-personally identifiable information, including:
-              </p>
-              <ul className="list-disc list-inside text-slate-400 text-sm space-y-1.5 ml-2">
-                <li>Pages visited and time spent on each page</li>
-                <li>Referring website or source</li>
-                <li>Browser type and device information</li>
-                <li>Approximate geographic location (country/city level)</li>
-                <li>General usage patterns and interactions</li>
-              </ul>
-              <p className="text-slate-400 text-sm mt-3 leading-relaxed">
-                This data is aggregated and anonymized. It does not identify
-                individual users. You can opt out of Google Analytics by
-                installing the{" "}
-                <a
-                  href="https://tools.google.com/dlpage/gaoptout"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-emerald-400 underline hover:text-emerald-300 transition-colors"
-                >
-                  Google Analytics Opt-out Browser Add-on
-                </a>
-                .
-              </p>
-            </div>
-          </section>
+          <Section title="Server logs">
+            <p>
+              Like most websites, our server keeps an access log: IP address, time, page address and browser type. We use it to
+              keep the site running and block abuse. Old log files are deleted automatically as new ones replace them. The log doesn&apos;t include what you
+              type into a salary report.
+            </p>
+          </Section>
 
-          {/* Third-Party Services */}
-          <section>
-            <h2 className="text-xl font-bold text-slate-100 mb-3">
-              Third-Party Services
-            </h2>
-            <div className="bg-dark-card rounded-xl border border-dark-border p-5 space-y-4">
-              <div>
-                <h3 className="text-sm font-semibold text-slate-200 mb-1">
-                  Google Analytics
-                </h3>
-                <p className="text-slate-400 text-sm leading-relaxed">
-                  We use Google Analytics 4 to analyze traffic and usage
-                  patterns. Google may collect and process data according to
-                  their own privacy policy. For more information, see{" "}
-                  <a
-                    href="https://policies.google.com/privacy"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-emerald-400 underline hover:text-emerald-300 transition-colors"
-                  >
-                    Google&apos;s Privacy Policy
-                  </a>
-                  .
-                </p>
-              </div>
-              <div>
-                <h3 className="text-sm font-semibold text-slate-200 mb-1">
-                  Google AdSense
-                </h3>
-                <p className="text-slate-400 text-sm leading-relaxed">
-                  We may display advertisements through Google AdSense. Google
-                  AdSense may use cookies to serve ads based on your prior visits
-                  to this or other websites. Google&apos;s use of advertising
-                  cookies enables it and its partners to serve ads based on your
-                  visit to our site and/or other sites on the internet. You may
-                  opt out of personalized advertising by visiting{" "}
-                  <a
-                    href="https://www.google.com/settings/ads"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-emerald-400 underline hover:text-emerald-300 transition-colors"
-                  >
-                    Google Ads Settings
-                  </a>
-                  .
-                </p>
-              </div>
-            </div>
-          </section>
+          <Section title="Cookies, analytics and ads">
+            <p>
+              <strong className="text-slate-100">Google Analytics 4</strong> tells us which pages are visited, roughly where visitors come from
+              and what kind of device they use. It sets cookies and gives your browser a random ID. We send it the job and country you compare, never the salary.
+            </p>
+            <p>
+              <strong className="text-slate-100">Google AdSense</strong> code is installed so that we can show ads. Google and its partners may use cookies to
+              choose ads based on your visits to this and other sites. You can turn off personalized ads in{" "}
+              <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer" className={link}>Google Ads Settings</a>. How
+              Google uses this data is explained in{" "}
+              <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer" className={link}>
+                Google&apos;s own notice
+              </a>.
+            </p>
+            <p>
+              If your device is set to a time zone in the EEA, the UK or Switzerland, neither script loads until you accept. Elsewhere they load by default unless your
+              browser sends a Global Privacy Control signal. You can change your choice at any time:{" "}
+              <ConsentButton label="open cookie choices" className={link} />.
+            </p>
+          </Section>
 
-          {/* Data Sources */}
-          <section>
-            <h2 className="text-xl font-bold text-slate-100 mb-3">
-              Data Sources
-            </h2>
-            <div className="bg-dark-card rounded-xl border border-dark-border p-5">
-              <p className="text-slate-300 text-sm leading-relaxed mb-3">
-                All salary data displayed on this Service is derived from
-                publicly available sources. No private or personal salary
-                information from any individual is used. Our data sources
-                include:
-              </p>
-              <ul className="list-disc list-inside text-slate-400 text-sm space-y-1.5 ml-2">
-                <li>
-                  <a
-                    href="https://www.bls.gov/oes/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-emerald-400 underline hover:text-emerald-300 transition-colors"
-                  >
-                    U.S. Bureau of Labor Statistics (BLS)
-                  </a>{" "}
-                  &mdash; Occupational employment and wage statistics
-                </li>
-                <li>
-                  <a
-                    href="https://stats.oecd.org/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-emerald-400 underline hover:text-emerald-300 transition-colors"
-                  >
-                    OECD
-                  </a>{" "}
-                  &mdash; Average annual wages across member countries
-                </li>
-                <li>
-                  <a
-                    href="https://data.worldbank.org/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-emerald-400 underline hover:text-emerald-300 transition-colors"
-                  >
-                    World Bank
-                  </a>{" "}
-                  &mdash; GDP per capita and purchasing power parity data
-                </li>
-                <li>
-                  <a
-                    href="https://github.com/TheEconomist/big-mac-data"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-emerald-400 underline hover:text-emerald-300 transition-colors"
-                  >
-                    The Economist Big Mac Index
-                  </a>{" "}
-                  &mdash; Purchasing power comparison
-                </li>
-              </ul>
-            </div>
-          </section>
+          <Section title="Who handles the data">
+            <ul>
+              <li>Oracle Cloud (Japan): the website server and its access logs</li>
+              <li>Neon (Singapore): the database of anonymous salary reports</li>
+              <li>Google (United States and other countries): analytics and advertising</li>
+            </ul>
+          </Section>
 
-          {/* No User Accounts */}
-          <section>
-            <h2 className="text-xl font-bold text-slate-100 mb-3">
-              No User Accounts
-            </h2>
-            <div className="bg-dark-card rounded-xl border border-dark-border p-5">
-              <p className="text-slate-300 text-sm leading-relaxed">
-                Our Service does not offer user registration, login, or account
-                creation of any kind. We do not collect or store personal data
-                such as names, email addresses, passwords, or payment
-                information. All features are available without creating an
-                account.
-              </p>
-            </div>
-          </section>
+          <Section title="Your rights">
+            <p>
+              Depending on where you live, you can ask to see, correct or delete personal data about you, object to its use, or withdraw consent.
+              Where the GDPR applies, we rely on your consent for analytics, ads and salary reports, and on our legitimate interest in keeping the
+              site secure for server logs. You can also complain to your local data protection authority.
+            </p>
+          </Section>
 
-          {/* Children's Privacy */}
-          <section>
-            <h2 className="text-xl font-bold text-slate-100 mb-3">
-              Children&apos;s Privacy
-            </h2>
-            <div className="bg-dark-card rounded-xl border border-dark-border p-5">
-              <p className="text-slate-300 text-sm leading-relaxed">
-                Our Service is not directed at children under the age of 13. We
-                do not knowingly collect personal information from children under
-                13. If you are a parent or guardian and believe your child has
-                provided us with personal information, please contact us so we
-                can take appropriate action.
-              </p>
-            </div>
-          </section>
+          <Section title="Children">
+            <p>The site is not meant for children under 16, and we don&apos;t knowingly collect their data.</p>
+          </Section>
 
-          {/* Changes to This Policy */}
-          <section>
-            <h2 className="text-xl font-bold text-slate-100 mb-3">
-              Changes to This Policy
-            </h2>
-            <div className="bg-dark-card rounded-xl border border-dark-border p-5">
-              <p className="text-slate-300 text-sm leading-relaxed">
-                We may update this Privacy Policy from time to time. Any changes
-                will be posted on this page with an updated &quot;Last
-                updated&quot; date. We encourage you to review this page
-                periodically to stay informed about how we protect your
-                information.
-              </p>
-            </div>
-          </section>
-
-          {/* Contact Information */}
-          <section>
-            <h2 className="text-xl font-bold text-slate-100 mb-3">
-              Contact Information
-            </h2>
-            <div className="bg-dark-card rounded-xl border border-dark-border p-5">
-              <p className="text-slate-300 text-sm leading-relaxed">
-                If you have any questions or concerns about this Privacy Policy,
-                please contact us at:
-              </p>
-              <ContactModal />
-            </div>
-          </section>
+          <Section title="Changes and contact">
+            <p>If this policy changes, we&apos;ll update this page and the date at the top. Questions and requests go to:</p>
+            <ContactModal />
+          </Section>
         </div>
-
-        {/* Footer */}
-        <footer className="border-t border-dark-border mt-10 pt-6 pb-8">
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-            <p className="text-slate-600 text-xs">
-              &copy; {new Date().getFullYear()} Am I Paid Fairly? All rights
-              reserved.
-            </p>
-            <Link
-              href="/"
-              className="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 px-6 rounded-full text-sm transition-colors"
-            >
-              Compare your salary
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M5 12h14" />
-                <path d="m12 5 7 7-7 7" />
-              </svg>
-            </Link>
-          </div>
-        </footer>
       </div>
     </main>
   );

@@ -9,7 +9,7 @@ type GtagParams = Record<string, string | number | boolean | undefined>;
 
 declare global {
   interface Window {
-    gtag?: (command: "event", eventName: string, params?: GtagParams) => void;
+    gtag?: (command: "event" | "consent", eventName: string, params?: GtagParams) => void;
   }
 }
 

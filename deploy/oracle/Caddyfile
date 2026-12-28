@@ -25,6 +25,30 @@ amipaidfairly.com {
 		output file /var/log/caddy/apf-access.log {
 			roll_size 50mb
 			roll_keep 5
+			roll_keep_for 720h
+		}
+		# 연봉·생활비는 기록에서 지우고 IP는 앞부분만 남긴다 (개인정보처리방침과 맞춤)
+		format filter {
+			wrap json
+			fields {
+				request>uri query {
+					delete salary
+					delete cost
+				}
+				request>headers>Referer query {
+					delete salary
+					delete cost
+				}
+				request>remote_ip ip_mask {
+					ipv4 24
+					ipv6 48
+				}
+				request>client_ip ip_mask {
+					ipv4 24
+					ipv6 48
+				}
+				request>headers>X-Forwarded-For delete
+			}
 		}
 	}
 }

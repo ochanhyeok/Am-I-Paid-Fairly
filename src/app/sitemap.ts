@@ -286,6 +286,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/ko/salary-quiz`, lastModified: DATA_UPDATED, changeFrequency: "monthly" as const, priority: 0.7, alternates: pair("/salary-quiz", "/ko/salary-quiz") },
     { url: `${BASE_URL}/salary-quiz`, lastModified: DATA_UPDATED, changeFrequency: "monthly" as const, priority: 0.7, alternates: pair("/salary-quiz", "/ko/salary-quiz") },
     { url: `${BASE_URL}/ko/about`, lastModified: DATA_UPDATED, changeFrequency: "yearly" as const, priority: 0.4, alternates: pair("/about", "/ko/about") },
+    { url: `${BASE_URL}/ko/privacy`, lastModified: new Date("2026-12-28"), changeFrequency: "yearly" as const, priority: 0.3, alternates: pair("/privacy", "/ko/privacy") },
     { url: `${BASE_URL}/ko/blog`, lastModified: DATA_UPDATED, changeFrequency: "weekly" as const, priority: 0.6, alternates: pair("/blog", "/ko/blog") },
     ...koBlogPosts.map((p) => ({
       url: `${BASE_URL}/ko/blog/${p.slug}`,
@@ -313,7 +314,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   for (const p of infoPages) {
     const path = p.url.replace(BASE_URL, "");
-    if (path === "/visa-salary-thresholds" || path === "/about") p.alternates = pair(path, `/ko${path}`);
+    if (path === "/visa-salary-thresholds" || path === "/about" || path === "/privacy") p.alternates = pair(path, `/ko${path}`);
   }
 
   for (const p of blogPostPages) {

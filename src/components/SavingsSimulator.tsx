@@ -9,6 +9,7 @@ import { simulate, type SalaryMode, type SimRow } from "@/lib/savings";
 import type { CountryMeta } from "@/components/TakeHomeCalculator";
 import type { SimOccupation } from "@/lib/savings-meta";
 import { trackEvent } from "@/lib/analytics";
+import { currentHref, readAmounts, stashAmounts } from "@/lib/private-amount";
 
 interface Props {
   locale: "en" | "ko";
@@ -217,9 +218,10 @@ export default function SavingsSimulator({ locale, countries, occupations }: Pro
   const [mode, setMode] = useState<SalaryMode>("relative");
   const [copied, setCopied] = useState(false);
 
-  // 주소의 값으로 미리 채우기 (?home=KR&job=nurse&salary=…&cost=…&raise=3&ret=3&mode=same)
+  // 주소의 값으로 미리 채우기 (?home=KR&job=nurse&raise=3&ret=3&mode=same). 연봉·생활비는 주소가 아니라 이 탭에서 읽는다
   useEffect(() => {
     const p = new URLSearchParams(window.location.search);
+    const saved = readAmounts(currentHref());
     const h = p.get("home")?.toUpperCase() as TaxCountry | undefined;
     const j = p.get("job");
     const nextHome = h && TAX_COUNTRIES.includes(h) ? h : null;
@@ -231,8 +233,8 @@ export default function SavingsSimulator({ locale, countries, occupations }: Pro
       const o = nextOcc ?? occupations.find((x) => x.slug === "software-engineer") ?? occupations[0];
       setSalaryText(String(o.avg[nextHome ?? (locale === "ko" ? "KR" : "US")]));
     }
-    if (num(p.get("salary") ?? "") > 0) setSalaryText(p.get("salary")!);
-    if (/\d/.test(p.get("cost") ?? "")) setCostText(p.get("cost")!);
+    if (num(saved.salary ?? "") > 0) setSalaryText(saved.salary!);
+    if (/\d/.test(saved.cost ?? "")) setCostText(saved.cost!);
     if (p.get("raise") !== null) setRaiseText(cleanPct(p.get("raise")!));
     if (p.get("ret") !== null) setRetText(cleanPct(p.get("ret")!));
     if (p.get("mode") === "same") setMode("same");
@@ -262,18 +264,23 @@ export default function SavingsSimulator({ locale, countries, occupations }: Pro
 
   const ratioPct = occ.avg[homeCode] > 0 ? Math.round((mySalary / occ.avg[homeCode] - 1) * 100) : 0;
 
-  // 주소에 현재 입력을 남겨 공유할 수 있게 한다
+  // 나라·직업·비율은 주소에 남기고, 연봉과 생활비는 이 탭에만 둔다
   const shareQuery = useMemo(() => {
-    const p = new URLSearchParams({ home: homeCode, job, salary: String(mySalary), raise: raiseText, ret: retText });
-    if (costText) p.set("cost", String(monthlyCost));
+    const p = new URLSearchParams({ home: homeCode, job, raise: raiseText, ret: retText });
     if (mode === "same") p.set("mode", "same");
     return p.toString();
-  }, [homeCode, job, mySalary, raiseText, retText, costText, monthlyCost, mode]);
+  }, [homeCode, job, raiseText, retText, mode]);
+  // 결과 링크를 복사할 때만 # 뒤에 금액을 붙인다. # 뒤는 서버로 전송되지 않는다
+  const amountHash = `salary=${mySalary}${costText ? `&cost=${monthlyCost}` : ""}`;
 
   useEffect(() => {
-    const id = setTimeout(() => window.history.replaceState(null, "", `${window.location.pathname}?${shareQuery}`), 400);
+    const id = setTimeout(() => {
+      const href = `${window.location.pathname}?${shareQuery}`;
+      stashAmounts(href, { salary: String(mySalary), ...(costText ? { cost: String(monthlyCost) } : {}) });
+      if (currentHref() !== href) window.history.replaceState(null, "", href);
+    }, 400);
     return () => clearTimeout(id);
-  }, [shareQuery]);
+  }, [shareQuery, mySalary, costText, monthlyCost]);
 
   function changeHome(next: TaxCountry) {
     setHomeCode(next);
@@ -290,7 +297,7 @@ export default function SavingsSimulator({ locale, countries, occupations }: Pro
   }
   async function copyLink() {
     try {
-      await navigator.clipboard.writeText(`${window.location.origin}${window.location.pathname}?${shareQuery}`);
+      await navigator.clipboard.writeText(`${window.location.origin}${window.location.pathname}?${shareQuery}#${amountHash}`);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
       trackEvent("savings_share", { occupation: job });
@@ -433,13 +440,18 @@ export default function SavingsSimulator({ locale, countries, occupations }: Pro
         <ul className="grid gap-2 sm:grid-cols-3 text-sm">
           {(
             [
-              [t.nextTax, `${locale === "ko" ? "/ko" : ""}/take-home-pay-calculator?country=${homeCode}&salary=${mySalary}`],
+              [t.nextTax, `${locale === "ko" ? "/ko" : ""}/take-home-pay-calculator?country=${homeCode}`],
               [t.nextVisa, `${locale === "ko" ? "/ko" : ""}/visa-salary-thresholds`],
               [t.nextOffer, `${locale === "ko" ? "/ko" : ""}/offer-comparison`],
             ] as const
           ).map(([label, href]) => (
             <li key={href}>
-              <Link href={href} className="block rounded-lg border border-slate-700 px-3 py-2 text-slate-200 hover:border-emerald-600">
+              <Link
+                href={href}
+                onClick={() => {
+                  if (label === t.nextTax) stashAmounts(href, { salary: String(mySalary) });
+                }}
+                className="block rounded-lg border border-slate-700 px-3 py-2 text-slate-200 hover:border-emerald-600">
                 {label} →
               </Link>
             </li>

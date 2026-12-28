@@ -1,11 +1,13 @@
 package com.amipaidfairly.salaryapi;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.nullValue;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import com.amipaidfairly.salaryapi.submission.RetentionJob;
 import com.amipaidfairly.salaryapi.submission.SalarySubmissionRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -14,6 +16,7 @@ import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMock
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.testcontainers.service.connection.ServiceConnection;
 import org.springframework.http.MediaType;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
 import org.testcontainers.containers.PostgreSQLContainer;
@@ -174,5 +177,28 @@ class SubmissionFlowIntegrationTest {
     void 모르는_회사_유형이면_400() throws Exception {
         mvc.perform(submitWithType("10.5.0.1", 50_000_000L, "UNICORN"))
                 .andExpect(status().isBadRequest());
+    }
+
+    @Autowired
+    RetentionJob retentionJob;
+
+    @Autowired
+    JdbcTemplate jdbc;
+
+    @Test
+    void 삼년이_지난_제보만_삭제한다() throws Exception {
+        mvc.perform(submit("10.9.0.1", 50_000_000L)).andExpect(status().isAccepted());
+        mvc.perform(submit("10.9.0.2", 51_000_000L)).andExpect(status().isAccepted());
+        jdbc.update("""
+                update salary_submission
+                   set submitted_month = date_trunc('month', now() at time zone 'utc')::date - interval '36 months'
+                 where base_salary = 50000000""");
+        jdbc.update("""
+                update salary_submission
+                   set submitted_month = date_trunc('month', now() at time zone 'utc')::date - interval '35 months'
+                 where base_salary = 51000000""");
+
+        assertThat(retentionJob.deleteExpired()).isEqualTo(1);
+        assertThat(repository.findAll()).hasSize(1);
     }
 }

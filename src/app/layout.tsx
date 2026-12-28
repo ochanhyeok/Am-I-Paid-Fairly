@@ -6,8 +6,8 @@ import Footer from "@/components/Footer";
 import ChromeSwitch from "@/components/ChromeSwitch";
 import KoHeader from "@/components/ko/KoHeader";
 import KoFooter from "@/components/ko/KoFooter";
-import GoogleAnalytics from "@/components/GoogleAnalytics";
-import AdSenseScript from "@/components/AdSense";
+import ConsentGate from "@/components/ConsentGate";
+import { PRIVATE_AMOUNT_SCRIPT } from "@/lib/private-amount";
 
 const dmSans = localFont({
   // 구글에서 받지 않고 저장소에 둔다. 빌드 중 다운로드가 자주 실패해 CI와 배포가 멈췄다
@@ -90,8 +90,8 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark" suppressHydrationWarning>
       <body className={`${dmSans.variable} font-sans min-h-screen flex flex-col`}>
-        <GoogleAnalytics />
-        <AdSenseScript />
+        <script dangerouslySetInnerHTML={{ __html: PRIVATE_AMOUNT_SCRIPT }} />
+        <ConsentGate />
         <ChromeSwitch en={<Header />} ko={<KoHeader />} />
         <div className="flex-1">{children}</div>
         <ChromeSwitch en={<Footer />} ko={<KoFooter />} />

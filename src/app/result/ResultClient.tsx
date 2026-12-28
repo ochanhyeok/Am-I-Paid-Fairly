@@ -3,7 +3,7 @@
 import { useState } from "react";
 import ResultTakeHome from "@/components/ResultTakeHome";
 import dynamic from "next/dynamic";
-import type { SalaryResult, CountryComparison } from "@/types";
+import type { ResultView } from "@/lib/result-view";
 import ResultCard from "@/components/ResultCard";
 import CountryMiniCards from "@/components/CountryMiniCards";
 import CountryComparisonList from "@/components/CountryComparison";
@@ -36,22 +36,8 @@ const ChoroplethMap = dynamic(
   }
 );
 
-interface CitySuggestion {
-  cityName: string;
-  citySlug: string;
-  countryName: string;
-  countrySlug: string;
-  countryFlag: string;
-  estimatedSalary: number;
-  colAdjusted: number;
-}
-
-interface Props {
-  result: SalaryResult;
-  miniCountries: CountryComparison[];
-  userSalaryFormatted: string;
-  userSalaryUSDFormatted: string;
-  citySuggestions?: CitySuggestion[];
+interface Props extends ResultView {
+  onRecompare: (salary: number) => void;
 }
 
 export default function ResultClient({
@@ -59,7 +45,8 @@ export default function ResultClient({
   miniCountries,
   userSalaryFormatted,
   userSalaryUSDFormatted,
-  citySuggestions = [],
+  citySuggestions,
+  onRecompare,
 }: Props) {
   const [showRecompare, setShowRecompare] = useState(false);
   const [newSalary, setNewSalary] = useState(0);
@@ -84,18 +71,21 @@ export default function ResultClient({
         </div>
 
         {showRecompare && (
-          <form action="/result" className="bg-dark-card rounded-xl p-4 border border-dark-border">
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (newSalary > 0) onRecompare(newSalary);
+            }}
+            className="bg-dark-card rounded-xl p-4 border border-dark-border"
+          >
             <p className="text-slate-400 text-xs mb-2">
               Quick re-compare as {result.occupation.title} in {result.userCountry.name}
             </p>
-            <input type="hidden" name="job" value={result.occupation.slug} />
-            <input type="hidden" name="country" value={result.userCountry.code} />
             <div className="flex gap-2">
               <div className="flex-1 relative">
                 <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-sm">
                   {result.userCountry.currencySymbol}
                 </span>
-                <input type="hidden" name="salary" value={newSalary} />
                 <MoneyInput
                   placeholder={`Yearly salary (${result.userCountry.currency})`}
                   value={newSalary}
@@ -182,6 +172,7 @@ export default function ResultClient({
         {/* Share card */}
         <ShareCard
           percentile={result.globalPercentile}
+          occupationSlug={result.occupation.slug}
           occupationTitle={result.occupation.title}
           miniCountries={miniCountries}
           userCountryCode={result.userCountry.code}

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { resultHref, stashAmounts } from "@/lib/private-amount";
 
 interface RecentSearch {
   occupationSlug: string;
@@ -76,15 +77,13 @@ export default function RecentSearches() {
       </h2>
       <div className="flex flex-col gap-1.5">
         {searches.map((search, idx) => {
-          const params = new URLSearchParams();
-          params.set("job", search.occupationSlug);
-          params.set("country", search.countryCode);
-          params.set("salary", search.salary);
+          const href = resultHref(search.occupationSlug, search.countryCode);
 
           return (
             <Link
               key={`${search.occupationSlug}-${search.countryCode}-${idx}`}
-              href={`/result?${params.toString()}`}
+              href={href}
+              onClick={() => stashAmounts(href, { salary: search.salary })}
               className="flex items-center gap-3 px-4 py-2.5 rounded-xl bg-slate-800/40 border border-dark-border hover:border-slate-600 transition-colors group"
             >
               <span className="text-lg shrink-0">{search.countryFlag}</span>

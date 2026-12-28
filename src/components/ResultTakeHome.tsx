@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { calcTakeHome, TAX_COUNTRIES, type TaxCountry } from "@/lib/tax";
 import { trackEvent } from "@/lib/analytics";
+import { stashAmounts } from "@/lib/private-amount";
 
 interface Props {
   countryCode: string;
@@ -29,7 +30,7 @@ export default function ResultTakeHome({
 }: Props) {
   const supported = TAX_COUNTRIES.includes(countryCode as TaxCountry);
   const r = supported ? calcTakeHome(countryCode as TaxCountry, salaryLocal) : null;
-  const calcHref = `/take-home-pay-calculator?country=${supported ? countryCode : "US"}&salary=${Math.round(salaryLocal)}`;
+  const calcHref = `/take-home-pay-calculator?country=${countryCode}`;
 
   const next: [string, string, string][] = [
     [`/rankings/${occupationSlug}`, "Where does this job pay most?", "42-country ranking"],
@@ -44,7 +45,10 @@ export default function ResultTakeHome({
       {r && (
         <Link
           href={calcHref}
-          onClick={() => trackEvent("result_take_home_click", { country: countryCode })}
+          onClick={() => {
+            stashAmounts(calcHref, { salary: String(Math.round(salaryLocal)) });
+            trackEvent("result_take_home_click", { country: countryCode });
+          }}
           className="block bg-dark-card rounded-2xl p-5 border border-emerald-800/60 hover:border-emerald-600 transition-colors"
         >
           <p className="text-slate-400 text-xs">Estimated take-home pay</p>

@@ -8,7 +8,7 @@ const URL = "https://amipaidfairly.com/ko/report-salary";
 const EN = "https://amipaidfairly.com/report-salary";
 const title = "내 연봉 익명 제보 — 30초면 끝나요";
 const description =
-  "직업, 경력, 연봉만 고르면 끝. 이름·회사명·IP는 저장하지 않고, 5건이 모이면 직업·나라별 실제 연봉 중앙값을 공개해요.";
+  "직업, 경력, 연봉만 고르면 끝. 이름과 회사명은 묻지 않고, 5건이 모이면 직업·나라별 실제 연봉 중앙값을 공개해요.";
 
 export const metadata: Metadata = {
   title: `${title} | AIPF`,
@@ -48,8 +48,9 @@ export default function KoReportSalaryPage() {
           제보는 어디에도 나오지 않아요.
         </p>
         <p>
-          이름, 이메일, 회사명, IP 주소는 저장하지 않아요. 같은 사람이 하루에 여러 번 넣는 걸 막으려고 IP를 한 번 변환한 값만 그날 하루
-          비교에 쓰고 원래 주소는 남기지 않아요. 처음에는 모든 제보를 사람이 확인한 뒤 반영해요.
+          이름, 이메일, 회사명은 묻지 않고, 제보에 IP 주소를 남기지 않아요. 같은 날 여러 번 넣는 걸 막으려고 IP를 되돌릴 수 없게 바꾼 값만
+          저장합니다. 제보는 3년 뒤에 지우고, 처음에는 사람이 하나씩 확인한 뒤 반영해요. 자세한 내용은{" "}
+          <Link href="/ko/privacy#salary-reports" className="underline hover:text-slate-200">개인정보처리방침</Link>에 있어요.
         </p>
       </section>
     </main>
