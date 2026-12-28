@@ -394,7 +394,7 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "New York: Where $50K Means Roommates",
         paragraphs: [
-          "In New York City, $50,000 is a survival salary, not a comfort salary. After federal taxes and New York state and city income taxes, take-home is roughly $38,500, or about $3,208 per month. The average rent for a one-bedroom apartment in Manhattan's city center is $4,440 per month according to Numbeo. That's more than your entire monthly take-home. You literally cannot afford to live alone in Manhattan on $50K.",
+          "In New York City, $50,000 is a survival salary, not a comfort salary. After federal taxes and New York state and city income taxes, take-home is roughly $38,700, or about $3,230 per month. The average rent for a one-bedroom apartment in Manhattan's city center is $4,440 per month according to Numbeo. That's more than your entire monthly take-home. You literally cannot afford to live alone in Manhattan on $50K.",
           "Move to Brooklyn or Queens and a one-bedroom drops to around $2,800-$3,200, which is still 87-100% of your take-home pay. The financial rule of thumb is spending no more than 30% of income on housing. At $50K in New York, you'd need to spend roughly 70-90% just on rent. The result: roommates are not optional, they're mandatory. Most people earning $50K in New York share apartments, often in outer boroughs, with commutes of 45-60 minutes each way.",
           "After rent (assuming a $1,600 share), you have about $1,608 left for everything else. A monthly MetroCard is $132. Groceries run $400-$500 for a single person eating modestly. Utilities in a shared apartment are roughly $100 for your share. That leaves about $876 for dining, entertainment, clothing, savings, and emergencies. Saving money at this salary in New York requires real discipline, and building wealth is essentially impossible without a side income or a partner's salary to share expenses.",
         ],
@@ -411,7 +411,7 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "Asia: Seoul, Bangkok, and the Purchasing Power Flip",
         paragraphs: [
-          "Seoul, South Korea, presents an interesting middle case. On $50,000 (roughly 67 million KRW), after Korea's relatively modest income taxes and social insurance contributions, take-home is about $41,200, or about $3,430 per month. Seoul city-center rent for a one-bedroom runs about $900-$1,100, but the Korean rental system has a unique feature: jeonse, a large upfront deposit (often $50,000-$150,000) in exchange for zero monthly rent. For those who can access jeonse through savings or family support, housing costs effectively disappear.",
+          "Seoul, South Korea, presents an interesting middle case. On $50,000 (roughly 67 million KRW), after Korea's relatively modest income taxes and social insurance contributions, take-home is about $41,100, or about $3,430 per month. Seoul city-center rent for a one-bedroom runs about $900-$1,100, but the Korean rental system has a unique feature: jeonse, a large upfront deposit (often $50,000-$150,000) in exchange for zero monthly rent. For those who can access jeonse through savings or family support, housing costs effectively disappear.",
           "Numbeo's total monthly costs for Seoul (excluding rent) come to about $1,035, covering excellent public transit, affordable street food and local restaurants, and world-class internet. Total monthly outflows with rent sit around $2,135, leaving about $1,300 for savings and entertainment. The catch: Seoul's education and social pressures create hidden expenses. If you have children, private tutoring (hagwon) can add hundreds of dollars per child per month, and many families treat it as essential.",
           "Bangkok is where $50,000 transforms your life. Under standard Thai tax rates, $50,000 yields take-home of roughly $42,000, or $3,500 per month. (Since 2024, Thailand also taxes foreign income that residents bring into the country, so remote workers should check their position.) Numbeo data shows total monthly costs in Bangkok at approximately $1,222, including a modern one-bedroom condo near the BTS Skytrain for $500-$700, excellent street food for $3-$5 per meal, and utilities for $80-$100. After all expenses, you can save $2,000 or more per month, a level of savings that would require earning $120,000+ in New York.",
         ],
@@ -625,7 +625,7 @@ export const blogPosts: BlogPost[] = [
         heading: "United States: The State Tax Wildcard",
         paragraphs: [
           "The US federal tax system is moderately progressive. For a single filer on $100,000 in 2026, the standard deduction of $16,100 leaves $83,900 of taxable income and about $13,200 of federal income tax, an effective rate of about 13% of salary. State taxes then create a spread of $10,000 or more in take-home pay depending on where you live.",
-          "In Texas, Florida, Nevada, Washington or Wyoming, there's no state income tax on wages. A $100K salary yields roughly $79,000 after federal tax and FICA (Social Security and Medicare contributions of 7.65%). In California, state income tax and state disability insurance drop take-home to roughly $72,000. New York City is the worst case: federal, New York State and New York City taxes leave about $70,000-$71,000.",
+          "In Texas, Florida, Nevada, Washington or Wyoming, there's no state income tax on wages. A $100K salary yields roughly $79,000 after federal tax and FICA (Social Security and Medicare contributions of 7.65%). In California, state income tax and state disability insurance drop take-home to roughly $73,000. New York City is the worst case: federal, New York State and New York City taxes leave about $70,000-$71,000.",
           "The US system also uniquely taxes its citizens on worldwide income regardless of where they live. An American working in Dubai still owes US federal taxes (with a Foreign Earned Income Exclusion of $132,900 for 2026, which helps but does not remove the filing obligation). This makes the US the only major country besides Eritrea to tax citizens on global income, a quirk that significantly reduces the benefit of relocating to low-tax jurisdictions.",
           "At $100K, the US effective rate of roughly 21-30% (depending on state) lands in the middle of our six-country comparison. You keep more than in Germany or Japan but less than in Singapore or the UAE. The wildcard is healthcare: if your employer provides good insurance, the US system works well. If you're self-employed and buying insurance on the open market, add several thousand dollars a year in premiums that most European workers don't face.",
         ],
@@ -642,7 +642,7 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "Japan: The Hidden Social Insurance Burden",
         paragraphs: [
-          "Japan's income tax looks moderate on paper. On $100,000 (roughly ¥15 million), national income tax plus the 10% local inhabitant tax come to about 22% of salary after deductions. Social insurance (health, pension, employment and, from age 40, long-term care insurance) adds about 10% at this level, because pension and health contributions are capped. The total lands at about 32%, leaving take-home of roughly $68,000.",
+          "Japan's income tax looks moderate on paper. On $100,000 (roughly ¥15 million), national income tax plus the 10% local inhabitant tax come to about 21% of salary after deductions. Social insurance (health, pension, employment and, from age 40, long-term care insurance) adds about 10% at this level, because pension and health contributions are capped. The total lands at about 32%, leaving take-home of roughly $68,000.",
           "Japan's social insurance contributions are split roughly 50/50 between employee and employer. Health insurance costs the employee about 5% of salary (with the employer paying the same), and the employee pension contribution is 9.15%, up to a ceiling. Contributions are mandatory, including for foreign workers on work visas.",
           "The silver lining for foreign workers in Japan is the lump-sum withdrawal payment (dattai ichijikin). Non-Japanese workers who leave the country can claim back part of their pension contributions, covering up to five years. Tax is withheld on the payment, but part of it can be reclaimed. For someone planning a 3-5 year stint, this makes Japan more competitive with the US than the headline rates suggest.",
         ],
@@ -1015,7 +1015,7 @@ export const blogPosts: BlogPost[] = [
         paragraphs: [
           "San Francisco's $208,700 looks dominant, and for raw earning power it is. But nominal comparisons between cities can mislead even more than comparisons between countries, because living costs vary so much within a country. Our multipliers put San Francisco 38% above the US average, London 22% above the UK average and Seoul 13% above the Korean average.",
           "Working hours also matter. OECD data show Korean workers put in more hours per year than American workers, and far more than British workers, so on an hourly basis the gap between Seoul and the other two cities is wider than the annual figures suggest.",
-          "Tax changes the picture. Federal and California income tax plus payroll taxes on $208,700 take roughly a third, leaving about $137,000. South Korea's income tax plus social insurance on ₩67 million take about 18%, leaving around $41,900. UK income tax plus National Insurance on about £83,500 take roughly 29%, leaving about $74,600. These are rough estimates for a single person with no other income or deductions.",
+          "Tax changes the picture. Federal and California income tax plus payroll taxes on $208,700 take roughly a third, leaving about $138,000. South Korea's income tax plus social insurance on ₩67 million take about 18%, leaving around $41,700. UK income tax plus National Insurance on about £83,500 take roughly 29%, leaving about $74,600. These are rough estimates for a single person with no other income or deductions.",
         ],
       },
       {
@@ -1030,8 +1030,8 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "After-Expenses Comparison: Who Saves More?",
         paragraphs: [
-          "Here is the calculation that most salary comparison sites skip: after-tax income minus rent, food, transport and other basic expenses. For San Francisco: $137,000 after tax minus $48,000 rent, $9,600 food, $3,600 transport and $4,800 other leaves roughly $71,000 a year. For Seoul: $41,900 minus $11,400 rent, $4,800 food, $600 transport and $3,600 other leaves roughly $21,500. For London: $74,600 minus $30,000 rent, $7,800 food, $2,400 transport and $4,200 other leaves roughly $30,200.",
-          "San Francisco wins the savings race in absolute terms at about $71,000 a year, about 3.3x Seoul's $21,500 and 2.4x London's $30,200. The gap is smaller than the 4.1x nominal salary gap with Seoul, because tax and rent take a bigger bite in San Francisco.",
+          "Here is the calculation that most salary comparison sites skip: after-tax income minus rent, food, transport and other basic expenses. For San Francisco: $138,000 after tax minus $48,000 rent, $9,600 food, $3,600 transport and $4,800 other leaves roughly $72,000 a year. For Seoul: $41,700 minus $11,400 rent, $4,800 food, $600 transport and $3,600 other leaves roughly $21,300. For London: $74,600 minus $30,000 rent, $7,800 food, $2,400 transport and $4,200 other leaves roughly $30,200.",
+          "San Francisco wins the savings race in absolute terms at about $72,000 a year, about 3.4x Seoul's $21,300 and 2.4x London's $30,200. The gap is smaller than the 4.1x nominal salary gap with Seoul, because tax and rent take a bigger bite in San Francisco.",
           "As a savings rate, the share of after-tax income saved, San Francisco and Seoul are close: about 52% and 51%, against about 40% for London. A Seoul-based engineer saving half of their after-tax income can build an emergency fund and invest steadily relative to local costs, even though the dollar amount is much smaller.",
         ],
       },
@@ -1050,7 +1050,7 @@ export const blogPosts: BlogPost[] = [
           "If your priority is maximizing absolute savings in US dollars, San Francisco is the clear winner on these assumptions. A disciplined saver can put away around $70,000 a year, but high fixed costs make the model fragile if the job goes.",
           "If your priority is financial security relative to your environment, Seoul holds up surprisingly well. Saving about half of after-tax income while enjoying great food, safe streets and world-class transit is hard to beat, even though in absolute dollars the San Francisco engineer saves more than three times as much.",
           "If your priority is lifestyle, cultural experience and career options in a global market, London has a strong case. Access to the European tech market and a London address on your CV have real career value, but expect to save a smaller share of your income than in San Francisco or Seoul.",
-          "The meta-lesson is that city salary comparisons need cost breakdowns. A recruiter pitching a $209,000 San Francisco offer to a Seoul-based engineer earning $51,000 is making a nominally strong case, and on these assumptions it would still multiply annual savings, but by about 3.3x rather than 4.1x. Make decisions on net savings and quality of life, not nominal salary alone.",
+          "The meta-lesson is that city salary comparisons need cost breakdowns. A recruiter pitching a $209,000 San Francisco offer to a Seoul-based engineer earning $51,000 is making a nominally strong case, and on these assumptions it would still multiply annual savings, but by about 3.4x rather than 4.1x. Make decisions on net savings and quality of life, not nominal salary alone.",
         ],
       },
       {
@@ -1103,7 +1103,7 @@ export const blogPosts: BlogPost[] = [
           "Nurses: Where International Moves Actually Pay Off",
         paragraphs: [
           "Scenario 3: Philippines to UK. Filipino nurses represent one of the largest international nursing migration flows, and the data shows why. Nurses in the Philippines typically earn a few thousand dollars a year in private hospitals, somewhat more in government posts. Moving to the UK, where our estimate is about $40,600, multiplies nominal pay several times over. Even after UK taxes and the significantly higher cost of living, the financial improvement is transformational. The UK's Health and Care Worker Visa provides a clear immigration pathway, and NHS experience is globally recognized. Break-even: typically quick once working as a registered nurse, although many recruits face recruitment and relocation costs up front.",
-          "Scenario 4: India to Australia. Indian nurses earn approximately $6,700 on our platform. Australian nurses earn about $44,600, with PPP-adjusted purchasing power of $52,100. Australian income tax and the Medicare levy take roughly 18-19% of this income, leaving about $36,400. Even after Australia's higher living costs, the Indian nurse sees a large improvement in both absolute earnings and savings potential. Registration with AHPRA can take months, and the country actively recruits international nurses. Break-even comes relatively quickly once registered.",
+          "Scenario 4: India to Australia. Indian nurses earn approximately $6,700 on our platform. Australian nurses earn about $44,600, with PPP-adjusted purchasing power of $52,100. Australian income tax and the Medicare levy take roughly 17-18% of this income, leaving about $36,700. Even after Australia's higher living costs, the Indian nurse sees a large improvement in both absolute earnings and savings potential. Registration with AHPRA can take months, and the country actively recruits international nurses. Break-even comes relatively quickly once registered.",
           "Nursing is the profession where international relocation most consistently pays off financially, especially for nurses moving from developing to developed countries. The global nursing shortage creates genuine demand, immigration pathways are well-established, and the skills transfer is relatively direct. The main risk is the credential recognition period, months of study and examination while potentially unable to work as a nurse, but the financial reward on the other side is substantial and predictable.",
         ],
       },
@@ -2500,8 +2500,8 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "The $100K Illusion: Same Salary, Wildly Different Lives",
         paragraphs: [
-          "Imagine two software engineers: one earning $100,000 in San Francisco, another earning $100,000 in Austin, Texas. Same salary, same job title, but very different daily lives. Assume a one-bedroom costs about $3,200 a month in San Francisco. California's income tax (with a 9.3% marginal rate at this level) and state disability insurance, on top of federal tax and FICA, leave about $72,000 a year, or $6,000 a month. After rent, our SF engineer has about $2,800 a month for everything else.",
-          "The Austin engineer pays about $1,500 a month for a similar apartment, and Texas has no state income tax. Take-home is about $79,000, or $6,600 a month, leaving about $5,100 after rent, roughly 80% more than their SF counterpart. The salary is identical, but one engineer is comfortable and saving while the other watches every expense.",
+          "Imagine two software engineers: one earning $100,000 in San Francisco, another earning $100,000 in Austin, Texas. Same salary, same job title, but very different daily lives. Assume a one-bedroom costs about $3,200 a month in San Francisco. California's income tax (with a 9.3% marginal rate at this level) and state disability insurance, on top of federal tax and FICA, leave about $73,000 a year, or $6,100 a month. After rent, our SF engineer has about $2,900 a month for everything else.",
+          "The Austin engineer pays about $1,500 a month for a similar apartment, and Texas has no state income tax. Take-home is about $79,000, or $6,600 a month, leaving about $5,100 after rent, roughly 75% more than their SF counterpart. The salary is identical, but one engineer is comfortable and saving while the other watches every expense.",
           "Now extend this globally. A $100,000 salary in Zurich leaves far less discretionary income than $100,000 in Bangkok, where a meal can cost a few dollars. This is why raw salary comparisons across cities and countries are fundamentally misleading without cost-of-living adjustments.",
         ],
       },
@@ -2527,7 +2527,7 @@ export const blogPosts: BlogPost[] = [
         paragraphs: [
           "San Francisco, New York, and London are notorious for their high costs, but several other cities are equally or more expensive. Zurich and Geneva in Switzerland routinely top cost-of-living rankings, and mandatory health insurance, paid per person, averages around CHF 400 a month for an adult. On $100,000 gross, a family would find Zurich tight.",
           "Singapore is deceptive. Income tax is low (an effective rate of under 10% at $100,000), but housing is expensive: resale public HDB flats often cost more than S$500,000, private apartments rent for thousands of dollars a month, and a car's Certificate of Entitlement alone has cost S$100,000 or more in recent years. The low-tax advantage is partly offset by these costs.",
-          "Sydney and Melbourne are increasingly expensive. On $100,000 (roughly AUD 153,000), Australian income tax (30% on income from AUD 45,001 to 135,000, 37% above that) plus the 2% Medicare levy leaves about AUD 112,000. With Sydney one-bedroom rents often around AUD 3,000 a month or more, the lifestyle is comfortable but not lavish.",
+          "Sydney and Melbourne are increasingly expensive. On $100,000 (roughly AUD 153,000), Australian income tax (30% on income from AUD 45,001 to 135,000, 37% above that) plus the 2% Medicare levy leaves about AUD 113,000. With Sydney one-bedroom rents often around AUD 3,000 a month or more, the lifestyle is comfortable but not lavish.",
         ],
       },
       {
@@ -4482,13 +4482,13 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "The Results",
         paragraphs: [
-          "United States: $140,000 gross, $106,956 net, an effective rate of 23.6% (federal income tax, Social Security and Medicare). In California the same salary leaves $96,208 (31.3%) after state income tax and SDI.",
+          "United States: $140,000 gross, $106,956 net, an effective rate of 23.6% (federal income tax, Social Security and Medicare). In California the same salary leaves $96,505 (31.1%) after state income tax and SDI.",
           "Singapore: S$124,398 gross ($92,834), S$115,938 net ($86,521), an effective rate of 6.8%. Purchasing power: about $103,900, close to the US.",
-          "Australia: A$135,009 gross ($88,241), A$101,018 net ($66,025), 25.2% including the 2% Medicare levy. Purchasing power: about $77,100.",
+          "Australia: A$135,009 gross ($88,241), A$101,606 net ($66,409), 24.7% including the 2% Medicare levy. Purchasing power: about $77,500.",
           "United Kingdom: £63,347 gross ($80,186), £47,298 net ($59,871), 25.3% (income tax and National Insurance, England). Purchasing power: about $64,300.",
           "Germany: €80,542 gross ($87,546), €48,324 net ($52,526), an effective rate of 40.0%. Income tax is €15,904; the other €16,314 is pension, health, long-term care and unemployment insurance. Purchasing power: about $52,000.",
-          "South Korea: ₩55.26 million gross ($41,864), ₩46.23 million net ($35,020), 16.3% (income tax, local income tax, national pension, health and employment insurance). Purchasing power: about $40,500.",
-          "Japan: ¥5.79 million gross ($38,826), ¥4.46 million net ($29,926), 22.9%. More than half of the deductions are employee pension (¥529,000) and health insurance (¥287,000). Purchasing power: about $56,400.",
+          "South Korea: ₩55.26 million gross ($41,864), ₩46.08 million net ($34,911), 16.6% (income tax, local income tax, national pension, health and employment insurance). Purchasing power: about $40,400.",
+          "Japan: ¥5.79 million gross ($38,826), ¥4.51 million net ($30,247), 22.1%. More than half of the deductions are employee pension (¥529,000) and health insurance (¥292,000). Purchasing power: about $57,000.",
         ],
       },
       {
@@ -4496,7 +4496,7 @@ export const blogPosts: BlogPost[] = [
         paragraphs: [
           "Germany has the highest effective rate in this group, and most of it is social insurance rather than income tax. That money buys statutory health cover and a pension entitlement, so it is not lost in the way the headline rate suggests, but it is not spendable either.",
           "Singapore leaves the most of a high salary. A 6.8% effective rate on about $93,000 is far below every other country here. Housing is the catch: rent in Singapore is among the highest in Asia, and this calculation does not include it.",
-          "Japan comes out below South Korea in dollar terms, about $29,900 net against $35,000. The order flips once prices are taken into account: a Big Mac costs $3.02 in Japan in our data against $4.92 in Korea, so Japanese take-home pay is worth about $56,400 in purchasing power and Korean take-home pay about $40,500. Japan's figure also moves a lot with the yen exchange rate.",
+          "Japan comes out below South Korea in dollar terms, about $30,200 net against $34,900. The order flips once prices are taken into account: a Big Mac costs $3.02 in Japan in our data against $4.92 in Korea, so Japanese take-home pay is worth about $57,000 in purchasing power and Korean take-home pay about $40,400. Japan's figure also moves a lot with the yen exchange rate.",
           "The US gap is large even after tax. A typical US engineer keeps three to three and a half times the Korean or Japanese take-home in dollars. Health insurance premiums and retirement contributions are not deducted in this calculation, and both can be significant in the US.",
         ],
       },
@@ -4510,7 +4510,7 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "Sources",
         paragraphs: [
-          "Tax rules: IRS Rev. Proc. 2025-32, SSA, California FTB and EDD (US); HMRC income tax and National Insurance rates for England (UK); §32a EStG 2026 tariff and 2026 social insurance rates and ceilings (Germany); National Tax Agency, Japan Health Insurance Association (Tokyo) and Japan Pension Service (Japan); National Tax Service, National Pension Service and NHIS 2026 rates (South Korea); IRAS resident tax rates and CPF Board (Singapore); Australian Taxation Office 2025-26 resident rates (Australia).",
+          "Tax rules: IRS Rev. Proc. 2025-32, SSA, California FTB and EDD (US); HMRC income tax and National Insurance rates for England (UK); §32a EStG 2026 tariff and 2026 social insurance rates and ceilings (Germany); National Tax Agency, Japan Health Insurance Association (Tokyo) and Japan Pension Service (Japan); National Tax Service, National Pension Service and NHIS 2026 rates (South Korea); IRAS resident tax rates and CPF Board (Singapore); Australian Taxation Office 2026-27 resident rates and standard deduction (Australia).",
           "Salary figures labeled as our estimates come from the Am I Paid Fairly dataset (BLS and OECD baselines, calibrated to national statistics for some countries; see the About page). Purchasing-power figures on this site use Big Mac price ratios.",
         ],
       },
@@ -4522,7 +4522,7 @@ export const blogPosts: BlogPost[] = [
     description:
       "How much of a Japanese salary you keep after income tax, resident tax, pension, health and employment insurance in 2026, at eight salary levels, with a comparison to South Korea.",
     excerpt:
-      "A ¥5 million salary in Tokyo leaves about ¥3.89 million a year, or ¥324,000 a month. Social insurance takes more than income tax at every level up to ¥10 million. Full table below.",
+      "A ¥5 million salary in Tokyo leaves about ¥3.93 million a year, or ¥328,000 a month. Social insurance takes more than income tax at every level up to ¥10 million. Full table below.",
     date: "2026-12-18",
     category: "Guides",
     readTime: 6,
@@ -4537,49 +4537,49 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "Assumptions",
         paragraphs: [
-          "Every figure below comes from our 2026 tax engine, the same one behind the take-home pay calculator. It assumes a single employee under 40 with no dependants and only salary income, health insurance at the Japan Health Insurance Association rate for Tokyo, employees' pension at 9.15% up to the monthly cap, employment insurance, national income tax including the reconstruction surtax, and 10% resident tax.",
+          "Every figure below comes from our 2026 tax engine, the same one behind the take-home pay calculator. It assumes a single employee under 40 with no dependants and only salary income, health insurance at the Japan Health Insurance Association rate for Tokyo, employees' pension at 9.15% up to the monthly cap, employment insurance, national income tax including the reconstruction surtax, and 10% resident tax. The 2026 rules include the higher basic deduction (¥1.04 million for total income up to ¥4.89 million) and the child support levy added to health insurance in April 2026.",
           "The annual salary is spread evenly over twelve months. Many Japanese employers pay part of the salary as summer and winter bonuses, which are assessed for social insurance slightly differently, so treat these as close estimates rather than payslip figures. Employees aged 40 and over also pay long-term care insurance, which is not included here.",
         ],
       },
       {
         heading: "Take-Home Pay at Eight Salary Levels",
         paragraphs: [
-          "¥3 million: about ¥2,389,000 net a year, ¥199,000 a month. Deductions 20.4%.",
-          "¥4 million: about ¥3,153,000 net, ¥263,000 a month. Deductions 21.2%.",
-          "¥5 million: about ¥3,893,000 net, ¥324,000 a month. Deductions 22.1%.",
-          "¥6 million: about ¥4,614,000 net, ¥385,000 a month. Deductions 23.1%.",
-          "¥7 million: about ¥5,297,000 net, ¥441,000 a month. Deductions 24.3%.",
-          "¥8 million: about ¥5,934,000 net, ¥495,000 a month. Deductions 25.8%.",
-          "¥10 million: about ¥7,264,000 net, ¥605,000 a month. Deductions 27.4%.",
-          "¥12 million: about ¥8,544,000 net, ¥712,000 a month. Deductions 28.8%.",
+          "¥3 million: about ¥2,414,000 net a year, ¥201,000 a month. Deductions 19.5%.",
+          "¥4 million: about ¥3,178,000 net, ¥265,000 a month. Deductions 20.6%.",
+          "¥5 million: about ¥3,932,000 net, ¥328,000 a month. Deductions 21.4%.",
+          "¥6 million: about ¥4,662,000 net, ¥388,000 a month. Deductions 22.3%.",
+          "¥7 million: about ¥5,316,000 net, ¥443,000 a month. Deductions 24.1%.",
+          "¥8 million: about ¥5,953,000 net, ¥496,000 a month. Deductions 25.6%.",
+          "¥10 million: about ¥7,273,000 net, ¥606,000 a month. Deductions 27.3%.",
+          "¥12 million: about ¥8,553,000 net, ¥713,000 a month. Deductions 28.7%.",
           "Our estimate for a typical software engineer in Japan is about ¥5.79 million, between the ¥5 million and ¥6 million rows.",
         ],
       },
       {
         heading: "Where the Money Goes",
         paragraphs: [
-          "At ¥5 million, total deductions are about ¥1.11 million. Pension is the largest item at ¥457,500, followed by health insurance (¥247,750), resident tax (¥244,725), national income tax (¥129,897) and employment insurance (¥27,500). Social insurance is about two thirds of the total.",
-          "Income tax only overtakes pension near the top of the table. At ¥10 million, national income tax is about ¥831,000 against ¥714,000 of pension, because pension contributions stop rising once monthly pay passes the ¥650,000 cap.",
+          "At ¥5 million, total deductions are about ¥1.07 million. Pension is the largest item at ¥457,500, followed by health insurance (¥252,000), resident tax (¥242,050), national income tax (¥91,150) and employment insurance (¥25,000). Social insurance is a little over two thirds of the total.",
+          "Income tax only overtakes pension near the top of the table. At ¥10 million, national income tax is about ¥822,000 against ¥714,000 of pension, because pension contributions stop rising once monthly pay passes the ¥650,000 cap.",
         ],
       },
       {
         heading: "Your First Year in Japan: No Resident Tax Yet",
         paragraphs: [
           "Resident tax is charged by the municipality where you live on 1 January, on the previous year's income. If you move to Japan during the year, you owe no resident tax for that year, and the tax on your first year's Japanese income is collected from the following year.",
-          "In practice your first-year take-home pay is higher than the table suggests by roughly the resident tax figure, about ¥245,000 at ¥5 million. Plan for the drop when resident tax starts in your second year.",
+          "In practice your first-year take-home pay is higher than the table suggests by roughly the resident tax figure, about ¥242,000 at ¥5 million. Plan for the drop when resident tax starts in your second year.",
         ],
       },
       {
         heading: "Compared With South Korea",
         paragraphs: [
-          "Converted at the rates in our dataset, ¥5 million is about ₩44.3 million. In Japan that salary leaves about ₩34.5 million; the same won amount earned in South Korea leaves about ₩37.9 million, because Korea's deduction rate at that level is 14.5% against Japan's 22.1%. The gap is similar across the table: at ¥10 million (about ₩88.6 million) Japan leaves about ₩64.4 million and Korea about ₩70.5 million.",
+          "Converted at the rates in our dataset, ¥5 million is about ₩44.3 million. In Japan that salary leaves about ₩34.8 million; the same won amount earned in South Korea leaves about ₩37.7 million, because Korea's deduction rate at that level is 14.9% against Japan's 21.4%. The gap is similar across the table: at ¥10 million (about ₩88.6 million) Japan leaves about ₩64.4 million and Korea about ₩70.2 million.",
           "The main difference is pension. Japan's employee rate is 9.15%; Korea's is 4.75% in 2026. Prices pull in the other direction: in our data a Big Mac costs $3.02 in Japan and $4.92 in Korea, so the same net yen goes further in daily spending.",
         ],
       },
       {
         heading: "Sources",
         paragraphs: [
-          "National Tax Agency (income tax and reconstruction surtax); Japan Health Insurance Association, Tokyo rates; Japan Pension Service (employees' pension rate and standard monthly remuneration cap); Tokyo Metropolitan Government Bureau of Taxation, individual inhabitant tax (assessed on 1 January residence, on prior-year income). Korean comparison: National Tax Service, National Pension Service and NHIS 2026 rates.",
+          "National Tax Agency (income tax, reconstruction surtax and the 2026 basic and employment income deductions); Japan Health Insurance Association, Tokyo rates; Japan Pension Service (employees' pension rate and standard monthly remuneration cap); Tokyo Metropolitan Government Bureau of Taxation, individual inhabitant tax (assessed on 1 January residence, on prior-year income). Korean comparison: National Tax Service, National Pension Service and NHIS 2026 rates.",
           "Salary figures labeled as our estimates come from the Am I Paid Fairly dataset (BLS and OECD baselines, calibrated to national statistics for some countries; see the About page). Purchasing-power figures on this site use Big Mac price ratios.",
         ],
       },
@@ -4615,14 +4615,14 @@ export const blogPosts: BlogPost[] = [
         paragraphs: [
           "Germany, EU Blue Card for IT specialists, €45,934: about €30,144 net a year (€2,512 a month). Deductions 34.4%, most of it social insurance. The IT threshold rises to €48,109 in 2027.",
           "United Kingdom, Skilled Worker at the developer going rate, £54,700: about £42,283 net (£3,524 a month), 22.7% in income tax and National Insurance. At the £40,000 new-entrant rate the figure is about £32,320 (£2,693 a month).",
-          "Australia, Skills in Demand Core Skills stream, A$79,423: about A$63,220 net (A$5,268 a month), 20.4%. At the A$146,576 Specialist Skills line the figure is about A$108,073 (A$9,006 a month).",
+          "Australia, Skills in Demand Core Skills stream, A$79,423: about A$63,808 net (A$5,317 a month), 19.7%. At the A$146,576 Specialist Skills line the figure is about A$108,731 (A$9,061 a month).",
           "Singapore, Employment Pass entry minimum of S$5,600 a month (S$67,200 a year): about S$64,816 net, 3.5%. At the S$10,700 a month required at age 45 and over, about S$119,340, 7.1%. The thresholds rise to S$6,000 and S$11,500 from 2027.",
         ],
       },
       {
         heading: "What Stands Out",
         paragraphs: [
-          "The German floor is the thinnest once deductions are taken out. €30,144 is about ₩43.3 million, slightly below what our estimate says a typical software engineer keeps in South Korea (about ₩46.2 million). The Blue Card is a good route to residence, but an offer at the minimum is not a pay rise for an engineer moving from Seoul.",
+          "The German floor is the thinnest once deductions are taken out. €30,144 is about ₩43.3 million, slightly below what our estimate says a typical software engineer keeps in South Korea (about ₩46.1 million). The Blue Card is a good route to residence, but an offer at the minimum is not a pay rise for an engineer moving from Seoul.",
           "Singapore keeps almost all of the entry salary: 3.5% in tax. The constraint there is the threshold itself, which nearly doubles with age, and rent, which this calculation does not include.",
           "The UK going rate leaves more in absolute terms than the German floor, about $53,500 against $32,800 net. Both are below the typical engineer salaries in those countries, so most real offers sit well above these lines.",
           "Japan and the United States have no fixed salary floor for the main engineer visas. Japan requires pay at least equal to a Japanese national's in the same role; the US H-1B requires at least the Level I prevailing wage for the area.",
@@ -4639,7 +4639,7 @@ export const blogPosts: BlogPost[] = [
         heading: "Sources",
         paragraphs: [
           "Visa thresholds as set out in our 2026 visa guides: GOV.UK Skilled Worker going rates (SOC 2134); Make it in Germany EU Blue Card fact sheet 2026, with the 2027 figure tied to the pension contribution ceiling; Department of Home Affairs income thresholds from July 1, 2026, as reported by KPMG; Singapore Ministry of Manpower Employment Pass eligibility pages and its March 2026 factsheet for 2027.",
-          "Tax rules: HMRC income tax and National Insurance rates (England); §32a EStG 2026 tariff and 2026 social insurance rates and ceilings; Australian Taxation Office 2025-26 resident rates; IRAS resident tax rates. Korean comparison: National Tax Service, National Pension Service and NHIS 2026 rates.",
+          "Tax rules: HMRC income tax and National Insurance rates (England); §32a EStG 2026 tariff and 2026 social insurance rates and ceilings; Australian Taxation Office 2026-27 resident rates and standard deduction; IRAS resident tax rates. Korean comparison: National Tax Service, National Pension Service and NHIS 2026 rates.",
           "Salary figures labeled as our estimates come from the Am I Paid Fairly dataset (BLS and OECD baselines, calibrated to national statistics for some countries; see the About page).",
         ],
       },

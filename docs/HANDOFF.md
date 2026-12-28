@@ -23,6 +23,7 @@
 ## 2. 지금까지 한 일 (PR 순서)
 | PR | 내용 |
 | --- | --- |
+| #88 | 세금 엔진을 공식 자료와 다시 대조: 일본 2026년분 기초·급여소득공제와 육아지원금·고용보험료, 한국 국민연금 상한 659만 원·근로소득세액공제 한도·표준세액공제 중복 제거, 호주 2026-27 세율과 표준공제, 캘리포니아 2026 구간, 뉴욕주 인하 세율과 회수 규정. 블로그 수치 재계산. `scripts/check-tax.ts`를 공식 자료 기준값으로 바꾸고 CI에 추가. 캐나다 Express Entry 직업별 점수는 IRCC 공식 목록과 일치함을 확인 |
 | #87 | 개인정보: 연봉을 주소에서 제거(`src/lib/private-amount.ts`, 결과는 `POST /api/result`), 공유 링크는 백분위만, 시뮬레이터 링크는 `#` 뒤에만 금액. 개인정보처리방침 새로 씀(영/한 `/ko/privacy`), 유럽 시간대 동의 창(`ConsentGate`), 제보 동의 문구, 제보 3년 뒤 자동 삭제(`RetentionJob`), Caddy 접속 기록에서 연봉 제거·IP 앞부분만 저장. 평균과 크게 다른 연봉에서 결과 화면이 깨지던 버그 수정 |
 | #86 | 개인정보처리방침을 고치는 동안 연봉 제보를 닫음(화면·API). **다시 열려면** `deploy-oracle.yml`의 `NEXT_PUBLIC_SALARY_SUBMISSIONS`를 `vars` 값으로 되돌린다. 조건: 서버에 `apply-caddy.sh` 적용, 소규모 통계 차분 공격 방지 |
 | ~#20 | 초기 구축, SEO, 블로그, 비자 가이드 일부, 한국 연봉 보정(Jobplanet), 연봉 제보 API(server/) |
@@ -107,6 +108,11 @@
 4. **한국어판 확장 후보**: `/ko/rankings/[직업]`, `/ko/cities`, 한국어 퍼센타일 계산기(현재는 영어판 `/result`로 안내함)
 5. **연봉 제보 기능 오픈** (오너): Neon 무료 프로젝트 생성 → VM에서 `sudo -u apf git -C /opt/apf/repo pull --ff-only && sudo bash /opt/apf/repo/deploy/oracle/setup-salary-api.sh` → `/opt/salary-api/env`에 `DATABASE_URL`·`DATABASE_USERNAME`·`DATABASE_PASSWORD` → Actions `Deploy salary-api` 실행 → `curl 127.0.0.1:8080/actuator/health`가 UP → 저장소 Variables `NEXT_PUBLIC_SALARY_SUBMISSIONS=on` → `Deploy to Oracle VM` 재실행. 자세한 건 `server/README.md`. 테스트 제보는 REJECTED, 시드 데이터 금지
 6. **프랑스 데이터**: 모델값 €72.1k가 높아 보이지만 직업별 공식 출처가 없어 보정을 보류했다. 출처를 찾으면 보정한다.
+
+### 해마다 고칠 세금 규정
+- 1월: 한국 국민연금 요율(2027년 5.0%)·건강보험료, 미국 연방·주 세율과 사회보장세 상한, 독일 세율표·보험 상한, 뉴욕주(2027년 추가 인하)
+- 3~4월: 일본 협회건보·고용보험·육아지원금 요율, 영국 새 과세연도 / 7월: 호주(2027-28년 14%), 한국 국민연금 상한
+- 고칠 때 `scripts/check-tax.ts`의 기대값과 세금 숫자가 든 블로그(7개국 실수령, 일본 실수령 표, 비자 최소 연봉)를 같이 고친다
 
 ## 4. 오너가 할 일 (Claude가 대신하지 않음)
 - 서버에 새 Caddy 설정 적용: `sudo -u apf git -C /opt/apf/repo pull --ff-only && sudo bash /opt/apf/repo/deploy/oracle/apply-caddy.sh` (연봉이 든 예전 접속 기록도 이때 지운다)
