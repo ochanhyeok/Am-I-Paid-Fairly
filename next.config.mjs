@@ -3,6 +3,17 @@ const nextConfig = {
   reactStrictMode: true,
   // Oracle VM 배포: GitHub Actions에서 빌드한 standalone 결과물만 서버로 보낸다 (deploy/oracle/)
   output: "standalone",
+  // 예전 비교 페이지 버튼이 /relocate/직업/A-to-B 로 잘못 연결돼 있었다(페이지는 A-vs-B만 받는다).
+  // 이미 퍼진 주소로 들어온 사람과 검색엔진을 맞는 주소로 보낸다.
+  async redirects() {
+    return [
+      {
+        source: "/relocate/:occupation/:from([a-z0-9-]+)-to-:to([a-z0-9-]+)",
+        destination: "/relocate/:occupation/:from-vs-:to",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {

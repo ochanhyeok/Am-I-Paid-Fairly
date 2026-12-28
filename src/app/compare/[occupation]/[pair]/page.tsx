@@ -810,7 +810,7 @@ export default async function ComparePage({ params }: PageProps) {
                     ))
                   )}
                   <Link
-                    href={`/relocate/${occSlug}/${citiesA[0].slug}-to-${citiesB[0].slug}`}
+                    href={`/relocate/${occSlug}/${citiesA[0].slug}-vs-${citiesB[0].slug}`}
                     className="text-xs bg-slate-800/50 hover:bg-slate-700/50 text-slate-400 hover:text-emerald-400 transition-colors px-3 py-1.5 rounded-lg border border-slate-700/50"
                   >
                     Relocate: {citiesA[0].name} → {citiesB[0].name}
