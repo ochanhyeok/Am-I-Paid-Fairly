@@ -630,13 +630,13 @@ export default async function CompareCitiesPage({ params }: PageProps) {
             </h3>
             <div className="flex flex-wrap gap-2">
               <Link
-                href={`/relocate/${occSlug}/${cityA.slug}-to-${cityB.slug}`}
+                href={`/relocate/${occSlug}/${cityA.slug}-vs-${cityB.slug}`}
                 className="text-xs bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 transition-colors px-3 py-1.5 rounded-lg border border-emerald-500/30"
               >
                 Relocate: {cityA.name} → {cityB.name}
               </Link>
               <Link
-                href={`/relocate/${occSlug}/${cityB.slug}-to-${cityA.slug}`}
+                href={`/relocate/${occSlug}/${cityB.slug}-vs-${cityA.slug}`}
                 className="text-xs bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 transition-colors px-3 py-1.5 rounded-lg border border-emerald-500/30"
               >
                 Relocate: {cityB.name} → {cityA.name}

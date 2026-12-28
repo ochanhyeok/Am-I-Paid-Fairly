@@ -56,6 +56,13 @@ jobs:
           curl -s http://127.0.0.1:3100/cities/seoul | grep -q 'name="robots" content="noindex' || { echo "seoul 도시 페이지에 noindex 없음"; fail=1; }
           # OG 이미지가 정규 주소로 나가야 한다 (metadataBase)
           curl -s http://127.0.0.1:3100/ | grep -q 'content="http://localhost' && { echo "OG/메타 URL이 localhost"; fail=1; }
+          # 비교 페이지의 안쪽 링크가 진짜 페이지로 가는지. 없는 주소도 200 "Not Found"로 올 수 있어 제목까지 본다
+          for p in /compare/nurse/south-korea-vs-japan /compare-cities/nurse/seoul-vs-tokyo; do
+            for l in $(curl -s "http://127.0.0.1:3100$p" | grep -oE 'href="/[^"#?]*' | cut -c7- | sort -u); do
+              curl -sL "http://127.0.0.1:3100$l" | grep -q '<title>Not Found' && { echo "깨진 링크: $p -> $l"; fail=1; }
+            done
+          done
+          check /relocate/nurse/seoul-to-tokyo 308
           echo "sitemap URLs: $(curl -s http://127.0.0.1:3100/sitemap.xml | grep -c '<loc>')"
           ps -o rss=,cmd= -C node | head -3
           [ $fail = 0 ] || { tail -50 /tmp/server.log; exit 1; }
