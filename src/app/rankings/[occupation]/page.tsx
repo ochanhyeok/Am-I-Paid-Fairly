@@ -569,13 +569,11 @@ export default async function RankingsPage({ params }: PageProps) {
               <div className="text-slate-400 text-sm leading-relaxed space-y-3">
                 <p>
                   These rankings are based on publicly available data from the
-                  U.S. Bureau of Labor Statistics (BLS), OECD average wage
-                  statistics, World Bank purchasing power parity data, and
+                  U.S. Bureau of Labor Statistics (BLS), OECD average wages, ILO pay by occupation group, and
                   The Economist&apos;s Big Mac Index. We use the U.S. salary for{" "}
                   {occupation.title}s as a baseline (
                   {formatCurrency(occupation.baseUSA)} USD) and adjust it for
-                  each country using wage ratios derived from OECD and World Bank
-                  data, along with occupation-specific sector multipliers.
+                  each country using average wages at market exchange rates and the pay of that occupation group. Nurses, doctors, teachers and tech jobs follow national statistics where they are published.
                 </p>
                 <p>
                   These estimates are intended as approximate benchmarks for

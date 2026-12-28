@@ -62,7 +62,7 @@ const faqJsonLd = {
       name: "Where does the salary data come from?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "We use publicly available data from the U.S. Bureau of Labor Statistics (BLS) for occupation-specific salaries, OECD average wage data for country adjustments, World Bank PPP factors for purchasing power comparison, and The Economist's Big Mac Index for cost-of-living context.",
+        text: "We use publicly available data from the U.S. Bureau of Labor Statistics (BLS) for pay by occupation, OECD average wages converted at market exchange rates, ILO data on pay by occupation group, and national statistics for nurses, doctors, teachers and software developers where they exist. Purchasing power uses Big Mac prices from The Economist.",
       },
     },
     {

@@ -15,7 +15,7 @@ export const KO_OCCUPATIONS: Record<string, string> = {
   "financial-analyst": "재무 분석가",
   "investment-banker": "투자은행가(IB)",
   nurse: "간호사",
-  doctor: "의사(일반의)",
+  doctor: "의사",
   pharmacist: "약사",
   dentist: "치과의사",
   "physical-therapist": "물리치료사",

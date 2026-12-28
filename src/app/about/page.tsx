@@ -215,60 +215,67 @@ export default function AboutPage() {
               </p>
               <ol className="list-decimal list-inside text-slate-400 text-sm space-y-3 ml-2">
                 <li>
-                  <span className="text-slate-300 font-medium">BLS Baseline</span>{" "}
-                  &mdash; Start with the U.S. Bureau of Labor Statistics Occupational
-                  Employment and Wage Statistics (OEWS) median salary for each occupation.
-                  This provides a well-documented, annually updated baseline for 830+
-                  occupations in the U.S. labor market.
+                  <span className="text-slate-300 font-medium">US pay by occupation</span>:{" "}
+                  We start from the median annual wage for the occupation in the U.S. Bureau of Labor Statistics OEWS survey (May 2025). When no BLS title fits exactly, such as DevOps engineer or CFO, we use the closest one.
                 </li>
                 <li>
-                  <span className="text-slate-300 font-medium">OECD Country Ratio</span>{" "}
-                  &mdash; Adjust the U.S. baseline using each country&apos;s average wage
-                  relative to the U.S. average wage, as reported by OECD. This captures
-                  the overall wage level of each economy.
+                  <span className="text-slate-300 font-medium">Average wage of each country</span>:{" "}
+                  We take the average wage in local currency from the OECD (national sources or the ILO for India, China, Singapore and Brazil), convert it at the market exchange rate, and compare it with the US average.
                 </li>
                 <li>
-                  <span className="text-slate-300 font-medium">Sector Multiplier</span>{" "}
-                  &mdash; Apply an occupation-specific sector multiplier that accounts for
-                  how different industries (tech, healthcare, finance, etc.) pay differently
-                  relative to the national average. These multipliers are derived from
-                  cross-country industry wage data.
+                  <span className="text-slate-300 font-medium">Pay by occupation group</span>:{" "}
+                  We compare how much managers, professionals, trades and other ISCO groups earn relative to the national average in that country and in the US, using ILO data. Japan, Canada and New Zealand have no recent ILO figures, so they get the median of similar high-income countries.
                 </li>
                 <li>
-                  <span className="text-slate-300 font-medium">PPP Adjustment</span>{" "}
-                  &mdash; Convert to purchasing power parity using the Big Mac Index from
-                  The Economist, which provides an intuitive real-world benchmark for what
-                  your salary can actually buy in each country.
+                  <span className="text-slate-300 font-medium">Official pay by occupation</span>:{" "}
+                  Nurses, doctors, teachers and software developers are set to published national figures where they exist (see below).
                 </li>
                 <li>
-                  <span className="text-slate-300 font-medium">City-Level Refinement</span>{" "}
-                  &mdash; For 98 cities, we further adjust using cost-of-living multipliers
-                  derived from Numbeo data and apply a tech hub bonus (1.08x) for technology
-                  occupations in major tech centers.
+                  <span className="text-slate-300 font-medium">Purchasing power</span>:{" "}
+                  The adjusted figure uses the price of a Big Mac in each country from The Economist (July 2026). It is not the World Bank PPP rate. The price for Luxembourg and Iceland is our own estimate, because the index does not cover them.
+                </li>
+                <li>
+                  <span className="text-slate-300 font-medium">Cities</span>:{" "}
+                  For 98 cities we multiply the country figure by a cost-of-living factor, and by 1.08 for tech jobs in major tech hubs. This is the roughest step. City pay does not follow city prices closely.
                 </li>
               </ol>
               <p className="text-slate-500 text-xs mt-4 leading-relaxed">
                 <strong className="text-slate-400">Formula:</strong>{" "}
-                Country salary = BLS base salary &times; OECD country ratio &times; sector multiplier.{" "}
-                City salary = Country salary &times; COL multiplier &times; tech hub bonus.{" "}
-                PPP salary = Nominal salary &times; (US Big Mac price / Local Big Mac price).
+                Country salary = US median &times; (country average wage &divide; US average wage, at market
+                exchange rates) &times; (occupation group pay ratio in the country &divide; the same ratio in the US).{" "}
+                City salary = country salary &times; cost-of-living factor &times; tech hub factor.{" "}
+                Adjusted salary = salary &times; (US Big Mac price / local Big Mac price).
               </p>
               <p className="text-slate-500 text-xs mt-3 leading-relaxed">
-                <strong className="text-slate-400">Country calibration:</strong>{" "}
-                Where the formula clearly diverges from verified payroll data, we calibrate it.
-                Since December 2026, South Korean tech occupations are scaled so that the software
-                engineer estimate matches Jobplanet&apos;s 2026 average for software development roles
-                (about ₩55 million), based on employment-insurance records. The formula had put it
-                near ₩96 million, which matched big-tech pay rather than the broad market. Japanese
-                tech occupations are calibrated the same way to the Ministry of Health, Labour and
-                Welfare&apos;s 2025 wage census figure for software developers (about ¥5.8 million),
-                and Swedish ones to Statistics Sweden&apos;s 2025 average for software and systems
-                developers (about SEK 55,500 a month), and Finnish ones to Statistics Finland&apos;s 2024
-                private-sector average for software developers (about €4,445 a month). Danish tech occupations are
-                calibrated to Statistics Denmark&apos;s 2024 average for software developers (about DKK 67,000 a
-                month including pension), and Spanish ones to INE&apos;s 2022 median for ICT professionals, updated
-                for national wage growth to about €45,900 a year. In each of these countries, software architects
-                are scaled by the same factor.
+                <strong className="text-slate-400">Exchange rates:</strong>{" "}
+                Average of the European Central Bank reference rates for October to December 2026
+                (about 1,335 won, 159 yen and 0.91 euros to the dollar). Chile, Colombia and Costa Rica use December market rates.
+                Turkish wages are converted at the rate of the year they were earned, because inflation there is high.
+              </p>
+              <p className="text-slate-500 text-xs mt-3 leading-relaxed">
+                <strong className="text-slate-400">Software developers:</strong>{" "}
+                These countries are set to a published figure, and other tech jobs there move by the same factor:
+                South Korea ₩55 million (Jobplanet 2026, employment-insurance records), Japan ¥5.8 million (MHLW 2025),
+                Germany €5,907 a month (Federal Employment Agency 2024), the UK £54,700 (Home Office going rate based on ONS data),
+                Canada C$56.49 an hour (Job Bank 2025), Australia A$2,537 a week (ABS 2025), the Netherlands €34.80 an hour (CBS 2025),
+                Switzerland about CHF 113,000 (FSO 2022), Sweden SEK 55,500 a month (SCB 2025), Norway NOK 979,440 (SSB 2025),
+                Denmark DKK 66,986 a month including pension (2024), Finland €4,445 a month (2024), Spain about €45,900 (INE 2022, updated),
+                Poland PLN 13,900 a month (GUS 2024), Czechia CZK 113,200 a month (CZSO 2025), Singapore S$7,808 a month (MOM 2025),
+                Israel ILS 36,052 a month (CBS 2026, software and consulting firms), China about CN¥188,000 (NBS 2025, IT industry), Brazil R$8,432 a month (labour ministry records)
+                and India about ₹980,000 (median pay at Infosys and TCS, since no official figure exists). Figures from before 2025 are raised by
+                national wage growth. For the remaining countries we fit a line through these points: the lower the average wage, the bigger
+                the premium for developers.
+              </p>
+              <p className="text-slate-500 text-xs mt-3 leading-relaxed">
+                <strong className="text-slate-400">Nurses, doctors and teachers:</strong>{" "}
+                Hospital nurse pay and salaried specialist pay come from OECD Health Statistics, and teacher pay from OECD Education at a Glance.
+                Switzerland, Australia, Canada and Austria publish only self-employed GP income, so we use that. Where a country publishes nothing,
+                the general formula applies.
+              </p>
+              <p className="text-slate-500 text-xs mt-3 leading-relaxed">
+                <strong className="text-slate-400">Changed in December 2026:</strong>{" "}
+                Earlier versions used OECD wages in PPP dollars and treated them as market dollars, which overstated pay in lower-wage countries.
+                We also replaced our own industry multipliers with ILO data, so many figures and rankings moved.
               </p>
             </div>
           </section>
@@ -313,7 +320,23 @@ export default function AboutPage() {
                       OECD Average Wages
                     </a>
                     <p className="text-slate-400 text-xs mt-0.5">
-                      Average annual wages for 42 OECD and partner countries
+                      Average annual wages for the 38 OECD countries, plus nurse, doctor and teacher pay
+                    </p>
+                  </div>
+                </li>
+                <li className="flex items-start gap-3">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 mt-1.5 shrink-0" />
+                  <div>
+                    <a
+                      href="https://ilostat.ilo.org/topics/wages/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-sm font-semibold text-emerald-400 underline hover:text-emerald-300 transition-colors"
+                    >
+                      ILOSTAT
+                    </a>
+                    <p className="text-slate-400 text-xs mt-0.5">
+                      Average earnings by occupation group, and average wages for India and Brazil
                     </p>
                   </div>
                 </li>
@@ -329,7 +352,7 @@ export default function AboutPage() {
                       World Bank
                     </a>
                     <p className="text-slate-400 text-xs mt-0.5">
-                      GDP per capita and purchasing power parity (PPP) data
+                      GDP per capita, shown on the country list only
                     </p>
                   </div>
                 </li>

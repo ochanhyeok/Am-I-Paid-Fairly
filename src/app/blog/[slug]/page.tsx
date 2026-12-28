@@ -721,10 +721,7 @@ function DataDrivenContent({
           <p>
             These salary estimates are calculated using U.S. Bureau of Labor
             Statistics (BLS) occupational data as a baseline, adjusted per
-            country using OECD average wage data and World Bank GDP per capita
-            figures. purchasing power-adjusted values use World Bank purchasing power parity
-            factors. Big Mac counts are based on The Economist&apos;s Big Mac
-            Index data.
+            country using average wages at market exchange rates and ILO data on pay by occupation group, with national statistics for some jobs. Purchasing power figures and Big Mac counts use prices from The Economist&apos;s Big Mac Index.
           </p>
           <p>
             These figures are estimates intended for comparison purposes. Actual

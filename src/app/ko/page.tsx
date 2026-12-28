@@ -44,7 +44,7 @@ const FEATURED = [
 export default function KoHome() {
   const occupations = getOccupations().filter((o) => KO_OCCUPATIONS[o.slug]);
   const items = occupations.map((o) => ({ slug: o.slug, ko: KO_OCCUPATIONS[o.slug], en: o.title }));
-  const krRate = getCountry("KR")?.exchangeRate ?? 1320;
+  const krRate = getCountry("KR")?.exchangeRate ?? 1335;
   const categories = Object.keys(KO_CATEGORIES).filter((c) => occupations.some((o) => o.category === c));
 
   return keepNumbers(
@@ -142,8 +142,7 @@ export default function KoHome() {
       <section className="rounded-xl border border-slate-800 bg-slate-900/40 p-6 text-sm text-slate-400 leading-relaxed space-y-3">
         <h2 className="text-lg font-bold text-slate-100">데이터는 어디서 왔나요?</h2>
         <p>
-          미국 노동통계국(BLS)의 직업별 임금과 OECD 국가별 평균임금을 기준으로 각국 연봉을 추정합니다. 한국·일본·스웨덴·핀란드·덴마크·스페인의 IT 직군은 각국 공식 통계나
-          검증된 급여 데이터로 보정했습니다. 구매력은 이코노미스트 빅맥 지수의 국가별 빅맥 가격으로 계산합니다.
+          미국 노동통계국(BLS)의 직업별 중위임금에 나라별 평균임금(시장 환율)과 ILO의 직업군별 임금 비율을 적용해 추정합니다. 간호사, 의사, 교사와 IT 직군은 공식 통계나 검증된 급여 데이터가 있는 나라에서는 그 값에 맞췄습니다. 구매력은 이코노미스트 빅맥 지수의 국가별 빅맥 가격으로 계산합니다.
         </p>
         <p>
           내 연봉이 42개국 중 몇 나라의 추정 연봉보다 높은지 보는 기능은 현재{" "}

@@ -1,3 +1,4 @@
+import salaryBasis from "@/data/salary-basis.json";
 import type { Occupation, Country, SalaryEntry, BigMacEntry, City, CitySalaryEntry, OccupationDetails } from "@/types";
 
 import occupationsData from "@/data/occupations.json";
@@ -100,3 +101,13 @@ export function getOccupationDetails(slug: string): OccupationDetails | undefine
   return occupationDetails.find((d) => d.slug === slug);
 }
 
+
+// 이 나라·직업 연봉이 공식 직업별 통계에서 나온 값인지 (미국은 전부 BLS)
+export function isOfficialSalary(occupationSlug: string, countryCode: string): boolean {
+  if (countryCode === "US") return getOccupation(occupationSlug)?.blsMatch !== "none";
+  return ((salaryBasis as Record<string, string[]>)[occupationSlug] ?? []).includes(countryCode);
+}
+
+export function officialSalaryCountryCount(occupationSlug: string): number {
+  return ((salaryBasis as Record<string, string[]>)[occupationSlug] ?? []).length;
+}

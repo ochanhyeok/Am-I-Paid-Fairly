@@ -10,7 +10,7 @@ const BASE_URL = "https://amipaidfairly.com";
 
 // 빌드 시각이 아니라 실제 데이터/콘텐츠 갱신일을 lastmod로 쓴다.
 // 데이터 보정이나 페이지 구조 변경 시 이 날짜를 갱신할 것.
-const DATA_UPDATED = new Date("2026-12-12");
+const DATA_UPDATED = new Date("2026-12-28");
 const LEGAL_UPDATED = new Date("2026-03-01");
 
 export default function sitemap(): MetadataRoute.Sitemap {

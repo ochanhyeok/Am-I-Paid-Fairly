@@ -56,7 +56,7 @@ export default function CountriesPage() {
     "@context": "https://schema.org",
     "@type": "ItemList",
     name: "Salary by Country — 42 Countries Compared",
-    description: "Countries ranked by OECD average wage",
+    description: "Countries ranked by average wage",
     numberOfItems: sorted.length,
     itemListElement: sorted.slice(0, 10).map((country, i) => ({
       "@type": "ListItem",
@@ -87,7 +87,7 @@ export default function CountriesPage() {
             Salary by Country
           </h1>
           <p className="text-slate-400 text-sm mt-3">
-            {sorted.length} countries ranked by OECD average wage
+            {sorted.length} countries ranked by average wage
           </p>
         </header>
 
@@ -214,9 +214,7 @@ export default function CountriesPage() {
         {/* Footer */}
         <footer className="border-t border-dark-border pt-6 pb-8">
           <p className="text-slate-600 text-[11px] text-center leading-relaxed">
-            Average wages are from OECD data. GDP per capita from World Bank.
-            Non-OECD countries (India, China, Singapore, Brazil) use estimated
-            wage data. All figures are approximate.
+            Average wages are the latest OECD figures in local currency, converted at late-2026 market exchange rates. India and Brazil use ILO data, China and Singapore national statistics. GDP per capita is from the World Bank.
           </p>
         </footer>
       </div>

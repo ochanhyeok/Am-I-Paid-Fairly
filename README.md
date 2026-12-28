@@ -127,12 +127,17 @@
 
 | 소스 | 데이터 |
 |------|--------|
-| U.S. Bureau of Labor Statistics (BLS) | 직업별 기준 연봉 (미국) |
-| OECD | 국가별 평균 임금 |
+| U.S. Bureau of Labor Statistics (BLS) | 직업별 중위 연봉 (미국, 2025년 5월) |
+| OECD | 국가별 평균 임금(현지 통화), 간호사·의사·교사 보수 |
+| ILOSTAT | 직업군별 상대 임금 |
+| 각국 통계청 등 | 소프트웨어 개발자 연봉 (20개국) |
+| ECB | 환율 (2026년 10~12월 평균) |
 | World Bank | GDP per capita |
 | The Economist 빅맥 지수 | PPP + 물가 비교 |
 | Numbeo | 도시별 생활비 지수 (COL Multiplier) |
 
+> 원자료는 `data-sources/`에 있고 `node scripts/generate-salaries.mjs && node scripts/generate-city-salaries.mjs`로 `src/data/`를 다시 만듭니다.
+>
 > 모든 연봉 데이터는 공식 데이터 기반 추정치입니다. 실제 연봉은 경력, 회사, 지역에 따라 다릅니다.
 
 ---

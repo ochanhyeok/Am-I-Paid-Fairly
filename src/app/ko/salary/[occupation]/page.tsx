@@ -8,6 +8,7 @@ import {
   getOccupation,
   getSalaryEntries,
   getCountries,
+  officialSalaryCountryCount,
 } from "@/lib/data-loader";
 import { KO_OCCUPATIONS, koCountry, koCategory, koOccupation, SITE } from "@/i18n/ko";
 import { formatKRW, formatUSD, formatLocal, josa } from "@/i18n/ko-format";
@@ -39,7 +40,7 @@ export async function generateMetadata({ params }: PageParams): Promise<Metadata
   const name = koOccupation(slug, occ.title);
   const entries = getSalaryEntries(slug);
   const kr = entries.find((e) => e.countryCode === "KR");
-  const krw = kr ? formatKRW(kr.estimatedSalary * (getCountries().find((c) => c.code === "KR")?.exchangeRate ?? 1320)) : "";
+  const krw = kr ? formatKRW(kr.estimatedSalary * (getCountries().find((c) => c.code === "KR")?.exchangeRate ?? 1335)) : "";
   const title = `${name} 연봉 국가별 비교 (2026) — 42개국 | AIPF`;
   const description = `${name} 연봉을 42개국과 비교합니다.${krw ? ` 한국 추정치 약 ${krw},` : ""} 미국 ${formatUSD(occ.baseUSA)}. 빅맥 가격으로 본 구매력과 국가별 순위까지 한눈에.`;
   const url = `${SITE}/ko/salary/${slug}`;
@@ -138,7 +139,7 @@ export default async function KoOccupationPage({ params }: PageParams) {
         <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-4">
           <p className="text-xs text-slate-500 mb-1">미국 추정 연봉</p>
           <p className="text-xl font-bold text-white">{formatUSD(occ.baseUSA)}</p>
-          <p className="text-xs text-slate-500 mt-1">미국 노동통계국(BLS) 기준</p>
+          <p className="text-xs text-slate-500 mt-1">미국 노동통계국(BLS) 중위임금</p>
         </div>
         <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-4">
           <p className="text-xs text-slate-500 mb-1">구매력 기준 1위</p>
@@ -207,8 +208,16 @@ export default async function KoOccupationPage({ params }: PageParams) {
       <h2 className="text-xl font-bold text-slate-100 mb-3">이 수치는 어떻게 계산했나요?</h2>
       <div className="text-sm text-slate-400 leading-relaxed space-y-3 mb-10">
         <p>
-          미국 노동통계국(BLS)의 직업별 임금과 OECD 국가별 평균임금을 바탕으로 각국 연봉을 추정했습니다. 한국·일본·스웨덴·핀란드·덴마크·스페인의 IT 직군은
-          각국 공식 통계나 검증된 급여 데이터로 보정했습니다. 한국 개발자 수치는 고용보험 기반 급여 데이터(잡플래닛)에 맞췄습니다.
+          미국 노동통계국(BLS)의 직업별 중위임금에 나라별 평균임금(시장 환율)과 ILO의 직업군별 임금 비율을 적용해 추정합니다. 간호사, 의사, 교사와 IT 직군은 공식 통계나 검증된 급여 데이터가 있는 나라에서는 그 값에 맞췄습니다. 한국 개발자 수치는 고용보험 기반 급여 데이터(잡플래닛)에 맞췄습니다.
+        </p>
+        <p>
+          {officialSalaryCountryCount(occ.slug) > 0
+            ? `이 직업은 미국 말고도 ${officialSalaryCountryCount(occ.slug)}개국에서 발표된 직업별 보수를 쓰고, 나머지 나라는 모델 추정치입니다.`
+            : "이 직업은 미국만 직업별 통계를 그대로 쓰고, 다른 나라는 모두 모델 추정치입니다."}
+          {occ.blsMatch === "broad" && occ.socTitle
+            ? ` 미국 통계에 이 직업이 따로 없어서 가장 가까운 직업군(${occ.socTitle})의 중위임금을 썼습니다. 같은 직업군으로 묶인 직업끼리는 숫자가 같아요.`
+            : ""}
+          {occ.blsMatch === "none" ? " 미국 노동통계국이 이 직업의 임금을 발표하지 않아서 미국 수치도 자체 추정치입니다." : ""}
         </p>
         <p>
           빅맥 환산 금액은 미국과 현지의 빅맥 가격 비율로 연봉을 보정한 값입니다. 세계은행의 구매력평가(PPP)가 아니라 이해하기 쉬운 근사치이며, 주거비나 세금은 반영하지 않습니다.

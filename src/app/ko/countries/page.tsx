@@ -5,9 +5,9 @@ import { getCountries, getSalaryEntry, getBigMacEntry } from "@/lib/data-loader"
 import { koCountry, SITE } from "@/i18n/ko";
 import { formatUSD } from "@/i18n/ko-format";
 
-const title = "국가별 평균 연봉 비교 — 42개국 OECD 평균임금·개발자 연봉 | AIPF";
+const title = "국가별 평균 연봉 비교 — 42개국 평균임금·개발자 연봉 | AIPF";
 const description =
-  "42개국의 OECD 평균임금, 1인당 GDP, 소프트웨어 엔지니어 연봉 추정치, 빅맥 가격을 한 표로 비교합니다.";
+  "42개국의 평균임금, 1인당 GDP, 소프트웨어 엔지니어 연봉 추정치, 빅맥 가격을 한 표로 비교합니다.";
 
 export const metadata: Metadata = {
   title,
@@ -34,9 +34,9 @@ export default function KoCountriesPage() {
     <main className="max-w-5xl mx-auto px-4 py-10">
       <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-100 mb-3">국가별 평균 연봉 비교 (42개국)</h1>
       <p className="text-slate-300 leading-relaxed mb-8">
-        OECD 평균임금이 높은 순서로 정렬했습니다.{" "}
-        {kr ? <>한국의 OECD 평균임금은 {formatUSD(kr.oecdAvgWage)}입니다. </> : null}
-        OECD 평균임금은 물가 차이를 반영한 구매력평가(PPP) 기준 달러라서, 시장 환율로 바꾼 금액과 다릅니다.
+        평균임금이 높은 순서로 정렬했습니다.{" "}
+        {kr ? <>한국의 평균임금은 {formatUSD(kr.oecdAvgWage)}입니다. </> : null}
+        현지 통화로 발표된 최신 평균임금을 2026년 10~12월 평균 환율로 바꾼 금액이라, OECD 홈페이지에 나오는 구매력평가(PPP) 달러와는 다릅니다.
         개발자 연봉은 이 사이트의 소프트웨어 엔지니어 추정치이며, 빅맥 가격은 구매력 계산에 쓰는 미국 달러 환산 가격입니다.
       </p>
       <div className="overflow-x-auto rounded-xl border border-slate-800">
@@ -44,7 +44,7 @@ export default function KoCountriesPage() {
           <thead className="bg-slate-900 text-slate-400">
             <tr>
               <th className="px-3 py-2 text-left">국가</th>
-              <th className="px-3 py-2 text-right">OECD 평균임금(PPP)</th>
+              <th className="px-3 py-2 text-right">평균임금</th>
               <th className="px-3 py-2 text-right hidden sm:table-cell">1인당 GDP</th>
               <th className="px-3 py-2 text-right">개발자 연봉</th>
               <th className="px-3 py-2 text-right hidden sm:table-cell">빅맥 가격</th>
@@ -72,7 +72,7 @@ export default function KoCountriesPage() {
         </table>
       </div>
       <p className="text-xs text-slate-500 mt-4">
-        출처: OECD 평균임금, 세계은행 1인당 GDP, 이코노미스트 빅맥 지수. 연봉은 Am I Paid Fairly 추정치입니다.
+        출처: OECD 평균임금(인도·브라질은 ILO, 중국·싱가포르는 각국 통계), 세계은행 1인당 GDP, 이코노미스트 빅맥 지수. 연봉은 Am I Paid Fairly 추정치입니다.
       </p>
     </main>
   );

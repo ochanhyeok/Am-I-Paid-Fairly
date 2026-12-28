@@ -32,7 +32,7 @@
 
 | 파일 | 크기 | 엔트리 | 구조 |
 |------|------|--------|------|
-| `occupations.json` | 22KB | 175개 | slug, title, category, baseUSA, sectorMultiplier |
+| `occupations.json` | 22KB | 175개 | slug, title, category, baseUSA(BLS 중위), soc, blsMatch, socTitle |
 | `countries.json` | 8.5KB | 42개 | code, name, slug, flag, currency, exchangeRate, oecdAvgWage, gdpPerCapita |
 | `salaries.json` | 709KB | 7,350 | occupationSlug, countryCode, estimatedSalary, pppAdjusted |
 | `bigmac.json` | 2.8KB | 42개 | countryCode, localPrice, dollarPrice |
@@ -60,7 +60,7 @@
 ### 국가 레벨
 
 ```
-estimatedSalary = baseUSA × countryRatio × sectorMultiplier
+estimatedSalary = baseUSA × 평균임금 비율(시장 환율) × 직업군 상대임금 비율(ILO), 일부 직업은 공식 통계 (scripts/generate-salaries.mjs)
 pppAdjusted = estimatedSalary × (US_bigmac / country_bigmac)
 ```
 
@@ -229,7 +229,7 @@ colAdjustedChange = (toCity.colAdjusted - fromCity.colAdjusted) / fromCity.colAd
 ```typescript
 interface Occupation {
   slug: string; title: string; category: string;
-  baseUSA: number; sectorMultiplier: number;
+  baseUSA: number; soc: string | null;
 }
 
 interface Country {
