@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://amipaidfairly.com"),
   title: "Am I Paid Fairly? — Global Salary Comparison",
   description:
-    "Compare your salary with the same job in 42 countries. See your global percentile, world salary map, and Big Mac purchasing power. Free, no login required.",
+    "Compare your salary with the same job in 42 countries. See how many countries you out-earn, a world salary map, and Big Mac purchasing power. Free, no login required.",
   keywords: [
     "salary comparison",
     "global salary",
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Am I Paid Fairly? — Global Salary Comparison",
     description:
-      "Compare your salary with the same job in 42 countries. See your global percentile, world salary map, and Big Mac purchasing power.",
+      "Compare your salary with the same job in 42 countries. See how many countries you out-earn, a world salary map, and Big Mac purchasing power.",
     url: "https://amipaidfairly.com",
     siteName: "Am I Paid Fairly?",
     type: "website",

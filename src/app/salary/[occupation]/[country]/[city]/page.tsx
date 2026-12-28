@@ -217,8 +217,8 @@ export default async function CityDetailPage({ params }: PageProps) {
       answer: `After adjusting for cost of living, the real purchasing power of a ${occupation.title} salary in ${city.name} is equivalent to ${formatCurrency(citySalary.colAdjusted)} USD. The city has a cost of living multiplier of ${city.colMultiplier}x relative to the national average.`,
     },
     {
-      question: `How does ${city.name} rank globally for ${occupation.title} salaries?`,
-      answer: `A ${occupation.title} in ${city.name} earns more than ${cityPercentile}% of ${occupation.title}s across 86+ global cities.`,
+      question: `How does ${city.name} rank for ${occupation.title} salaries?`,
+      answer: `A ${occupation.title} in ${city.name} is estimated to earn more than in ${Math.round(cityPercentile * 0.98)} of the other 97 cities we cover. This compares city estimates, not individual people.`,
     },
   ];
 
@@ -470,9 +470,9 @@ export default async function CityDetailPage({ params }: PageProps) {
             </h2>
 
             <div className="flex items-center justify-between mb-2">
-              <p className="text-slate-300 text-sm">City Percentile</p>
+              <p className="text-slate-300 text-sm">Compared with 98 city estimates</p>
               <p className={`text-sm font-bold ${percentileTextColor}`}>
-                {formatPercentile(cityPercentile)}
+                {formatPercentile(cityPercentile, 98)}
               </p>
             </div>
 
@@ -490,9 +490,7 @@ export default async function CityDetailPage({ params }: PageProps) {
             </div>
 
             <p className="text-slate-500 text-xs mt-3">
-              A {occupation.title} in {city.name} earns more than{" "}
-              <span className="text-slate-300 font-medium">{cityPercentile}%</span>{" "}
-              of {occupation.title}s across 86+ global cities.
+              This compares city estimates with each other, not individual {occupation.title}s.
             </p>
           </div>
 

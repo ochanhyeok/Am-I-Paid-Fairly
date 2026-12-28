@@ -459,8 +459,8 @@ export default async function RelocatePage({ params }: PageProps) {
                   <p className="text-slate-500 text-xs mt-1">vs national avg</p>
                 </div>
                 <div className="bg-slate-800/50 rounded-xl p-4">
-                  <p className="text-slate-500 text-xs mb-1">City Percentile</p>
-                  <p className={`text-xl font-bold ${getPercentileColor(percentileA)}`}>{formatPercentile(percentileA)}</p>
+                  <p className="text-slate-500 text-xs mb-1">vs 98 city estimates</p>
+                  <p className={`text-xl font-bold ${getPercentileColor(percentileA)}`}>{formatPercentile(percentileA, 98)}</p>
                   <div className="w-full bg-slate-700 rounded-full h-2 mt-2 overflow-hidden">
                     <div className={`h-full rounded-full ${getPercentileBarColor(percentileA)}`} style={{ width: `${percentileA}%` }} />
                   </div>
@@ -520,8 +520,8 @@ export default async function RelocatePage({ params }: PageProps) {
                   <p className="text-slate-500 text-xs mt-1">vs national avg</p>
                 </div>
                 <div className="bg-slate-800/50 rounded-xl p-4">
-                  <p className="text-slate-500 text-xs mb-1">City Percentile</p>
-                  <p className={`text-xl font-bold ${getPercentileColor(percentileB)}`}>{formatPercentile(percentileB)}</p>
+                  <p className="text-slate-500 text-xs mb-1">vs 98 city estimates</p>
+                  <p className={`text-xl font-bold ${getPercentileColor(percentileB)}`}>{formatPercentile(percentileB, 98)}</p>
                   <div className="w-full bg-slate-700 rounded-full h-2 mt-2 overflow-hidden">
                     <div className={`h-full rounded-full ${getPercentileBarColor(percentileB)}`} style={{ width: `${percentileB}%` }} />
                   </div>

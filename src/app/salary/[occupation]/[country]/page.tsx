@@ -11,7 +11,6 @@ import {
   getCitySalaryEntriesByCountry,
   getCity,
   getOccupationDetails,
-  getExperienceLevels,
 } from "@/lib/data-loader";
 import { getCountryInsight } from "@/data/country-insights";
 import { VISA_GUIDES } from "@/data/visa-guides";
@@ -35,8 +34,6 @@ import {
 import SalaryPeriodToggle from "@/components/SalaryPeriodToggle";
 import PercentileDistributionBar from "@/components/PercentileDistributionBar";
 import PPPToggle from "@/components/PPPToggle";
-import ExperienceLevelSection from "@/components/ExperienceLevelSection";
-import SpecializationsGrid from "@/components/SpecializationsGrid";
 
 // --- 국가+직업 FAQ 헬퍼 ---
 
@@ -48,7 +45,6 @@ function buildCountryFaqItems(
   currency: string,
   currencySymbol: string,
   pppAdjusted: number,
-  globalPercentile: number,
   currentRank: number,
   rankedCountries: { country: { name: string }; estimatedSalary: number }[],
   bigMacCount: number,
@@ -58,11 +54,11 @@ function buildCountryFaqItems(
   const neighborBelow = currentRank < rankedCountries.length ? rankedCountries[currentRank] : null;
 
   const neighborComparison = neighborAbove && neighborBelow
-    ? `${countryName} ranks #${currentRank} globally, just behind ${neighborAbove.country.name} (${formatCurrency(neighborAbove.estimatedSalary)} USD) and ahead of ${neighborBelow.country.name} (${formatCurrency(neighborBelow.estimatedSalary)} USD).`
+    ? `${countryName} ranks #${currentRank} of ${rankedCountries.length}, just behind ${neighborAbove.country.name} (${formatCurrency(neighborAbove.estimatedSalary)} USD) and ahead of ${neighborBelow.country.name} (${formatCurrency(neighborBelow.estimatedSalary)} USD).`
     : neighborAbove
-      ? `${countryName} ranks #${currentRank} globally, just behind ${neighborAbove.country.name} (${formatCurrency(neighborAbove.estimatedSalary)} USD).`
+      ? `${countryName} ranks #${currentRank} of ${rankedCountries.length}, just behind ${neighborAbove.country.name} (${formatCurrency(neighborAbove.estimatedSalary)} USD).`
       : neighborBelow
-        ? `${countryName} ranks #${currentRank} globally, ahead of ${neighborBelow.country.name} (${formatCurrency(neighborBelow.estimatedSalary)} USD).`
+        ? `${countryName} ranks #${currentRank} of ${rankedCountries.length}, ahead of ${neighborBelow.country.name} (${formatCurrency(neighborBelow.estimatedSalary)} USD).`
         : `${countryName} ranks #${currentRank} out of ${rankedCountries.length} countries.`;
 
   const pppNote = pppAdjusted >= estimatedSalary
@@ -72,7 +68,7 @@ function buildCountryFaqItems(
   return [
     {
       question: `What is the average ${occupationTitle} salary in ${countryName}?`,
-      answer: `The estimated annual salary for a ${occupationTitle} in ${countryName} is ${formatCurrency(estimatedSalary)} USD, which is approximately ${formatCurrency(localSalary, currencySymbol)} ${currency} at current exchange rates. This places ${countryName} at #${currentRank} out of ${rankedCountries.length} countries for this occupation.`,
+      answer: `The estimated annual salary for a ${occupationTitle} in ${countryName} is ${formatCurrency(estimatedSalary)} USD, which is approximately ${formatCurrency(localSalary, currencySymbol)} ${currency} at the exchange rate used on this site. This places ${countryName} at #${currentRank} out of ${rankedCountries.length} countries for this occupation.`,
     },
     {
       question: `How does ${countryName}'s tax system affect ${occupationTitle} take-home pay?`,
@@ -80,11 +76,11 @@ function buildCountryFaqItems(
     },
     {
       question: `Is ${countryName} a good place to work as a ${occupationTitle}?`,
-      answer: `${countryName} offers a ${occupationTitle} salary in the ${globalPercentile >= 50 ? "upper" : globalPercentile >= 30 ? "middle" : "lower"} range globally, ranking #${currentRank} out of ${rankedCountries.length} countries. ${bigMacCount > 0 ? `With a Big Mac purchasing power of ${formatNumber(bigMacCount)} burgers per year, ${countryName} ${pppAdjusted >= estimatedSalary ? "offers strong real purchasing power" : "has a higher cost of living that reduces real purchasing power"}.` : `The purchasing power-adjusted salary of ${formatCurrency(pppAdjusted)} USD provides additional context on the real value of this compensation.`}`,
+      answer: `${countryName} ranks #${currentRank} of the ${rankedCountries.length} countries we estimate for ${occupationTitle} pay. ${bigMacCount > 0 ? `With a Big Mac purchasing power of ${formatNumber(bigMacCount)} burgers per year, ${countryName} ${pppAdjusted >= estimatedSalary ? "offers strong real purchasing power" : "has a higher cost of living that reduces real purchasing power"}.` : `The purchasing power-adjusted salary of ${formatCurrency(pppAdjusted)} USD provides additional context on the real value of this compensation.`}`,
     },
     {
-      question: `How does ${occupationTitle} salary in ${countryName} compare to neighboring countries?`,
-      answer: `${neighborComparison} Across all ${rankedCountries.length} countries tracked, ${occupationTitle}s in ${countryName} earn more than ${globalPercentile}% of their peers worldwide.`,
+      question: `Which countries are closest to ${countryName} for ${occupationTitle} pay?`,
+      answer: `${neighborComparison}`,
     },
     {
       question: `What is the cost of living impact on ${occupationTitle} salary in ${countryName}?`,
@@ -175,7 +171,7 @@ export async function generateMetadata({
     },
     other: {
       "tldr": salaryEntry
-        ? `${occupation.title} salary in ${country.name}: ${formatCurrency(salaryEntry.estimatedSalary)} USD/year, ranked #${rank} of ${sorted.length} countries globally.`
+        ? `${occupation.title} salary in ${country.name}: ${formatCurrency(salaryEntry.estimatedSalary)} USD/year, ranked #${rank} of ${sorted.length} countries.`
         : `${occupation.title} salary in ${country.name}: see estimated salary, purchasing power, and global ranking.`,
     },
   };
@@ -266,7 +262,6 @@ export default async function OccupationCountryPage({ params }: PageProps) {
 
   // 경력 레벨 + 전문분야 데이터
   const occupationDetails = getOccupationDetails(occSlug);
-  const experienceLevels = getExperienceLevels(occSlug, occupation.category);
 
   // Percentile bar 색상 (70/40 임계값 통일)
   const percentileColor =
@@ -292,7 +287,6 @@ export default async function OccupationCountryPage({ params }: PageProps) {
     country.currency,
     country.currencySymbol,
     salaryEntry.pppAdjusted,
-    globalPercentile,
     currentRank,
     rankedCountries,
     bigMacCount,
@@ -311,34 +305,7 @@ export default async function OccupationCountryPage({ params }: PageProps) {
     })),
   };
 
-  // Occupation JSON-LD (Google estimatedSalary rich result) — 국가별
   const percentileDist = calculatePercentileDistribution(occSlug);
-  const occupationJsonLd = percentileDist
-    ? {
-        "@context": "https://schema.org/",
-        "@type": "Occupation",
-        name: occupation.title,
-        ...(occupationDetails?.description ? { description: occupationDetails.description } : {}),
-        ...(occupationDetails?.typicalEducation ? { educationRequirements: occupationDetails.typicalEducation } : {}),
-        occupationLocation: {
-          "@type": "Country",
-          name: country.name,
-        },
-        estimatedSalary: [
-          {
-            "@type": "MonetaryAmountDistribution",
-            name: "base",
-            currency: "USD",
-            unitText: "YEAR",
-            median: salaryEntry.estimatedSalary,
-            percentile10: percentileDist.percentile10,
-            percentile25: percentileDist.percentile25,
-            percentile75: percentileDist.percentile75,
-            percentile90: percentileDist.percentile90,
-          },
-        ],
-      }
-    : null;
 
   return (
     <>
@@ -361,12 +328,6 @@ export default async function OccupationCountryPage({ params }: PageProps) {
           }),
         }}
       />
-      {occupationJsonLd && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(occupationJsonLd) }}
-        />
-      )}
 
       <main className="min-h-screen bg-gradient-to-br from-slate-950 to-slate-900 px-4 py-8">
         <div className="max-w-2xl mx-auto flex flex-col gap-8">
@@ -394,7 +355,7 @@ export default async function OccupationCountryPage({ params }: PageProps) {
               Estimated based on OECD &amp; BLS data
             </p>
             <p className="text-slate-300 text-sm mt-2 max-w-xl mx-auto">
-              A {occupation.title} in {country.name} earns an estimated {formatCurrency(salaryEntry.estimatedSalary)} USD per year, ranking #{currentRank} out of {rankedCountries.length} countries globally.
+              A {occupation.title} in {country.name} earns an estimated {formatCurrency(salaryEntry.estimatedSalary)} USD per year, ranking #{currentRank} out of {rankedCountries.length} countries.
             </p>
 
             {/* Country Quick Nav */}
@@ -409,7 +370,7 @@ export default async function OccupationCountryPage({ params }: PageProps) {
             {/* Compact Percentile Indicator */}
             <div className="flex items-center justify-center gap-3 mt-2">
               <span className={`text-lg font-bold ${percentileTextColor}`}>
-                Top {100 - globalPercentile}%
+                {formatPercentile(globalPercentile)}
               </span>
               <div className="w-32 bg-slate-800 rounded-full h-2 overflow-hidden">
                 <div
@@ -450,7 +411,7 @@ export default async function OccupationCountryPage({ params }: PageProps) {
                 <p className="text-slate-500 text-xs mb-1">
                   Local Currency ({country.currency})
                 </p>
-                <p className="text-2xl font-bold text-slate-50">
+                <p className="text-lg sm:text-2xl font-bold text-slate-50">
                   {formatCurrency(localSalary, country.currencySymbol)}
                 </p>
                 <p className="text-slate-500 text-xs mt-1">per year</p>
@@ -510,9 +471,9 @@ export default async function OccupationCountryPage({ params }: PageProps) {
 
             <div className="flex items-center justify-between mb-2">
               <p className="text-slate-300 text-sm">
-                Global Percentile
+                Compared with {rankedCountries.length} country estimates
               </p>
-              <p className={`text-sm font-bold ${percentileTextColor}`}>
+              <p className={`shrink-0 whitespace-nowrap text-sm font-bold ${percentileTextColor}`}>
                 {formatPercentile(globalPercentile)}
               </p>
             </div>
@@ -532,9 +493,7 @@ export default async function OccupationCountryPage({ params }: PageProps) {
             </div>
 
             <p className="text-slate-500 text-xs mt-3">
-              A {occupation.title} in {country.name} earns more than{" "}
-              <span className="text-slate-300 font-medium">{globalPercentile}%</span> of{" "}
-              {occupation.title}s worldwide.
+              This compares national estimates with each other, not individual {occupation.title}s.
               Ranked <span className="text-slate-300 font-medium">#{currentRank}</span> out of{" "}
               {rankedCountries.length} countries.
             </p>
@@ -547,7 +506,7 @@ export default async function OccupationCountryPage({ params }: PageProps) {
                 Where {country.name} Ranks
               </h2>
               <p className="text-slate-500 text-xs mb-4">
-                {country.flag} {country.name}&apos;s {occupation.title} salary within the global distribution
+                {country.flag} {country.name}&apos;s {occupation.title} salary next to the other country estimates
               </p>
               <PercentileDistributionBar
                 percentile10={percentileDist.percentile10}
@@ -561,22 +520,7 @@ export default async function OccupationCountryPage({ params }: PageProps) {
             </div>
           )}
 
-          {/* Experience Level Section */}
-          <ExperienceLevelSection
-            baseSalary={salaryEntry.estimatedSalary}
-            experienceLevels={experienceLevels}
-            occupationTitle={occupation.title}
-            context={`in ${country.name}`}
-          />
 
-          {/* Specializations Grid */}
-          {occupationDetails?.specializations && occupationDetails.specializations.length > 0 && (
-            <SpecializationsGrid
-              specializations={occupationDetails.specializations}
-              baseSalary={salaryEntry.estimatedSalary}
-              occupationTitle={occupation.title}
-            />
-          )}
 
           {/* Visual Comparison Bar Chart */}
           <div className="bg-dark-card border border-dark-border rounded-2xl p-6">
@@ -850,7 +794,7 @@ export default async function OccupationCountryPage({ params }: PageProps) {
                   <strong className="text-slate-200">
                     {formatCurrency(localSalary, country.currencySymbol)} {country.currency}
                   </strong>{" "}
-                  at current exchange rates. This places {country.name} at{" "}
+                  at the exchange rate used on this site. This places {country.name} at{" "}
                   <strong className="text-slate-200">
                     #{currentRank} out of {rankedCountries.length} countries
                   </strong>{" "}
@@ -928,14 +872,12 @@ export default async function OccupationCountryPage({ params }: PageProps) {
 
             <section>
               <h2 className="text-lg font-bold text-slate-100 mb-3">
-                How {country.name} Compares Globally
+                How {country.name} Compares
               </h2>
               <div className="text-slate-400 text-sm leading-relaxed space-y-3">
                 <p>
-                  Among the {rankedCountries.length} countries we track, a{" "}
-                  {occupation.title} in {country.name} earns more than{" "}
-                  <strong className="text-slate-200">{globalPercentile}%</strong>{" "}
-                  of {occupation.title}s worldwide.
+                  Our {occupation.title} estimate for {country.name} ranks{" "}
+                  <strong className="text-slate-200">#{currentRank}</strong> of {rankedCountries.length} countries.
                   {rankedCountries.length > 0 && (
                     <> The highest-paying country for this role is{" "}
                       <strong className="text-slate-200">

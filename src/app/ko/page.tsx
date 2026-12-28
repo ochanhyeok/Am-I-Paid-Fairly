@@ -7,7 +7,7 @@ import { formatKRW, formatUSD } from "@/i18n/ko-format";
 import KoOccupationPicker from "@/components/ko/KoOccupationPicker";
 import ReportCta from "@/components/ReportCta";
 
-const title = "내 연봉, 세계 기준으로는? — 42개국 직업별 연봉 비교 | AIPF";
+const title = "내 연봉, 42개국과 비교하면? 직업별 해외 연봉 | AIPF";
 const description =
   "175개 직업의 연봉을 한국·미국·일본·독일 등 42개국과 비교하세요. 원화 환산, 국가별 순위, 빅맥 가격으로 본 구매력까지 무료로 제공합니다.";
 
@@ -51,11 +51,11 @@ export default function KoHome() {
     <main className="max-w-5xl mx-auto px-4 py-12">
       <section className="text-center mb-12">
         <h1 className="text-3xl sm:text-5xl font-extrabold text-slate-100 mb-4 leading-tight">
-          내 연봉, 세계 기준으로는
+          내 연봉, 42개국과 비교하면
           <br className="hidden sm:block" /> 어느 정도일까?
         </h1>
         <p className="text-slate-400 max-w-2xl mx-auto mb-8">
-          175개 직업의 연봉을 42개국과 비교합니다. 국가별 순위와 원화 환산, 빅맥 가격으로 본 구매력까지 확인하세요. 무료이며 로그인도 필요 없습니다.
+          175개 직업의 연봉을 42개국과 비교합니다. 국가별 순위와 원화 환산, 빅맥 가격으로 환산한 구매력까지 확인하세요. 무료이며 로그인도 필요 없습니다.
         </p>
         <KoOccupationPicker items={items} />
         <ReportCta locale="ko" country="KR" className="mx-auto mt-6 max-w-xl" />
@@ -146,7 +146,7 @@ export default function KoHome() {
           검증된 급여 데이터로 보정했습니다. 구매력은 이코노미스트 빅맥 지수의 국가별 빅맥 가격으로 계산합니다.
         </p>
         <p>
-          내 연봉이 세계에서 상위 몇 %인지 계산하는 기능은 현재{" "}
+          내 연봉이 42개국 중 몇 나라의 추정 연봉보다 높은지 보는 기능은 현재{" "}
           <Link href="/" hrefLang="en" className="text-blue-400 hover:text-blue-300 underline">
             영어판 계산기
           </Link>

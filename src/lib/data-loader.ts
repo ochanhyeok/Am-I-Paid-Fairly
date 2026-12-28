@@ -1,5 +1,4 @@
-import type { Occupation, Country, SalaryEntry, BigMacEntry, City, CitySalaryEntry, OccupationDetails, ExperienceLevels } from "@/types";
-import { getCategoryExperienceDefaults } from "./experience-defaults";
+import type { Occupation, Country, SalaryEntry, BigMacEntry, City, CitySalaryEntry, OccupationDetails } from "@/types";
 
 import occupationsData from "@/data/occupations.json";
 import countriesData from "@/data/countries.json";
@@ -101,8 +100,3 @@ export function getOccupationDetails(slug: string): OccupationDetails | undefine
   return occupationDetails.find((d) => d.slug === slug);
 }
 
-export function getExperienceLevels(slug: string, category: string): ExperienceLevels {
-  const details = occupationDetails.find((d) => d.slug === slug);
-  if (details) return details.experienceLevels;
-  return getCategoryExperienceDefaults(category);
-}

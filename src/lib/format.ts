@@ -8,14 +8,12 @@ export function formatCurrency(
   return `${currencySymbol}${formatted}`;
 }
 
-// 상위% 포맷: "Top 32%" 또는 "Bottom 12%"
-export function formatPercentile(value: number): string {
-  if (value >= 50) {
-    const top = 100 - Math.round(value);
-    return `Top ${Math.max(top, 1)}%`;
-  }
-  const bottom = Math.round(value);
-  return `Bottom ${Math.max(bottom, 1)}%`;
+// "Above 32 of 42": 나라별(도시별) 추정치 가운데 몇 곳보다 높은지. 전 세계 개인의 순위가 아니므로 "Top N%"라고 쓰지 않는다
+export function countBelow(percent: number, total = 42): number {
+  return Math.round((percent * total) / 100);
+}
+export function formatPercentile(percent: number, total = 42): string {
+  return `Above ${countBelow(percent, total)} of ${total}`;
 }
 
 // 숫자 포맷: "8,181"

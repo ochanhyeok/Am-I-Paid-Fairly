@@ -33,7 +33,7 @@ export default function KoTakeHomePage() {
       </nav>
       <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-50 mb-3">연봉 실수령액 계산기 (2026)</h1>
       <p className="text-slate-400 leading-relaxed mb-8">
-        세전 연봉을 넣으면 소득세와 4대보험을 뺀 실수령액을 보여 줍니다. 같은 연봉이 다른 6개국에서는 얼마가 남는지도 함께 비교해 보세요. 기본값은
+        세전 연봉을 넣으면 나라별 소득세와 사회보험료(한국은 4대보험)를 뺀 예상 실수령액을 보여 줍니다. 같은 연봉이 다른 6개국에서는 얼마가 남는지도 함께 비교해 보세요. 기본값은
         나라별 소프트웨어 엔지니어 연봉 추정치입니다.
       </p>
       <TakeHomeCalculator locale="ko" countries={countries} usBigMac={usBigMac} />

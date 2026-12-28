@@ -389,14 +389,13 @@ export default function AboutPage() {
                   <li className="flex items-start gap-2">
                     <span className="text-slate-500 mt-0.5">&bull;</span>
                     <span><strong className="text-slate-300">No experience-level breakdown.</strong>{" "}
-                    We currently show median/average figures. Entry-level positions typically earn
-                    30-50% less, while senior roles may earn 50-100% more.</span>
+                    Each figure is one national estimate per occupation. Junior pay is usually lower and
+                    senior pay higher, but we don&apos;t have sourced figures by level, so we don&apos;t publish them.</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="text-slate-500 mt-0.5">&bull;</span>
-                    <span><strong className="text-slate-300">No tax calculations.</strong>{" "}
-                    All figures are gross (before tax). Take-home pay varies significantly by country
-                    due to different tax structures and social contributions.</span>
+                    <span><strong className="text-slate-300">Gross pay.</strong>{" "}
+                    Salary pages show pay before tax. The take-home calculator covers seven countries.</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="text-slate-500 mt-0.5">&bull;</span>

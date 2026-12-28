@@ -1,4 +1,4 @@
-import type { SalaryResult, CountryComparison, City, CitySalaryEntry, RelocationResult, ExperienceLevels } from "@/types";
+import type { SalaryResult, CountryComparison, City, CitySalaryEntry, RelocationResult } from "@/types";
 import {
   getOccupation,
   getCountry,
@@ -45,10 +45,10 @@ export function calculateGlobalPercentile(
   if (entries.length === 0) return 50;
 
   const salaries = entries.map((e) => e.estimatedSalary).sort((a, b) => a - b);
-  const belowCount = salaries.filter((s) => s <= userSalaryUSD).length;
+  const belowCount = salaries.filter((s) => s < userSalaryUSD).length;
 
-  // 0~100 범위 (높을수록 상위)
-  return Math.round((belowCount / salaries.length) * 100);
+  // 내 연봉보다 추정치가 낮은 나라의 비율(0~100). 개인의 세계 순위가 아니다
+  return (belowCount / salaries.length) * 100;
 }
 
 // 유저 입력 → 글로벌 비교 결과
@@ -179,25 +179,6 @@ export function calculatePercentileDistribution(
   };
 }
 
-// --- 경력 레벨별 연봉 계산 ---
-
-export interface ExperienceSalaries {
-  entry: number;
-  mid: number;
-  senior: number;
-}
-
-export function calculateExperienceSalaries(
-  baseSalary: number,
-  experienceLevels: ExperienceLevels
-): ExperienceSalaries {
-  return {
-    entry: Math.round(baseSalary * experienceLevels.entry.multiplier),
-    mid: Math.round(baseSalary * experienceLevels.mid.multiplier),
-    senior: Math.round(baseSalary * experienceLevels.senior.multiplier),
-  };
-}
-
 // --- 도시 관련 계산 함수 ---
 
 // 도시 연봉의 빅맥 환산
@@ -217,9 +198,9 @@ export function calculateCityPercentile(
   if (entries.length === 0) return 50;
 
   const salaries = entries.map((e) => e.estimatedSalary).sort((a, b) => a - b);
-  const belowCount = salaries.filter((s) => s <= citySalaryUSD).length;
+  const belowCount = salaries.filter((s) => s < citySalaryUSD).length;
 
-  return Math.round((belowCount / salaries.length) * 100);
+  return (belowCount / salaries.length) * 100;
 }
 
 export interface CityRanked {

@@ -9,7 +9,6 @@ import {
   getSalaryEntries,
   getCountry,
   getOccupationDetails,
-  getExperienceLevels,
 } from "@/lib/data-loader";
 import QuickCompareForm from "@/components/QuickCompareForm";
 import { formatCurrency, formatNumber, toMonthly, toHourly, formatHourly } from "@/lib/format";
@@ -17,8 +16,6 @@ import { calculateBigMacCount, calculatePercentileDistribution } from "@/lib/sal
 import SalaryPeriodToggle from "@/components/SalaryPeriodToggle";
 import PercentileDistributionBar from "@/components/PercentileDistributionBar";
 import CountrySalaryTable from "@/components/CountrySalaryTable";
-import ExperienceLevelSection from "@/components/ExperienceLevelSection";
-import SpecializationsGrid from "@/components/SpecializationsGrid";
 import { blogPosts } from "@/data/blog-posts";
 import type { SalaryEntry } from "@/types";
 import { KO_OCCUPATIONS } from "@/i18n/ko";
@@ -138,178 +135,39 @@ function buildCountryRows(occupationSlug: string): CountryRow[] {
   return rows;
 }
 
-// ---------- 슬러그 기반 해시 (결정적 선택용) ----------
-function slugHash(slug: string): number {
-  let hash = 0;
-  for (let i = 0; i < slug.length; i++) {
-    hash = (hash * 31 + slug.charCodeAt(i)) | 0;
-  }
-  return Math.abs(hash);
-}
+// ---------- FAQ: 이 페이지 데이터로 답할 수 있는 것만 (출처 없는 수치는 넣지 않는다) ----------
+function buildFaqJsonLd(occupationTitle: string, rows: CountryRow[]) {
+  const top = rows[0];
+  const bottom = rows[rows.length - 1];
+  const average = rows.length > 0 ? Math.round(rows.reduce((sum, r) => sum + r.estimatedSalary, 0) / rows.length) : 0;
+  const byPurchasingPower = [...rows].sort((a, b) => b.pppAdjusted - a.pppAdjusted)[0];
 
-// ---------- FAQ 구조화 데이터 (카테고리별 다양화) ----------
-function buildFaqJsonLd(
-  occupationTitle: string,
-  category: string,
-  occupationSlug: string,
-  rows: CountryRow[]
-) {
-  const highestCountry = rows[0];
-  const lowestCountry = rows[rows.length - 1];
-  const avgSalary =
-    rows.length > 0
-      ? Math.round(
-          rows.reduce((sum, r) => sum + r.estimatedSalary, 0) / rows.length
-        )
-      : 0;
-
-  // --- 공통 FAQ 풀 (모든 카테고리에서 사용) ---
-  const genericPool: { question: string; answer: string }[] = [
-    {
-      question: `What is the average ${occupationTitle} salary worldwide?`,
-      answer: `The estimated global average salary for a ${occupationTitle} across ${rows.length} countries is approximately ${formatCurrency(avgSalary)} USD per year. This is based on OECD and BLS data.`,
-    },
+  const faqs = rows.length === 0 ? [] : [
     {
       question: `Which country pays ${occupationTitle}s the most?`,
-      answer: highestCountry
-        ? `${highestCountry.name} has the highest estimated salary for ${occupationTitle}s at ${formatCurrency(highestCountry.estimatedSalary)} USD per year.`
-        : `Data is not available at this time.`,
+      answer: `${top.name}, at an estimated ${formatCurrency(top.estimatedSalary)} a year. ${bottom.name} is lowest of the ${rows.length} countries we cover, at ${formatCurrency(bottom.estimatedSalary)}.`,
+    },
+    {
+      question: `Where does a ${occupationTitle} salary buy the most?`,
+      answer: `By Big Mac prices, ${byPurchasingPower.name}: the estimated salary is worth about ${formatCurrency(byPurchasingPower.pppAdjusted)} at US Big Mac prices. This compares the price of one product, so it doesn't capture rent, healthcare or tax.`,
+    },
+    {
+      question: `What is the average ${occupationTitle} salary across these countries?`,
+      answer: `The simple average of our ${rows.length} country estimates is ${formatCurrency(average)}. Each country counts once regardless of how many people work there, so this isn't the average pay of all ${occupationTitle}s in the world.`,
     },
     {
       question: `How are these salary estimates calculated?`,
-      answer: `Salary estimates are calculated using U.S. Bureau of Labor Statistics (BLS) occupational data as a baseline, adjusted per country using OECD average wage data, GDP per capita, and sector-specific multipliers. Purchasing power-adjusted values use the Big Mac Index from The Economist as a cost-of-living proxy.`,
-    },
-    {
-      question: `What does PPP-adjusted salary mean?`,
-      answer: `PPP (Purchasing Power Parity) adjusted salary reflects what a salary can actually buy in a given country, using the Big Mac Index as a cost-of-living proxy. A lower nominal salary in one country may go further than a higher salary in another due to differences in cost of living.`,
-    },
-    {
-      question: `What factors influence ${occupationTitle} salary differences between countries?`,
-      answer: `Key factors include the country's GDP per capita, cost of living, local demand for ${occupationTitle}s, labor supply, government regulations, industry maturity, and the relative strength of the local currency. Tax structures and social benefits also play a role in overall compensation packages.`,
-    },
-    {
-      question: `How does experience level affect ${occupationTitle} pay globally?`,
-      answer: `Experience significantly impacts ${occupationTitle} salaries worldwide. Entry-level positions typically earn 30-50% less than the average shown here, while senior professionals with 10+ years of experience can earn 50-100% more. The experience premium varies by country and local market conditions.`,
-    },
-    {
-      question: `Are ${occupationTitle} salaries rising or falling worldwide?`,
-      answer: `${occupationTitle} salaries have generally trended upward in most OECD countries, though growth rates vary. High-demand markets and economies with labor shortages tend to see faster salary growth. Our estimates are updated periodically to reflect the latest publicly available data from BLS and OECD sources.`,
-    },
-    {
-      question: `Which regions offer the best work-life balance for ${occupationTitle}s?`,
-      answer: `European countries, particularly the Nordics (Sweden, Norway, Denmark, Finland) and Western Europe (Germany, Netherlands, France), typically offer ${occupationTitle}s stronger work-life balance through generous vacation policies, shorter working hours, and strong labor protections, though salaries may be lower than in the United States.`,
+      answer: `We start from a US baseline informed by Bureau of Labor Statistics data, scale it by OECD average wages and an industry factor, and correct some countries with national statistics. They are model estimates, not survey results for each country.`,
     },
   ];
-
-  // --- 카테고리별 특화 FAQ ---
-  const categoryPools: Record<string, { question: string; answer: string }[]> = {
-    Tech: [
-      {
-        question: `How does remote work affect ${occupationTitle} salaries?`,
-        answer: `Remote work has significantly impacted ${occupationTitle} compensation. Many companies now offer location-adjusted salaries, meaning remote workers in lower-cost areas may earn less than those in tech hubs. However, remote-friendly policies have also expanded access to higher-paying opportunities regardless of location.`,
-      },
-      {
-        question: `Which tech hubs pay the most for ${occupationTitle}s?`,
-        answer: `The highest-paying tech hubs for ${occupationTitle}s include Silicon Valley, New York, Seattle, and Zurich. In Asia, Singapore and select cities in Australia also offer competitive tech salaries. European tech hubs like London, Berlin, and Amsterdam are growing but generally offer lower nominal pay than U.S. counterparts.`,
-      },
-      {
-        question: `Is demand for ${occupationTitle}s expected to grow?`,
-        answer: `Yes, demand for ${occupationTitle}s is projected to remain strong globally, driven by digital transformation, AI adoption, and increasing reliance on technology across all industries. Countries investing heavily in tech infrastructure tend to see the strongest salary growth for this role.`,
-      },
-    ],
-    Healthcare: [
-      {
-        question: `Is there a global shortage of ${occupationTitle}s?`,
-        answer: `Many countries face shortages of qualified ${occupationTitle}s, particularly in rural and underserved areas. This shortage tends to drive higher salaries in countries with acute demand. Aging populations in OECD countries are expected to increase demand for healthcare professionals further.`,
-      },
-      {
-        question: `How do public vs private sector salaries compare for ${occupationTitle}s?`,
-        answer: `In most countries, ${occupationTitle}s in the private sector earn 15-40% more than their public sector counterparts. However, public sector positions often offer better job security, pensions, and benefits. Countries with universal healthcare systems (e.g., UK, Canada) may have smaller public-private pay gaps.`,
-      },
-      {
-        question: `Do ${occupationTitle}s need different certifications in different countries?`,
-        answer: `Yes, healthcare certifications and licensing requirements vary significantly by country. Most countries require ${occupationTitle}s to hold local licenses or pass equivalency exams before practicing. This can affect salary timelines for professionals relocating internationally.`,
-      },
-    ],
-    Finance: [
-      {
-        question: `How do bonus structures vary by country for ${occupationTitle}s?`,
-        answer: `Bonus structures for ${occupationTitle}s differ widely. In the United States and United Kingdom, performance bonuses can add 20-100% on top of base salary, particularly in investment banking. Continental European countries tend to have more modest bonus structures, while Asian financial centers like Singapore and Hong Kong offer competitive variable pay.`,
-      },
-      {
-        question: `Which financial centers pay the most for ${occupationTitle}s?`,
-        answer: `The highest-paying financial centers for ${occupationTitle}s include New York, London, Hong Kong, Singapore, and Zurich. These cities serve as global or regional financial hubs where competition for talent drives premium compensation packages.`,
-      },
-      {
-        question: `How do regulations affect ${occupationTitle} compensation globally?`,
-        answer: `Financial regulations impact ${occupationTitle} pay in several ways. Stricter regulatory environments (like the EU's bonus caps for bankers) can limit variable compensation. However, increased regulatory complexity can also drive demand for compliance-skilled professionals, pushing base salaries higher.`,
-      },
-    ],
-    Education: [
-      {
-        question: `How do ${occupationTitle} salaries compare between public and private institutions?`,
-        answer: `Private institutions often pay ${occupationTitle}s 10-30% more than public schools, though this varies significantly by country. In some nations like Finland and South Korea, public sector education salaries are highly competitive and come with strong job security and benefits.`,
-      },
-      {
-        question: `Do ${occupationTitle}s get paid more in countries with higher education spending?`,
-        answer: `There is a strong correlation between national education spending as a percentage of GDP and ${occupationTitle} compensation. Countries like Luxembourg, Switzerland, and the Nordic nations invest heavily in education and tend to offer higher salaries and better working conditions for educators.`,
-      },
-    ],
-    Engineering: [
-      {
-        question: `Which industries pay ${occupationTitle}s the most?`,
-        answer: `For ${occupationTitle}s, the highest-paying industries typically include oil and gas, aerospace and defense, semiconductor manufacturing, and automotive. Industry demand and specialization significantly impact salary, with niche expertise often commanding a premium above the averages shown here.`,
-      },
-      {
-        question: `How does infrastructure investment affect ${occupationTitle} demand?`,
-        answer: `Countries with large infrastructure investment programs tend to have higher demand and salaries for ${occupationTitle}s. Rapidly developing economies and nations with aging infrastructure both create sustained demand for engineering talent, though at different salary levels.`,
-      },
-    ],
-  };
-
-  // 해당 카테고리의 특화 풀 가져오기 (없으면 빈 배열)
-  const categorySpecific = categoryPools[category] || [];
-
-  // 최종 FAQ 선택: 카테고리 특화 2개 + 일반 풀 3개 (총 5개)
-  // 슬러그 해시로 결정적 선택
-  const hash = slugHash(occupationSlug);
-
-  let selectedFaqs: { question: string; answer: string }[];
-
-  if (categorySpecific.length >= 2) {
-    // 카테고리 특화 풀에서 2개 선택
-    const catIdx1 = hash % categorySpecific.length;
-    const catIdx2 = (hash + 1) % categorySpecific.length;
-    const catFaqs = [categorySpecific[catIdx1]];
-    if (catIdx2 !== catIdx1) catFaqs.push(categorySpecific[catIdx2]);
-
-    // 일반 풀에서 나머지 채움 (5개 맞추기)
-    const remaining = 5 - catFaqs.length;
-    const genStart = hash % genericPool.length;
-    const genFaqs: { question: string; answer: string }[] = [];
-    for (let i = 0; i < remaining; i++) {
-      genFaqs.push(genericPool[(genStart + i) % genericPool.length]);
-    }
-    selectedFaqs = [...catFaqs, ...genFaqs];
-  } else {
-    // 카테고리 특화 풀이 부족하면 일반 풀에서 5개 선택
-    const start = hash % genericPool.length;
-    selectedFaqs = [];
-    for (let i = 0; i < 5; i++) {
-      selectedFaqs.push(genericPool[(start + i) % genericPool.length]);
-    }
-  }
 
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: selectedFaqs.map((faq) => ({
+    mainEntity: faqs.map((faq) => ({
       "@type": "Question",
       name: faq.question,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: faq.answer,
-      },
+      acceptedAnswer: { "@type": "Answer", text: faq.answer },
     })),
   };
 }
@@ -341,36 +199,12 @@ export default async function OccupationSalaryPage({
         )
       : 0;
 
-  const faqJsonLd = buildFaqJsonLd(occupation.title, occupation.category, occupation.slug, rows);
+  const faqJsonLd = buildFaqJsonLd(occupation.title, rows);
 
   // 경력 레벨 + 전문분야 데이터
   const occupationDetails = getOccupationDetails(occupation.slug);
-  const experienceLevels = getExperienceLevels(occupation.slug, occupation.category);
 
-  // Occupation JSON-LD (Google estimatedSalary rich result)
   const percentileDist = calculatePercentileDistribution(occupation.slug);
-  const occupationJsonLd = percentileDist
-    ? {
-        "@context": "https://schema.org/",
-        "@type": "Occupation",
-        name: occupation.title,
-        ...(occupationDetails?.description ? { description: occupationDetails.description } : {}),
-        ...(occupationDetails?.typicalEducation ? { educationRequirements: occupationDetails.typicalEducation } : {}),
-        estimatedSalary: [
-          {
-            "@type": "MonetaryAmountDistribution",
-            name: "base",
-            currency: "USD",
-            unitText: "YEAR",
-            median: percentileDist.median,
-            percentile10: percentileDist.percentile10,
-            percentile25: percentileDist.percentile25,
-            percentile75: percentileDist.percentile75,
-            percentile90: percentileDist.percentile90,
-          },
-        ],
-      }
-    : null;
 
   return (
     <main className="min-h-screen bg-gradient-to-br from-slate-950 to-slate-900 px-4 py-10">
@@ -379,12 +213,6 @@ export default async function OccupationSalaryPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
-      {occupationJsonLd && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(occupationJsonLd) }}
-        />
-      )}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -459,7 +287,7 @@ export default async function OccupationSalaryPage({
             </p>
           </div>
           <div className="bg-dark-card rounded-2xl p-4 border border-dark-border text-center">
-            <p className="text-slate-500 text-xs mb-1">Global Average</p>
+            <p className="text-slate-500 text-xs mb-1">Average of {totalCountries} countries</p>
             <SalaryPeriodToggle
               yearly={formatCurrency(globalAvg)}
               monthly={formatCurrency(toMonthly(globalAvg))}
@@ -468,14 +296,14 @@ export default async function OccupationSalaryPage({
           </div>
         </div>
 
-        {/* Global Salary Distribution */}
+        {/* 나라별 추정치 분포 */}
         {percentileDist && (
           <section className="bg-dark-card border border-dark-border rounded-2xl p-6">
             <h2 className="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-2">
-              Global Salary Distribution
+              Spread of Country Estimates
             </h2>
             <p className="text-slate-500 text-xs mb-4">
-              {occupation.title} salary range across {totalCountries} countries (10th–90th percentile)
+              How the {totalCountries} country estimates are spread, from the 10th to the 90th percentile. This is not the pay range of individual people.
             </p>
             <PercentileDistributionBar
               percentile10={percentileDist.percentile10}
@@ -487,21 +315,7 @@ export default async function OccupationSalaryPage({
           </section>
         )}
 
-        {/* Experience Level Section */}
-        <ExperienceLevelSection
-          baseSalary={occupation.baseUSA}
-          experienceLevels={experienceLevels}
-          occupationTitle={occupation.title}
-        />
 
-        {/* Specializations Grid */}
-        {occupationDetails?.specializations && occupationDetails.specializations.length > 0 && (
-          <SpecializationsGrid
-            specializations={occupationDetails.specializations}
-            baseSalary={occupation.baseUSA}
-            occupationTitle={occupation.title}
-          />
-        )}
 
         {/* About this occupation */}
         {occupationDetails && (
@@ -589,15 +403,15 @@ export default async function OccupationSalaryPage({
             </h2>
             <div className="text-slate-400 text-sm leading-relaxed space-y-3">
               <p>
-                The average {occupation.title} salary varies dramatically across
-                the globe. In the United States, {occupation.title}s earn an
+                The average {occupation.title} salary varies widely from country to
+                country. In the United States, {occupation.title}s earn an
                 estimated{" "}
                 <strong className="text-slate-200">
                   {formatCurrency(occupation.baseUSA)} USD
                 </strong>{" "}
                 per year, which serves as our baseline for international
-                comparisons. Across all {totalCountries} countries we track, the
-                global average salary for this occupation is approximately{" "}
+                comparisons. The simple
+                average of our {totalCountries} country estimates is{" "}
                 <strong className="text-slate-200">
                   {formatCurrency(globalAvg)} USD
                 </strong>
