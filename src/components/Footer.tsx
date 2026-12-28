@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ConsentButton from "@/components/ConsentButton";
 
 export default function Footer() {
   return (
@@ -147,7 +148,8 @@ export default function Footer() {
         {/* Bottom bar */}
         <div className="border-t border-dark-border pt-4 flex flex-col sm:flex-row items-center justify-between gap-2">
           <p className="text-slate-600 text-xs">
-            &copy; {new Date().getFullYear()} Am I Paid Fairly? All rights reserved.
+            &copy; {new Date().getFullYear()} Am I Paid Fairly? All rights reserved.{" "}
+            <ConsentButton label="Cookie choices" className="underline hover:text-slate-300" />
           </p>
           <p className="text-slate-600 text-xs text-center">
             Estimated based on OECD &amp; BLS data. Not financial advice.

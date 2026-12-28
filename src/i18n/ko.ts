@@ -262,6 +262,7 @@ export function koPathFor(enPath: string): string | null {
   if (enPath === "/countries") return "/ko/countries";
   if (enPath === "/visa-salary-thresholds") return "/ko/visa-salary-thresholds";
   if (enPath === "/about") return "/ko/about";
+  if (enPath === "/privacy") return "/ko/privacy";
   if (enPath === "/take-home-pay-calculator") return "/ko/take-home-pay-calculator";
   if (enPath === "/offer-comparison") return "/ko/offer-comparison";
   if (enPath === "/savings-simulator") return "/ko/savings-simulator";

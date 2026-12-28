@@ -121,7 +121,7 @@ export default function AboutPage() {
                 <p>
                   As a data engineer, I care deeply about methodology. Every salary estimate on this
                   site is calculated using a transparent, documented formula &mdash; not scraped from
-                  job postings or user-submitted data. You can read exactly how we compute each figure
+                  job postings, and not mixed with visitor-submitted salaries. You can read exactly how we compute each figure
                   in the methodology section below.
                 </p>
               </div>
@@ -281,7 +281,8 @@ export default function AboutPage() {
             <div className="bg-dark-card rounded-xl border border-dark-border p-5">
               <p className="text-slate-400 text-sm mb-4">
                 All data used on this site comes from publicly available, trusted institutions.
-                We do not scrape job postings or rely on user-submitted salary data.
+                We do not scrape job postings. Anonymous salary reports from visitors are shown separately
+                and never feed into these estimates.
               </p>
               <ul className="space-y-3">
                 <li className="flex items-start gap-3">

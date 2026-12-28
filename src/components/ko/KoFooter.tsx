@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { KO_OCCUPATIONS } from "@/i18n/ko";
+import ConsentButton from "@/components/ConsentButton";
 
 const POPULAR = [
   "software-engineer",
@@ -46,6 +47,7 @@ export default function KoFooter() {
                 ["국가별 연봉", "/ko/countries"],
                 ["비자 연봉 기준", "/ko/visa-salary-thresholds"],
                 ["소개", "/ko/about"],
+                ["개인정보처리방침", "/ko/privacy"],
                 ["블로그", "/ko/blog"],
               ].map(([label, href]) => (
                 <li key={href}>
@@ -63,7 +65,6 @@ export default function KoFooter() {
                 ["Home", "/"],
                 ["About", "/about"],
                 ["Contact", "/contact"],
-                ["Privacy Policy", "/privacy"],
                 ["Terms of Service", "/terms"],
               ].map(([label, href]) => (
                 <li key={href}>
@@ -76,7 +77,7 @@ export default function KoFooter() {
           </div>
         </div>
         <div className="border-t border-dark-border pt-4 flex flex-col sm:flex-row items-center justify-between gap-2">
-          <p className="text-slate-600 text-xs">&copy; {new Date().getFullYear()} Am I Paid Fairly?</p>
+          <p className="text-slate-600 text-xs">&copy; {new Date().getFullYear()} Am I Paid Fairly? · <ConsentButton label="쿠키 설정" className="underline hover:text-slate-300" /></p>
           <p className="text-slate-600 text-xs text-center">
             OECD·미국 노동통계국(BLS) 자료 기반 추정치이며, 일부 국가는 공식 통계로 보정했습니다. 재무 자문이 아닙니다.
           </p>

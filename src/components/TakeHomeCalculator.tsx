@@ -6,6 +6,7 @@ import { formatKRW } from "@/i18n/ko-format";
 import MoneyInput from "@/components/MoneyInput";
 import { calcTakeHome, TAX_COUNTRIES, type TaxCountry, type UsState } from "@/lib/tax";
 import { trackEvent } from "@/lib/analytics";
+import { currentHref, readAmounts } from "@/lib/private-amount";
 
 export interface CountryMeta {
   code: TaxCountry;
@@ -99,11 +100,11 @@ export default function TakeHomeCalculator({ locale, countries, usBigMac, initia
   const [usState, setUsState] = useState<UsState>("none");
   const [sgResident, setSgResident] = useState(false);
 
-  // URL 쿼리(?country=KR&salary=55000000)로 미리 채우기
+  // 주소의 나라(?country=KR)와 이 탭에 남긴 연봉으로 미리 채우기
   useEffect(() => {
     const p = new URLSearchParams(window.location.search);
     const qc = p.get("country")?.toUpperCase() as TaxCountry | undefined;
-    const qs = Number((p.get("salary") ?? "").replace(/[,\s]/g, ""));
+    const qs = Number((p.get("salary") ?? readAmounts(currentHref()).salary ?? "").replace(/[,\s]/g, ""));
     if (qc && TAX_COUNTRIES.includes(qc)) {
       setCode(qc);
       // 나라만 있으면 그 나라 기본 연봉으로 (원화 금액이 달러로 읽히지 않게)

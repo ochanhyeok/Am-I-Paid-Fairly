@@ -143,9 +143,8 @@ export function pickRepresentativeCountries(
         !picks.includes(c)
     );
     while (picks.length < 3 && others.length > 0) {
-      const idx = Math.floor(
-        (others.length / (4 - picks.length)) * picks.length
-      );
+      // 앞·3분의 1·3분의 2 지점에서 고른다. 예전 식은 두 개를 고른 뒤 배열 밖을 가리켜 결과 화면이 깨졌다
+      const idx = Math.floor((others.length * picks.length) / 3);
       picks.push(others[idx]);
       others.splice(idx, 1);
     }

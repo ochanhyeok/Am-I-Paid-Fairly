@@ -51,7 +51,7 @@ const T = {
     median: "Median",
     p75: "75th pct",
     empty: "Real numbers appear once 5 people share theirs. Yours could be one of them.",
-    trust: ["No name, email, employer or IP stored", "Individual reports are never shown", "Reviewed before counting"],
+    trust: ["No name, email or employer asked", "Individual reports are never shown", "Reviewed before counting"],
     open: "Share my salary anonymously",
     experience: "Years of experience",
     experienceOptions: ["0–1 yrs", "2–4 yrs", "5–9 yrs", "10+ yrs"],
@@ -74,7 +74,10 @@ const T = {
       OTHER_IN_HOUSE: "In-house at another industry",
     } as Record<CompanyType, string>,
     companySizeOptions: ["1–49", "50–299", "300–999", "1,000+"],
-    consent: "By submitting you agree it's used only in anonymous statistics.",
+    consent:
+      "By submitting, you agree that we store your job, country, experience, salary and any company details you add for up to 3 years, and use them only for anonymous pay statistics. This is optional, and the rest of the site works without it.",
+    policy: "Privacy policy",
+    policyHref: "/privacy#salary-reports",
     more: "+ Add company details (optional)",
     submit: "Submit anonymously",
     sending: "Sending…",
@@ -93,7 +96,7 @@ const T = {
     median: "중앙값",
     p75: "상위 25%",
     empty: "제보가 5건 모이면 실제 연봉 분포를 공개해요. 첫 다섯 명이 되어 주세요.",
-    trust: ["이름·이메일·회사명·IP는 저장하지 않아요", "개별 제보는 절대 공개되지 않아요", "검수 후 통계에 반영돼요"],
+    trust: ["이름·이메일·회사명은 묻지 않아요", "개별 제보는 절대 공개되지 않아요", "검수 후 통계에 반영돼요"],
     open: "내 연봉 익명으로 제보하기",
     experience: "경력",
     experienceOptions: ["0~1년", "2~4년", "5~9년", "10년+"],
@@ -116,7 +119,10 @@ const T = {
       OTHER_IN_HOUSE: "기타 업종 인하우스",
     } as Record<CompanyType, string>,
     companySizeOptions: ["1~49명", "50~299명", "300~999명", "1,000명 이상"],
-    consent: "제보하면 익명 통계에만 쓰이는 것에 동의하는 걸로 봐요.",
+    consent:
+      "제보하기를 누르면 직업, 나라, 경력, 연봉과 선택으로 적은 회사 정보를 최대 3년 동안 저장하고 익명 연봉 통계에만 쓰는 데 동의하게 돼요. 동의하지 않아도 다른 기능은 그대로 쓸 수 있어요.",
+    policy: "개인정보처리방침",
+    policyHref: "/ko/privacy#salary-reports",
     more: "+ 회사 정보도 알려 주기 (선택)",
     submit: "익명으로 제보하기",
     sending: "보내는 중…",
@@ -498,6 +504,13 @@ export default function SalarySubmissionCard({
               </p>
             )}
 
+            <p className="text-xs leading-relaxed text-slate-400">
+              {t.consent}{" "}
+              <a href={t.policyHref} target="_blank" rel="noopener" className="underline hover:text-slate-200">
+                {t.policy}
+              </a>
+            </p>
+
             <button
               type="submit"
               disabled={!canSubmit}
@@ -509,7 +522,6 @@ export default function SalarySubmissionCard({
             >
               {phase === "sending" ? t.sending : t.submit}
             </button>
-            <p className="-mt-3 text-center text-[11px] text-slate-500">{t.consent}</p>
           </form>
         )}
       </div>

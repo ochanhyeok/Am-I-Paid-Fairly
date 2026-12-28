@@ -4,9 +4,11 @@ import { useEffect, useState } from "react";
 import type { CountryComparison } from "@/types";
 import { formatPercentile, formatNumber } from "@/lib/format";
 import { trackEvent } from "@/lib/analytics";
+import { resultHref } from "@/lib/private-amount";
 
 interface Props {
   percentile: number;
+  occupationSlug: string;
   occupationTitle: string;
   miniCountries: CountryComparison[];
   userCountryCode: string;
@@ -15,6 +17,7 @@ interface Props {
 
 export default function ShareCard({
   percentile,
+  occupationSlug,
   occupationTitle,
   miniCountries,
   userCountryCode,
@@ -29,7 +32,11 @@ export default function ShareCard({
   }, []);
 
   const pctText = formatPercentile(percentile);
-  const shareUrl = typeof window !== "undefined" ? window.location.href : "";
+  // 공유 링크에는 연봉을 넣지 않고 순위만 넣는다
+  const shareUrl =
+    typeof window !== "undefined"
+      ? `${window.location.origin}${resultHref(occupationSlug, userCountryCode)}&pct=${Math.round(percentile)}`
+      : "";
 
   const shareText = `I'm in the ${pctText} of ${occupationTitle}s worldwide! Check yours:`;
 

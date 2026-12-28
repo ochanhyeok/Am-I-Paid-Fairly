@@ -23,6 +23,8 @@
 ## 2. 지금까지 한 일 (PR 순서)
 | PR | 내용 |
 | --- | --- |
+| #87 | 개인정보: 연봉을 주소에서 제거(`src/lib/private-amount.ts`, 결과는 `POST /api/result`), 공유 링크는 백분위만, 시뮬레이터 링크는 `#` 뒤에만 금액. 개인정보처리방침 새로 씀(영/한 `/ko/privacy`), 유럽 시간대 동의 창(`ConsentGate`), 제보 동의 문구, 제보 3년 뒤 자동 삭제(`RetentionJob`), Caddy 접속 기록에서 연봉 제거·IP 앞부분만 저장. 평균과 크게 다른 연봉에서 결과 화면이 깨지던 버그 수정 |
+| #86 | 개인정보처리방침을 고치는 동안 연봉 제보를 닫음(화면·API). **다시 열려면** `deploy-oracle.yml`의 `NEXT_PUBLIC_SALARY_SUBMISSIONS`를 `vars` 값으로 되돌린다. 조건: 서버에 `apply-caddy.sh` 적용, 소규모 통계 차분 공격 방지 |
 | ~#20 | 초기 구축, SEO, 블로그, 비자 가이드 일부, 한국 연봉 보정(Jobplanet), 연봉 제보 API(server/) |
 | #21–#26 | 비자 가이드 스위스·스페인·프랑스 추가(허브 16개국), 핀란드·덴마크·스페인 공식 통계 보정, 15개국 감사 |
 | #27 | 홈 가이드 링크, 사이트맵 lastmod 고정, 데이터 갱신일 표기 |
@@ -107,6 +109,8 @@
 6. **프랑스 데이터**: 모델값 €72.1k가 높아 보이지만 직업별 공식 출처가 없어 보정을 보류했다. 출처를 찾으면 보정한다.
 
 ## 4. 오너가 할 일 (Claude가 대신하지 않음)
+- 서버에 새 Caddy 설정 적용: `sudo -u apf git -C /opt/apf/repo pull --ff-only && sudo bash /opt/apf/repo/deploy/oracle/apply-caddy.sh` (연봉이 든 예전 접속 기록도 이때 지운다)
+- 애드센스 승인 뒤 유럽에 광고를 내려면 AdSense "개인 정보 보호 및 메시지"에서 구글 인증 동의 창을 켠다(지금 동의 창은 구글 인증 CMP가 아님)
 - 이전 직후 Search Console: 사이트맵 재제출, 핵심 URL 색인 요청, 4xx 항목 '수정사항 확인' (TRAFFIC-PLAN 2단계)
 - 한국 개발자 커뮤니티(OKKY, 커리어리, 디스콰이엇)·LinkedIn 공유 (TRAFFIC-PLAN 3단계)
 - GeekNews Show GN과 HN Show HN 게시: 초안은 Claude Doc 런치 키트의 "외부 링크용 공유 글" 섹션

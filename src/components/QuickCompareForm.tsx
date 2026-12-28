@@ -4,6 +4,7 @@ import { useState, FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import MoneyInput from "@/components/MoneyInput";
 import { trackEvent } from "@/lib/analytics";
+import { resultHref, stashAmounts } from "@/lib/private-amount";
 
 interface CountryOption {
   code: string;
@@ -40,17 +41,14 @@ export default function QuickCompareForm({
     const country = countries.find((c) => c.slug === selectedCountry);
     if (!country || !salary) return;
 
-    const params = new URLSearchParams();
-    params.set("job", occupationSlug);
-    params.set("country", country.code);
-    params.set("salary", String(salary));
-
     trackEvent("compare_salary", {
       source: "quick_form",
       occupation: occupationSlug,
       country: country.code,
     });
-    router.push(`/result?${params.toString()}`);
+    const href = resultHref(occupationSlug, country.code);
+    stashAmounts(href, { salary: String(salary) });
+    router.push(href);
   }
 
   return (

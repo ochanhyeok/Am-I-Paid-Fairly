@@ -7,7 +7,7 @@ const URL = "https://amipaidfairly.com/report-salary";
 const KO = "https://amipaidfairly.com/ko/report-salary";
 const title = "Share your salary anonymously in 30 seconds";
 const description =
-  "Pick your job, experience and salary. No name, employer or IP is stored. Once 5 people report, we publish the real median for that job and country.";
+  "Pick your job, experience and salary. We never ask for your name or employer. Once 5 people report, we publish the real median for that job and country.";
 
 export const metadata: Metadata = {
   title: `${title} | Am I Paid Fairly?`,
@@ -49,8 +49,10 @@ export default function ReportSalaryPage() {
             group has at least 5 approved reports. Individual reports are never shown.
           </p>
           <p>
-            We don&apos;t store your name, email, employer or IP address. To stop repeat submissions, a one-way hash of your IP is compared for
-            that day only. Every report is reviewed by a person before it counts.
+            We never ask for your name, email or employer, and your IP address isn&apos;t saved with your report. To stop repeat reports on the same day, we
+            keep a one-way code that can&apos;t be turned back into your address. Reports are deleted after three years, and a person reviews each one
+            before it counts. Details are in the{" "}
+            <Link href="/privacy#salary-reports" className="underline hover:text-slate-200">privacy policy</Link>.
           </p>
         </section>
       </div>
