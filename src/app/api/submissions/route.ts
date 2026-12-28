@@ -40,7 +40,8 @@ function rateLimited(ip: string, now: number): boolean {
 }
 
 export async function POST(request: NextRequest) {
-  if (!salaryApiConfigured()) {
+  // 화면에서 제보를 닫았으면 주소로 직접 보낸 제보도 받지 않는다
+  if (process.env.NEXT_PUBLIC_SALARY_SUBMISSIONS !== "on" || !salaryApiConfigured()) {
     return NextResponse.json({ error: "unavailable" }, { status: 503 });
   }
 

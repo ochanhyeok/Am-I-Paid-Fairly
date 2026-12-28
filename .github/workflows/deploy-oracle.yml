@@ -35,7 +35,8 @@ jobs:
           NODE_OPTIONS: --max-old-space-size=6144
           NEXT_PUBLIC_GA_ID: ${{ vars.NEXT_PUBLIC_GA_ID }}
           NEXT_PUBLIC_ADSENSE_ID: ${{ vars.NEXT_PUBLIC_ADSENSE_ID }}
-          NEXT_PUBLIC_SALARY_SUBMISSIONS: ${{ vars.NEXT_PUBLIC_SALARY_SUBMISSIONS }}
+          # 개인정보처리방침을 고치는 동안 제보를 닫는다 (2026-12-28). 다시 열 때 vars.NEXT_PUBLIC_SALARY_SUBMISSIONS 값으로 되돌린다
+          NEXT_PUBLIC_SALARY_SUBMISSIONS: "off"
         run: |
           npm ci --no-audit --no-fund
           npm run build
