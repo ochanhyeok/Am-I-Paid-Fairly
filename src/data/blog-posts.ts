@@ -145,9 +145,9 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "How Does It Apply to Salary Comparisons?",
         paragraphs: [
-          "When comparing salaries across countries, nominal figures in US dollars can be misleading. A software engineer earning $120,000 in the United States and another earning $45,000 in Poland might seem like the American is far better off. But what if the Polish engineer's salary can buy 2.5 times more goods and services locally?",
+          "When comparing salaries across countries, nominal figures in US dollars can be misleading. A software engineer earning $120,000 in the United States and another earning $45,000 in Poland might seem like the American is far better off. But how much does each salary actually buy at local prices?",
           "This is where the Big Mac Index becomes useful. By dividing an annual salary by the local price of a Big Mac, you get a \"Big Mac count\": the number of Big Macs your annual salary could buy. This number strips away currency conversion complexities and gives you a tangible, everyday measure of purchasing power.",
-          "For example, the Big Mac prices in our dataset are $5.69 in the US and 18.50 PLN (about $4.57) in Poland. The Polish engineer's $45,000 could buy about 9,850 Big Macs, while the American engineer's $120,000 could buy about 21,090. That ratio (2.1x) is smaller than the nominal salary ratio (2.7x), so the real purchasing power gap is narrower than it first appears.",
+          "For example, the Big Mac prices in our dataset are $6.22 in the US and 23.5 PLN (about $5.86) in Poland. The Polish engineer's $45,000 could buy about 7,680 Big Macs, while the American engineer's $120,000 could buy about 19,290. That ratio (2.5x) is a little smaller than the nominal salary ratio (2.7x). In countries with much cheaper burgers, such as Japan or India, the gap shrinks far more.",
         ],
       },
       {
@@ -169,7 +169,7 @@ export const blogPosts: BlogPost[] = [
         heading: "How We Use the Big Mac Index on Am I Paid Fairly",
         paragraphs: [
           "On every salary comparison page, you'll see a \"Big Mac Power\" metric alongside the nominal salary and PPP-adjusted salary. This shows how many Big Macs your annual salary could buy in that country, using the latest Big Mac price data from The Economist's open dataset.",
-          "We track Big Mac prices across 42 countries, giving you a consistent comparison framework. When you compare software engineer salaries in Switzerland (about $108,000) versus India (about $13,200), the Big Mac count reveals that the purchasing power gap is significantly smaller than the nominal salary gap suggests.",
+          "We track Big Mac prices across 42 countries, giving you a consistent comparison framework. When you compare software engineer salaries in Switzerland (about $141,000) versus India (about $10,400), the Big Mac count reveals that the purchasing power gap is significantly smaller than the nominal salary gap suggests.",
           "If you are thinking about relocating, negotiating pay for a remote role or just comparing your salary with other countries, the Big Mac Index gives a quick, concrete check that currency conversion alone cannot.",
         ],
       },
@@ -210,8 +210,8 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "Why Nominal Salaries Are Misleading",
         paragraphs: [
-          "Our estimates put a software engineer at about $140,000 a year in the US and about $13,200 in India. Your first reaction might be that the American engineer is more than 10 times better off. But this nominal comparison ignores a important fact: prices in India are sharply lower than in the US.",
-          "After our purchasing power adjustment, the Indian salary is worth about $30,100 in US terms: still far below the US figure, but more than twice the nominal amount. Locally produced goods and services, from rent to household help, cost far less in India than in the US.",
+          "Our estimates put a software engineer at about $136,000 a year in the US and about $10,400 in India. Your first reaction might be that the American engineer is more than 10 times better off. But this nominal comparison ignores a important fact: prices in India are sharply lower than in the US.",
+          "After our purchasing power adjustment, the Indian salary is worth about $25,700 in US terms: still far below the US figure, but more than twice the nominal amount. Locally produced goods and services, from rent to household help, cost far less in India than in the US.",
           "That is why PPP matters for anyone comparing salaries across countries: people weighing a move abroad, negotiating remote pay, or trying to understand global wage inequality.",
         ],
       },
@@ -226,8 +226,8 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "PPP in Practice: Real-World Examples",
         paragraphs: [
-          "Our estimates put a nurse at about $86,000 a year in the United States and about $27,100 in Poland, a gap of about 3.2x. After our purchasing power adjustment, the Polish figure rises to about $33,800, and the gap narrows to about 2.5x.",
-          "Switzerland provides the opposite example. Our estimate for a Swiss teacher is about $65,100, but because prices are well above US levels, the adjusted value falls to about $48,700.",
+          "Our estimates put a nurse at about $98,000 a year in the United States and about $41,100 in Poland, a gap of about 2.4x. After our purchasing power adjustment, the Polish figure rises to about $43,600, and the gap narrows to about 2.2x.",
+          "Switzerland provides the opposite example. Our estimate for a Swiss teacher is about $87,000, but because prices are well above US levels, the adjusted value falls to about $62,300.",
           "These examples illustrate why our platform shows both nominal and PPP-adjusted salaries for every occupation in every country. Our adjustment uses Big Mac prices as its price measure, so it is rougher than the World Bank's PPP factors, but the direction of the correction is the same.",
         ],
       },
@@ -278,7 +278,7 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "The Hidden Factors Behind Doctor Compensation",
         paragraphs: [
-          "Our data shows estimated salaries for general practitioners, but the reality is more nuanced. Specialists in the US can earn roughly double what primary care doctors make: Medscape's 2026 report put average 2025 pay at about $575,000 for cardiologists and $288,000 for family physicians. This specialist premium exists in most countries but is particularly extreme in the US.",
+          "Our figures follow the pay of salaried specialists where the OECD publishes it, so they are averages across many kinds of doctors. Specialists in the US can earn roughly double what primary care doctors make: Medscape's 2026 report put average 2025 pay at about $575,000 for cardiologists and $288,000 for family physicians. This specialist premium exists in most countries but is particularly extreme in the US.",
           "Work hours are a critical but often overlooked factor. US doctors commonly work long weeks, while doctors in the EU are covered by the Working Time Directive, which caps average working time at 48 hours a week. When calculated on a per-hour basis, the salary gap between the US and Europe narrows considerably.",
           "Malpractice insurance costs, which can be substantial in high-risk US specialties, also eat into nominal salary figures. Countries with government-backed liability systems (most of Europe, Japan) effectively eliminate this cost for individual doctors.",
         ],
@@ -465,8 +465,8 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "The Headline Salary vs. Take-Home Reality",
         paragraphs: [
-          "Scandinavian countries rank among the higher-paying countries in the world for many professions. In our estimates, Denmark is in the top five and Norway in the top ten for software engineers, nurses, teachers and managers, while Sweden sits in the middle of the pack. But these headline figures are deeply misleading without context. What matters isn't what you earn. It's what you keep. And in Scandinavia, the gap between gross and net pay is among the widest in the developed world.",
-          "An $80,000 salary in Denmark (about DKK 550,000) yields roughly $52,000 after tax, an effective rate of about 35%. It sounds manageable, but Danish prices are among the highest in Europe, so take-home pay buys less than the same amount in many other countries.",
+          "Scandinavian countries rank among the higher-paying countries in the world for many professions. In our estimates, Denmark is in the top five and Norway in the top ten for software engineers, nurses, teachers and managers, while Sweden ranks lower, around 17th to 20th for many jobs. But these headline figures are deeply misleading without context. What matters isn't what you earn. It's what you keep. And in Scandinavia, the gap between gross and net pay is among the widest in the developed world.",
+          "An $80,000 salary in Denmark (about DKK 543,000) yields roughly $52,000 after tax, an effective rate of about 35%. It sounds manageable, but Danish prices are among the highest in Europe, so take-home pay buys less than the same amount in many other countries.",
           "The OECD's 'tax wedge' metric, which includes income tax plus employee and employer social contributions as a percentage of total labor costs, tells the full story. In the OECD's Taxing Wages data for 2024, Sweden's tax wedge for a single worker at average earnings was about 41.5% and Denmark's and Norway's about 36%. For comparison, the United States' was about 30%, South Korea's about 24% and Switzerland's about 23%.",
         ],
       },
@@ -538,13 +538,13 @@ export const blogPosts: BlogPost[] = [
           "For three decades, Japan was the cautionary tale of wage stagnation in a developed economy. OECD data show average real wages in Japan barely grew between the early 1990s and the early 2020s, while most other developed economies saw steady gains. The reasons were structural: deflation, an ageing population, lifetime employment norms that prioritized job security over pay, and companies that hoarded cash.",
           "Then something changed. The 2024 shunto (spring wage negotiations between unions and major employers) produced an average increase of 5.10%, according to the union federation Rengo, the highest in 33 years. Nippon Steel offered a raise of about 14%. In 2025, the final shunto result was even higher, at 5.25%, and unions again targeted at least 5% for 2026.",
           "Several forces arrived at once: a severe labour shortage as the working-age population shrinks by hundreds of thousands a year, the return of inflation in 2022-2023, the Bank of Japan's exit from negative interest rates in 2024, and political pressure, as then-Prime Minister Fumio Kishida made wage growth a signature policy, backed by tax incentives for companies that raise pay.",
-          "For global workers, Japan's wage revolution has immediate implications. Japan is increasingly competitive for international talent, particularly in engineering and technology. Japan's official 2025 wage census puts software developers at about 5.8 million yen ($38,800) on average, while engineers at global firms and well-funded Tokyo startups often earn considerably more. Combined with Japan's excellent quality of life, safety, healthcare, and food culture, rising wages make Japan a newly attractive destination for skilled foreign workers.",
+          "For global workers, Japan's wage revolution has immediate implications. Japan is increasingly competitive for international talent, particularly in engineering and technology. Japan's official 2025 wage census puts software developers at about 5.8 million yen ($36,400) on average, while engineers at global firms and well-funded Tokyo startups often earn considerably more. Combined with Japan's excellent quality of life, safety, healthcare, and food culture, rising wages make Japan a newly attractive destination for skilled foreign workers.",
         ],
       },
       {
         heading: "India's Tech Salary Explosion",
         paragraphs: [
-          "India's tech sector has undergone a salary transformation. Tech pay has generally risen faster than wages in the wider economy, and the biggest gains go to specialists. AI and machine learning engineers command a clear premium over general software engineers, and a senior ML engineer at a top Indian startup or multinational can earn several times our national software engineer estimate of about $13,200, placing them among India's highest earners.",
+          "India's tech sector has undergone a salary transformation. Tech pay has generally risen faster than wages in the wider economy, and the biggest gains go to specialists. AI and machine learning engineers command a clear premium over general software engineers, and a senior ML engineer at a top Indian startup or multinational can earn several times our national software engineer estimate of about $10,400, placing them among India's highest earners.",
           "The Indian tech salary story is being driven by three forces. First, global demand for Indian tech talent has exploded. Indian engineers are no longer just doing outsourced maintenance work; they're building core products for Google, Microsoft, Amazon, and hundreds of startups. Second, Indian startups funded by global VC are paying global-competitive salaries to retain talent that would otherwise be poached by US companies offering remote work. Third, the supply-demand imbalance in AI is severe: India produces hundreds of thousands of computer science graduates every year, but only a small share have genuine AI/ML expertise.",
           "The geographic distribution of these salaries is widening. Bengaluru remains India's highest-paying tech market, but Hyderabad, Pune, and even tier-2 cities like Jaipur and Kochi are seeing rapid salary growth as companies establish engineering centers outside traditional hubs. Remote work is further democratizing access, with Indian engineers in smaller cities earning Bengaluru-level salaries from US and European employers.",
         ],
@@ -552,8 +552,8 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "South Korea's Widening Tech Premium",
         paragraphs: [
-          "South Korea's tech industry has quietly become one of Asia's highest-paying. Verified payroll data puts the typical Korean software developer at about KRW 55 million ($41,900) a year (Jobplanet, employment-insurance records), but the top of the market looks very different: Naver's 2025 annual report shows an average employee pay of KRW 146 million, and self-reported big-tech compensation on Levels.fyi has a median near KRW 102 million ($77,200). Senior engineers at platform companies and global firms in Seoul can earn well above that, with equity pushing total packages higher at IPO-track startups.",
-          "What makes Korea's tech premium notable is how wide it is relative to other professions. The median Korean salary across all workers is roughly KRW 34 million ($25,900), based on National Tax Service data for 2024. A typical developer at about KRW 55 million earns 1.6x that median, while a big-tech engineer near KRW 100 million earns about 3x, a ratio that approaches US levels of tech-to-average salary disparity. This is new. Historically, Korea's relatively compressed salary structure (driven by the chaebol system and strong labor norms) kept professional salaries within a narrower band. The tech boom is stretching that band wider than ever.",
+          "South Korea's tech industry has quietly become one of Asia's highest-paying. Verified payroll data puts the typical Korean software developer at about KRW 55 million ($41,200) a year (Jobplanet, employment-insurance records), but the top of the market looks very different: Naver's 2025 annual report shows an average employee pay of KRW 146 million, and self-reported big-tech compensation on Levels.fyi has a median near KRW 102 million ($76,400). Senior engineers at platform companies and global firms in Seoul can earn well above that, with equity pushing total packages higher at IPO-track startups.",
+          "What makes Korea's tech premium notable is how wide it is relative to other professions. The median Korean salary across all workers is roughly KRW 34 million ($25,500), based on National Tax Service data for 2024. A typical developer at about KRW 55 million earns 1.6x that median, while a big-tech engineer near KRW 100 million earns about 3x, a ratio that approaches US levels of tech-to-average salary disparity. This is new. Historically, Korea's relatively compressed salary structure (driven by the chaebol system and strong labor norms) kept professional salaries within a narrower band. The tech boom is stretching that band wider than ever.",
           "The driver is straightforward: demand sharply exceeds supply. Korea's top computer science programs at KAIST, Seoul National University, and POSTECH produce far fewer graduates than the market needs. Korean tech giants are competing directly with each other and with the Korean operations of Google, Microsoft, and Amazon for a limited talent pool. The result is a salary arms race that shows no signs of slowing.",
           "For international workers, Korea presents both opportunity and challenge. Pay at the top is high and rising, but the work culture remains intense by global standards: long hours are common, even though the legal maximum is 52 hours a week, and the hierarchical corporate culture can be hard for foreigners to work within. Visa pathways exist through the E-7 skilled worker visa, but Korean language proficiency is often essential, limiting accessibility for most global workers.",
         ],
@@ -561,9 +561,9 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "Singapore's Talent War",
         paragraphs: [
-          "Singapore sits at the center of Asia's talent war. Our estimate for a software engineer is about $92,800 (roughly S$124,000) a year, and senior roles at banks and big tech companies pay well above that. Employers regularly report difficulty filling tech roles, which gives experienced developers and data scientists strong negotiating power.",
+          "Singapore sits at the center of Asia's talent war. Our estimate for a software engineer is about $72,700 (roughly S$94,000) a year, and senior roles at banks and big tech companies pay well above that. Employers regularly report difficulty filling tech roles, which gives experienced developers and data scientists strong negotiating power.",
           "Singapore's unique position as Asia's English-speaking financial and tech hub creates a convergence of demand. Global banks (Goldman Sachs, JP Morgan, DBS), tech giants (Google, Meta, ByteDance), and regional startups (Grab, Sea Group, Lazada) all compete for the same talent pool. The government has further intensified demand through its Smart Nation initiative, pouring billions into digital infrastructure and creating government tech roles that compete with private-sector salaries.",
-          "Singapore's tax advantage amplifies the salary story. Its top marginal rate is 24%, but that applies only above S$1 million, so effective rates for most tech workers are low. A resident earning S$120,000 (about $89,600) pays about S$7,950 in income tax before reliefs and keeps roughly S$112,000; foreigners pay no CPF contributions. The same gross salary in Germany would leave roughly $53,600 after tax and social insurance. High gross pay, low taxes and no capital gains tax make Singapore one of the most financially attractive markets in the world for tech workers.",
+          "Singapore's tax advantage amplifies the salary story. Its top marginal rate is 24%, but that applies only above S$1 million, so effective rates for most tech workers are low. A resident earning S$120,000 (about $93,200) pays about S$7,800 in income tax before reliefs and keeps roughly S$112,000; foreigners pay no CPF contributions. The same gross salary in Germany would leave roughly $55,600 after tax and social insurance. High gross pay, low taxes and no capital gains tax make Singapore one of the most financially attractive markets in the world for tech workers.",
         ],
       },
       {
@@ -616,7 +616,7 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "Singapore: Low Tax, High Savings",
         paragraphs: [
-          "Singapore's income tax system is progressive but tops out at rates that make Americans and Europeans weep with envy. On $100,000 (roughly S$135,000), the effective tax rate is approximately 7-8%, leaving take-home pay of around $92,000-$93,000. Even at the top (income above S$1 million), Singapore's marginal rate is just 24%, compared with 37% federal plus state tax in the US or about 52% in Sweden.",
+          "Singapore's income tax system is progressive but tops out at rates that make Americans and Europeans weep with envy. On $100,000 (roughly S$129,000), the effective tax rate is approximately 7-8%, leaving take-home pay of around $92,000-$93,000. Even at the top (income above S$1 million), Singapore's marginal rate is just 24%, compared with 37% federal plus state tax in the US or about 52% in Sweden.",
           "Singapore does require contributions to the Central Provident Fund (CPF), a mandatory savings scheme that functions as social security, housing fund, and retirement account. For citizens and permanent residents, CPF contributions total 37% of salary (20% employee, 17% employer) up to an income ceiling. However, most of this money goes into accounts the worker can eventually access for housing, healthcare, and retirement. It's not a tax in the traditional sense; it's forced savings with compound interest. Foreigners are exempt from CPF entirely, making their effective tax rate even lower.",
           "The combination of low taxes, no capital gains tax, strong rule of law, English as a working language, and proximity to Asia's fastest-growing markets makes Singapore the top destination for high-earning professionals seeking tax efficiency in a world-class city. At $100K, you keep roughly $92,000-$93,000, and the cost of living, while high, is lower than London, New York, or San Francisco for equivalent lifestyles.",
         ],
@@ -633,16 +633,16 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "The European Tax Wall: UK and Germany",
         paragraphs: [
-          "The United Kingdom presents a moderate picture at this level. On $100,000 (roughly £79,000), income tax is about £19,000 and National Insurance (8% between £12,570 and £50,270, 2% above) about £3,600. Total: roughly 29%, leaving take-home of about $71,400. That's competitive with the US, especially as the NHS provides healthcare free at the point of use.",
-          "But the UK has a notorious '60% tax trap' at £100,000. The personal allowance (£12,570 of tax-free income) is withdrawn at £1 for every £2 earned above £100,000, creating an effective marginal rate of 60% on income between £100,000 and £125,140. A $100K salary is below this band at current exchange rates, but anyone earning around $127,000 or more is in it, and many UK earners make pension contributions to keep taxable income below £100,000.",
-          "Germany is the heaviest hitter. On $100,000 (roughly €92,000) for a single employee without children, income tax plus employee social insurance (pension, unemployment, health and long-term care, with ceilings on some contributions) take roughly 41%, leaving take-home of about €54,300, or about $59,000. The solidarity surcharge now applies only to higher earners, and church members also pay church tax of 8-9% of their income tax.",
+          "The United Kingdom presents a moderate picture at this level. On $100,000 (roughly £76,000), income tax is about £17,900 and National Insurance (8% between £12,570 and £50,270, 2% above) about £3,500. Total: roughly 28%, leaving take-home of about $71,900. That's competitive with the US, especially as the NHS provides healthcare free at the point of use.",
+          "But the UK has a notorious '60% tax trap' at £100,000. The personal allowance (£12,570 of tax-free income) is withdrawn at £1 for every £2 earned above £100,000, creating an effective marginal rate of 60% on income between £100,000 and £125,140. A $100K salary is below this band at current exchange rates, but anyone earning around $131,000 or more is in it, and many UK earners make pension contributions to keep taxable income below £100,000.",
+          "Germany is the heaviest hitter. On $100,000 (roughly €90,800) for a single employee without children, income tax plus employee social insurance (pension, unemployment, health and long-term care, with ceilings on some contributions) take roughly 41%, leaving take-home of about €53,600, or about $59,000. The solidarity surcharge now applies only to higher earners, and church members also pay church tax of 8-9% of their income tax.",
           "German workers receive substantial value for this high tax burden: world-class healthcare with zero out-of-pocket costs for most services, 6 weeks of paid sick leave, strong unemployment insurance, and pension contributions that fund a generous (if fiscally strained) retirement system. The question for international workers is whether this mandatory package is worth more than 40% of gross income, or whether they'd prefer to earn more, pay less tax, and self-insure.",
         ],
       },
       {
         heading: "Japan: The Hidden Social Insurance Burden",
         paragraphs: [
-          "Japan's income tax looks moderate on paper. On $100,000 (roughly ¥15 million), national income tax plus the 10% local inhabitant tax come to about 21% of salary after deductions. Social insurance (health, pension, employment and, from age 40, long-term care insurance) adds about 10% at this level, because pension and health contributions are capped. The total lands at about 32%, leaving take-home of roughly $68,000.",
+          "Japan's income tax looks moderate on paper. On $100,000 (roughly ¥16 million), national income tax plus the 10% local inhabitant tax come to about 23% of salary after deductions. Social insurance (health, pension, employment and, from age 40, long-term care insurance) adds about 10% at this level, because pension and health contributions are capped. The total lands at about 33%, leaving take-home of roughly $67,000.",
           "Japan's social insurance contributions are split roughly 50/50 between employee and employer. Health insurance costs the employee about 5% of salary (with the employer paying the same), and the employee pension contribution is 9.15%, up to a ceiling. Contributions are mandatory, including for foreign workers on work visas.",
           "The silver lining for foreign workers in Japan is the lump-sum withdrawal payment (dattai ichijikin). Non-Japanese workers who leave the country can claim back part of their pension contributions, covering up to five years. Tax is withheld on the payment, but part of it can be reclaimed. For someone planning a 3-5 year stint, this makes Japan more competitive with the US than the headline rates suggest.",
         ],
@@ -654,7 +654,7 @@ export const blogPosts: BlogPost[] = [
           "Raw take-home numbers are misleading without considering what that money buys. The UAE's $100K take-home sounds unbeatable, but Dubai is an expensive city. Singapore's take-home goes further than it would in New York. Germany's $59K buys reasonably well in Berlin and comes with healthcare, pension and unemployment insurance that American workers must fund separately.",
           "When we adjust for purchasing power parity and include the value of publicly provided services (healthcare, education, pension contributions), the ranking shifts sharply. Germany and the UK claw back ground because their taxes cover services, above all healthcare, that US and UAE workers often pay for out of pocket. Japan's position improves similarly when you account for its excellent public healthcare and transportation.",
           "The true winner depends on your life situation. Single, healthy, no kids, short-term plan: UAE or Singapore. The math is unambiguous. Married with kids, planning long-term: Germany or the UK, where the value of free healthcare, education, and job protection exceeds the tax cost. Mid-career American: a no-income-tax US state offers the best combination of decent take-home and career opportunity. The $100K question doesn't have a universal answer. It has a personal one.",
-          "One final insight: over a 30-year career, the differences compound. If a Singapore-based engineer invests the gap of roughly $33,000 a year in take-home pay versus Germany at a 7% return, it grows to more than $3 million. But the German engineer retires with a statutory pension, comprehensive health cover and a strong safety net. Which is 'better' depends on your tolerance for risk, your trust in markets versus governments, and what you value.",
+          "One final insight: over a 30-year career, the differences compound. If a Singapore-based engineer invests the gap of roughly $34,000 a year in take-home pay versus Germany at a 7% return, it grows to more than $3 million. But the German engineer retires with a statutory pension, comprehensive health cover and a strong safety net. Which is 'better' depends on your tolerance for risk, your trust in markets versus governments, and what you value.",
         ],
       },
       {
@@ -843,8 +843,8 @@ export const blogPosts: BlogPost[] = [
         heading: "Why Most Salary Negotiation Advice Is Wrong",
         paragraphs: [
           "The standard salary negotiation playbook (research Glassdoor, practice your pitch, ask for 10-15% more) was designed for a world where people worked in the same city as their employer. That world is shrinking. Remote and hybrid work are now common, and companies routinely hire across borders. Yet virtually all negotiation advice still treats salary as a purely local phenomenon, ignoring the single most powerful dataset available to you: what people doing your exact job earn in other countries.",
-          "Your employer already uses global salary data. Every major company has compensation teams that benchmark against international markets to set pay bands. When a US tech company decides that a software engineer in Poland should earn $54,000 instead of the $140,000 they pay in San Francisco, that decision was not arbitrary: it was informed by detailed cross-country comparisons. The asymmetry is that employers have this data and you typically do not. Closing that information gap is the most useful thing you can do before any negotiation.",
-          "The global perspective also destroys a common negotiation myth: that you are being paid 'market rate.' Market rate for whom? A software engineer earns $140,000 in the US, $87,500 in Germany, $38,800 in Japan, and $13,200 in India. The 'market' is not one number: it is a spectrum, and where your employer chooses to place you on that spectrum is a strategic decision you can influence.",
+          "Your employer already uses global salary data. Every major company has compensation teams that benchmark against international markets to set pay bands. When a US tech company decides that a software engineer in Poland should earn $45,000 instead of the $136,000 they pay in San Francisco, that decision was not arbitrary: it was informed by detailed cross-country comparisons. The asymmetry is that employers have this data and you typically do not. Closing that information gap is the most useful thing you can do before any negotiation.",
+          "The global perspective also destroys a common negotiation myth: that you are being paid 'market rate.' Market rate for whom? A software engineer earns $136,000 in the US, $81,600 in Germany, $36,400 in Japan, and $10,400 in India. The 'market' is not one number: it is a spectrum, and where your employer chooses to place you on that spectrum is a strategic decision you can influence.",
         ],
       },
       {
@@ -852,32 +852,32 @@ export const blogPosts: BlogPost[] = [
           "The Global Benchmark Strategy: Using Cross-Country Data",
         paragraphs: [
           "The core strategy is simple: position yourself relative to the global value curve, not just local comps. Start by finding the estimated salary for your occupation across all 42 countries on our platform. Sort by PPP-adjusted salary, not nominal. This gives you the true purchasing power ranking and reveals where your role delivers the most and least value relative to cost of living.",
-          "Next, identify the 'value arbitrage' angle. If you are a software engineer in Germany earning $87,500 while your American counterparts earn $140,000, and your company sells primarily to US and global customers, you can make a strong case that you deliver similar output at a 37% discount. The question shifts from 'what is the local market rate' to 'what is the value I generate relative to what the company pays.' This reframing is powerful because it forces the conversation away from cost-based thinking and toward value-based thinking.",
-          "Collect three data points before any negotiation: (1) the US salary for your role as an anchor, since most global companies benchmark against US rates; (2) the local market rate in your country; and (3) the PPP-adjusted comparison showing the real purchasing power gap. When you can demonstrate that your $87,500 salary in Germany has a PPP-adjusted value of roughly $86,600 (meaning you earn substantially less in real terms than the $140,000 US benchmark) you have a data-driven argument that is difficult to dismiss.",
+          "Next, identify the 'value arbitrage' angle. If you are a software engineer in Germany earning $81,600 while your American counterparts earn $136,000, and your company sells primarily to US and global customers, you can make a strong case that you deliver similar output at a 40% discount. The question shifts from 'what is the local market rate' to 'what is the value I generate relative to what the company pays.' This reframing is powerful because it forces the conversation away from cost-based thinking and toward value-based thinking.",
+          "Collect three data points before any negotiation: (1) the US salary for your role as an anchor, since most global companies benchmark against US rates; (2) the local market rate in your country; and (3) the PPP-adjusted comparison showing the real purchasing power gap. When you can demonstrate that your $81,600 salary in Germany has a PPP-adjusted value of roughly $65,900 (meaning you earn substantially less in real terms than the $136,000 US benchmark) you have a data-driven argument that is difficult to dismiss.",
         ],
       },
       {
         heading: "For Remote Workers: The PPP Argument",
         paragraphs: [
           "Remote workers face a unique negotiation challenge: many employers apply location-based pay adjustments that can cut salaries sharply for workers outside expensive metro areas. The standard justification is cost of living. But PPP data reveals that these adjustments are often more aggressive than the actual cost-of-living difference warrants.",
-          "Consider a remote software engineer living in Poland but working for a US company. The US base salary is $140,000. The company offers $54,000, arguing that Poland's cost of living is much lower. On the surface this sounds reasonable. But our data shows the PPP-adjusted value of $54,000 in Poland is approximately $66,700, meaning the engineer's real purchasing power is less than half of their US counterpart. A purchasing-power-based adjustment would justify a noticeably higher salary than a pure cost-of-living cut.",
+          "Consider a remote software engineer living in Poland but working for a US company. The US base salary is $136,000. The company offers $45,000, arguing that Poland's cost of living is much lower. On the surface this sounds reasonable. But our data shows the PPP-adjusted value of $45,000 in Poland is approximately $47,900, meaning the engineer's real purchasing power is about a third of their US counterpart's. A purchasing-power-based adjustment would justify a noticeably higher salary than a pure cost-of-living cut.",
           "The tactical move for remote workers is to present PPP data alongside a productivity argument. If you ship the same code, close the same deals, or produce the same designs as the team in San Francisco, a cost-based pay cut of 60% does not reflect the value exchange. Frame your request around a PPP-fair rate: 'I understand location adjustments, but the data shows a fair PPP-equivalent salary for my role would be X, which still saves the company Y% compared to hiring locally in the US.' This positions you as reasonable and data-literate rather than simply asking for more money.",
-          "One underused tactic: calculate how many hours of equivalent work your salary represents versus the US benchmark. If both engineers work 40-hour weeks but one earns $140,000 and the other earns $54,000 for identical output, the effective hourly rate gap of $67 versus $26 makes the inequity visceral and concrete.",
+          "One underused tactic: calculate how many hours of equivalent work your salary represents versus the US benchmark. If both engineers work 40-hour weeks but one earns $136,000 and the other earns $45,000 for identical output, the effective hourly rate gap of $65 versus $22 makes the inequity visceral and concrete.",
         ],
       },
       {
         heading: "For In-Office Workers: The Market Rate Argument",
         paragraphs: [
           "If you work in-office, the global data strategy shifts slightly. You cannot use the PPP argument as directly because your employer will correctly note that you are in their local market. Instead, use global comparisons to anchor expectations upward and demonstrate your international mobility: real or implied.",
-          "The key insight is that employers in mid-range salary countries are terrified of losing talent to higher-paying markets. A software engineer in Germany ($87,500) who mentions receiving recruiter messages from Swiss companies (where the same role pays $108,400) or US remote positions ($140,000) introduces a credible outside option. You do not need to bluff or lie: simply being informed about what your skills command globally signals that you have options, which shifts bargaining dynamics in your favor.",
-          "Use our platform's data to build a 'market comparison' slide for your negotiation. Show the salary for your role in your country, then show the salaries in the three nearest higher-paying markets that you could realistically access. For a UK-based software engineer, this might mean showing UK at $80,200, then Netherlands at $93,300, Switzerland at $108,400, and US remote roles at $140,000. The visual impact of being at the bottom of a peer group is more persuasive than any verbal argument.",
+          "The key insight is that employers in mid-range salary countries are terrified of losing talent to higher-paying markets. A software engineer in Germany ($81,600) who mentions receiving recruiter messages from Swiss companies (where the same role pays $140,900) or US remote positions ($136,000) introduces a credible outside option. You do not need to bluff or lie: simply being informed about what your skills command globally signals that you have options, which shifts bargaining dynamics in your favor.",
+          "Use our platform's data to build a 'market comparison' slide for your negotiation. Show the salary for your role in your country, then show the salaries in the three nearest higher-paying markets that you could realistically access. For a UK-based software engineer, this might mean showing UK at $71,900, then Netherlands at $79,700, US remote roles at $136,000, and Switzerland at $140,900. The visual impact of being at the bottom of a peer group is more persuasive than any verbal argument.",
         ],
       },
       {
         heading: "Common Mistakes When Using Salary Data",
         paragraphs: [
           "The biggest mistake is leading with entitlement rather than evidence. Telling your manager 'engineers in the US make twice what I make' without context sounds like complaining. Instead, lead with the value you deliver and use global data as supporting evidence. The narrative should be: 'I deliver X results, which is comparable to what a US-based hire would deliver at $140K. Given that context, I believe my compensation of $87K should move toward the upper end of the local range at minimum.'",
-          "Another common error is comparing nominal salaries without acknowledging PPP and tax differences. If you argue that Swiss engineers earn $108,000 and you should too, your employer can easily counter with Switzerland's higher cost of living and similar effective tax burden. Always present PPP-adjusted figures alongside nominal ones to show you have done rigorous analysis. This also builds credibility: an employer is more likely to take your request seriously if you demonstrate analytical sophistication.",
+          "Another common error is comparing nominal salaries without acknowledging PPP and tax differences. If you argue that Swiss engineers earn $141,000 and you should too, your employer can easily counter with Switzerland's higher cost of living and similar effective tax burden. Always present PPP-adjusted figures alongside nominal ones to show you have done rigorous analysis. This also builds credibility: an employer is more likely to take your request seriously if you demonstrate analytical sophistication.",
           "Avoid using salary data as a threat. Statements like 'I can get paid more elsewhere' trigger defensive responses and can damage relationships. Instead, use data as a collaborative tool: 'I want to stay here, and I want to make sure my compensation reflects the value I bring. Here is what the global market looks like for my role: can we discuss how to position my salary competitively within that context?' This approach keeps the conversation productive and forward-looking.",
         ],
       },
@@ -903,9 +903,9 @@ export const blogPosts: BlogPost[] = [
     title:
       "The Most Overvalued and Undervalued Salaries in the World (A PPP Analysis)",
     description:
-      "Discover which countries have the most overvalued and undervalued salaries using PPP analysis. Japan, Poland, and Switzerland reveal surprising truths about what your paycheck really buys.",
+      "Discover which countries have the most overvalued and undervalued salaries using PPP analysis. Japan, India, and Switzerland reveal surprising truths about what your paycheck really buys.",
     excerpt:
-      "A $108K salary in Switzerland sounds impressive until you realize its purchasing power is only $81K. Meanwhile, Japan's $38.8K developer salary is worth about $73K on our Big Mac measure. The full overvaluation ranking is below.",
+      "A $141K salary in Switzerland sounds impressive until you realize its purchasing power is about $101K. Meanwhile, Japan's $36.4K developer salary is worth about $72K on our Big Mac measure. The full overvaluation ranking is below.",
     date: "2026-02-19",
     category: "Analysis",
     readTime: 9,
@@ -930,34 +930,34 @@ export const blogPosts: BlogPost[] = [
         heading:
           "The Most Overvalued Salaries: Where Nominal Lies",
         paragraphs: [
-          "Switzerland tops our overvaluation list. A Swiss software engineer earns an estimated $108,420 nominally, the highest of any country in our dataset for this job outside the US, Denmark and Iceland. Adjusted with Big Mac prices (a Big Mac costs about $7.61 in Switzerland against $5.69 in the US), it falls to about $81,100, a 25% haircut. Switzerland is the clearest example of a headline salary that flatters.",
-          "Norway follows a similar pattern. A software engineer earns roughly $86,300, but adjusted for local prices it is worth about $78,500, a 10% overvaluation. Iceland shows the same dynamic: our estimate of about $118,000 falls to about $104,100. These Nordic countries offer genuine quality-of-life advantages, but purely financially, the headline numbers flatter.",
-          "Denmark presents an interesting edge case. Software engineers there earn roughly $116,800, and the adjusted value is higher, at about $130,600, because a Big Mac in Denmark (about $5.09) costs less than in the US. On this measure Denmark breaks the Nordic pattern, although rent and taxes, which a Big Mac does not capture, are high.",
+          "Switzerland tops our overvaluation list. A Swiss software engineer earns an estimated $140,900 nominally, the highest of any country in our dataset for this job. Adjusted with Big Mac prices (a Big Mac costs about $8.69 in Switzerland against $6.22 in the US), it falls to about $100,800, a 28% haircut. Switzerland is the clearest example of a headline salary that flatters.",
+          "Norway follows a similar pattern. A software engineer earns roughly $101,500, but adjusted for local prices it is worth about $78,100, a 23% cut. Iceland shows the same dynamic: our estimate of about $116,000 falls to about $86,400. (Iceland is not in The Economist's index, so its Big Mac price is our own estimate.) These Nordic countries offer genuine quality-of-life advantages, but purely financially, the headline numbers flatter.",
+          "Denmark is a milder case. Software engineers there earn roughly $121,700, and the adjusted value is about $111,600, an 8% cut, because a Big Mac in Denmark (about $6.78) costs only a little more than in the US. Germany is hit harder than its reputation suggests: about $81,600 becomes $65,900. Rent and taxes, which a Big Mac does not capture, are high in both.",
         ],
       },
       {
         heading:
           "The Most Undervalued Salaries: Hidden Purchasing Power Champions",
         paragraphs: [
-          "India represents the extreme end of undervaluation. A software engineer earns roughly $13,200 nominally, but adjusted with Big Mac prices the figure is about $30,100, a 128% uplift. A nominal dollar figure badly understates what this salary buys locally.",
-          "Poland and the Czech Republic stand out in Europe. A Polish software engineer earning $53,600 has adjusted purchasing power of about $66,700, a 24% uplift. The Czech Republic follows the same pattern: $49,800 nominal becomes about $60,300. These Central European countries combine EU membership, growing tech ecosystems and salaries that go further than they appear.",
-          "Australia and Singapore also come out undervalued on this measure. Australian software engineers earn about $88,200 nominal and $103,100 adjusted, a 17% uplift, and Singapore goes from $92,800 to about $111,400. Both have lower Big Mac prices in US dollars than the US, though housing in Sydney and Singapore is expensive, which a burger-based measure does not capture.",
+          "India represents the extreme end of undervaluation. A software engineer earns roughly $10,400 nominally, but adjusted with Big Mac prices the figure is about $25,700, a 147% uplift. A nominal dollar figure badly understates what this salary buys locally.",
+          "In Europe, the Baltic states and the Czech Republic stand out. A Czech software engineer earning $61,300 has adjusted purchasing power of about $73,500, a 20% uplift, and Latvia's uplift is over 50%. Poland gains much less, from $45,200 to about $47,900, because a Big Mac there now costs almost as much as in the US.",
+          "Australia and Singapore also come out undervalued on this measure. Australian software engineers earn about $89,200 nominal and $96,500 adjusted, an 8% uplift, and Singapore goes from $72,700 to about $78,300. South Korea's gap is wider: about $41,200 becomes $60,000. Both have lower Big Mac prices in US dollars than the US, though housing in Sydney and Singapore is expensive, which a burger-based measure does not capture.",
         ],
       },
       {
         heading:
           "Japan: The Biggest Surprise in Global Salary Data",
         paragraphs: [
-          "Japan deserves its own section because the gap between nominal and PPP-adjusted salary is one of the biggest in our entire dataset. A Japanese software engineer earns approximately $38,800, about ¥5.8 million (calibrated in December 2026 to Japan's official wage census for software developers): a figure that, compared to the US at $140,000, makes Japan look like a low-paying country for tech. Most Western professionals would dismiss a Japanese engineering role on salary alone. This would be a significant analytical error.",
-          "The adjusted salary is approximately $73,200, an 88% uplift and nearly double the nominal figure. A weak yen keeps the dollar conversion low, while everyday prices are moderate: a Big Mac costs well under the US price in dollar terms.",
-          "The implications are significant. On this measure, a Japanese engineer earning $38,800 has roughly 52% of the purchasing power of an American engineer earning $140,000, far more than the 28% the nominal figures suggest. Add Japan's universal health insurance, statutory paid leave that rises from 10 to 20 days with tenure, and low crime, and the quality-of-life gap narrows further for many professionals.",
+          "Japan deserves its own section because the gap between nominal and PPP-adjusted salary is one of the biggest in our entire dataset. A Japanese software engineer earns approximately $36,400, about ¥5.8 million (from Japan's official wage census for software developers): a figure that, compared to the US at $136,000, makes Japan look like a low-paying country for tech. Most Western professionals would dismiss a Japanese engineering role on salary alone. This would be a significant analytical error.",
+          "The adjusted salary is approximately $72,100, about double the nominal figure. A weak yen keeps the dollar conversion low, while everyday prices are moderate: a Big Mac costs well under the US price in dollar terms.",
+          "The implications are significant. On this measure, a Japanese engineer earning $36,400 has roughly 53% of the purchasing power of an American engineer earning $136,000, far more than the 27% the nominal figures suggest. Add Japan's universal health insurance, statutory paid leave that rises from 10 to 20 days with tenure, and low crime, and the quality-of-life gap narrows further for many professionals.",
           "This also helps explain why foreign remote offers can be attractive to Japanese engineers: even an offer that is modest by US standards can be roughly double the local rate in nominal terms.",
         ],
       },
       {
         heading: "The Overvaluation Index: Our Ranking Method",
         paragraphs: [
-          "We calculate the Overvaluation Index as: (Nominal Salary - PPP-Adjusted Salary) / PPP-Adjusted Salary * 100. A positive value means the salary is overvalued (looks better than it is); a negative value means it is undervalued (delivers more than it appears). For software engineers, the top overvalued countries are Switzerland (+34%), Iceland (+13%) and Norway (+10%). The top undervalued countries are India (-56%), Japan (-47%), Turkey (-41%) and China (-40%); within the EU, Poland (-20%) stands out.",
+          "We calculate the Overvaluation Index as: (Nominal Salary - PPP-Adjusted Salary) / PPP-Adjusted Salary * 100. A positive value means the salary is overvalued (looks better than it is); a negative value means it is undervalued (delivers more than it appears). For software engineers, the top overvalued countries are Switzerland (+40%), Iceland (+34%), Norway (+30%) and Germany (+24%). The top undervalued countries are India (-59%), Japan (-50%), China (-36%) and Latvia (-34%), with South Korea (-31%) close behind.",
           "This index is not profession-neutral. Countries that overvalue one profession may undervalue another. Because the price adjustment is the same for every job in a country, the index differs between occupations only through rounding, but the career conclusion can still differ by profession, since some jobs pay far more in high-cost countries than others. Always check the specific occupation rather than assuming a country-wide pattern.",
           "We are working on making this index available for every occupation-country combination on the platform. In the meantime, you can approximate it yourself: visit any salary comparison page, note the nominal and purchasing-power figures, and calculate the percentage difference. If the adjusted figure is higher, that salary is undervalued and delivers more purchasing power than it appears. If lower, it is overvalued.",
         ],
@@ -965,8 +965,8 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "How to Use This Data for Career Decisions",
         paragraphs: [
-          "If you are evaluating international job offers, the overvaluation index should be your first filter. An offer in a highly overvalued market (Switzerland, Norway) needs to come with a significant nominal premium to compensate for eroded purchasing power. An offer in an undervalued market (Japan, Poland, Czech Republic) may be far more attractive than the number initially suggests. Run both nominal and PPP comparisons before making any decision.",
-          "For remote workers, this analysis is even more actionable. If you can earn a salary benchmarked to a moderately-priced market while living in an undervalued one, you capture the spread. A remote engineer earning a German-benchmarked $87,500 while living in Poland (where that salary has $109,000+ in purchasing power) is playing the overvaluation index strategically. This is not a hack or a loophole: it is simply understanding what your money is actually worth.",
+          "If you are evaluating international job offers, the overvaluation index should be your first filter. An offer in a highly overvalued market (Switzerland, Norway) needs to come with a significant nominal premium to compensate for eroded purchasing power. An offer in an undervalued market (Japan, South Korea, Czech Republic) may be far more attractive than the number initially suggests. Run both nominal and PPP comparisons before making any decision.",
+          "For remote workers, this analysis is even more actionable. If you can earn a salary benchmarked to a moderately-priced market while living in an undervalued one, you capture the spread. A remote engineer earning a German-benchmarked $81,600 while living in Poland (where that salary has $86,000+ in purchasing power) is playing the overvaluation index strategically. This is not a hack or a loophole: it is simply understanding what your money is actually worth.",
           "For employers, this data explains retention challenges and hiring difficulties. If you are a Japanese company losing engineers to US remote offers, the PPP data shows why: even a modest US salary represents a large uplift in nominal terms, even though the real purchasing power gap is much smaller. Conversely, European companies competing for talent against US salaries can use PPP data to show candidates that the real gap is narrower than it appears, especially after factoring in healthcare, vacation, and quality of life.",
         ],
       },
@@ -986,7 +986,7 @@ export const blogPosts: BlogPost[] = [
     description:
       "Compare tech worker salaries and living costs in San Francisco, Seoul, and London. Detailed analysis of rent, tax, food, transport, and real savings potential in three global tech capitals.",
     excerpt:
-      "Our estimates put the same engineering role at about $209K in San Francisco, $106K in London and $51K in Seoul. Who actually saves the most after rent, tax and living costs?",
+      "Our estimates put the same engineering role at about $203K in San Francisco, $95K in London and $50K in Seoul. Who actually saves the most after rent, tax and living costs?",
     date: "2026-02-20",
     category: "Analysis",
     readTime: 9,
@@ -1005,7 +1005,7 @@ export const blogPosts: BlogPost[] = [
           "Three Global Tech Capitals: Same Job, Very Different Lives",
         paragraphs: [
           "San Francisco, Seoul, and London represent three fundamentally different models of tech industry compensation. San Francisco is the high-salary, high-cost extreme: the global ceiling for nominal tech pay. Seoul is the rising Asian tech power where salaries are modest by Western standards but the city runs with ruthless efficiency. London is the European compromise: respectable pay, historic city, but squeezed by housing costs that rival Manhattan. All three cities produce world-class software, attract global talent, and host major tech companies. But the financial experience of being an engineer in each city could not be more different.",
-          "We use our city estimates for a software engineer. In San Francisco, this is about $208,700 (our US estimate of $140,000 with San Francisco's 1.38 cost-of-living multiplier and our 8% tech-hub uplift). In Seoul, about $51,100, roughly ₩67 million (our South Korea estimate of $41,864, about ₩55 million, with Seoul's 1.13 multiplier and the same uplift). In London, about $105,700 (our UK estimate of $80,186 with London's 1.22 multiplier and the uplift). The nominal gap is large: San Francisco pays about 4.1x Seoul and 2.0x London. (Updated December 2026: we recalibrated our Korean tech estimates to verified payroll data, which lowered the Seoul figure from $72,700.)",
+          "We use our city estimates for a software engineer. In San Francisco, this is about $202,700 (our US estimate of $136,000 with San Francisco's 1.38 cost-of-living multiplier and our 8% tech-hub uplift). In Seoul, about $50,300, roughly ₩67 million (our South Korea estimate of $41,200, about ₩55 million, with Seoul's 1.13 multiplier and the same uplift). In London, about $94,800 (our UK estimate of $71,900 with London's 1.22 multiplier and the uplift). The nominal gap is large: San Francisco pays about 4.0x Seoul and 2.1x London. (Updated December 2026 with new salary data and exchange rates.)",
           "But nominal salary is where the analysis begins, not where it ends. What matters is what you keep after the city takes its cut, and these three cities extract their pound of flesh in very different ways.",
         ],
       },
@@ -1013,16 +1013,16 @@ export const blogPosts: BlogPost[] = [
         heading:
           "The Nominal Numbers: Why They're Misleading",
         paragraphs: [
-          "San Francisco's $208,700 looks dominant, and for raw earning power it is. But nominal comparisons between cities can mislead even more than comparisons between countries, because living costs vary so much within a country. Our multipliers put San Francisco 38% above the US average, London 22% above the UK average and Seoul 13% above the Korean average.",
+          "San Francisco's $202,700 looks dominant, and for raw earning power it is. But nominal comparisons between cities can mislead even more than comparisons between countries, because living costs vary so much within a country. Our multipliers put San Francisco 38% above the US average, London 22% above the UK average and Seoul 13% above the Korean average.",
           "Working hours also matter. OECD data show Korean workers put in more hours per year than American workers, and far more than British workers, so on an hourly basis the gap between Seoul and the other two cities is wider than the annual figures suggest.",
-          "Tax changes the picture. Federal and California income tax plus payroll taxes on $208,700 take roughly a third, leaving about $138,000. South Korea's income tax plus social insurance on ₩67 million take about 18%, leaving around $41,700. UK income tax plus National Insurance on about £83,500 take roughly 29%, leaving about $74,600. These are rough estimates for a single person with no other income or deductions.",
+          "Tax changes the picture. Federal and California income tax plus payroll taxes on $202,700 take roughly a third, leaving about $133,800. South Korea's income tax plus social insurance on ₩67 million take about 18%, leaving around $41,300. UK income tax plus National Insurance on about £72,100 take roughly 27%, leaving about $68,800. These are rough estimates for a single person with no other income or deductions.",
         ],
       },
       {
         heading:
           "The Real Cost Breakdown: Rent, Tax, Food, Transport",
         paragraphs: [
-          "Rent is where the three cities diverge most. For this comparison we assume a one-bedroom apartment near tech offices costs about $4,000 a month in San Francisco, $950 in Seoul (on a monthly-rent lease) and $2,500 in London. Annualized, that is about $48,000, $11,400 and $30,000. Rent then takes about 35% of after-tax income in San Francisco, 27% in Seoul and 40% in London. Rents change quickly, so check current listings before relying on these assumptions.",
+          "Rent is where the three cities diverge most. For this comparison we assume a one-bedroom apartment near tech offices costs about $4,000 a month in San Francisco, $950 in Seoul (on a monthly-rent lease) and $2,500 in London. Annualized, that is about $48,000, $11,400 and $30,000. Rent then takes about 36% of after-tax income in San Francisco, 28% in Seoul and 44% in London. Rents change quickly, so check current listings before relying on these assumptions.",
           "Food costs tell a different story. Eating out in Seoul is affordable, and convenience stores offer complete meals for a few dollars. We assume a monthly food budget (a mix of cooking and eating out) of about $800 in San Francisco, $400 in Seoul and $650 in London.",
           "Transport costs also favor Seoul, whose subway system is extensive, clean and cheap. We assume about $50 a month in Seoul, $300 in San Francisco (transit plus occasional ride-hailing) and $200 in London for a Zones 1-2 Travelcard. Many San Francisco tech workers drive, which costs considerably more.",
         ],
@@ -1030,9 +1030,9 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "After-Expenses Comparison: Who Saves More?",
         paragraphs: [
-          "Here is the calculation that most salary comparison sites skip: after-tax income minus rent, food, transport and other basic expenses. For San Francisco: $138,000 after tax minus $48,000 rent, $9,600 food, $3,600 transport and $4,800 other leaves roughly $72,000 a year. For Seoul: $41,700 minus $11,400 rent, $4,800 food, $600 transport and $3,600 other leaves roughly $21,300. For London: $74,600 minus $30,000 rent, $7,800 food, $2,400 transport and $4,200 other leaves roughly $30,200.",
-          "San Francisco wins the savings race in absolute terms at about $72,000 a year, about 3.4x Seoul's $21,300 and 2.4x London's $30,200. The gap is smaller than the 4.1x nominal salary gap with Seoul, because tax and rent take a bigger bite in San Francisco.",
-          "As a savings rate, the share of after-tax income saved, San Francisco and Seoul are close: about 52% and 51%, against about 40% for London. A Seoul-based engineer saving half of their after-tax income can build an emergency fund and invest steadily relative to local costs, even though the dollar amount is much smaller.",
+          "Here is the calculation that most salary comparison sites skip: after-tax income minus rent, food, transport and other basic expenses. For San Francisco: $133,800 after tax minus $48,000 rent, $9,600 food, $3,600 transport and $4,800 other leaves roughly $67,800 a year. For Seoul: $41,300 minus $11,400 rent, $4,800 food, $600 transport and $3,600 other leaves roughly $20,900. For London: $68,800 minus $30,000 rent, $7,800 food, $2,400 transport and $4,200 other leaves roughly $24,400.",
+          "San Francisco wins the savings race in absolute terms at about $67,800 a year, about 3.2x Seoul's $20,900 and 2.8x London's $24,400. The gap is smaller than the 4.0x nominal salary gap with Seoul, because tax and rent take a bigger bite in San Francisco.",
+          "As a savings rate, the share of after-tax income saved, San Francisco and Seoul are close: about 51% each, against about 35% for London. A Seoul-based engineer saving half of their after-tax income can build an emergency fund and invest steadily relative to local costs, even though the dollar amount is much smaller.",
         ],
       },
       {
@@ -1047,10 +1047,10 @@ export const blogPosts: BlogPost[] = [
         heading:
           "Which City Wins?: It Depends on What You Value",
         paragraphs: [
-          "If your priority is maximizing absolute savings in US dollars, San Francisco is the clear winner on these assumptions. A disciplined saver can put away around $70,000 a year, but high fixed costs make the model fragile if the job goes.",
+          "If your priority is maximizing absolute savings in US dollars, San Francisco is the clear winner on these assumptions. A disciplined saver can put away close to $68,000 a year, but high fixed costs make the model fragile if the job goes.",
           "If your priority is financial security relative to your environment, Seoul holds up surprisingly well. Saving about half of after-tax income while enjoying great food, safe streets and world-class transit is hard to beat, even though in absolute dollars the San Francisco engineer saves more than three times as much.",
           "If your priority is lifestyle, cultural experience and career options in a global market, London has a strong case. Access to the European tech market and a London address on your CV have real career value, but expect to save a smaller share of your income than in San Francisco or Seoul.",
-          "The meta-lesson is that city salary comparisons need cost breakdowns. A recruiter pitching a $209,000 San Francisco offer to a Seoul-based engineer earning $51,000 is making a nominally strong case, and on these assumptions it would still multiply annual savings, but by about 3.4x rather than 4.1x. Make decisions on net savings and quality of life, not nominal salary alone.",
+          "The meta-lesson is that city salary comparisons need cost breakdowns. A recruiter pitching a $203,000 San Francisco offer to a Seoul-based engineer earning $50,000 is making a nominally strong case, and on these assumptions it would still multiply annual savings, but by about 3.2x rather than 4.0x. Make decisions on net savings and quality of life, not nominal salary alone.",
         ],
       },
       {
@@ -1093,40 +1093,40 @@ export const blogPosts: BlogPost[] = [
         heading:
           "Software Engineers: The US Salary Is Hard to Beat",
         paragraphs: [
-          "Scenario 1: US to Germany. A US software engineer earning $140,000 moves to Germany and earns approximately $87,500. After German income tax (roughly 40% of gross including income tax and social contributions) versus US federal plus state tax (roughly 30-33%), take-home pay drops from roughly $97,000-$107,000 (depending on state) to about $52,500. Adjusting with Big Mac prices barely changes the German figure ($87,500 becomes about $86,600), so the financial hit is severe. However, Germany offers at least 20 working days of paid leave (most employers give 25 to 30), universal healthcare, strong labor protections, and a path to EU residency. Break-even: never, financially. The move only makes sense for lifestyle or immigration reasons.",
-          "Scenario 2: US to Singapore. This is more interesting. A Singapore software engineer earns roughly $92,800, with PPP-adjusted purchasing power of $111,400. Singapore's income tax is very low, about 7% at this level, and foreigners pay no CPF contributions, leaving roughly $86,000 after tax. Compared with a US engineer keeping roughly $97,000-$107,000 on $140,000, the gap narrows to about $11,000-$21,000 a year. Singapore offers proximity to booming Southeast Asian markets, no capital gains tax, world-class infrastructure, and a highly international environment. Break-even: never on pure salary, but the tax advantages on investments and the career optionality in Asia can make this financially rational for engineers planning a decade-long career in the region.",
-          "For software engineers, the US salary premium is real and large. No other country in our dataset offers comparable compensation for tech workers. The only scenarios where leaving the US makes financial sense are moves to very low-tax jurisdictions (Singapore, UAE) or remote work arrangements where you keep a US salary while living in a lower-cost country. For non-US engineers, however, the calculus reverses: moving to the US is almost always a major financial upgrade if you can secure a visa.",
+          "Scenario 1: US to Germany. A US software engineer earning $136,000 moves to Germany and earns approximately $81,600. After German income tax (roughly 40% of gross including income tax and social contributions) versus US federal plus state tax (roughly 30-33%), take-home pay drops from roughly $94,000-$104,000 (depending on state) to about $49,400. Adjusting with Big Mac prices makes the German figure look worse ($81,600 becomes about $65,900, because a Big Mac now costs more there than in the US), so the financial hit is severe. However, Germany offers at least 20 working days of paid leave (most employers give 25 to 30), universal healthcare, strong labor protections, and a path to EU residency. Break-even: never, financially. The move only makes sense for lifestyle or immigration reasons.",
+          "Scenario 2: US to Singapore. This is more interesting. A Singapore software engineer earns roughly $72,700, with PPP-adjusted purchasing power of $78,300. Singapore's income tax is very low, about 5% at this level, and foreigners pay no CPF contributions, leaving roughly $69,000 after tax. Compared with a US engineer keeping roughly $94,000-$104,000 on $136,000, the gap is about $25,000-$35,000 a year. Singapore offers proximity to booming Southeast Asian markets, no capital gains tax, world-class infrastructure, and a highly international environment. Break-even: never on pure salary, but the tax advantages on investments and the career optionality in Asia can make this financially rational for engineers planning a decade-long career in the region.",
+          "For software engineers, the US salary premium is real and large. In our dataset only Switzerland and Israel show comparable pay for tech workers. The only scenarios where leaving the US makes financial sense are moves to very low-tax jurisdictions (Singapore, UAE) or remote work arrangements where you keep a US salary while living in a lower-cost country. For non-US engineers, however, the calculus reverses: moving to the US is almost always a major financial upgrade if you can secure a visa.",
         ],
       },
       {
         heading:
           "Nurses: Where International Moves Actually Pay Off",
         paragraphs: [
-          "Scenario 3: Philippines to UK. Filipino nurses represent one of the largest international nursing migration flows, and the data shows why. Nurses in the Philippines typically earn a few thousand dollars a year in private hospitals, somewhat more in government posts. Moving to the UK, where our estimate is about $40,600, multiplies nominal pay several times over. Even after UK taxes and the significantly higher cost of living, the financial improvement is transformational. The UK's Health and Care Worker Visa provides a clear immigration pathway, and NHS experience is globally recognized. Break-even: typically quick once working as a registered nurse, although many recruits face recruitment and relocation costs up front.",
-          "Scenario 4: India to Australia. Indian nurses earn approximately $6,700 on our platform. Australian nurses earn about $44,600, with PPP-adjusted purchasing power of $52,100. Australian income tax and the Medicare levy take roughly 17-18% of this income, leaving about $36,700. Even after Australia's higher living costs, the Indian nurse sees a large improvement in both absolute earnings and savings potential. Registration with AHPRA can take months, and the country actively recruits international nurses. Break-even comes relatively quickly once registered.",
+          "Scenario 3: Philippines to UK. Filipino nurses represent one of the largest international nursing migration flows, and the data shows why. Nurses in the Philippines typically earn a few thousand dollars a year in private hospitals, somewhat more in government posts. Moving to the UK, where our estimate is about $53,000, multiplies nominal pay several times over. Even after UK taxes and the significantly higher cost of living, the financial improvement is transformational. The UK's Health and Care Worker Visa provides a clear immigration pathway, and NHS experience is globally recognized. Break-even: typically quick once working as a registered nurse, although many recruits face recruitment and relocation costs up front.",
+          "Scenario 4: India to Australia. Indian nurses earn approximately $4,000 on our platform. Australian nurses earn about $87,000, with PPP-adjusted purchasing power of $94,100. Australian income tax and the Medicare levy take roughly 24% of this income, leaving about $65,800. Even after Australia's higher living costs, the Indian nurse sees a large improvement in both absolute earnings and savings potential. Registration with AHPRA can take months, and the country actively recruits international nurses. Break-even comes relatively quickly once registered.",
           "Nursing is the profession where international relocation most consistently pays off financially, especially for nurses moving from developing to developed countries. The global nursing shortage creates genuine demand, immigration pathways are well-established, and the skills transfer is relatively direct. The main risk is the credential recognition period, months of study and examination while potentially unable to work as a nurse, but the financial reward on the other side is substantial and predictable.",
         ],
       },
       {
         heading: "Teachers: The Surprising Winners",
         paragraphs: [
-          "Scenario 5: US to South Korea. American teachers in the US earn approximately $65,000. English teaching positions in South Korea typically pay roughly ₩2.2-3 million a month ($20,000-$27,000 a year) for standard hagwon or public school roles, which looks like a massive pay cut. But here is the surprise: many Korean teaching contracts include free housing, which eliminates the single largest expense. A US teacher spending $1,500-2,000/month on rent saves nothing from $65,000 after taxes and living costs. A Korea-based teacher with free housing and low living costs can often save around $800-$1,200 a month. Net savings often favor Korea despite the lower nominal pay.",
-          "Scenario 6: UK to UAE. This is the biggest financial teaching relocation in our dataset. UK teachers earn roughly $48,200. UAE international school teachers often earn comparable or higher salaries, with zero income tax and often with housing allowances, flight allowances, and health insurance included. A UK teacher keeping perhaps $35,000 after tax and spending $18,000 on rent saves $17,000/year. A UAE teacher keeping $55,000 (no tax) with free housing can save $35,000-40,000/year. The UAE route can double your savings rate almost overnight.",
+          "Scenario 5: US to South Korea. American teachers in the US earn approximately $72,000. English teaching positions in South Korea typically pay roughly ₩2.2-3 million a month ($20,000-$27,000 a year) for standard hagwon or public school roles, which looks like a massive pay cut. But here is the surprise: many Korean teaching contracts include free housing, which eliminates the single largest expense. A US teacher spending $1,500-2,000/month on rent saves little from $72,000 after taxes and living costs. A Korea-based teacher with free housing and low living costs can often save around $800-$1,200 a month. Net savings often favor Korea despite the lower nominal pay.",
+          "Scenario 6: UK to UAE. This is the biggest financial teaching relocation in our dataset. UK teachers earn roughly $43,800. UAE international school teachers often earn comparable or higher salaries, with zero income tax and often with housing allowances, flight allowances, and health insurance included. A UK teacher keeping perhaps $35,000 after tax and spending $18,000 on rent saves $17,000/year. A UAE teacher keeping $55,000 (no tax) with free housing can save $35,000-40,000/year. The UAE route can double your savings rate almost overnight.",
           "Teaching is the profession where the 'package' matters more than the salary line item. Countries that offer housing, flights, and tax-free status (UAE, Saudi Arabia, Singapore, South Korea for foreign teachers) can easily outperform higher-nominal-salary countries where teachers must fund everything from their paycheck. For teachers, always evaluate total compensation packages rather than base salary alone.",
         ],
       },
       {
         heading: "Accountants and Finance Professionals",
         paragraphs: [
-          "Scenario 7: India to Canada. An Indian accountant earns approximately $8,200 on our platform, with PPP-adjusted purchasing power of about $18,700. Moving to Canada, where accountants earn roughly $51,000, represents a 6x nominal increase. After Canadian taxes (about 25% at this level), take-home is approximately $38,200. The PPP-adjusted comparison shows the Canadian salary at about $52,800: a 2.8x improvement in purchasing power over the Indian salary. This is a reliably profitable move, though credential recognition (CPA equivalency) takes 1-2 years.",
+          "Scenario 7: India to Canada. An Indian accountant earns approximately $3,400 on our platform, with PPP-adjusted purchasing power of about $8,400. Moving to Canada, where accountants earn roughly $51,900, represents a 15x nominal increase. After Canadian taxes (about 25% at this level), take-home is approximately $38,900. The PPP-adjusted comparison shows the Canadian salary at about $56,200: a 6.7x improvement in purchasing power over the Indian salary. This is a reliably profitable move, though credential recognition (CPA equivalency) takes 1-2 years.",
           "The challenge for accountants is that the profession is more jurisdiction-specific than tech or nursing. Tax law, accounting standards (IFRS vs GAAP), and regulatory frameworks differ significantly between countries. An Indian chartered accountant moving to Canada must essentially requalify, passing CPA Canada examinations and potentially completing bridging courses. This creates a 1-2 year period of reduced earning potential that must be factored into the break-even calculation.",
-          "For accountants, the most financially rational moves are from low-salary countries to mid-salary countries with mutual recognition agreements. India to Canada, India to Australia, and Eastern Europe to Western Europe offer the best combinations of salary uplift, achievable credential recognition, and manageable cost of living increases. Moving from a mid-salary country to the US is harder to justify because US accounting salaries ($82,000) are not much higher than in countries like Netherlands ($57,900) or Australia ($54,700) once you account for relocation costs and credential challenges.",
+          "For accountants, the most financially rational moves are from low-salary countries to mid-salary countries with mutual recognition agreements. India to Canada, India to Australia, and Eastern Europe to Western Europe offer the best combinations of salary uplift, achievable credential recognition, and manageable cost of living increases. Moving from a mid-salary country to the US is harder to justify because US accounting salaries ($84,000) are not much higher than in countries like Netherlands ($61,000) or Australia ($60,600) once you account for relocation costs and credential challenges.",
         ],
       },
       {
         heading: "Doctors: The Biggest Financial Gamble",
         paragraphs: [
-          "Scenario 8: UK to US. This is the most financially impactful relocation in our entire analysis, but also the riskiest. UK doctors (GPs) earn approximately $96,400. US doctors earn roughly $220,000: a 2.3x increase that translates to over $120,000 more per year. Even after higher US taxes and healthcare costs, the financial advantage is massive. Over a 20-year career, the cumulative difference could exceed $2 million. No other profession-country combination in our dataset shows this magnitude of financial gain.",
+          "Scenario 8: UK to US. This is the riskiest relocation in our entire analysis. In our estimates, which follow OECD pay data for salaried specialists, UK doctors earn about $205,000 and US doctors about $271,000: 1.3x, or roughly $66,000 more per year before tax. Salaried GPs in the UK earn far less (about £72,200 in 2023 according to the OECD), so for them the gap is much larger.",
           "But the barriers are extraordinary. A UK-trained doctor moving to the US must pass USMLE Steps 1, 2, and 3, complete a US residency (3-7 years depending on specialty), and get through one of the most restrictive medical licensing systems in the world. During residency, they earn $60,000-70,000 while working 60-80 hour weeks: a period where their UK counterparts are earning full attending salaries. The break-even period, accounting for lost earnings during residency and examination costs, can be 8-12 years. This is a bet on a long career in American medicine.",
           "For doctors, the decision framework extends well beyond salary. US medicine offers the highest pay but also high burnout, heavy administrative burden and significant malpractice risk. UK medicine offers lower pay but better work-life balance, no student debt (for UK-trained doctors), and the security of the NHS pension. Australia offers a middle path: doctors earn about $106,000 with PPP-adjusted purchasing power of $123,900, in a system that combines good compensation with reasonable working conditions. For many doctors, Australia is the Goldilocks option that maximizes the combination of income, lifestyle, and career satisfaction.",
         ],
@@ -1182,7 +1182,7 @@ export const blogPosts: BlogPost[] = [
         paragraphs: [
           "Economists have studied income and happiness for decades. A well-known 2010 study by Daniel Kahneman and Angus Deaton found that day-to-day emotional well-being stopped rising at around $75,000 a year in the US, while later research, including a 2023 study co-authored by Kahneman and Matthew Killingsworth, found that well-being keeps rising with income for most people. Relative income matters too: how you compare with peers affects satisfaction beyond what the absolute amount explains.",
           "A landmark study by economists Andrew Clark and Andrew Oswald (1996) found that workers' job satisfaction depends on their pay relative to comparable workers, not just on their absolute pay. In a survey by Sara Solnick and David Hemenway (1998), about half of respondents said they would rather earn $50,000 where others earn $25,000 than $100,000 where others earn $200,000. Many of us would accept less money in exchange for a higher rank.",
-          "This has direct implications for international career decisions. A big-tech software engineer earning about $77,000 (KRW 102 million) in South Korea is among the country's higher earners, a position that brings status and financial security. The same engineer recruited to San Francisco at $140,000 would be a middle earner among local tech workers. The nominal salary nearly doubles, but the relative position falls, which is one reason some expatriates report earning more yet feeling poorer.",
+          "This has direct implications for international career decisions. A big-tech software engineer earning about $76,000 (KRW 102 million) in South Korea is among the country's higher earners, a position that brings status and financial security. The same engineer recruited to San Francisco at $140,000 would be a middle earner among local tech workers. The nominal salary nearly doubles, but the relative position falls, which is one reason some expatriates report earning more yet feeling poorer.",
         ],
       },
       {
@@ -1199,8 +1199,8 @@ export const blogPosts: BlogPost[] = [
           "Percentile Within a Country vs Rank Across Countries",
         paragraphs: [
           "Your rank within your own country and your rank across countries tell different stories, and both matter. Your national position determines your day-to-day reality: housing, food, transport and savings. The cross-country comparison is useful for international career planning and perspective.",
-          "The divergence can be large. Our estimate for a software engineer in Poland, about $53,600, sits exactly at the median of our 42 country figures for that job, yet it is a high income by Polish standards. That gap explains why US companies can attract Polish engineers with remote offers that are modest by US standards but generous locally.",
-          "Conversely, our estimate for a nurse in Switzerland, about $54,800, is higher than our figures for 93% of the 42 countries, but in one of the world's most expensive countries it is not a high income. The cross-country rank can give false comfort; your position in the local economy decides whether you can afford rent and groceries.",
+          "The divergence can be large. Our estimate for a software engineer in Poland, about $45,200, ranks 30th of our 42 country figures for that job, yet it is a high income by Polish standards. That gap explains why US companies can attract Polish engineers with remote offers that are modest by US standards but generous locally.",
+          "Conversely, our estimate for a nurse in Switzerland, about $98,600, is higher than our figures for 39 of the other 41 countries, but in one of the world's most expensive countries it is not a high income. The cross-country rank can give false comfort; your position in the local economy decides whether you can afford rent and groceries.",
         ],
       },
       {
@@ -1216,7 +1216,7 @@ export const blogPosts: BlogPost[] = [
         heading:
           "Using Percentile Data to Make Better Career Decisions",
         paragraphs: [
-          "The most actionable use of percentile thinking is spotting moves where your local position improves even if your nominal salary falls. Our estimates put a data scientist at about $130,000 in the US and about $80,000 in Australia. A move between the two cuts nominal pay, but depending on the offer and local costs, your relative position in Australia may be just as strong.",
+          "The most actionable use of percentile thinking is spotting moves where your local position improves even if your nominal salary falls. Our estimates put a data scientist at about $120,000 in the US and about $79,000 in Australia. A move between the two cuts nominal pay, but depending on the offer and local costs, your relative position in Australia may be just as strong.",
           "Percentile data also helps with career-change decisions within a country. If you are a journalist in the 55th percentile of all earners in your country, switching to a data analyst role that puts you in the 75th percentile represents a meaningful quality-of-life upgrade, even if the absolute salary increase is modest. The percentile shift predicts how you will feel about your financial situation more accurately than the dollar change.",
           "Finally, use percentile trends over time to evaluate your career trajectory. If you have been earning above-median for five years but your percentile has been slowly declining (because your raises have not kept pace with market growth), that is a red flag that data-aware negotiation or a career move could address. Our platform shows how your salary compares with the same job across 42 countries; combine it with national wage statistics and use that data not as a source of anxiety but as a strategic compass for decisions that actually improve your financial life.",
         ],
@@ -1260,9 +1260,9 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "Trades That Pay Surprisingly Well Globally",
         paragraphs: [
-          "Skilled trades are a good place to start. Our estimates put electricians at about $62,000 and plumbers at about $61,000 a year in the US, within reach of many office jobs that require a degree, and without years of tuition. Many trades also offer a route to running your own business.",
-          "Commercial pilots represent another path to high earnings without a traditional degree. Our data shows US airline pilots earning approximately $160,000, with Australian pilots at $104,400 and German pilots at $103,600. Pilot training is expensive and takes a couple of years, but it is shorter than most degree programmes, and pay rises steeply with seniority.",
-          "Electricians and plumbers also do well in high-wage economies. Our estimates put a Swiss electrician at about $55,400 and an Australian electrician at about $45,100. In Norway and other countries with strong collective agreements, trade wages are often close to those of many office jobs that require a degree.",
+          "Skilled trades are a good place to start. Our estimates put electricians at about $63,000 and plumbers at about $64,000 a year in the US, within reach of many office jobs that require a degree, and without years of tuition. Many trades also offer a route to running your own business.",
+          "Commercial pilots represent another path to high earnings without a traditional degree. Our data shows US airline pilots earning approximately $232,000, with Australian pilots at $180,200 and German pilots at $162,800. Pilot training is expensive and takes a couple of years, but it is shorter than most degree programmes, and pay rises steeply with seniority.",
+          "Electricians and plumbers also do well in high-wage economies. Our estimates put a Swiss electrician at about $77,200 and an Australian electrician at about $63,300. In Norway and other countries with strong collective agreements, trade wages are often close to those of many office jobs that require a degree.",
         ],
       },
       {
@@ -1285,7 +1285,7 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "Tech Without a Degree: The Self-Taught Path",
         paragraphs: [
-          "The technology industry is the most accessible high-paying sector for non-degree professionals, but the reality is more nuanced than 'learn to code and earn six figures.' Web development is the most achievable entry point: our data shows US web developers earning approximately $95,000, with strong demand globally. In many countries, a self-taught or bootcamp-trained web developer can reach this level within 2-4 years of professional experience, without any university credential.",
+          "The technology industry is the most accessible high-paying sector for non-degree professionals, but the reality is more nuanced than 'learn to code and earn six figures.' Web development is the most achievable entry point: our data shows US web developers earning approximately $93,000, with strong demand globally. In many countries, a self-taught or bootcamp-trained web developer can reach this level within 2-4 years of professional experience, without any university credential.",
           "The penalty for not having a degree in tech varies by country. In the US and UK, where hiring increasingly focuses on skills and portfolios, a talented self-taught developer can face little penalty. In countries where corporate culture still weighs formal education heavily, non-degree developers may face lower starting pay and slower promotion, even with equivalent skills.",
           "The most strategic approach for aspiring non-degree tech workers is to target roles and companies that have explicitly deprioritized degree requirements. Google, Apple, IBM, and many startups have publicly removed degree requirements for many roles. Remote work for US-based companies expands this opportunity globally: a self-taught developer outside the US can land a better-paid remote role by demonstrating skills through open-source contributions, portfolio projects and competitive coding platforms. The degree matters less when the work speaks for itself.",
         ],
@@ -1294,10 +1294,10 @@ export const blogPosts: BlogPost[] = [
         heading:
           "Career Paths Where Experience Beats Education",
         paragraphs: [
-          "Real estate is a profession where experience and hustle matter far more than formal education in virtually every country. Our data shows US real estate agents earning approximately $62,000 on average, but this average is misleading: it blends part-time agents earning minimal commissions with top performers earning several times as much. In booming markets like Australia ($43,700 average, higher for top performers), the career is accessible with a relatively short licensing course and rewards relationship-building skills that no university teaches.",
-          "Sales management is another experience-driven path to high earnings. Our data shows US sales managers earning approximately $108,000, a figure achieved almost entirely through demonstrated revenue generation rather than educational credentials. In many industries, the top salesperson who gets promoted to sales manager has a more secure career trajectory than an MBA graduate entering the same role: because they have a proven track record that no credential can substitute for.",
+          "Real estate is a profession where experience and hustle matter far more than formal education in virtually every country. Our data shows US real estate agents earning approximately $53,000 on average, but this average is misleading: it blends part-time agents earning minimal commissions with top performers earning several times as much. In booming markets like Australia ($41,000 average, higher for top performers), the career is accessible with a relatively short licensing course and rewards relationship-building skills that no university teaches.",
+          "Sales management is another experience-driven path to high earnings. Our data shows US sales managers earning approximately $148,000, a figure achieved almost entirely through demonstrated revenue generation rather than educational credentials. In many industries, the top salesperson who gets promoted to sales manager has a more secure career trajectory than an MBA graduate entering the same role: because they have a proven track record that no credential can substitute for.",
           "The broader lesson across all these professions is that the labor market increasingly values demonstrated competence over credentialed potential. Employers in skilled trades, technology, sales, and real estate care about what you can do, not where you studied. This trend is accelerating as hiring managers gain access to better skills-assessment tools, portfolio platforms, and track record data. For career planners, especially in countries where university education is expensive (US, UK, Australia), seriously evaluating non-degree paths is not settling: it is strategic thinking backed by real salary data.",
-          "Use our platform to compare specific non-degree occupations with degree-requiring ones in your country. Our US estimates, for example, put electricians at about $62,000 and accountants at about $82,000, and web developers at about $95,000. When the gap is modest and one path involves years of tuition and debt, the 'obvious' choice is not so obvious anymore.",
+          "Use our platform to compare specific non-degree occupations with degree-requiring ones in your country. Our US estimates, for example, put electricians at about $63,000 and accountants at about $84,000, and web developers at about $93,000. When the gap is modest and one path involves years of tuition and debt, the 'obvious' choice is not so obvious anymore.",
         ],
       },
       {
@@ -1331,7 +1331,7 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "The Accountant's Global Pay Picture",
         paragraphs: [
-          "Accounting is often described as the most 'portable' white-collar profession: every country needs people who understand financial statements, tax obligations, and regulatory compliance. But this universality masks enormous compensation variation. Our data shows US accountants earning approximately $82,000, while the same profession in India pays roughly $8,200, in Poland $33,200, and in Luxembourg $67,900. Even within the OECD, the gap is wider than many professionals expect for a 'standardized' profession.",
+          "Accounting is often described as the most 'portable' white-collar profession: every country needs people who understand financial statements, tax obligations, and regulatory compliance. But this universality masks enormous compensation variation. Our data shows US accountants earning approximately $84,000, while the same profession in India pays roughly $3,400, in Poland $21,600, and in Luxembourg $84,000. Even within the OECD, the gap is wider than many professionals expect for a 'standardized' profession.",
           "What drives this variation? Three factors dominate. First, the complexity and maturity of each country's financial regulatory environment: countries with sophisticated capital markets, complex tax codes, and stringent audit requirements (US, UK, Netherlands) create more demand for skilled accountants and pay accordingly. Second, the supply of qualified accountants relative to demand, which varies based on how difficult and expensive professional certification is in each country. Third, whether the economy is dominated by multinational corporations (which pay global-benchmarked salaries) or domestic firms (which pay local market rates).",
           "The surprise is not that accountant salaries vary, all professions do, but that the pattern of variation does not neatly follow the economic development gradient. Some wealthy countries pay accountants surprisingly modestly, while some mid-income countries offer compensation that, after PPP adjustment, rivals major markets. The country-by-country analysis reveals a more complex and interesting picture than simple GDP correlations would suggest.",
         ],
@@ -1339,8 +1339,8 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "Accountants vs. Engineers",
         paragraphs: [
-          "In our estimates, software engineers earn more than accountants in 41 of the 42 countries. The exception is South Korea, where we calibrate developer pay down to verified payroll data (about $41,900), leaving it below our uncalibrated accountant estimate (about $45,100). In economies built around financial services, accounting is also a much larger and more central profession than elsewhere.",
-          "Consider Luxembourg, where our data shows accountants earning about $67,900. The country hosts more than 100 banks and a very large investment fund industry, which creates steady demand for accounting and audit professionals. Ireland shows a related pattern: European headquarters of large tech companies push tech pay up, while the Big 4 and fund administrators keep demand for accountants strong.",
+          "In our estimates, software engineers earn more than accountants in all 42 countries. The gap is smallest in Singapore ($72,700 against $68,400) and Korea ($41,200 against $34,500), and widest in lower-wage countries such as India, where developers earn about three times as much. In economies built around financial services, accounting is also a much larger and more central profession than elsewhere.",
+          "Consider Luxembourg, where our data shows accountants earning about $84,000. The country hosts more than 100 banks and a very large investment fund industry, which creates steady demand for accounting and audit professionals. Ireland shows a related pattern: European headquarters of large tech companies push tech pay up, while the Big 4 and fund administrators keep demand for accountants strong.",
           "The comparison also changes over a career. Senior accountants who become CFOs, audit partners or financial controllers can earn as much as senior engineers, especially outside the US tech sector, where engineering pay tends to plateau earlier. Accounting's pay curve is often flatter at first but extends further in traditional industries.",
         ],
       },
@@ -1350,7 +1350,7 @@ export const blogPosts: BlogPost[] = [
         paragraphs: [
           "The Big 4 accounting firms (PwC, Deloitte, EY, and KPMG) operate in virtually every country on our platform, making them a useful benchmark for how the same employer values the same role across borders. The Big 4 premium over local market rates varies significantly by country, and this variation tells a story about local labor market dynamics.",
           "Big 4 pay varies with local markets. In the US, where CPA-qualified accountants are plentiful, the premium over smaller firms tends to be modest. In lower-income markets such as India or Poland, the Big 4 often pay noticeably more than domestic firms, and the brand carries more weight on a CV.",
-          "Hub cities such as Singapore and Dubai add another dynamic: Big 4 offices there often serve clients across a region or work on engagements priced at developed-market rates, which can support above-market pay. Our Singapore accountant estimate is about $57,600.",
+          "Hub cities such as Singapore and Dubai add another dynamic: Big 4 offices there often serve clients across a region or work on engagements priced at developed-market rates, which can support above-market pay. Our Singapore accountant estimate is about $68,400.",
           "For aspiring accountants, the Big 4 premium is most valuable as a career accelerator rather than a long-term pay strategy. Big 4 experience on a resume opens doors globally and is recognized across borders more consistently than any single country's professional certification. Two to four years at a Big 4 firm in any country creates career optionality that is worth more than the modest salary premium during your tenure.",
         ],
       },
@@ -1367,9 +1367,9 @@ export const blogPosts: BlogPost[] = [
         heading:
           "The PPP Surprise: Where Accountant Salaries Go Furthest",
         paragraphs: [
-          "PPP adjustment reshuffles the accountant salary rankings in fascinating ways. Japan provides the biggest example: a nominal salary of approximately $38,200 adjusts to $72,000 in PPP terms: an 88% purchasing power uplift that mirrors the broader Japanese salary undervaluation we have documented across professions. A Japanese accountant earning what appears to be a modest salary by developed-world standards actually commands purchasing power that rivals accountants in Germany ($54,300 nominal, $53,700 PPP) and the UK ($49,700 nominal, $53,400 PPP).",
-          "Denmark and Australia also surprise on the upside. Danish accountants at $58,300 nominal enjoy PPP-adjusted purchasing power of $65,200, while Australian accountants at $54,700 nominal see their purchasing power rise to $63,900. In both countries, accountants' salaries go further than the headline numbers suggest, making them attractive destinations for internationally mobile finance professionals.",
-          "The countries where accountant salaries go least far are the familiar high-cost suspects. Swiss accountants earning $67,200 nominally have PPP-adjusted purchasing power of only about $50,300: a 25% haircut that leaves them below a Dutch accountant's nominal figure of about $57,900. Norwegian accountants face a similar dynamic: $53,500 nominal drops to $48,700 PPP-adjusted. For accountants considering roles in these high-cost countries, it is essential to negotiate salaries that account for the purchasing power erosion, not just compare against home-country nominal figures.",
+          "PPP adjustment reshuffles the accountant salary rankings in fascinating ways. Japan provides the biggest example: a nominal salary of approximately $28,100 adjusts to $56,000 in PPP terms: a 99% purchasing power uplift that mirrors the broader Japanese salary undervaluation we have documented across professions. A Japanese accountant earning what appears to be a modest salary by developed-world standards actually commands more purchasing power than accountants in Germany ($56,700 nominal, $45,800 PPP) and the UK ($50,900 nominal, $43,800 PPP).",
+          "Singapore and Australia also surprise on the upside. Singapore accountants at $68,400 nominal have PPP-adjusted purchasing power of $73,600, while Australian accountants at $60,600 nominal see their purchasing power rise to $65,500. In both countries, accountants' salaries go further than the headline numbers suggest, making them attractive destinations for internationally mobile finance professionals.",
+          "The countries where accountant salaries go least far are the familiar high-cost suspects. Swiss accountants earning $101,000 nominally, the most in our dataset, have PPP-adjusted purchasing power of about $72,300: a 28% haircut that drops them to fourth. Norwegian accountants face a similar dynamic: $59,200 nominal drops to $45,500 PPP-adjusted. For accountants considering roles in these high-cost countries, it is essential to negotiate salaries that account for the purchasing power erosion, not just compare against home-country nominal figures.",
         ],
       },
       {
@@ -1421,8 +1421,8 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "The Top 10 Countries for Engineering Salaries",
         paragraphs: [
-          "The United States leads nominal engineering salaries in our estimates, with mechanical engineers at about $96,000, electrical engineers at about $105,000 and civil engineers at about $93,000. For mechanical engineers, Iceland, Luxembourg and Switzerland follow, though high living costs erode much of their nominal advantage.",
-          "The surprise entries come when you adjust for purchasing power: in our estimates, Japan and Singapore rise to second and third for mechanical engineers. Germany, despite lower nominal pay than the US, offers engineers strong worker protections, a legal minimum of four weeks of paid leave, and living costs well below those of major US cities.",
+          "Switzerland leads nominal engineering salaries in our estimates, with mechanical engineers at about $125,700, followed by Luxembourg (about $104,500) and the United States (about $104,100). US electrical engineers are at about $121,000 and civil engineers at about $101,000. High prices erode much of the Swiss advantage.",
+          "The order changes when you adjust for purchasing power: Luxembourg and the US take the top two places for mechanical engineers, Singapore rises to third and Switzerland drops to fourth. Germany, despite lower nominal pay than the US, offers engineers strong worker protections, a legal minimum of four weeks of paid leave, and living costs well below those of major US cities.",
           "For engineers willing to consider less obvious destinations, the Netherlands, Denmark, and Singapore all offer strong packages. The Netherlands combines strong salaries with excellent English proficiency and central European location. Singapore offers tax advantages that boost take-home pay significantly. Denmark, despite high taxes, provides a quality of life that many engineers find worth the tradeoff.",
         ],
       },
@@ -1465,7 +1465,7 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "The German Salary Picture: What to Expect",
         paragraphs: [
-          "Germany operates on a salary model that often confuses newcomers from the US or UK. Gross salaries look modest next to American ones: our estimate for a software engineer in Germany is about €80,500 a year, and the Federal Employment Agency put the median for full-time IT professionals at €5,907 a month in 2024, against about $140,000 for a US software engineer in our data. But the comparison misses part of the picture: German employees are covered by statutory health, pension, unemployment and long-term care insurance, funded through payroll contributions.",
+          "Germany operates on a salary model that often confuses newcomers from the US or UK. Gross salaries look modest next to American ones: our estimate for a software engineer in Germany is about €74,100 a year, and the Federal Employment Agency put the median for full-time IT professionals at €5,907 a month in 2024, against about $136,000 for a US software engineer in our data. But the comparison misses part of the picture: German employees are covered by statutory health, pension, unemployment and long-term care insurance, funded through payroll contributions.",
           "The tax burden in Germany is real but often overstated. A single employee earning around €60,000 typically keeps a little over 60% of gross pay after income tax and social contributions. In return, statutory health insurance has no deductibles for most care, employees are entitled to at least 20 working days of paid leave on a five-day week (many contracts give 25 to 30), employers continue full pay for up to six weeks of illness, and public universities charge no tuition for most programmes.",
           "Regional salary variations within Germany are significant. Munich generally pays more than Berlin for most roles, but also has Germany's highest housing costs. Frankfurt pays well for finance roles. Hamburg and Düsseldorf offer balanced salary-to-cost ratios. Berlin has historically been the most affordable major German city, though rents there have risen quickly.",
         ],
@@ -1519,7 +1519,7 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "Canadian Salaries: The Reality Behind the Marketing",
         paragraphs: [
-          "Canada actively recruits skilled workers. Its 2026-2028 immigration levels plan holds permanent resident admissions at 380,000 a year, down from about 393,500 in 2025. But salary expectations need calibrating: our estimates put a software engineer in Canada at about C$111,800 a year (about $82,200), roughly 40% below our US figure of $140,000.",
+          "Canada actively recruits skilled workers. Its 2026-2028 immigration levels plan holds permanent resident admissions at 380,000 a year, down from about 393,500 in 2025. But salary expectations need calibrating: our estimates put a software engineer in Canada at about C$117,500 a year (about $82,600), roughly 40% below our US figure of $136,000.",
           "However, the gap is narrowing. Remote work for US companies from Canada has become increasingly common, with some Canadian tech workers earning US-market salaries while enjoying Canadian benefits. Companies like Shopify, Wealthsimple, and major banks (RBC, TD) have significantly increased compensation to compete. Toronto's tech scene has matured beyond the 'discount Silicon Valley' narrative, though Vancouver and Montreal remain more affordable alternatives.",
           "The gap with the US is usually smaller for non-tech roles. Healthcare workers, skilled tradespeople and finance professionals face less of a US-Canada difference, especially once public health coverage and lower education costs are counted.",
         ],
@@ -1573,15 +1573,15 @@ export const blogPosts: BlogPost[] = [
         heading: "The AI Talent War: Why Salaries Have Skyrocketed",
         paragraphs: [
           "The release of ChatGPT in late 2022 set off an arms race for AI talent. Demand for engineers who can build and deploy machine learning systems has grown much faster than the supply of experienced practitioners.",
-          "This scarcity has pushed pay well above general software engineering. Our estimates put an AI engineer in the United States at about $165,000 a year, against about $140,000 for a software engineer, and the leading AI labs pay well above these averages.",
-          "The AI salary premium isn't limited to the US. Our estimates put AI engineers at about $91,200 in the UK, $99,500 in Germany and $105,600 in Singapore. In China and India the national estimates are much lower, about $26,700 and $15,000, but AI roles at large technology companies there pay well above those averages.",
+          "National statistics do not show the premium well yet. The BLS has no separate title for AI engineers; the closest one, computer and information research scientists, had a median of about $140,000 in May 2025, against about $136,000 for software developers. Our AI engineer figures use that title, so they miss the top of the market: the leading AI labs pay several times these medians.",
+          "On the same basis, our estimates put AI engineers at about $74,200 in the UK, $84,200 in Germany and $75,100 in Singapore. In China and India the national estimates are much lower, about $29,100 and $10,700, but AI roles at large technology companies there pay well above those averages.",
         ],
       },
       {
         heading: "Global AI Salary Map: Where the Money Is",
         paragraphs: [
-          "The United States remains the undisputed leader in AI compensation, thanks to the concentration of AI labs, venture capital, and Big Tech headquarters. San Francisco/Bay Area, Seattle, and New York are the top three metro areas. However, the rise of remote work has created a new tier: AI engineers working remotely for US companies from lower-cost locations (Canada, Europe, Latin America) usually at a discount to US pay but well above local rates.",
-          "Europe's AI picture is more distributed. Switzerland leads Europe in nominal AI pay in our estimates, at about $123,300, though high prices cut its purchasing power to about $92,200. Germany's AI ecosystem is growing rapidly, anchored by research institutes like Max Planck and Fraunhofer, plus increasing corporate investment from Siemens, Bosch, and BMW in autonomous systems. France has parlayed its strong mathematics tradition into a competitive AI talent pool, with Paris hosting AI research labs for Meta and Google.",
+          "At the top of the market, the United States remains the undisputed leader in AI compensation, thanks to the concentration of AI labs, venture capital, and Big Tech headquarters. San Francisco/Bay Area, Seattle, and New York are the top three metro areas. However, the rise of remote work has created a new tier: AI engineers working remotely for US companies from lower-cost locations (Canada, Europe, Latin America) usually at a discount to US pay but well above local rates.",
+          "Europe's AI picture is more distributed. Switzerland leads Europe in nominal AI pay in our estimates, at about $145,400, though high prices cut its purchasing power to about $104,100. Germany's AI ecosystem is growing rapidly, anchored by research institutes like Max Planck and Fraunhofer, plus increasing corporate investment from Siemens, Bosch, and BMW in autonomous systems. France has parlayed its strong mathematics tradition into a competitive AI talent pool, with Paris hosting AI research labs for Meta and Google.",
           "Asia presents the most dynamic picture. Singapore has positioned itself as Asia's AI hub through aggressive talent visas and tax incentives. South Korea's AI salaries have surged as Samsung, LG, and Naver compete for talent. Japan, despite historically lagging in software salaries, has seen AI engineering roles break through the traditional salary ceiling, with AI-focused companies such as Preferred Networks competing for researchers above the traditional pay scale.",
         ],
       },
@@ -1631,8 +1631,8 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "Top 10 Cities for Data Scientists (Salary + Value)",
         paragraphs: [
-          "San Francisco tops nominal salaries in our city estimates, at about $193,800 for a data scientist, but adjusting for living costs changes the picture. Our estimates put Seattle at about $157,200, Zurich at about $143,300 and Singapore at about $116,400. Zurich pairs high pay with low crime, good public transport and high-quality healthcare.",
-          "The 'hidden gem' category includes Berlin, Amsterdam, and Toronto. Our estimates put data scientists at about $87,400 in Berlin, $102,400 in Amsterdam and $90,200 in Toronto, all with far lower housing costs than San Francisco. In the Netherlands, eligible skilled migrants can use the 30% ruling, which lets employers pay part of the salary tax-free for up to five years. Toronto's AI ecosystem is anchored by the Vector Institute.",
+          "Zurich and San Francisco top our city estimates for a data scientist, at about $181,600 and $179,200, but adjusting for living costs changes the picture. Our estimates put Seattle at about $145,400 and Singapore at about $88,900. Zurich pairs high pay with low crime, good public transport and high-quality healthcare.",
+          "The 'hidden gem' category includes Berlin, Amsterdam, and Toronto. Our estimates put data scientists at about $79,500 in Berlin, $85,300 in Amsterdam and $88,400 in Toronto, all with far lower housing costs than San Francisco. In the Netherlands, eligible skilled migrants can use the 30% ruling, which lets employers pay part of the salary tax-free for up to five years. Toronto's AI ecosystem is anchored by the Vector Institute.",
           "For data scientists prioritizing raw savings potential (salary minus living costs), the clear winners are: Austin, TX (high salary, no state income tax, moderate living costs), Singapore (competitive salaries, low taxes, high savings culture), and Seattle (FAANG salaries with no state income tax). For work-life balance, many data scientists look at Copenhagen, Munich and Melbourne.",
         ],
       },
@@ -1684,7 +1684,7 @@ export const blogPosts: BlogPost[] = [
         heading: "Salary Impact: Winners and Opportunities",
         paragraphs: [
           "The shortage has pushed up pay in specific roles and places. Travel nursing in the US boomed during COVID and remains well paid, and several countries have raised nurse pay scales since 2020 to recruit and retain staff.",
-          "Countries recruiting actively from abroad offer the strongest packages. Gulf states such as the UAE, Saudi Arabia and Qatar offer nursing salaries free of personal income tax, often with housing and flights home. Our estimates put a nurse at about $86,000 a year in the US and $44,600 in Australia. Germany, facing its own shortage, runs programmes to recruit and train nurses from countries including Vietnam, the Philippines and Brazil.",
+          "Countries recruiting actively from abroad offer the strongest packages. Gulf states such as the UAE, Saudi Arabia and Qatar offer nursing salaries free of personal income tax, often with housing and flights home. Our estimates put a nurse at about $98,000 a year in the US and $87,000 in Australia. Germany, facing its own shortage, runs programmes to recruit and train nurses from countries including Vietnam, the Philippines and Brazil.",
           "For doctors, the salary picture is more nuanced. Specialist physicians in the US, the world's highest-paying market for doctors, averaged about $417,000 in 2025 according to Medscape. But general practitioners are seeing faster salary growth in countries with universal healthcare struggling to maintain rural coverage: Australia, Canada, and the UK all offer significant incentives for GPs willing to work outside major cities.",
         ],
       },
@@ -1692,7 +1692,7 @@ export const blogPosts: BlogPost[] = [
         heading: "What This Means for Healthcare Career Planning",
         paragraphs: [
           "For healthcare professionals considering international careers, the current shortage creates a rare window of opportunity. Credential recognition, historically the biggest barrier, is being streamlined in many countries as governments prioritize filling gaps. The UK's NHS, Australia's AHPRA, and Germany's nursing recognition programs have all reduced processing times and requirements.",
-          "The financial case for international healthcare work is strong. Nurses from lower-income countries can multiply their earnings by moving to Australia, the UK, the US or the Gulf once their credentials are recognised. Even between wealthy countries the gaps are large: our estimates put a nurse at about $40,600 in the UK against $86,000 in the US.",
+          "The financial case for international healthcare work is strong. Nurses from lower-income countries can multiply their earnings by moving to Australia, the UK, the US or the Gulf once their credentials are recognised. Even between wealthy countries the gaps are large: our estimates put a nurse at about $53,000 in the UK against $98,000 in the US.",
           "The long-term pressures all point the same way: demographics (aging populations), expanding access (developing nations), and insufficient training pipeline (medical and nursing school capacity). For anyone considering a healthcare career, the global data strongly suggests that this is a profession where demand will outstrip supply for the foreseeable future, and compensation will follow accordingly.",
         ],
       },
@@ -1829,7 +1829,7 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "Japan's Salary Reality: Lower Than You Think, Better Than You Fear",
         paragraphs: [
-          "Japan's salary picture confounds expectations. Despite being one of the world's largest economies, real wages have barely grown for decades. The government's 2025 wage census puts software developers at about ¥5.8 million a year, about $38,800, startlingly low compared to Silicon Valley.",
+          "Japan's salary picture confounds expectations. Despite being one of the world's largest economies, real wages have barely grown for decades. The government's 2025 wage census puts software developers at about ¥5.8 million a year, about $36,400, startlingly low compared to Silicon Valley.",
           "But context matters enormously. Japan's cost of living, outside central Tokyo housing, is affordable for a developed nation. Public health insurance covers 70% of most medical costs. Public transport is excellent, and many employers pay commuting allowances and, in some cases, housing subsidies.",
           "The salary picture is changing. Japan's labour shortage, driven by its aging population, is pushing companies to compete harder on pay, and foreign-owned firms and tech companies tend to pay above the traditional scale.",
         ],
@@ -1881,9 +1881,9 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "Finance: A Tale of Two Salary Worlds",
         paragraphs: [
-          "The finance industry spans an extraordinary salary range. Our estimate for an accountant in India is about $8,200 a year, while senior bankers at top New York firms can earn more than a hundred times that. Understanding where you sit on this spectrum, and how geography affects it, is important for career planning.",
+          "The finance industry spans an extraordinary salary range. Our estimate for an accountant in India is about $3,400 a year, while senior bankers at top New York firms can earn more than a hundred times that. Understanding where you sit on this spectrum, and how geography affects it, is important for career planning.",
           "The geographic premium in finance is driven by a simple factor: proximity to capital. The world's financial centers (New York, London, Hong Kong, Singapore, Zurich) sit at the nexus of capital flows. Being physically present in these hubs provides access to deals, clients, and networks that directly translate to higher compensation. This is why, unlike tech, finance has resisted the remote work trend more stubbornly.",
-          "Within our 42-country dataset, a financial analyst is estimated at about $95,000 in the US, $61,500 in Germany, $12,800 in Brazil and $9,300 in India. Our purchasing power adjustment narrows the gap considerably, to about $95,000 in the US against $21,100 in India, but does not close it.",
+          "Within our 42-country dataset, a financial analyst is estimated at about $103,000 in the US, $69,600 in Germany, $12,300 in Brazil and $4,200 in India. Our purchasing power adjustment narrows the gap considerably, to about $103,000 in the US against $10,300 in India, but does not close it.",
         ],
       },
       {
@@ -1938,18 +1938,18 @@ export const blogPosts: BlogPost[] = [
         heading: "India's Salary Picture in 2026",
         paragraphs: [
           "India is one of the world's largest and fastest-growing economies, with the world's largest population at over 1.4 billion. Its booming tech sector offers unique career opportunities, but salaries remain far below Western levels in nominal terms. Adjusted for purchasing power, the picture shifts considerably.",
-          "Salaries in India vary enormously by profession, city and employer. Our estimates put a software engineer at about $13,200 a year and a teacher at about $7,900, and software engineers at top companies in Bangalore earn many times what teachers in smaller cities do.",
+          "Salaries in India vary enormously by profession, city and employer. Our estimates put a software engineer at about $10,400 a year and a teacher at about $2,900, and software engineers at top companies in Bangalore earn many times what teachers in smaller cities do.",
           "Key factors shaping Indian salaries in 2026: strong demand for AI and tech skills, a growing startup ecosystem, multinational companies offering globally benchmarked packages, and remote work connecting Indian professionals to international pay scales.",
         ],
       },
       {
         heading: "Top Paying Professions in India (2026)",
         paragraphs: [
-          "Technology leads the pack. Our estimates put software engineers at about $13,200 and data scientists at about $12,000, and senior engineers at global technology companies and well-funded Indian startups earn several times those national figures. AI specialists are seeing the fastest salary growth.",
-          "Aviation is another high-paying field. Our estimate for a pilot is about $15,600, and senior captains at major carriers such as Air India and IndiGo earn far more. Rapid fleet growth keeps demand for pilots strong.",
-          "Medical professionals see wide ranges. Our estimates are about $15,900 for doctors, $12,800 for dentists and $10,600 for pharmacists, while specialists at top private hospitals in the metros earn much more.",
-          "Architecture and design pay less: our estimates are about $9,300 for architects and $7,100 for fashion designers, with top practitioners in Mumbai and other metros earning considerably more.",
-          "Finance pays well in India's financial centres. Our estimates are about $17,000 for investment bankers, $9,300 for financial analysts and $8,200 for accountants, with top firms in Mumbai paying well above these averages.",
+          "Technology leads the pack. Our estimates put software engineers at about $10,400 and data scientists at about $9,200, and senior engineers at global technology companies and well-funded Indian startups earn several times those national figures. AI specialists are seeing the fastest salary growth.",
+          "Aviation is another high-paying field. Our formula scales US pay by India's average wage, so it gives only about $8,600 for a pilot. Treat that as far too low: senior captains at major carriers such as Air India and IndiGo earn many times more. Rapid fleet growth keeps demand for pilots strong.",
+          "Medical professionals see wide ranges. Our estimates are about $11,100 for doctors, $7,000 for dentists and $5,700 for pharmacists, while specialists at top private hospitals in the metros earn much more.",
+          "Architecture and design pay less: our estimates are about $4,000 for architects and $3,300 for fashion designers, with top practitioners in Mumbai and other metros earning considerably more.",
+          "Finance pays well in India's financial centres. Our estimates are about $4,200 for financial analysts and investment bankers (BLS puts both in one group) and $3,400 for accountants, with top firms in Mumbai paying well above these averages.",
         ],
       },
       {
@@ -1965,9 +1965,9 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "India vs. the World: How Do Salaries Compare?",
         paragraphs: [
-          "In nominal terms, Indian salaries are a fraction of Western equivalents: our software engineer estimate of about $13,200 compares with about $140,000 in the US, more than 10x less.",
-          "Adjusting for purchasing power narrows the gap. In our dataset a Big Mac costs about $2.50 in India against $5.69 in the US, so our Indian estimate buys about 5,300 Big Macs a year against about 24,600 for the US figure, a gap of about 4.7x. World Bank PPP factors, which cover a broader basket, imply an even larger adjustment for India.",
-          "Within Asia, our estimate for a software engineer in China is about $23,500, well above India's, though top Indian engineers increasingly earn at international levels.",
+          "In nominal terms, Indian salaries are a fraction of Western equivalents: our software engineer estimate of about $10,400 compares with about $136,000 in the US, about 13x less.",
+          "Adjusting for purchasing power narrows the gap. In our dataset a Big Mac costs about $2.52 in India against $6.22 in the US, so our Indian estimate buys about 4,130 Big Macs a year against about 21,860 for the US figure, a gap of about 5.3x. World Bank PPP factors, which cover a broader basket, imply an even larger adjustment for India.",
+          "Within Asia, our estimate for a software engineer in China is about $28,200, well above India's, though top Indian engineers increasingly earn at international levels.",
           "For Indian professionals considering international relocation, the biggest salary jumps come from moving to the US, Switzerland, Australia, or Singapore. A mid-level Indian software engineer moving to the US can expect a several-fold nominal salary increase, though living expenses in cities like San Francisco or New York consume much of that difference.",
         ],
       },
@@ -2014,25 +2014,25 @@ export const blogPosts: BlogPost[] = [
         heading: "China's Tech Salary Picture in 2026",
         paragraphs: [
           "China has one of the world's largest technology workforces. The sector is dominated by giants such as Alibaba, Tencent, ByteDance, Huawei and Baidu, along with thousands of startups in AI, fintech, electric vehicles and enterprise software.",
-          "Our estimate for a software engineer in China is about $23,500 a year, roughly a sixth of our US figure of $140,000. After our Big Mac-based purchasing power adjustment, the Chinese figure rises to about $38,800, so the real gap is closer to 3.6x. Pay at top companies is far above the national average.",
+          "Our estimate for a software engineer in China is about $28,200 a year, roughly a fifth of our US figure of $136,000. After our Big Mac-based purchasing power adjustment, the Chinese figure rises to about $44,200, so the real gap is closer to 3.1x. Pay at top companies is far above the national average.",
           "The Chinese tech salary picture has shifted since 2021. The government's 'common prosperity' policies and tech regulation crackdowns initially dampened salary growth. However, by 2025-2026, the AI boom, particularly in large language models and autonomous driving, has reignited fierce competition for talent, especially for AI engineers.",
         ],
       },
       {
         heading: "Salaries by City: The Big Five Tech Hubs",
         paragraphs: [
-          "Beijing is home to ByteDance, Baidu, JD.com and Xiaomi, plus major offices of most other tech companies. Our city estimate for a software engineer there is about $27,900, and senior engineers at top companies earn several times that, often with stock. The '996' work culture (9am to 9pm, six days a week) has faced growing criticism but persists at some companies. Housing near the Zhongguancun tech district is expensive.",
-          "Shanghai is China's most cosmopolitan city and a growing tech hub, with our estimate at about $28,400. It has a stronger presence of international tech companies and fintech startups, and its international character makes it a common base for foreign tech workers. Housing in central areas such as Pudong and Jing'an is among the most expensive in China.",
-          "Shenzhen is the hardware capital, home to Tencent, Huawei and DJI. Our estimate there is about $27,400. Its proximity to electronics manufacturing creates distinctive opportunities in embedded systems, IoT and consumer devices.",
-          "Hangzhou is China's e-commerce and fintech centre, anchored by Alibaba and Ant Group. Our estimate there is about $26,600. Although officially a 'second-tier' city, it competes closely with Beijing and Shanghai for tech talent at lower living costs.",
-          "Guangzhou rounds out the five, with our estimate at about $23,000. It has a strong gaming industry (including NetEase) and growing AI research, the lowest living costs of the five, and links to Shenzhen and Hong Kong through the Greater Bay Area.",
+          "Beijing is home to ByteDance, Baidu, JD.com and Xiaomi, plus major offices of most other tech companies. Our city estimate for a software engineer there is about $33,500, and senior engineers at top companies earn several times that, often with stock. The '996' work culture (9am to 9pm, six days a week) has faced growing criticism but persists at some companies. Housing near the Zhongguancun tech district is expensive.",
+          "Shanghai is China's most cosmopolitan city and a growing tech hub, with our estimate at about $34,100. It has a stronger presence of international tech companies and fintech startups, and its international character makes it a common base for foreign tech workers. Housing in central areas such as Pudong and Jing'an is among the most expensive in China.",
+          "Shenzhen is the hardware capital, home to Tencent, Huawei and DJI. Our estimate there is about $32,900. Its proximity to electronics manufacturing creates distinctive opportunities in embedded systems, IoT and consumer devices.",
+          "Hangzhou is China's e-commerce and fintech centre, anchored by Alibaba and Ant Group. Our estimate there is about $32,000. Although officially a 'second-tier' city, it competes closely with Beijing and Shanghai for tech talent at lower living costs.",
+          "Guangzhou rounds out the five, with our estimate at about $27,700. It has a strong gaming industry (including NetEase) and growing AI research, the lowest living costs of the five, and links to Shenzhen and Hong Kong through the Greater Bay Area.",
         ],
       },
       {
         heading: "How China Compares Globally",
         paragraphs: [
-          "In our estimates, a Chinese software engineer earns well below counterparts in the US, Western Europe, Japan and South Korea, and above India, where our estimate is about $13,200.",
-          "Purchasing power changes the picture. In our dataset a Big Mac costs about $3.44 in China against $5.69 in the US, so our Chinese estimate buys about 6,800 Big Macs a year, against about 24,600 for the US figure: a gap of about 3.6x rather than 6x.",
+          "In our estimates, a Chinese software engineer earns well below counterparts in the US, Western Europe, Japan and South Korea, and above India, where our estimate is about $10,400.",
+          "Purchasing power changes the picture. In our dataset a Big Mac costs about $3.97 in China against $6.22 in the US, so our Chinese estimate buys about 7,110 Big Macs a year, against about 21,860 for the US figure: a gap of about 3.1x rather than 4.8x.",
           "The stock option factor is increasingly important. Top Chinese tech companies offer equity packages that can double total compensation. However, post-IPO stock performance at Chinese tech companies has been volatile since 2021, making equity compensation less predictable than at US tech giants.",
           "One often-overlooked factor: Chinese tech companies often provide benefits beyond salary, such as housing allowances, meal and transport subsidies and year-end bonuses worth several months' pay, so total compensation can be well above base salary.",
         ],
@@ -2095,11 +2095,11 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "Pilot Salaries by Country",
         paragraphs: [
-          "The United States leads in absolute pay. Our estimate for a pilot is about $160,000 a year, and captains at major passenger and cargo airlines earn far more after recent contract negotiations, especially once profit sharing and per diems are included.",
-          "India is one of the fastest-growing aviation markets. Our estimate for a pilot there is about $15,600 a year, which our purchasing power adjustment lifts to about $35,600; captains at major airlines such as IndiGo and Air India earn well above that average. Training is a large up-front investment.",
-          "Our estimates put pilots at about $94,900 in the UK and $103,600 in Germany. European pilots benefit from strong labour protections and regulated duty hours, but high top tax rates reduce take-home pay compared with Gulf carriers.",
+          "The United States has the best documented pay. The BLS median for airline pilots was about $232,000 in May 2025, and captains at major passenger and cargo airlines earn far more after recent contract negotiations, especially once profit sharing and per diems are included.",
+          "India is one of the fastest-growing aviation markets. Our formula gives a pilot there only about $8,600 a year, because it scales US pay by India's average wage. That is far too low for airline flying: captains at major airlines such as IndiGo and Air India earn many times that. Training is a large up-front investment.",
+          "Our estimates put pilots at about $157,700 in the UK and $162,800 in Germany. European pilots benefit from strong labour protections and regulated duty hours, but high top tax rates reduce take-home pay compared with Gulf carriers.",
           "Gulf carriers (Emirates, Qatar Airways, Etihad) are among the most attractive for pilot pay: salaries are not subject to personal income tax, and packages often include housing and education allowances. The catch is living in the region and demanding ultra-long-haul schedules.",
-          "Our estimates put pilots at about $104,400 in Australia and $97,300 in Canada. Both countries have faced pilot shortages, particularly in regional operations, and both offer immigration pathways for qualified foreign pilots.",
+          "Our estimates put pilots at about $180,200 in Australia and $161,100 in Canada. Both countries have faced pilot shortages, particularly in regional operations, and both offer immigration pathways for qualified foreign pilots.",
         ],
       },
       {
@@ -2117,7 +2117,7 @@ export const blogPosts: BlogPost[] = [
           "Raw salary numbers can mislead because taxes and living costs differ so much. A senior US captain in a high-cost city pays substantial federal and state taxes and high housing costs.",
           "An Indian captain earns far less in dollar terms but faces far lower living costs, so their spending power is much closer to a mid-tier US pilot's than the headline gap suggests.",
           "The Gulf offer is strong in purchasing power terms: no personal income tax and housing allowances let pilots there save a much larger share of their income than is usually possible in the US or Europe.",
-          "Our Big Mac-based adjustment makes the same point: it lifts our India pilot estimate from about $15,600 to about $35,600, so the real gap between countries is smaller than raw salary figures suggest.",
+          "Our Big Mac-based adjustment makes the same point: in our data a dollar of salary buys about 2.5 times as many burgers in India as in the US, so the real gap between countries is smaller than raw salary figures suggest.",
         ],
       },
       {
@@ -2167,7 +2167,7 @@ export const blogPosts: BlogPost[] = [
         heading: "Step 1: Research Your Market Value Thoroughly",
         paragraphs: [
           "The foundation of any successful salary negotiation is knowing your market value. This means gathering data from multiple sources: our salary comparison tool shows you how your target salary compares across 42 countries and against peers in the same occupation. Cross-reference this with Glassdoor, LinkedIn Salary Insights, and industry-specific surveys.",
-          "Pay attention to location-based differences. Our city estimates put a software engineer at about $208,700 in San Francisco, $157,200 in Austin and $105,700 (about £83,500) in London. Use our purchasing power figures to see whether a lower offer in another city goes further.",
+          "Pay attention to location-based differences. Our city estimates put a software engineer at about $202,700 in San Francisco, $152,700 in Austin and $94,800 (about £72,100) in London. Use our purchasing power figures to see whether a lower offer in another city goes further.",
           "Do not forget to factor in your specific experience, skills, and certifications. If you have 8 years of experience, a specialized skill set (e.g., machine learning, cloud architecture), or in-demand certifications, your market value may be well above the median for your occupation. Document these differentiators: they are your negotiation ammunition.",
         ],
       },
@@ -2306,8 +2306,8 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "Top Countries by Nursing Salary",
         paragraphs: [
-          "In nominal terms, the United States leads, with our estimate for a nurse at about $86,000 a year; pay varies widely by state. Our estimates put Luxembourg at about $55,300, Switzerland at about $54,800 and Australia at about $44,600.",
-          "However, PPP-adjusted rankings tell a different story. The US remains strong, but Australia, Canada, and the Netherlands climb higher because their lower cost of living stretches salaries further. Saudi Arabia and the UAE do not levy personal income tax on salaries, and many employers provide housing and flight allowances, which makes their packages more competitive than the headline figures suggest.",
+          "In nominal terms, Luxembourg leads, with hospital nurse pay at about $135,300 a year in OECD data converted at current exchange rates. Iceland (about $117,700), Switzerland (about $98,600) and the United States (about $98,000, varying widely by state) follow, and Australia is at about $87,000.",
+          "However, PPP-adjusted rankings tell a different story. Luxembourg and the US stay on top, Australia rises to third, and Switzerland drops to tenth because prices there are so high. Saudi Arabia and the UAE do not levy personal income tax on salaries, and many employers provide housing and flight allowances, which makes their packages more competitive than the headline figures suggest.",
           "The biggest surprises are in the Gulf states, where tax-free salaries plus employer-provided housing can leave nurses with more disposable income than many Western jobs.",
         ],
       },
@@ -2324,7 +2324,7 @@ export const blogPosts: BlogPost[] = [
         paragraphs: [
           "Several countries have created fast-track immigration programs specifically for nurses. Australia's skilled migration program lists registered nurses among in-demand occupations. Canada has held category-based Express Entry draws for healthcare occupations, and provincial nominee programs in Alberta, British Columbia, and Ontario actively recruit nurses.",
           "The UK's Health and Care Worker Visa offers reduced fees and faster processing for nurses. Since Brexit, the UK has significantly expanded international nurse recruitment, with the Philippines, India, and Nigeria being the top source countries. NMC registration requires an English test such as IELTS, with an overall score of 7.0.",
-          "Germany is emerging as an attractive destination for nurses willing to learn the language. The country faces a serious nursing shortage and offers recruitment programmes, employer-sponsored language training and a path to permanent residency. Our estimate for a nurse in Germany is about $44,300, with strong labor protections.",
+          "Germany is emerging as an attractive destination for nurses willing to learn the language. The country faces a serious nursing shortage and offers recruitment programmes, employer-sponsored language training and a path to permanent residency. Our estimate for a nurse in Germany is about $68,800, with strong labor protections.",
         ],
       },
       {
@@ -2364,7 +2364,7 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "The Silicon Valley Benchmark: What Engineers Actually Earn",
         paragraphs: [
-          "Silicon Valley remains the global benchmark for software engineering pay, especially at big tech companies. According to Levels.fyi's self-reported data (August 2026), a Google L4 engineer in the US averages about $290,000 in total compensation (about $192,000 base, $75,000 stock and $23,000 bonus), and an L5 senior engineer about $414,000. These are big-tech figures: our estimate for a typical US software engineer across all employers is $140,000, and about $208,700 in San Francisco.",
+          "Silicon Valley remains the global benchmark for software engineering pay, especially at big tech companies. According to Levels.fyi's self-reported data (August 2026), a Google L4 engineer in the US averages about $290,000 in total compensation (about $192,000 base, $75,000 stock and $23,000 bonus), and an L5 senior engineer about $414,000. These are big-tech figures: our estimate for a typical US software engineer across all employers is $136,000, and about $202,700 in San Francisco.",
           "These numbers are extraordinary by global standards, but they come with caveats. California adds state income tax of up to 12.3% (13.3% above $1 million) on top of federal tax of up to 37%, and payroll taxes come on top. A $350,000 package leaves roughly $213,000 after taxes for a single filer, and San Francisco rents take a large share of what is left. Stock grants also fluctuate with the share price.",
           "The rise of remote work has created interesting dynamics. Many Silicon Valley engineers moved to cheaper areas from 2020 onwards, sometimes accepting pay cuts. Google and Meta adjusted pay by location, while Airbnb in 2022 began letting US employees move anywhere in the country without a pay change.",
         ],
@@ -2380,18 +2380,18 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "Europe: London, Berlin, Amsterdam, and Zurich",
         paragraphs: [
-          "European tech salaries have been rising but remain well below US levels in nominal terms. Our estimate for a software engineer in the UK is about $80,200, and about $105,700 in London. The London market is bifurcated: US tech companies pay well above that, while traditional UK companies and startups pay less.",
-          "Berlin has positioned itself as one of Europe's startup capitals. Our estimate for a software engineer in Germany is about $87,500. Living costs are lower than in London, and Germany's labour protections, including a statutory minimum of 20 working days of paid leave (most employers offer 25 to 30) and limits on working hours, add non-monetary value.",
-          "Switzerland, especially Zurich, is Europe's outlier. Our estimate for a software engineer is about $108,400, and Google Zurich, Swiss banks and pharmaceutical companies pay well above that. Income tax is moderate by European standards, so Zurich engineers can have some of the highest take-home pay in Europe, though very high living costs moderate the advantage.",
-          "Amsterdam and Dublin host the European headquarters of many US tech companies. Our estimates are about $93,300 for the Netherlands and $82,900 for Ireland. The Netherlands' 30% ruling lets eligible skilled migrants receive up to 30% of salary tax-free for up to five years (scheduled to fall to 27% from 2027).",
+          "European tech salaries have been rising but remain well below US levels in nominal terms. Our estimate for a software engineer in the UK is about $71,900, and about $94,800 in London. The London market is bifurcated: US tech companies pay well above that, while traditional UK companies and startups pay less.",
+          "Berlin has positioned itself as one of Europe's startup capitals. Our estimate for a software engineer in Germany is about $81,600. Living costs are lower than in London, and Germany's labour protections, including a statutory minimum of 20 working days of paid leave (most employers offer 25 to 30) and limits on working hours, add non-monetary value.",
+          "Switzerland, especially Zurich, is Europe's outlier. Our estimate for a software engineer is about $140,900, and senior roles at Google Zurich, Swiss banks and pharmaceutical companies pay more. Income tax is moderate by European standards, so Zurich engineers can have some of the highest take-home pay in Europe, though very high living costs moderate the advantage.",
+          "Amsterdam and Dublin host the European headquarters of many US tech companies. Our estimates are about $79,700 for the Netherlands and $88,900 for Ireland. The Netherlands' 30% ruling lets eligible skilled migrants receive up to 30% of salary tax-free for up to five years (scheduled to fall to 27% from 2027).",
         ],
       },
       {
         heading: "Asia: Bangalore, Singapore, Tokyo, and Shanghai",
         paragraphs: [
-          "India's tech capital Bengaluru offers the most extreme contrast with Silicon Valley. Our estimate for a software engineer in India is about $13,200, and pay at Indian offices of US tech companies is several times higher. Adjusted with Big Mac prices, our Indian estimate is worth about $30,100, so purchasing power is far more competitive than raw numbers suggest.",
-          "Singapore stands out in Asia for its combination of high salaries and low taxes. Our estimate for a software engineer is about $92,800, and the top personal income tax rate is 24% (for income above SGD 1 million). Fintech roles often pay premiums. Use our salary comparison tool to see how Singapore compares with your current location.",
-          "Our estimate for a software engineer in Japan is about $38,800 (about ¥5.8 million, calibrated to Japan's official wage census), with global firms in Tokyo paying considerably more. Japan's compressed salary structure keeps typical pay low, but excellent public services, low crime and world-class food attract engineers who prioritize lifestyle, and companies such as Google, Amazon and Mercari are pushing pay upward.",
+          "India's tech capital Bengaluru offers the most extreme contrast with Silicon Valley. Our estimate for a software engineer in India is about $10,400, and pay at Indian offices of US tech companies is several times higher. Adjusted with Big Mac prices, our Indian estimate is worth about $25,700, so purchasing power is far more competitive than raw numbers suggest.",
+          "Singapore stands out in Asia for its combination of high salaries and low taxes. Our estimate for a software engineer is about $72,700, and the top personal income tax rate is 24% (for income above SGD 1 million). Fintech roles often pay premiums. Use our salary comparison tool to see how Singapore compares with your current location.",
+          "Our estimate for a software engineer in Japan is about $36,400 (about ¥5.8 million, calibrated to Japan's official wage census), with global firms in Tokyo paying considerably more. Japan's compressed salary structure keeps typical pay low, but excellent public services, low crime and world-class food attract engineers who prioritize lifestyle, and companies such as Google, Amazon and Mercari are pushing pay upward.",
           "Shanghai, Beijing and Shenzhen pay the most in China. Our national estimate for a software engineer is lower than at Tencent, Alibaba, ByteDance or Baidu, which pay well above the average. The '996' culture (9am to 9pm, six days a week) remains a concern, although a 2021 Supreme People's Court ruling declared it illegal.",
         ],
       },
@@ -2399,7 +2399,7 @@ export const blogPosts: BlogPost[] = [
         heading: "The Verdict: Where Should Software Engineers Go?",
         paragraphs: [
           "For pure compensation, the US remains unmatched, particularly Seattle (high pay, no state income tax) and Austin (good pay, no state income tax, lower housing costs). Remote roles paying Silicon Valley rates while you live somewhere cheaper are the financial optimum, if you can get one.",
-          "For the best balance of pay and quality of life, Switzerland, the Netherlands and Australia are strong contenders. Our estimates put them at roughly 60-80% of US pay, with public healthcare, more paid leave and stronger labour protections.",
+          "For the best balance of pay and quality of life, Switzerland, the Netherlands and Australia are strong contenders. Our estimates put Switzerland slightly above US pay and the Netherlands and Australia at roughly 60-65% of it, with broader health cover, more paid leave and stronger labour protections.",
           "For maximizing savings, consider the Gulf states or Singapore. The UAE and Saudi Arabia levy no personal income tax on salaries, and some employers provide housing allowances, so engineers there can save a large share of their income. Explore all these options by searching for software engineer salaries across 42 countries on our platform.",
         ],
       },
@@ -2527,7 +2527,7 @@ export const blogPosts: BlogPost[] = [
         paragraphs: [
           "San Francisco, New York, and London are notorious for their high costs, but several other cities are equally or more expensive. Zurich and Geneva in Switzerland routinely top cost-of-living rankings, and mandatory health insurance, paid per person, averages around CHF 400 a month for an adult. On $100,000 gross, a family would find Zurich tight.",
           "Singapore is deceptive. Income tax is low (an effective rate of under 10% at $100,000), but housing is expensive: resale public HDB flats often cost more than S$500,000, private apartments rent for thousands of dollars a month, and a car's Certificate of Entitlement alone has cost S$100,000 or more in recent years. The low-tax advantage is partly offset by these costs.",
-          "Sydney and Melbourne are increasingly expensive. On $100,000 (roughly AUD 153,000), Australian income tax (30% on income from AUD 45,001 to 135,000, 37% above that) plus the 2% Medicare levy leaves about AUD 113,000. With Sydney one-bedroom rents often around AUD 3,000 a month or more, the lifestyle is comfortable but not lavish.",
+          "Sydney and Melbourne are increasingly expensive. On $100,000 (roughly AUD 148,000), Australian income tax (30% on income from AUD 45,001 to 135,000, 37% above that) plus the 2% Medicare levy leaves about AUD 109,500. With Sydney one-bedroom rents often around AUD 3,000 a month or more, the lifestyle is comfortable but not lavish.",
         ],
       },
       {
@@ -2568,26 +2568,26 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "The Global Doctor Salary Picture",
         paragraphs: [
-          "Physician compensation varies enormously between countries. In our estimates, a doctor earns about $220,000 a year in the United States and about $15,900 in India, a gap of more than 13x. Understanding what drives these differences matters for any doctor considering international practice.",
-          "Our rankings are based on estimated average salaries for general practitioners and physicians across 42 countries, using data derived from OECD statistics, BLS occupational data, and World Bank economic indicators. We present both nominal (USD) and PPP-adjusted figures because the story they tell is often quite different.",
-          "The top of the list holds expected names, the United States and Switzerland, alongside smaller high-wage economies such as Iceland and Luxembourg. Taxes, benefits and purchasing power can reshuffle the order considerably.",
+          "Physician compensation varies enormously between countries. In our estimates, a doctor earns about $271,000 a year in the United States and about $11,100 in India, a gap of more than 24x. Understanding what drives these differences matters for any doctor considering international practice.",
+          "The US figure is the BLS median for physicians. For most other countries we use OECD data on the pay of salaried specialists, converted at market exchange rates. Switzerland, Australia, Canada and Austria publish only the income of self-employed GPs, so we use that, and a few countries without either figure are estimated from a formula. We present both nominal (USD) and PPP-adjusted figures because the story they tell is often quite different.",
+          "The top of the list holds expected names, Switzerland and the United States, alongside smaller high-wage economies such as Ireland, Luxembourg and Iceland. Taxes, benefits and purchasing power can reshuffle the order considerably.",
         ],
       },
       {
-        heading: "The Top 5: United States, Iceland, Luxembourg, Switzerland and Denmark",
+        heading: "The Top 5: Ireland, Switzerland, Luxembourg, the United States and Iceland",
         paragraphs: [
-          "The United States dominates physician compensation. Our estimate for a doctor is about $220,000, and Medscape's 2026 report put average 2025 pay at about $298,000 for primary care physicians and $417,000 for specialists. These figures come with caveats: median education debt of about $205,000 for indebted graduates of the class of 2024, malpractice insurance and heavy administrative burden. After these costs, the effective advantage narrows.",
-          "In our estimates, Iceland (about $141,900), Luxembourg (about $131,500) and Switzerland (about $130,300) follow. All three are small, high-wage economies; Switzerland's very high prices cut its purchasing-power-adjusted figure to about $97,400, while Iceland and Luxembourg hold up better at about $125,100 each.",
-          "Denmark completes the top five at about $113,000 in our estimates, and its purchasing-power-adjusted figure is higher still, at about $126,300. Danish doctors also benefit from a public system with regulated working hours and generous leave.",
+          "Ireland comes first in our estimates, at about $317,600. The OECD figure behind it covers salaried specialists, mainly hospital consultants, whose contracts were raised sharply in recent years. Junior hospital doctors earn far less.",
+          "Switzerland (about $309,800) and Luxembourg (about $272,200) follow. The Swiss figure is the income of self-employed GPs, not a salary. Very high Swiss prices cut its purchasing-power-adjusted value to about $221,700, while Luxembourg, whose figure is a model estimate, holds up at about $283,100.",
+          "The United States and Iceland are level at about $271,000. Medscape's 2026 report put average 2025 pay at about $298,000 for primary care physicians and $417,000 for specialists in the US, so the BLS median is on the low side. US doctors also carry median education debt of about $205,000 (indebted graduates of the class of 2024), malpractice insurance and heavy administrative work.",
         ],
       },
       {
-        heading: "Positions 6-10: Netherlands, Singapore, Australia, Germany and Norway",
+        heading: "Positions 6-10: Austria, the Netherlands, Singapore, the UK and Denmark",
         paragraphs: [
-          "Our estimates put the Netherlands at about $112,200, Singapore at about $111,600, Australia at about $106,000, Germany at about $105,200 and Norway at about $103,800. Singapore and Australia rise further after our purchasing power adjustment, to about $133,900 and $123,900.",
-          "Just outside the top 10, Ireland (about $99,600) and Canada (about $98,800) are popular destinations for English-speaking doctors. Ireland's top income tax rate is 40%. UK NHS doctors have seen real-terms pay erosion over the past decade, and many British-trained doctors have moved to Australia and the Gulf.",
+          "Our estimates put Austria at about $230,900 (self-employed GPs), the Netherlands at about $230,700, Singapore at about $221,700, the UK at about $205,200 and Denmark at about $193,000. Singapore rises to about $238,600 after our purchasing power adjustment, while Denmark slips to about $177,000.",
+          "Just outside the top 10 are Israel (about $191,300), Germany (about $180,600) and Canada (about $169,000), followed by South Korea at about $168,200, which jumps to fourth place, about $245,100, once low prices are counted. UK NHS doctors have seen real-terms pay erosion over the past decade, and many British-trained doctors have moved to Australia and the Gulf.",
           "The UAE and Saudi Arabia, which are not in our dataset, are strong for doctors focused on savings: salaries are not subject to personal income tax, and packages often include housing. Many doctors work fixed-term contracts in the Gulf before moving on.",
-          "Norway completes the top 10. Salaries are moderate compared with the US, but Norwegian doctors work in a system with regulated hours, five weeks of statutory holiday and publicly funded healthcare and education.",
+          "Norway, at about $144,300, sits further down the list. Salaries are moderate compared with the US, but Norwegian doctors work in a system with regulated hours, five weeks of statutory holiday and publicly funded healthcare and education.",
         ],
       },
       {
@@ -2706,33 +2706,33 @@ export const blogPosts: BlogPost[] = [
         heading: "Europe's Tech Boom: Why More Engineers Are Looking East (and West) of Silicon Valley",
         paragraphs: [
           "Europe has undergone a notable tech transformation over the past decade. Cities like Berlin, Amsterdam, Stockholm, and Dublin have developed thriving tech ecosystems that rival, and in some ways surpass, their American counterparts.",
-          "For tech workers, Europe offers a strong proposition: our estimates put software engineers at roughly 55-85% of US pay in the main Western European markets, combined with public healthcare, at least four weeks of paid leave under EU law (often more in practice) and strong labour protections. The trade-off is real, and many engineers find it worthwhile.",
+          "For tech workers, Europe offers a strong proposition: our estimates put software engineers at roughly 50-65% of US pay in the UK, Germany, the Netherlands, France and Ireland, and level with it in Switzerland, combined with public healthcare, at least four weeks of paid leave under EU law (often more in practice) and strong labour protections. The trade-off is real, and many engineers find it worthwhile.",
           "The key question is which European country best suits your priorities. Salary, taxes, language, visa accessibility, startup culture, and lifestyle vary enormously across the continent. Let us break it down country by country.",
         ],
       },
       {
         heading: "Tier 1: Highest Salaries: Switzerland, UK, and the Netherlands",
         paragraphs: [
-          "Switzerland, and Zurich in particular, leads continental Europe in tech pay. Our estimate for a software engineer is about $108,400, and the industry body swissICT puts the median base salary across all ICT jobs at about CHF 130,000. Quality of life is exceptional, with clean cities, excellent public transport and access to the Alps. The downsides: very high living costs and work permits for non-EU citizens that are capped by quotas.",
-          "The UK, primarily London, offers the most liquid tech job market in Europe. Our estimate for a software engineer is about $80,200, with large US tech companies paying well above that. London's advantages include the English language, Europe's largest startup ecosystem and a cosmopolitan culture. The Global Talent visa offers a route for leading tech specialists, but the 40% higher rate of income tax above £50,270 and London's housing costs temper the financial picture.",
-          "The Netherlands punches above its weight for tech workers, partly thanks to the 30% ruling, which lets eligible skilled migrants receive up to 30% of their salary tax-free for up to five years (the rate is scheduled to fall to 27% from 2027). Our estimate for a software engineer is about $93,300. Amsterdam and Eindhoven host Booking.com, ASML, TomTom, Adyen and European offices of major US tech firms, and English is widely spoken.",
+          "Switzerland, and Zurich in particular, leads continental Europe in tech pay. Our estimate for a software engineer is about $140,900, and the industry body swissICT puts the median base salary across all ICT jobs at about CHF 130,000. Quality of life is exceptional, with clean cities, excellent public transport and access to the Alps. The downsides: very high living costs and work permits for non-EU citizens that are capped by quotas.",
+          "The UK, primarily London, offers the most liquid tech job market in Europe. Our estimate for a software engineer is about $71,900, with large US tech companies paying well above that. London's advantages include the English language, Europe's largest startup ecosystem and a cosmopolitan culture. The Global Talent visa offers a route for leading tech specialists, but the 40% higher rate of income tax above £50,270 and London's housing costs temper the financial picture.",
+          "The Netherlands punches above its weight for tech workers, partly thanks to the 30% ruling, which lets eligible skilled migrants receive up to 30% of their salary tax-free for up to five years (the rate is scheduled to fall to 27% from 2027). Our estimate for a software engineer is about $79,700. Amsterdam and Eindhoven host Booking.com, ASML, TomTom, Adyen and European offices of major US tech firms, and English is widely spoken.",
         ],
       },
       {
         heading: "Tier 2: Best Value: Germany, Ireland, and Denmark",
         paragraphs: [
-          "Germany (Berlin and Munich) offers a strong combination: our software engineer estimate of about $87,500, tuition-free public universities, strong labour protections (at least 20 working days of paid leave on a five-day week, with many employers offering 25 to 30), and living costs below London or Zurich. The EU Blue Card offers a straightforward path for non-EU tech workers.",
-          "Ireland hosts the European headquarters of Google, Meta, Apple, Microsoft and dozens of other US tech companies. Our estimate for a software engineer is about $82,900, and the English-speaking environment and EU membership make it attractive. Dublin's housing costs have risen sharply. The Special Assignee Relief Programme (SARP) offers tax relief for certain employees assigned to Ireland.",
-          "Denmark consistently ranks among the world's happiest countries, and tech workers benefit from high salaries (our software engineer estimate, calibrated to Statistics Denmark data, is about $116,800), a flat organizational culture, and extraordinary work-life balance. Its famously high tax rates are offset by comprehensive public services: free healthcare, free education through university, generous parental leave, and one of the strongest social safety nets in the world. Copenhagen's tech scene is growing, with Zendesk, Unity, and several fintech startups anchoring the ecosystem.",
+          "Germany (Berlin and Munich) offers a strong combination: our software engineer estimate of about $81,600, tuition-free public universities, strong labour protections (at least 20 working days of paid leave on a five-day week, with many employers offering 25 to 30), and living costs below London or Zurich. The EU Blue Card offers a straightforward path for non-EU tech workers.",
+          "Ireland hosts the European headquarters of Google, Meta, Apple, Microsoft and dozens of other US tech companies. Our estimate for a software engineer is about $88,900, and the English-speaking environment and EU membership make it attractive. Dublin's housing costs have risen sharply. The Special Assignee Relief Programme (SARP) offers tax relief for certain employees assigned to Ireland.",
+          "Denmark consistently ranks among the world's happiest countries, and tech workers benefit from high salaries (our software engineer estimate, calibrated to Statistics Denmark data, is about $121,700), a flat organizational culture, and extraordinary work-life balance. Its famously high tax rates are offset by comprehensive public services: free healthcare, free education through university, generous parental leave, and one of the strongest social safety nets in the world. Copenhagen's tech scene is growing, with Zendesk, Unity, and several fintech startups anchoring the ecosystem.",
         ],
       },
       {
         heading: "Tier 3: Emerging Hubs: Portugal, Spain, Poland, and Estonia",
         paragraphs: [
-          "Portugal (Lisbon) has grown quickly as a tech destination. Our estimate for a software engineer is about $46,400. Portugal closed its Non-Habitual Resident tax regime to new applicants in 2024 and replaced it with a narrower 20% flat-tax incentive for qualifying research and tech roles. Living costs are low for Western Europe, and Lisbon offers sunshine, great food, good digital infrastructure and a startup scene boosted by the Web Summit conference.",
-          "Spain (Barcelona and Madrid) offers similar appeal to Portugal with a larger market. Our estimate for a software engineer is about $49,900, with Barcelona's startup scene particularly vibrant. Spain's Beckham Law allows certain foreign workers to pay a flat 24% tax rate for six years. The Mediterranean lifestyle, excellent healthcare, and affordable cost of living make Spain increasingly attractive for engineers willing to accept lower nominal salaries.",
-          "Poland (Warsaw and Kraków) offers strong value in the EU: our estimate for a software engineer is about $53,600, with living costs well below Western Europe. The talent pool is excellent, and Google, Amazon and Samsung all have significant operations there. For EU citizens, relocation is frictionless; for others, visa processing can be slower than in Western Europe.",
-          "Estonia is a wild card worth watching. As the birthplace of Skype and one of the most digitally advanced governments in the world, it punches far above its weight. Our estimate for a software engineer is about $48,100, living costs are relatively low, income tax is a flat 22%, and the e-Residency programme makes it easy to set up a company. Tallinn's tech community is small but close-knit.",
+          "Portugal (Lisbon) has grown quickly as a tech destination. Our estimate for a software engineer is about $46,700. Portugal closed its Non-Habitual Resident tax regime to new applicants in 2024 and replaced it with a narrower 20% flat-tax incentive for qualifying research and tech roles. Living costs are low for Western Europe, and Lisbon offers sunshine, great food, good digital infrastructure and a startup scene boosted by the Web Summit conference.",
+          "Spain (Barcelona and Madrid) offers similar appeal to Portugal with a larger market. Our estimate for a software engineer is about $50,600, with Barcelona's startup scene particularly vibrant. Spain's Beckham Law allows certain foreign workers to pay a flat 24% tax rate for six years. The Mediterranean lifestyle, excellent healthcare, and affordable cost of living make Spain increasingly attractive for engineers willing to accept lower nominal salaries.",
+          "Poland (Warsaw and Kraków) offers strong value in the EU: our estimate for a software engineer is about $45,200, with living costs well below Western Europe. The talent pool is excellent, and Google, Amazon and Samsung all have significant operations there. For EU citizens, relocation is frictionless; for others, visa processing can be slower than in Western Europe.",
+          "Estonia is a wild card worth watching. As the birthplace of Skype and one of the most digitally advanced governments in the world, it punches far above its weight. Our estimate for a software engineer is about $48,900, living costs are relatively low, income tax is a flat 22%, and the e-Residency programme makes it easy to set up a company. Tallinn's tech community is small but close-knit.",
         ],
       },
       {
@@ -2788,9 +2788,9 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "PPP Surprises: Countries Where Salaries Are Worth More (or Less) Than You Think",
         paragraphs: [
-          "India consistently provides the biggest PPP surprises. By World Bank price levels, a $25,000 salary in Bangalore would be worth well over $75,000 in US terms. Our Big Mac-based adjustment is more conservative: it lifts our India software engineer estimate from about $13,200 to about $30,100. Either way, salaries that look low on paper go much further locally.",
+          "India consistently provides the biggest PPP surprises. By World Bank price levels, a $25,000 salary in Bangalore would be worth well over $75,000 in US terms. Our Big Mac-based adjustment is more conservative: it lifts our India software engineer estimate from about $10,400 to about $25,700. Either way, salaries that look low on paper go much further locally.",
           "Central and Eastern European countries also see large adjustments. Prices in Poland and Czechia are well below US levels, so salaries there are worth considerably more in US terms than their dollar value suggests. These countries offer modern cities, fast internet and EU membership.",
-          "The reverse is true for traditionally 'expensive' countries. Swiss salaries look very high in nominal terms but shrink after adjustment: our estimate for a Swiss teacher is about $65,100 nominal and about $48,700 after our Big Mac-based adjustment. Norway, Denmark and Iceland see similar deflation.",
+          "The reverse is true for traditionally 'expensive' countries. Swiss salaries look very high in nominal terms but shrink after adjustment: our estimate for a Swiss teacher is about $87,000 nominal and about $62,300 after our Big Mac-based adjustment. Norway, Denmark and Iceland see similar deflation.",
           "Australia, Canada, and Germany sit in a PPP sweet spot: salaries that are moderately below US levels in nominal terms but much closer after PPP adjustment, combined with robust public services that reduce private spending needs.",
         ],
       },
@@ -2798,7 +2798,7 @@ export const blogPosts: BlogPost[] = [
         heading: "Using PPP to Evaluate Job Offers and Relocation Decisions",
         paragraphs: [
           "When comparing job offers across countries, follow this process: first, convert all offers to USD using current exchange rates (nominal comparison). Second, apply PPP conversion factors to each salary to find the real purchasing power. Third, factor in taxes to calculate net purchasing power. The country that looks best after all three steps may be different from the one with the highest nominal salary.",
-          "For example, our estimates for a data scientist are about $130,000 in the US, $79,400 in Germany and $48,600 in Poland. After our purchasing power adjustment, they become about $130,000, $78,600 and $60,500. Poland closes much of the gap, although the US figure stays well ahead; taxes would shift the ranking again.",
+          "For example, our estimates for a data scientist are about $120,000 in the US, $72,100 in Germany and $39,900 in Poland. After our purchasing power adjustment, they become about $120,000, $58,300 and $42,400. Poland closes much of its gap with Germany, although the US figure stays well ahead; taxes would shift the ranking again.",
           "Remember that PPP is a national average. Living costs within a country vary: our cost-of-living multipliers put Munich about 9% above Berlin and London about a third above Manchester. For the most accurate comparison, combine national figures with city-specific information.",
         ],
       },
@@ -2842,7 +2842,7 @@ export const blogPosts: BlogPost[] = [
         paragraphs: [
           "Accounting is one of the few professions where skills transfer almost universally across borders. While specific regulations differ by country, the fundamental principles of financial reporting, auditing, and tax planning are consistent worldwide. The Big Four firms (Deloitte, PwC, EY, and KPMG) operate in over 150 countries, creating a global career pathway that few other professions can match.",
           "This global portability makes salary comparison particularly relevant for accountants. A qualified CPA, ACCA, or CA can realistically practice in dozens of countries, making the question 'where should I work?' both practical and consequential. Our data covers accountant salaries across 42 countries, revealing patterns that may surprise you.",
-          "The salary range for accountants is wider than many expect. Our estimates put an accountant at about $82,000 a year in the US and about $8,200 in India. After our purchasing power adjustment, the Indian figure rises to about $18,700, so the gap narrows but remains large. Within a country, the type of employer (Big Four, mid-tier firm, corporate or independent practice) also matters a great deal.",
+          "The salary range for accountants is wider than many expect. Our estimates put an accountant at about $84,000 a year in the US and about $3,400 in India. After our purchasing power adjustment, the Indian figure rises to about $8,400, so the gap narrows but remains large. Within a country, the type of employer (Big Four, mid-tier firm, corporate or independent practice) also matters a great deal.",
         ],
       },
       {
@@ -2864,8 +2864,8 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "Where Accountants Earn the Most (and Live Best)",
         paragraphs: [
-          "In nominal terms, our top-paying countries for accountants are the United States (about $82,000), Iceland (about $73,200), Luxembourg (about $67,900) and Switzerland (about $67,200).",
-          "Our purchasing power adjustment shifts the picture. Singapore (about $69,100), Denmark (about $65,200) and Australia (about $63,900) move up, while Switzerland falls to about $50,300. In Poland, our estimate of about $33,200 rises to about $41,400. In the UAE, which is not in our dataset, salaries are not subject to personal income tax, which makes packages there more competitive than their headline figures.",
+          "In nominal terms, our top-paying countries for accountants are Switzerland (about $101,000), Luxembourg and the United States (about $84,000 each) and Iceland (about $77,600).",
+          "Our purchasing power adjustment shifts the picture. Singapore (about $73,600) and Australia (about $65,500) move up, while Switzerland falls to about $72,300 and Iceland to about $57,800. In Poland, our estimate of about $21,600 rises only slightly, to about $22,900. In the UAE, which is not in our dataset, salaries are not subject to personal income tax, which makes packages there more competitive than their headline figures.",
           "For accountants seeking the best overall package (salary, lifestyle, career growth), the standout countries are Australia (high salary, great lifestyle, manageable tax), Canada (solid salary, excellent immigration pathways, good work-life balance), the Netherlands (competitive salary plus the 30% ruling for expats), and Singapore (moderate salary, very low tax, excellent quality of life). Use our salary comparison tool to see exactly how your country ranks for accounting professionals.",
         ],
       },
@@ -2981,9 +2981,9 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "The Global Teaching Salary Spectrum",
         paragraphs: [
-          "Of all professions, teaching may have the widest gap between societal importance and pay. In the OECD's Education at a Glance 2025 data, statutory salaries for upper secondary teachers range from under $40,000 at the start of the scale in some member countries to about $173,200 at the top of Luxembourg's scale, in purchasing-power-adjusted dollars. Outside the OECD, the gap is wider still: our estimate for a teacher in India is about $7,900 a year.",
+          "Of all professions, teaching may have the widest gap between societal importance and pay. In the OECD's Education at a Glance 2025 data, statutory salaries for upper secondary teachers range from under $40,000 at the start of the scale in some member countries to about $173,200 at the top of Luxembourg's scale, in purchasing-power-adjusted dollars. Outside the OECD, the gap is wider still: our estimate for a teacher in India is about $2,900 a year.",
           "These disparities reflect fundamentally different societal attitudes toward education. Countries that pay teachers well (Luxembourg, Switzerland, Germany, the Netherlands) tend to have rigorous teacher training requirements, high professional status for educators, and strong unions that negotiate collectively. Countries with low teacher pay often have lower barriers to entry, less professional development, and cultural undervaluation of the teaching profession.",
-          "Our data shows teacher salaries across 42 countries in nominal USD and after our purchasing power adjustment. Our estimates are national averages built from a formula and are generally lower than the OECD's statutory scales, so use the OECD figures in this article for comparing scales and our tool for broad cross-country comparisons. Purchasing power matters especially for teachers, who almost always live where they work.",
+          "Our data shows teacher salaries across 42 countries in nominal USD and after our purchasing power adjustment. For OECD countries our estimates follow the actual teacher salaries the OECD reports, converted at market exchange rates, so they differ from the purchasing-power dollars quoted in this article. Use the OECD figures for comparing pay scales and our tool for broad cross-country comparisons. Purchasing power matters especially for teachers, who almost always live where they work.",
         ],
       },
       {
@@ -2997,7 +2997,7 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "The Struggling Middle: Where Good Intentions Meet Budget Constraints",
         paragraphs: [
-          "The United States presents a complex picture. Our estimate for a teacher is about $65,000 a year, but pay varies enormously between states and districts. Many US teachers buy classroom supplies with their own money, and early-career attrition is a long-running concern.",
+          "The United States presents a complex picture. Our estimate for a teacher is about $72,000 a year, but pay varies enormously between states and districts. Many US teachers buy classroom supplies with their own money, and early-career attrition is a long-running concern.",
           "The UK has seen real-terms teacher pay fall over much of the past decade, contributing to recruitment and retention problems. Governments have prioritised raising starting salaries, which has compressed pay for experienced teachers.",
           "Japan and South Korea offer an interesting contrast. Both respect teachers culturally, but pay has not kept pace with private-sector alternatives. Korea's scale starts modestly (about $37,800 for upper secondary teachers in OECD data) but rises to about $104,800 at the top. Its large private tutoring sector (hagwons) creates a parallel market where star tutors can earn far more than public school teachers.",
         ],
@@ -3049,8 +3049,8 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "The AI Salary Boom: Who Is Winning?",
         paragraphs: [
-          "The most visible impact of AI on the job market is the pay premium for AI-related roles. Our estimates put an AI engineer in the US at about $165,000 a year, against about $140,000 for a software engineer, and compensation for top researchers at leading AI labs is far higher still.",
-          "The premium is not limited to the US. Our estimates put AI engineers at about $91,200 in the UK and $99,500 in Germany, and London, Singapore, Toronto and Tel Aviv all compete for AI talent. In lower-paying markets such as India and Poland, AI specialists also earn well above local software engineering pay, which creates a clear incentive to upskill.",
+          "The most visible impact of AI on the job market is what a small number of companies pay for AI talent: compensation for top researchers at leading AI labs is many times ordinary engineering pay. National statistics barely show it. The closest BLS title to AI engineer had a median of about $140,000 in May 2025, against about $136,000 for software developers.",
+          "Competition is not limited to the US. Our estimates, based on that same BLS title, put AI engineers at about $74,200 in the UK and $84,200 in Germany, and London, Singapore, Toronto and Tel Aviv all compete for AI talent. In lower-paying markets such as India and Poland, AI specialists also earn well above local software engineering pay, which creates a clear incentive to upskill.",
           "The demand extends beyond pure research. AI product managers, AI ethicists, data engineers who build ML pipelines, and even AI-specialized salespeople are seeing premium compensation. Companies are willing to pay heavily because AI capabilities translate directly into revenue: a well-implemented recommendation algorithm or predictive model can generate millions in value.",
         ],
       },
@@ -3077,7 +3077,7 @@ export const blogPosts: BlogPost[] = [
           "AI is reshaping which countries are attractive for different types of work. The US, UK, Canada, and Israel are consolidating their positions as AI development hubs with the highest compensation. But AI deployment is democratizing access to advanced capabilities: a small company in Estonia can now use the same AI models as a Fortune 500 firm, leveling the competitive playing field.",
           "India faces a complex transition. Its IT services industry, with annual revenue of roughly a quarter of a trillion dollars according to the industry body NASSCOM, built on lower-cost human labor for tasks like software testing, data processing, and basic coding, is under pressure from AI. However, India is simultaneously producing world-class AI talent: IIT graduates are among the most sought-after AI researchers globally. The country's future salary trajectory depends on whether it can transition from labor arbitrage to innovation leadership.",
           "China is pursuing AI independence, with companies like Baidu, SenseTime, and iFlytek developing domestic AI capabilities. AI engineers at China's top firms earn far above the national average, and government support is accelerating the transition. However, US export controls on advanced AI chips create uncertainty about China's long-term position in the global AI talent market.",
-          "European countries are carving niches. The UK leads in AI research (DeepMind, Stability AI), France in AI models (Mistral AI and the French-founded Hugging Face), and Germany in industrial AI applications. In our estimates, AI engineers in the UK and Germany earn about 40-45% less than in the US. Use our salary comparison tool to see how AI-adjacent roles pay across all 42 countries in our dataset.",
+          "European countries are carving niches. The UK leads in AI research (DeepMind, Stability AI), France in AI models (Mistral AI and the French-founded Hugging Face), and Germany in industrial AI applications. In our estimates, AI engineers in the UK and Germany earn about 40-47% less than in the US. Use our salary comparison tool to see how AI-adjacent roles pay across all 42 countries in our dataset.",
         ],
       },
       {
@@ -3133,9 +3133,9 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "The Value Champions: High Quality of Life, Moderate Cost",
         paragraphs: [
-          "Berlin consistently ranks as one of the best cities in the world for young professionals when value is the main metric. Our software engineer estimate for Germany is about $87,500, with early-career pay lower, and rents, dining and public transport (the Deutschlandticket costs €63 a month in 2026) are moderate for a European capital. Berlin's cultural scene of clubs, galleries, street food markets and co-working spaces is among the world's best, and the large expat community makes it accessible to non-German speakers.",
-          "Lisbon has emerged as a standout since 2020. Salaries are lower (our software engineer estimate for Portugal is about $46,400), but living costs are moderate by Western European standards, although rents have risen sharply. The startup scene is growing, the remote-worker community is large, and the quality of life, with beaches, historic neighborhoods and year-round sunshine, is exceptional.",
-          "Melbourne and Toronto balance career opportunity with livability. Both offer robust job markets across multiple industries, multicultural social scenes, excellent food and culture, and costs that are high but manageable compared to Sydney or Vancouver. Our software engineer estimates are about $88,200 for Australia and $82,200 for Canada; entry-level pay is lower but supports a comfortable lifestyle if you choose housing wisely.",
+          "Berlin consistently ranks as one of the best cities in the world for young professionals when value is the main metric. Our software engineer estimate for Germany is about $81,600, with early-career pay lower, and rents, dining and public transport (the Deutschlandticket costs €63 a month in 2026) are moderate for a European capital. Berlin's cultural scene of clubs, galleries, street food markets and co-working spaces is among the world's best, and the large expat community makes it accessible to non-German speakers.",
+          "Lisbon has emerged as a standout since 2020. Salaries are lower (our software engineer estimate for Portugal is about $46,700), but living costs are moderate by Western European standards, although rents have risen sharply. The startup scene is growing, the remote-worker community is large, and the quality of life, with beaches, historic neighborhoods and year-round sunshine, is exceptional.",
+          "Melbourne and Toronto balance career opportunity with livability. Both offer robust job markets across multiple industries, multicultural social scenes, excellent food and culture, and costs that are high but manageable compared to Sydney or Vancouver. Our software engineer estimates are about $89,200 for Australia and $82,600 for Canada; entry-level pay is lower but supports a comfortable lifestyle if you choose housing wisely.",
           "Mexico City deserves special mention. It has become a magnet for remote workers and local professionals alike, with a thriving creative scene, incredible food, a mild climate and a cost of living that makes a foreign salary go a very long way. The safety picture varies by neighborhood, but Roma, Condesa, and Polanco offer first-world comfort at developing-world prices.",
         ],
       },
@@ -3211,9 +3211,9 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "Global Lawyer Salaries by Country: The Full Picture",
         paragraphs: [
-          "Across all types of practice, our estimates put lawyers at about $145,000 a year in the United States, $105,700 in Switzerland, $86,000 in Australia, $80,100 in Canada and $78,200 in the UK.",
-          "Continental European salaries vary widely: our estimates are about $85,300 in Germany, $76,400 in France and $58,800 in Spain. Market structure differs too, with many more solo practitioners and small firms in some countries. Notaries, a distinct legal profession in civil law countries, often earn more than generalist lawyers.",
-          "In emerging markets, lawyer salaries are modest in nominal terms but go much further locally. Our estimates are about $12,900 for India and $17,800 for Brazil, and lawyers at top corporate firms in Mumbai, Delhi or São Paulo earn far more than these national averages.",
+          "Across all types of practice, our estimates put lawyers at about $192,800 a year in Switzerland, $160,000 in the United States, $115,600 in Australia, $99,100 in Canada and $97,100 in the UK.",
+          "Continental European salaries vary widely: our estimates are about $108,200 in Germany, $84,500 in France and $72,500 in Spain. Market structure differs too, with many more solo practitioners and small firms in some countries. Notaries, a distinct legal profession in civil law countries, often earn more than generalist lawyers.",
+          "In emerging markets, lawyer salaries are modest in nominal terms but go much further locally. Our estimates are about $6,500 for India and $19,200 for Brazil, and lawyers at top corporate firms in Mumbai, Delhi or São Paulo earn far more than these national averages.",
         ],
       },
       {
@@ -3331,7 +3331,7 @@ export const blogPosts: BlogPost[] = [
         heading: "Choosing the Data Sources",
         paragraphs: [
           "The first decision was where to get salary data that covers many countries with a consistent method. I settled on a combination: the US Bureau of Labor Statistics (BLS) Occupational Employment and Wage Statistics for baseline salaries, OECD average wage data for cross-country ratios, and World Bank GDP figures for fine-tuning.",
-          "The formula is straightforward: take the US baseline salary for an occupation, multiply it by the country's wage ratio relative to the US, and adjust for the occupation's category. It is an estimate, and the site says so, but a formula like this can also be wrong in systematic ways, as I found out (below).",
+          "The formula is straightforward: take the US median salary for an occupation, multiply it by the country's average wage relative to the US, and adjust for how much that occupation group earns there. It is an estimate, and the site says so, but a formula like this can also be wrong in systematic ways, as I found out (below).",
           "For purchasing power, I use The Economist's Big Mac Index. Each country's figure is scaled by the ratio of the US Big Mac price to the local price, and the site also shows how many Big Macs a salary buys. It is a rough, single-item measure rather than the World Bank's PPP conversion factors, but it is transparent and easy to understand.",
         ],
       },
@@ -3347,7 +3347,7 @@ export const blogPosts: BlogPost[] = [
         heading: "What I Got Wrong: Fixed",
         paragraphs: [
           "The biggest mistake was trusting the formula too much. For South Korea it put a typical software engineer at about ₩96 million a year. Payroll data verified through Korea's employment-insurance records puts the figure at about ₩55 million; ₩96 million is closer to what large platform companies pay.",
-          "The fix was to calibrate against national statistics wherever I could find a reliable figure for software developers. So far that covers South Korea, Japan, Sweden, Finland, Denmark and Spain, and the About page lists each source. The lesson: an estimate that looks plausible is not the same as one that has been checked.",
+          "The fix was to calibrate against national statistics wherever I could find a reliable figure for software developers. Then I found a deeper mistake. The OECD's headline wage figures are in purchasing-power dollars, and I had treated them as market dollars, which inflated pay in lower-wage countries. In December 2026 I rebuilt every estimate from local-currency wages, current exchange rates, ILO data by occupation group, and official figures for developers, nurses, doctors and teachers. The About page lists each source. The lesson: an estimate that looks plausible is not the same as one that has been checked.",
           "City-level data was another addition. A salary for 'Germany' says little about Munich versus a smaller city, so the site now covers 98 cities. City figures scale the national estimate by a cost-of-living multiplier, which shows expected pay differences between cities but cannot by itself say which city is better value.",
         ],
       },
@@ -3385,8 +3385,8 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "The Highest Salary Is Rarely the Best Deal",
         paragraphs: [
-          "The most consistent finding in our data is that the country with the highest nominal salary is rarely where money goes furthest. In our estimates, the United States has the highest nominal pay for 137 of 175 occupations and Iceland for the other 38, but high prices pull several high-paying countries down once you adjust for purchasing power.",
-          "For software engineers, our estimate for Switzerland is about $108,400 nominal, which our Big Mac-based adjustment brings down to about $81,100. A software engineer in Poland is estimated at about $53,600 nominal but about $66,700 adjusted. The Polish figure is about half the Swiss one in nominal terms but about 82% of it after adjustment.",
+          "The most consistent finding in our data is that the country with the highest nominal salary is rarely where money goes furthest. In our estimates, Switzerland has the highest nominal pay for 143 of 175 occupations and Iceland for another 22, but once you adjust for purchasing power Switzerland leads none of them.",
+          "For software engineers, our estimate for Switzerland is about $140,900 nominal, which our Big Mac-based adjustment brings down to about $100,800. A software engineer in Japan is estimated at about $36,400 nominal but about $72,100 adjusted. The Japanese figure is about a quarter of the Swiss one in nominal terms but about 72% of it after adjustment.",
           "The same pattern appears across professions: rankings based on nominal pay and rankings based on purchasing power can look very different. The practical lesson: never evaluate an international job offer on nominal salary alone.",
         ],
       },
@@ -3394,7 +3394,7 @@ export const blogPosts: BlogPost[] = [
         heading: "The Profession Determines the Country Ranking More Than You Expect",
         paragraphs: [
           "I assumed rich countries would pay more for every profession, and at the top of the rankings that holds. The middle of the rankings is where occupations differ, and where I learned to be careful.",
-          "Some of those differences are real labour-market features. Others come from the method: our estimates start from one formula, and I have calibrated tech occupations to national statistics in some countries but not others. When a country ranks very differently for two occupations in our data, check whether one of them has been calibrated before reading much into it.",
+          "Some of those differences are real labour-market features. Others come from the method: our estimates start from one formula, and I replace it with official figures only for tech jobs, nurses, doctors and teachers, in the countries that publish them. When a country ranks very differently for two occupations in our data, check whether one of them rests on official figures before reading much into it.",
           "Real differences do exist. Pay scales for public-sector professions such as teaching and nursing are set very differently from country to country, while tech pay follows a more global market. For anyone considering an international move, occupation-specific sources beat any single national average.",
         ],
       },
@@ -3402,15 +3402,15 @@ export const blogPosts: BlogPost[] = [
         heading: "The Big Mac Index Reveals What PPP Hides",
         paragraphs: [
           "Our purchasing-power figures use Big Mac prices: each salary is scaled by the ratio of the US Big Mac price to the local price. That is simpler and more transparent than the World Bank's PPP conversion factors, but the two measures can disagree.",
-          "India is a good example. A Big Mac costs about $2.50 there against $5.69 in the US in our dataset, which more than doubles an Indian salary after adjustment: our software engineer estimate rises from about $13,200 to about $30,100. World Bank PPP factors, which cover a broad basket of goods and services, generally imply an even larger uplift for India.",
+          "India is a good example. A Big Mac costs about $2.52 there against $6.22 in the US in our dataset, which more than doubles an Indian salary after adjustment: our software engineer estimate rises from about $10,400 to about $25,700. World Bank PPP factors, which cover a broad basket of goods and services, generally imply an even larger uplift for India.",
           "The practical takeaway is that neither measure tells the full story. Broad PPP factors describe overall living standards better. Big Mac prices are a rough guide to the cost of internationally traded, branded goods. If you spend heavily on imported products, the Big Mac view may be closer to your experience; if you live like a local, broad PPP is more accurate.",
         ],
       },
       {
         heading: "City-Level Data Changed Everything I Thought I Knew",
         paragraphs: [
-          "Adding city-level data made the estimates more usable, but it is worth knowing how it works. City figures scale the national estimate by a cost-of-living multiplier, with an extra 8% for tech occupations in cities we classify as tech hubs. Berlin's multiplier is 1.02 and Munich's 1.11, so a software engineer is estimated at about $104,900 in Munich against about $96,400 in Berlin.",
-          "The widest within-country gaps are in the United States: San Francisco's multiplier is 1.38 and Austin's 1.04, so our software engineer estimate is about $208,700 in San Francisco and about $157,200 in Austin. Because these estimates are built from cost of living, the cost-adjusted figures come out almost the same within a country. They show expected pay differences, not which city is better value.",
+          "Adding city-level data made the estimates more usable, but it is worth knowing how it works. City figures scale the national estimate by a cost-of-living multiplier, with an extra 8% for tech occupations in cities we classify as tech hubs. Berlin's multiplier is 1.02 and Munich's 1.11, so a software engineer is estimated at about $97,800 in Munich against about $89,900 in Berlin.",
+          "The widest within-country gaps are in the United States: San Francisco's multiplier is 1.38 and Austin's 1.04, so our software engineer estimate is about $202,700 in San Francisco and about $152,700 in Austin. Because these estimates are built from cost of living, the cost-adjusted figures come out almost the same within a country. They show expected pay differences, not which city is better value.",
           "Even so, city-level figures matter: if you are choosing between a job in Zurich and one in Austin, national averages for Switzerland and the US are a poor guide. That is why we built the Relocation Calculator on top of the city data.",
         ],
       },
@@ -3455,8 +3455,8 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "Lesson 2: Use PPP When Negotiating International Offers",
         paragraphs: [
-          "When a company offers you a role in a different country, it will usually anchor the discussion to local market rates. Our estimate for a software engineer in Germany, for example, is about €80,500, against about $140,000 in the US. That is a fair description of the German market but incomplete as a guide to your own move.",
-          "The data-backed response is to talk about purchasing power. In our data, the German figure is worth about $86,600 after our purchasing power adjustment, close to its nominal dollar value. If your current purchasing power is higher, you can make the case in those terms: 'For this move to be financially neutral for me, I would need X.' This frames the discussion around real value rather than nominal numbers.",
+          "When a company offers you a role in a different country, it will usually anchor the discussion to local market rates. Our estimate for a software engineer in Germany, for example, is about €74,100, against about $136,000 in the US. That is a fair description of the German market but incomplete as a guide to your own move.",
+          "The data-backed response is to talk about purchasing power. In our data, the German figure is worth about $65,900 after our purchasing power adjustment, well below its nominal dollar value of about $81,600. If your current purchasing power is higher, you can make the case in those terms: 'For this move to be financially neutral for me, I would need X.' This frames the discussion around real value rather than nominal numbers.",
           "Companies relocating employees internationally expect this kind of discussion. They have HR consultants who calculate exactly these adjustments. When you bring PPP data to the table, you signal that you have done your homework and cannot be lowballed with a number that sounds high in the local currency but represents a real pay cut.",
         ],
       },
@@ -3516,31 +3516,31 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "The Short Answer",
         paragraphs: [
-          "A typical software developer in South Korea earned about ₩48 million a year (roughly $36,700 at ₩1,320 per dollar) according to Jobplanet's 2025 data, which is built from salaries verified through Korea's employment insurance records. Developers in the narrower 'software development' track averaged about ₩55 million ($41,900).",
-          "But if you look at self-reported compensation on Levels.fyi, where engineers at large tech companies dominate the sample, the median total compensation for a software engineer in Korea is about ₩102 million ($77,200). That is more than double the broad-market figure.",
+          "A typical software developer in South Korea earned about ₩48 million a year (roughly $36,000 at ₩1,335 per dollar) according to Jobplanet's 2025 data, which is built from salaries verified through Korea's employment insurance records. Developers in the narrower 'software development' track averaged about ₩55 million ($41,200).",
+          "But if you look at self-reported compensation on Levels.fyi, where engineers at large tech companies dominate the sample, the median total compensation for a software engineer in Korea is about ₩102 million ($76,400). That is more than double the broad-market figure.",
           "Neither number is wrong. They describe two different labour markets that happen to share a job title. If you are trying to judge whether your own pay is fair, the first thing to work out is which of the two markets you are actually in.",
         ],
       },
       {
         heading: "Market One: The Broad Market (Most Korean Developers)",
         paragraphs: [
-          "Most Korean developers work at small and mid-sized companies, IT services firms and system integrators (SI), not at platform companies. Verified payroll data from this market is modest by international standards. Jobplanet's 2025 analysis of employment-insurance-verified salaries put the average first-year developer at about ₩37.7 million ($28,500), third-year developers at about ₩41.6 million ($31,500), and tenth-year developers at about ₩62.1 million ($47,100).",
+          "Most Korean developers work at small and mid-sized companies, IT services firms and system integrators (SI), not at platform companies. Verified payroll data from this market is modest by international standards. Jobplanet's 2025 analysis of employment-insurance-verified salaries put the average first-year developer at about ₩37.7 million ($28,200), third-year developers at about ₩41.6 million ($31,200), and tenth-year developers at about ₩62.1 million ($46,500).",
           "Pay also depends on what you build. In Jobplanet's 2025 data, first-year salaries ranged from about ₩29.0 million for web publishers to ₩37.2 million for hardware developers, while the all-years average ran from ₩39.0 million (web publishing) to ₩55.3 million (software development). The gap at year one is small; by year ten it compounds into a very different career.",
-          "Company size is the other big lever. JobKorea's HR Money Report 2026, based on a survey of 485 hiring managers and its own job-posting data, found that AI, development and data roles had the highest average salary of 21 job families at ₩49.5 million ($37,500). Across all roles it reported averages of ₩52.8 million at large companies, ₩44.8 million at mid-sized firms and ₩39.9 million at small businesses, a spread of nearly ₩13 million for the same kind of work.",
+          "Company size is the other big lever. JobKorea's HR Money Report 2026, based on a survey of 485 hiring managers and its own job-posting data, found that AI, development and data roles had the highest average salary of 21 job families at ₩49.5 million ($37,100). Across all roles it reported averages of ₩52.8 million at large companies, ₩44.8 million at mid-sized firms and ₩39.9 million at small businesses, a spread of nearly ₩13 million for the same kind of work.",
         ],
       },
       {
         heading: "Market Two: Big Tech and Well-Funded Startups",
         paragraphs: [
           "The second market is a relatively small group of employers: the large platform companies (Naver, Kakao, Coupang, the 'Toss' group and similar), global tech companies with Seoul offices, and a handful of well-funded startups. These firms compete for the same senior engineers and pay accordingly, often with sign-on bonuses, stock and performance bonuses on top of base salary.",
-          "Levels.fyi data for South Korea shows a median total compensation of about ₩101.9 million ($77,200), with the 25th percentile near ₩75.8 million ($57,400), the 75th near ₩139.9 million ($105,900) and the 90th near ₩168.0 million ($127,300). Senior software engineers in Seoul report a median of about ₩126.6 million ($95,900). Coupang is listed as the highest-paying employer for the role, at roughly ₩157 million ($118,900) on average.",
+          "Levels.fyi data for South Korea shows a median total compensation of about ₩101.9 million ($76,400), with the 25th percentile near ₩75.8 million ($56,800), the 75th near ₩139.9 million ($104,800) and the 90th near ₩168.0 million ($125,800). Senior software engineers in Seoul report a median of about ₩126.6 million ($94,800). Coupang is listed as the highest-paying employer for the role, at roughly ₩157 million ($117,600) on average.",
           "Keep the bias in mind. Levels.fyi is self-reported and its users skew heavily toward big tech and global companies, so its median describes this top tier rather than the country. Even its 25th percentile sits well above the broad-market average from verified payroll data.",
         ],
       },
       {
         heading: "Where Our Own Estimate Lands: Why We Are Telling You",
         paragraphs: [
-          "When we first published this article, our model estimated a South Korean software engineer at $72,666 a year, about ₩95.9 million. That figure came from a formula (a U.S. BLS baseline scaled by OECD wage ratios), and it landed close to the Levels.fyi big-tech median, not the broad-market average. In December 2026 we recalibrated our Korean tech estimates to verified payroll data: the software engineer estimate is now $41,864, about ₩55.3 million, in line with Jobplanet's 2026 figure for software development roles.",
+          "When we first published this article, our model estimated a South Korean software engineer at $72,666 a year, about ₩95.9 million. That figure came from a formula (a U.S. BLS baseline scaled by OECD wage ratios), and it landed close to the Levels.fyi big-tech median, not the broad-market average. In December 2026 we replaced it with verified payroll data: the software engineer estimate is now about ₩55 million ($41,200), Jobplanet's 2026 average for software development roles.",
           "In other words: if you work at an SI firm, an agency or a typical mid-sized company, our comparison now reflects your market. If you work at a Korean platform company or a global tech firm in Seoul, your pay will sit well above our estimate, and you should compare yourself against the big-tech figures above instead.",
           "We would rather say this plainly than let a single average speak for two very different groups. A single number cannot describe both markets, which is why we are starting to collect anonymous salary reports by company type.",
         ],
@@ -3565,7 +3565,7 @@ export const blogPosts: BlogPost[] = [
         paragraphs: [
           "Broad market: Jobplanet salary analyses published September 2025 and July 2026, based on employment-insurance-verified salary data for 2025. JobKorea HR Money Report 2026 (published February 2026), based on a survey of 485 hiring managers and JobKorea recruitment data.",
           "Top tier: Levels.fyi software engineer compensation pages for South Korea and Seoul, as shown in late 2026. Figures are self-reported total compensation (base, bonus and stock) and are attributed to Levels.fyi.",
-          "Currency: all dollar figures use ₩1,320 per U.S. dollar, close to the exchange rate in early December 2026, and are rounded to the nearest hundred. The won moved between roughly ₩1,310 and ₩1,480 per dollar over the past year, so dollar equivalents shift with it.",
+          "Currency: all dollar figures use ₩1,335 per U.S. dollar, close to the exchange rate in early December 2026, and are rounded to the nearest hundred. The won moved between roughly ₩1,310 and ₩1,480 per dollar over the past year, so dollar equivalents shift with it.",
         ],
       },
     ],
@@ -3601,8 +3601,8 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "Does a Typical Tech Salary Clear the Bar?",
         paragraphs: [
-          "Our model estimates a software engineer in Germany at about $87,500 a year, roughly €80,800, and a DevOps engineer at about €77,000. Both are comfortably above even the standard €50,700 threshold. For mid-level and senior engineers at established companies, the Blue Card salary rule is rarely the obstacle.",
-          "The margin is thinner at the junior end and in lower-paid specialisms. We estimate a web developer in Germany at about $57,300, roughly €52,900: above the reduced threshold, but only a few thousand euros clear of the standard one. A graduate offer in a smaller city can land below €45,934.20. If you are early in your career, the reduced threshold for recent graduates is what makes the route work, so keep proof of your graduation date ready.",
+          "Our model estimates a software engineer in Germany at about $81,600 a year, roughly €74,100, and we use the same figure for DevOps engineers. That is comfortably above even the standard €50,700 threshold. For mid-level and senior engineers at established companies, the Blue Card salary rule is rarely the obstacle.",
+          "The margin is thinner at the junior end and in lower-paid specialisms. We estimate a web developer in Germany at about $55,600, roughly €50,500: above the reduced threshold, but just under the standard one. A graduate offer in a smaller city can land below €45,934.20. If you are early in your career, the reduced threshold for recent graduates is what makes the route work, so keep proof of your graduation date ready.",
           "Our figures are model estimates of typical pay, not offers. The threshold applies to the gross salary in your actual contract, so it is the number in the contract that counts.",
         ],
       },
@@ -3727,8 +3727,8 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "How Typical Salaries Compare",
         paragraphs: [
-          "Our model estimates a software engineer in Singapore at about $92,800 a year, roughly S$120,200, or about S$10,000 a month. That clears the qualifying salary at every age, though in the mid-40s it sits close to the S$10,700 ceiling and below the S$11,500 that applies from 2027.",
-          "Web development is tighter. We estimate a web developer at about $60,800 a year, roughly S$6,560 a month. That clears the line for a candidate in their twenties but falls short for older candidates. Because COMPASS also awards points for salary relative to local peers in your sector, an offer that merely meets the qualifying salary usually needs points from other criteria to pass.",
+          "Our model estimates a software engineer in Singapore at about S$93,700 a year ($72,700), or about S$7,800 a month, which is the Ministry of Manpower's June 2025 median for software developers. The qualifying salary rises with age from S$5,600 to S$10,700, so a typical salary clears it up to the early 30s. From the mid-30s on, you need an offer above the median.",
+          "Web development is tighter. We estimate a web developer at about S$63,800 a year ($49,600), roughly S$5,300 a month. That is below even the S$5,600 entry line, so a typical web developer salary does not qualify at any age. Because COMPASS also awards points for salary relative to local peers in your sector, an offer that merely meets the qualifying salary usually needs points from other criteria to pass.",
           "These are model estimates, not offers. MOM's Self-Assessment Tool, run with the real contract salary and age, gives the definitive answer before an employer applies.",
         ],
       },
@@ -3780,9 +3780,9 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "Do Typical UK Tech Salaries Clear the Bar?",
         paragraphs: [
-          "Our model estimates a software engineer in the UK at about £63,300 a year and a DevOps engineer at about £60,400, both above the £54,700 going rate. A data scientist, at about £57,400, also clears its code's rate in most cases. For mid-level engineers at established employers, the salary rule is rarely the obstacle.",
-          "Web development is where it gets tight. We estimate a UK web developer at about £41,500: just under the £41,700 general threshold and well under the £54,700 going rate if the role is classed under SOC 2134. Experienced web developers usually need an offer well above the typical figure to be sponsored, while new entrants can qualify at £40,000.",
-          "Our figures are model estimates converted at the rates our comparison tool uses (£0.79 per dollar), not offers. Sponsorship is decided on the contract's guaranteed salary and the occupation code the employer assigns.",
+          "The £54,700 going rate is itself the median for the occupation in ONS earnings data, and our own estimate for a UK software engineer uses the same figure. So by definition about half of UK developers earn less than the visa requires. Mid-level and senior engineers at established employers usually clear it. Junior and lower-paid regional roles often do not, unless they qualify as new entrants.",
+          "Web development is where it gets tight. We estimate a UK web developer at about £37,300: under the £41,700 general threshold and well under the £54,700 going rate if the role is classed under SOC 2134. Experienced web developers usually need an offer well above the typical figure to be sponsored, while new entrants can qualify at £40,000.",
+          "Our figures are model estimates converted at the rates our comparison tool uses (£0.76 per dollar), not offers. Sponsorship is decided on the contract's guaranteed salary and the occupation code the employer assigns.",
         ],
       },
       {
@@ -3838,9 +3838,9 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "Do Typical Dutch Tech Salaries Clear the Bar?",
         paragraphs: [
-          "Our model estimates a software engineer in the Netherlands at about €85,900 a year and a DevOps engineer at about €81,800, comfortably above even the 30-and-over threshold. Data scientists, at about €77,900, also clear it.",
-          "Cyber security analysts sit right at the line, at about €71,900 against the €71,300 annual equivalent. Web developers show the cliff most clearly: at about €56,200 a year, the typical figure clears the under-30 threshold but falls about €15,000 short of the 30-and-over one.",
-          "Dutch salaries are often quoted including the 8% holiday allowance, while the IND thresholds exclude it. If an offer is quoted 'including holiday pay', divide by 1.08 before comparing. On that basis the typical web developer figure lands at about €52,000, just under the under-30 threshold as well. These are model estimates at the rate our comparison tool uses (€0.92 per dollar), not offers.",
+          "Our model estimates a software engineer in the Netherlands at about €72,400 a year, based on the Statistics Netherlands (CBS) median hourly wage for ICT occupations. That is only about €1,100 above the €71,300 annual equivalent of the 30-and-over threshold, so past 30 a typical salary barely qualifies. A data scientist, at about €64,000, falls short.",
+          "Cyber security analysts also miss the line, at about €68,800. These roles show the cliff most clearly: the same offer passes the under-30 threshold of about €52,300 a year and fails the 30-and-over one. A web developer, at about €49,300, falls short of both.",
+          "Dutch salaries are often quoted including the 8% holiday allowance, while the IND thresholds exclude it. If an offer is quoted 'including holiday pay', divide by 1.08 before comparing. On that basis a typical software engineer figure of €72,400 lands at about €67,000, below the 30-and-over threshold. These are model estimates at the rate our comparison tool uses (€0.91 per dollar), not offers.",
         ],
       },
       {
@@ -3899,9 +3899,9 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "Do Typical Canadian Tech Salaries Clear the Bar?",
         paragraphs: [
-          "Our model estimates a software engineer in Canada at about C$111,800 a year, close to the Job Bank median, and a DevOps engineer at about C$106,500. A data scientist comes in at about C$101,400 and a cybersecurity analyst at about C$93,600. All of these clear the high-wage LMIA threshold in every major province by a wide margin.",
-          "Web developers are again the edge case. At about C$73,200, the typical figure sits just under Ontario's high-wage line on a 40-hour week (about C$76,800) and just above it on a 37.5-hour week (about C$72,000). Whether a web developer offer is treated as high-wage can come down to the hours written into the contract.",
-          "These are model estimates converted at the rate our comparison tool uses (C$1.36 per dollar), not offers. What matters for a permit is the wage in the contract and the NOC the employer uses.",
+          "Our model estimates a software engineer in Canada at about C$117,500 a year, the Job Bank median of C$56.49 an hour on a 40-hour week. A cybersecurity analyst comes in at about C$111,600 and a data scientist at about C$103,900. All of these clear the high-wage LMIA threshold in every major province by a wide margin.",
+          "Web developers are again the edge case. At about C$80,100, the typical figure sits only about C$3,000 above Ontario's high-wage line on a 40-hour week (about C$76,800; about C$72,000 on 37.5 hours). A slightly below-average web developer offer can land on the low-wage side, depending on the hours written into the contract.",
+          "These are model estimates converted at the rate our comparison tool uses (C$1.42 per dollar), not offers. What matters for a permit is the wage in the contract and the NOC the employer uses.",
         ],
       },
       {
@@ -3951,9 +3951,9 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "Do Typical Irish Tech Salaries Clear the Bar?",
         paragraphs: [
-          "Our model estimates a software engineer in Ireland at about €76,200 a year and a DevOps engineer at about €72,600. Both clear even the no-degree threshold. A data scientist, at about €69,100, sits right at it.",
-          "Cybersecurity analysts (about €63,800) and web developers (about €49,900) show the gap. Both clear the €40,904 threshold with a relevant degree, and both fall short of €68,911 without one. A typical web developer without a degree would need an offer about €19,000 above the national figure.",
-          "These are model estimates converted at the rate our comparison tool uses (€0.92 per dollar), not offers. Dublin pays above the national figure for most tech roles.",
+          "Our model estimates a software engineer in Ireland at about €80,700 a year, which clears even the no-degree threshold. A cybersecurity analyst (about €76,700) and a data scientist (about €71,300) clear it too, by a smaller margin. Ireland publishes no developer pay by occupation, so these figures rest on our general formula and may be high.",
+          "QA engineers (about €61,900) and web developers (about €55,000) show the gap. Both clear the €40,904 threshold with a relevant degree, and both fall short of €68,911 without one. A typical web developer without a degree would need an offer about €14,000 above the national figure.",
+          "These are model estimates converted at the rate our comparison tool uses (€0.91 per dollar), not offers. Dublin pays above the national figure for most tech roles.",
         ],
       },
       {
@@ -4024,7 +4024,7 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "Do Typical US Tech Salaries Reach the Higher Levels?",
         paragraphs: [
-          "Our model puts a US software engineer at about $140,000 a year nationally, a DevOps engineer at about $135,000, a data scientist at about $130,000 and a web developer at about $95,000. Because levels are set metro by metro, the same figure maps to different levels. In the San Jose area, the Bureau of Labor Statistics puts the mean software developer wage at about $221,700 (May 2025), and the Level I wage, the average of the lowest-paid third, is reported by practitioners at roughly $150,000. At that level a $140,000 offer could not be sponsored there at all, while in lower-wage metros the same figure can sit at Level II or higher.",
+          "Our model puts a US software engineer at about $136,000 a year nationally (the BLS median for software developers, a group that also covers most DevOps engineers), a data scientist at about $120,000 and a web developer at about $93,000. Because levels are set metro by metro, the same figure maps to different levels. In the San Jose area, the Bureau of Labor Statistics puts the mean software developer wage at about $221,700 (May 2025), and the Level I wage, the average of the lowest-paid third, is reported by practitioners at roughly $150,000. At that level a $136,000 offer could not be sponsored there at all, while in lower-wage metros the same figure can sit at Level II or higher.",
           "For a candidate, the practical question is no longer only whether an employer will sponsor, but at which level and in which metro. Ask how the role will be classified before the March registration window, not after.",
         ],
       },
@@ -4082,9 +4082,9 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "Do Typical Australian Tech Salaries Clear the Bar?",
         paragraphs: [
-          "Our model estimates a software engineer in Australia at about A$135,000 a year, comfortably above the A$79,423 Core Skills threshold but about A$11,500 short of the Specialist line. A DevOps engineer, at about A$128,700, sits in the same position, as does a data scientist at about A$122,400.",
-          "Software architects, at about A$157,200, are the tech role most likely to qualify for the fast lane on a typical salary. At the other end, a web developer at about A$88,400 and a cybersecurity analyst at about A$113,000 clear only the Core Skills threshold.",
-          "In practice, then, the Specialist stream is realistic for senior and lead engineers in Sydney and Melbourne, and the Core Skills stream is where most developer sponsorships land. These are model estimates converted at the rate our comparison tool uses (A$1.53 per dollar), not offers.",
+          "Our model estimates a software engineer in Australia at about A$131,900 a year, from the Australian Bureau of Statistics median of A$2,537 a week. That is comfortably above the A$79,423 Core Skills threshold but about A$14,700 short of the Specialist line. A data scientist, at about A$116,600, sits in the same position.",
+          "IT managers, at about A$195,000, are the tech role most likely to qualify for the fast lane on a typical salary. At the other end, a web developer at about A$89,900 and a cybersecurity analyst at about A$125,300 clear only the Core Skills threshold.",
+          "In practice, then, the Specialist stream is realistic for senior and lead engineers in Sydney and Melbourne, and the Core Skills stream is where most developer sponsorships land. These are model estimates converted at the rate our comparison tool uses (A$1.48 per dollar), not offers.",
         ],
       },
       {
@@ -4136,13 +4136,13 @@ export const blogPosts: BlogPost[] = [
         paragraphs: [
           "SCB's 2025 wage structure statistics put the average monthly salary for software and systems developers at about SEK 55,500 before tax, and about SEK 55,900 in the private sector. Stockholm pays most, at an average of about SEK 59,400.",
           "Against those figures, the ordinary work permit floor is not the constraint for developers: a typical salary is about 60% above it. The Blue Card is a different story. At SEK 53,625, it sits only about SEK 1,900 below the national average, so roughly half of developers would fall short of it. Outside Stockholm, a mid-level offer can easily land below the line.",
-          "Our estimates for related roles tell the same story. A DevOps engineer, at about SEK 52,900 a month, and a data scientist, at about SEK 50,300, fall just under the Blue Card line, and a web developer, at about SEK 36,300, clears only the ordinary floor.",
+          "Our estimates for related roles tell the same story. A cybersecurity analyst, at about SEK 52,700 a month, and a data scientist, at about SEK 49,100, fall under the Blue Card line, and a web developer, at about SEK 37,800, clears only the ordinary floor.",
         ],
       },
       {
         heading: "A Note on Our Numbers",
         paragraphs: [
-          "Our salary model is based on a formula that scales US pay by OECD wage ratios. For Sweden it overstated developer pay by about 29%, so in December 2026 we recalibrated Swedish tech occupations to SCB's average for software and systems developers. The figures above use the corrected estimates, converted at SEK 10.50 per dollar where we show dollars elsewhere on the site.",
+          "Our software engineer figure for Sweden is SCB's average for software and systems developers. Other tech roles are scaled from it, using the pay differences between the same roles in US data, so they are rougher. We convert at SEK 10.14 per dollar where we show dollars elsewhere on the site.",
         ],
       },
       {
@@ -4157,11 +4157,11 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "denmark-pay-limit-scheme-software-engineer-2026",
     title:
-      "Denmark Pay Limit Scheme 2026 for Software Engineers: DKK 552,000 and the Roles That Fall Short",
+      "Denmark Pay Limit Scheme 2026 for Software Engineers: DKK 552,000 and the Roles Near the Line",
     description:
       "Denmark's Pay Limit Scheme requires DKK 552,000 a year from January 1, 2026, and the Supplementary Pay Limit Scheme DKK 446,000. We compare both with typical Danish tech salaries and explain the stricter conditions on the lower route.",
     excerpt:
-      "A typical Danish software engineer clears the DKK 552,000 Pay Limit by a wide margin. Web developers miss it and land on the stricter supplementary route.",
+      "A typical Danish software engineer clears the DKK 552,000 Pay Limit by a wide margin. Web developers clear it only narrowly, and a below-average offer lands on the stricter supplementary route.",
     date: "2026-12-11",
     category: "Relocation",
     readTime: 5,
@@ -4185,9 +4185,9 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "Do Typical Danish Tech Salaries Clear the Bar?",
         paragraphs: [
-          "Our estimates, calibrated in December 2026 to Statistics Denmark pay data, put a software engineer in Denmark at about DKK 803,800 a year, roughly DKK 67,000 a month and about 46% above the main Pay Limit. A DevOps engineer, at about DKK 766,000, a data scientist, at about DKK 728,900, and a software architect, at about DKK 936,200, all clear it comfortably.",
-          "The tight cases are the lower-paid roles. A QA engineer, at about DKK 562,700, clears the main line by only about 2%, so a below-average offer can miss it. A web developer, at about DKK 526,200, falls short of the main scheme but clears the supplementary DKK 446,000, which means the stricter route or a higher offer.",
-          "How we got these numbers: Statistics Denmark puts the 2024 average for software developers at DKK 66,986 a month, with a median of DKK 64,181. That figure includes pension contributions, so a contract's base salary is lower. Our earlier model sat about 20% below it, so we scaled all Danish tech estimates up by the same factor. These are estimates converted at DKK 6.88 per dollar, not offers, and Copenhagen generally pays above the national figure.",
+          "Our estimates, based on Statistics Denmark pay data, put a software engineer in Denmark at about DKK 825,600 a year, roughly DKK 68,800 a month and about 50% above the main Pay Limit. A cybersecurity analyst, at about DKK 784,300, and a data scientist, at about DKK 730,000, also clear it comfortably.",
+          "The tight case is web development. At about DKK 562,500, a typical web developer clears the main line by only about 2%, so a below-average offer misses it and has to use the supplementary DKK 446,000 route, with its stricter conditions. A QA engineer, at about DKK 633,300, has more room.",
+          "How we got these numbers: Statistics Denmark puts the 2024 average for software developers at DKK 66,986 a month, with a median of DKK 64,181. That figure includes pension contributions, so a contract's base salary is lower. We raised it by national wage growth to a 2025 level and scaled the other tech roles from it. These are estimates, not offers, and Copenhagen generally pays above the national figure.",
         ],
       },
       {
@@ -4236,9 +4236,9 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "What Norwegian Developers Earn",
         paragraphs: [
-          "Statistics Norway (SSB) puts average monthly pay for software developers (occupation 2512) at the equivalent of about NOK 979,000 a year in 2025, up 6.4% on the year before. Our own estimate for a software engineer is a little lower, at about NOK 923,800.",
-          "Either way, a typical developer clears even the master's-level floor by more than NOK 300,000. A DevOps engineer, at about NOK 880,300, and a data scientist, at about NOK 837,600, are similarly comfortable.",
-          "The only tech role close to a line is web development. At about NOK 604,700, a typical web developer offer clears the bachelor's-level floor but falls about NOK 20,000 short of the master's-level one, so whether the role is classified as needing a master's degree decides the outcome.",
+          "Statistics Norway (SSB) puts average monthly pay for software developers (occupation 2512) at the equivalent of about NOK 979,000 a year in 2025, up 6.4% on the year before. Our own estimate for a software engineer uses this figure.",
+          "A typical developer clears even the master's-level floor by more than NOK 300,000. A cybersecurity analyst, at about NOK 930,500, and a data scientist, at about NOK 866,000, are similarly comfortable.",
+          "The only tech role close to a line is web development. At about NOK 667,300, a typical web developer offer clears the bachelor's-level floor easily and the master's-level one by about NOK 43,000, so a below-average offer can fail if the role is classified as needing a master's degree.",
         ],
       },
       {
@@ -4257,7 +4257,7 @@ export const blogPosts: BlogPost[] = [
     description:
       "Finland's Specialist residence permit and EU Blue Card both require at least €3,937 a month in gross salary in 2026, against €1,600 for an ordinary work-based permit. We compare the line with typical Finnish tech pay.",
     excerpt:
-      "Finland's fast routes for skilled workers need €3,937 a month in 2026. A typical software engineer clears it by about €700. Typical web developer and QA offers fall short, which pushes those applications onto the slower ordinary route.",
+      "Finland's fast routes for skilled workers need €3,937 a month in 2026. A typical software engineer clears it by about €600. Typical web developer and QA offers fall short, which pushes those applications onto the slower ordinary route.",
     date: "2026-12-11",
     category: "Relocation",
     readTime: 5,
@@ -4281,9 +4281,9 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "Do Typical Finnish Tech Salaries Clear the Bar?",
         paragraphs: [
-          "Our estimates, calibrated in December 2026 to Statistics Finland pay data, put a software engineer in Finland at about €4,630 a month, a DevOps engineer at about €4,410 and a data scientist at about €4,200. All three clear €3,937, but by hundreds of euros, not thousands.",
-          "Web and QA roles are where the line bites. A typical web developer, at about €3,030 a month, falls roughly €900 short, and a QA engineer, at about €3,240, falls about €700 short. Junior developers in any specialisation often start below the line too: a new engineering graduate's median pay is about €3,900.",
-          "How we got these numbers: Statistics Finland's 2024 data puts average monthly pay for software developers in the private sector at about €4,445, and the median for software designers at about €4,291. Our earlier model sat almost 30% above that, so we scaled all Finnish tech estimates down by the same factor. The annual figure behind our software engineer estimate, about €55,600, includes the customary holiday bonus of roughly half a month's pay, so the regular monthly salary is a little lower than €4,630. That makes the €3,937 line tighter still.",
+          "Our estimates, based on Statistics Finland pay data, put a software engineer in Finland at about €4,540 a month, a cybersecurity analyst at about €4,320 and a data scientist at about €4,020. All three clear €3,937, but the margin runs from about €600 down to less than €100.",
+          "Web and QA roles are where the line bites. A typical web developer, at about €3,100 a month, falls roughly €850 short, and a QA engineer, at about €3,490, falls about €450 short. Junior developers in any specialisation often start below the line too: a new engineering graduate's median pay is about €3,900.",
+          "How we got these numbers: Statistics Finland's 2024 data puts average monthly pay for software developers in the private sector at about €4,445, and the median for software designers at about €4,291. We raised the average by national wage growth to a 2025 level, which gives about €54,500 a year, and scaled the other tech roles from it using the pay differences in US data. The customary holiday bonus of roughly half a month's pay is not included.",
         ],
       },
       {
@@ -4335,7 +4335,7 @@ export const blogPosts: BlogPost[] = [
         heading: "Pay Must Be Customary, and Swiss Pay Is High",
         paragraphs: [
           "Although there is no national figure, cantonal authorities check that the salary is customary for the location, profession and sector, to prevent undercutting. Swiss pay is the highest in Europe: the Federal Statistical Office put the national median at CHF 7,024 a month for a full-time job in 2024. That figure is annual pay spread over twelve months, so a 13th-month salary is already inside it: about CHF 84,300 a year.",
-          "Our model estimates a Swiss software engineer at about CHF 95,400 a year, a DevOps engineer at about CHF 90,900 and a software architect at about CHF 111,100. These figures sit on the low side of the benchmarks. In the Federal Statistical Office's 2022 survey, the median in the information technology industry was CHF 9,412 a month, about CHF 113,000 a year, and the swissICT industry survey puts the 2025 median base salary across all ICT jobs and levels at about CHF 130,000. University graduates in ICT start at a median of about CHF 82,000 to 87,000. Our software engineer estimate falls between a new graduate's pay and the industry median, so treat it as a conservative figure, not a typical mid-career salary.",
+          "Our estimate for a Swiss software engineer is about CHF 118,300 a year. In the Federal Statistical Office's 2022 survey, the median in the information technology industry was CHF 9,412 a month, about CHF 113,000 a year, and the swissICT industry survey puts the 2025 median base salary across all ICT jobs and levels at about CHF 130,000. University graduates in ICT start at a median of about CHF 82,000 to 87,000. Our estimate is the 2022 industry median raised by national wage growth, so it covers more than developers. It falls between a new graduate's pay and the swissICT figure.",
         ],
       },
       {
@@ -4386,9 +4386,9 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "Do Typical Spanish Tech Salaries Clear the Bar?",
         paragraphs: [
-          "Our estimates, calibrated in December 2026 to INE data, put a software engineer in Spain at about €45,900 a year, about 11% above €41,356. A DevOps engineer, at about €43,700, also clears it, and a data scientist, at about €41,600, does so by a few hundred euros.",
-          "A cybersecurity analyst, at about €38,400, falls below the standard line but above the reduced one, so whether the role qualifies for the reduced track decides the application. A QA engineer, at about €32,100, and a web developer, at about €30,000, fall below even the reduced €33,085.",
-          "How we got these numbers: in INE's 2022 wage structure survey, the median for ICT professionals, the group that includes software analysts, designers and web developers, was €41,846 a year. The national average wage rose about 9.6% from 2022 to 2024, which puts that median near €45,900. Our earlier model sat about 21% above it, so we scaled all Spanish tech estimates down by the same factor. For comparison, the 2022 median for ICT technicians, where programmers are classified, was €30,243, and average pay in job ads on Indeed is about €32,500 for a software developer.",
+          "Our estimates, based on INE data, put a software engineer in Spain at about €45,900 a year, about 11% above €41,356. A cybersecurity analyst, at about €43,600, also clears it, while a data scientist, at about €40,600, falls just short.",
+          "For roles between the two lines, such as a data scientist or a QA engineer (about €35,200), whether the role qualifies for the reduced track decides the application. A web developer, at about €31,300, falls below even the reduced €33,085.",
+          "How we got these numbers: in INE's 2022 wage structure survey, the median for ICT professionals, the group that includes software analysts, designers and web developers, was €41,846 a year. The national average wage rose about 9.6% from 2022 to 2024, which puts that median near €45,900. We use that figure for software engineers and scale the other tech roles from it. For comparison, the 2022 median for ICT technicians, where programmers are classified, was €30,243, and average pay in job ads on Indeed is about €32,500 for a software developer.",
           "That changes the practical reading. A developer with a few years of experience at an international company or in Madrid's tech hubs usually clears the standard threshold. A programmer at a typical Spanish consultancy may not, and should check early whether the role qualifies for the reduced track.",
         ],
       },
@@ -4441,7 +4441,7 @@ export const blogPosts: BlogPost[] = [
         paragraphs: [
           "French developer pay is lower than many applicants expect. The job board Free-Work puts the median for developers at about €42,500 gross a year in 2024, rising to about €50,000 after five to ten years. Apec, which surveys managerial-grade employees (cadres), puts the median for all cadres at €55,000 in June 2025, fixed and variable pay combined. Randstad's 2026 barometer puts software architects at a median of €56,250 and cybersecurity consultants at €49,020.",
           "On those figures, a typical developer clears the €39,582 skilled employee line, often by a modest margin, and falls short of the €59,373 Blue Card line. Senior engineers, architects and Paris-based roles at large tech companies are the ones that commonly clear the Blue Card.",
-          "A caution on our own figures: our model puts a French software engineer at about €72,100 a year, which is well above the benchmarks above. We have not found an official occupation-level figure to calibrate France against, so treat our French tech estimates as high and rely on the benchmarks here for visa planning.",
+          "A caution on our own figures: our model puts a French software engineer at about €62,400 a year, which is still above the benchmarks here. We have not found an official occupation-level figure to calibrate France against, so treat our French tech estimates as high and rely on the benchmarks here for visa planning.",
         ],
       },
       {
@@ -4476,28 +4476,28 @@ export const blogPosts: BlogPost[] = [
         paragraphs: [
           "Gross salaries in most comparisons hide the part that matters for your budget. For each country we took our estimate of a typical software engineer's salary in local currency and ran it through the same 2026 tax engine that powers our take-home pay calculator.",
           "The engine assumes a single person with no dependants and only employment income. It applies 2026 income tax rates and the employee share of mandatory social insurance. Germany uses tax class I, no children and no church tax. Japan uses Tokyo health insurance rates for an employee under 40. Singapore uses resident tax rates without CPF, which applies to foreign Employment Pass holders. The US figure assumes a state with no income tax, such as Texas, and we show California separately.",
-          "Dollar figures use the exchange rates in our dataset. The purchasing-power column scales the dollar figure by the ratio of the US Big Mac price ($5.69) to the local price, as everywhere else on this site.",
+          "Dollar figures use the exchange rates in our dataset. The purchasing-power column scales the dollar figure by the ratio of the US Big Mac price ($6.22) to the local price, as everywhere else on this site.",
         ],
       },
       {
         heading: "The Results",
         paragraphs: [
-          "United States: $140,000 gross, $106,956 net, an effective rate of 23.6% (federal income tax, Social Security and Medicare). In California the same salary leaves $96,505 (31.1%) after state income tax and SDI.",
-          "Singapore: S$124,398 gross ($92,834), S$115,938 net ($86,521), an effective rate of 6.8%. Purchasing power: about $103,900, close to the US.",
-          "Australia: A$135,009 gross ($88,241), A$101,606 net ($66,409), 24.7% including the 2% Medicare levy. Purchasing power: about $77,500.",
-          "United Kingdom: £63,347 gross ($80,186), £47,298 net ($59,871), 25.3% (income tax and National Insurance, England). Purchasing power: about $64,300.",
-          "Germany: €80,542 gross ($87,546), €48,324 net ($52,526), an effective rate of 40.0%. Income tax is €15,904; the other €16,314 is pension, health, long-term care and unemployment insurance. Purchasing power: about $52,000.",
-          "South Korea: ₩55.26 million gross ($41,864), ₩46.08 million net ($34,911), 16.6% (income tax, local income tax, national pension, health and employment insurance). Purchasing power: about $40,400.",
-          "Japan: ¥5.79 million gross ($38,826), ¥4.51 million net ($30,247), 22.1%. More than half of the deductions are employee pension (¥529,000) and health insurance (¥292,000). Purchasing power: about $57,000.",
+          "United States: $135,980 gross, $104,208 net, an effective rate of 23.4% (federal income tax, Social Security and Medicare). In California the same salary leaves $94,183 (30.7%) after state income tax and SDI.",
+          "Singapore: S$93,696 gross ($72,745), S$88,886 net ($69,011), an effective rate of 5.1%. Purchasing power: about $74,300.",
+          "Australia: A$131,924 gross ($89,198), A$99,509 net ($67,281), 24.6% including the 2% Medicare levy. Purchasing power: about $72,800.",
+          "United Kingdom: £54,700 gross ($71,917), £42,283 net ($55,592), 22.7% (income tax and National Insurance, England). Purchasing power: about $47,900.",
+          "Germany: €74,076 gross ($81,599), €44,832 net ($49,385), an effective rate of 39.5%. Income tax is €13,615; the other €15,629 is pension, health, long-term care and unemployment insurance. Purchasing power: about $39,900.",
+          "South Korea: ₩55.0 million gross ($41,199), ₩45.88 million net ($34,371), 16.6% (income tax, local income tax, national pension, health and employment insurance). Purchasing power: about $50,100.",
+          "Japan: ¥5.80 million gross ($36,386), ¥4.52 million net ($28,341), 22.1%. More than half of the deductions are employee pension (¥531,000) and health insurance (¥292,000). Purchasing power: about $56,100.",
         ],
       },
       {
         heading: "What Stands Out",
         paragraphs: [
           "Germany has the highest effective rate in this group, and most of it is social insurance rather than income tax. That money buys statutory health cover and a pension entitlement, so it is not lost in the way the headline rate suggests, but it is not spendable either.",
-          "Singapore leaves the most of a high salary. A 6.8% effective rate on about $93,000 is far below every other country here. Housing is the catch: rent in Singapore is among the highest in Asia, and this calculation does not include it.",
-          "Japan comes out below South Korea in dollar terms, about $30,200 net against $34,900. The order flips once prices are taken into account: a Big Mac costs $3.02 in Japan in our data against $4.92 in Korea, so Japanese take-home pay is worth about $57,000 in purchasing power and Korean take-home pay about $40,400. Japan's figure also moves a lot with the yen exchange rate.",
-          "The US gap is large even after tax. A typical US engineer keeps three to three and a half times the Korean or Japanese take-home in dollars. Health insurance premiums and retirement contributions are not deducted in this calculation, and both can be significant in the US.",
+          "Singapore leaves the largest share. A 5.1% effective rate on about $73,000 is far below every other country here, and a typical engineer there keeps more than one in Germany or the UK despite a similar or lower gross salary. Housing is the catch: rent in Singapore is among the highest in Asia, and this calculation does not include it.",
+          "Japan comes out below South Korea in dollar terms, about $28,300 net against $34,400. The order flips once prices are taken into account: a Big Mac costs $3.14 in Japan in our data against $4.27 in Korea, so Japanese take-home pay is worth about $56,100 in purchasing power and Korean take-home pay about $50,100. Both come out ahead of Germany on this measure. Japan's figure also moves a lot with the yen exchange rate.",
+          "The US gap is large even after tax. A typical US engineer keeps three to three and three-quarter times the Korean or Japanese take-home in dollars. Health insurance premiums and retirement contributions are not deducted in this calculation, and both can be significant in the US.",
         ],
       },
       {
@@ -4552,7 +4552,7 @@ export const blogPosts: BlogPost[] = [
           "¥8 million: about ¥5,953,000 net, ¥496,000 a month. Deductions 25.6%.",
           "¥10 million: about ¥7,273,000 net, ¥606,000 a month. Deductions 27.3%.",
           "¥12 million: about ¥8,553,000 net, ¥713,000 a month. Deductions 28.7%.",
-          "Our estimate for a typical software engineer in Japan is about ¥5.79 million, between the ¥5 million and ¥6 million rows.",
+          "Our estimate for a typical software engineer in Japan is about ¥5.80 million, between the ¥5 million and ¥6 million rows.",
         ],
       },
       {
@@ -4572,8 +4572,8 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "Compared With South Korea",
         paragraphs: [
-          "Converted at the rates in our dataset, ¥5 million is about ₩44.3 million. In Japan that salary leaves about ₩34.8 million; the same won amount earned in South Korea leaves about ₩37.7 million, because Korea's deduction rate at that level is 14.9% against Japan's 21.4%. The gap is similar across the table: at ¥10 million (about ₩88.6 million) Japan leaves about ₩64.4 million and Korea about ₩70.2 million.",
-          "The main difference is pension. Japan's employee rate is 9.15%; Korea's is 4.75% in 2026. Prices pull in the other direction: in our data a Big Mac costs $3.02 in Japan and $4.92 in Korea, so the same net yen goes further in daily spending.",
+          "Converted at the rates in our dataset, ¥5 million is about ₩41.9 million. In Japan that salary leaves about ₩32.9 million; the same won amount earned in South Korea leaves about ₩35.8 million, because Korea's deduction rate at that level is 14.4% against Japan's 21.4%. The gap is similar across the table: at ¥10 million (about ₩83.8 million) Japan leaves about ₩60.9 million and Korea about ₩66.8 million.",
+          "The main difference is pension. Japan's employee rate is 9.15%; Korea's is 4.75% in 2026. Prices pull in the other direction: in our data a Big Mac costs $3.14 in Japan and $4.27 in Korea, so the same net yen goes further in daily spending.",
         ],
       },
       {
@@ -4607,7 +4607,7 @@ export const blogPosts: BlogPost[] = [
         heading: "Why Look at the Floor After Tax",
         paragraphs: [
           "Visa rules set a gross salary floor. If an offer only just clears it, the number that matters for rent and savings is what is left after income tax and social insurance, and that varies a lot between countries.",
-          "We took the 2026 software engineer thresholds from our visa salary guide and ran each one through our 2026 tax engine. Assumptions: single, no dependants, salary income only. Germany uses tax class I without church tax. Singapore uses resident tax rates without CPF, which applies to Employment Pass holders. Won figures use our dataset's exchange rates at ₩1,320 to the dollar.",
+          "We took the 2026 software engineer thresholds from our visa salary guide and ran each one through our 2026 tax engine. Assumptions: single, no dependants, salary income only. Germany uses tax class I without church tax. Singapore uses resident tax rates without CPF, which applies to Employment Pass holders. Won figures use our dataset's exchange rates at ₩1,335 to the dollar.",
         ],
       },
       {
@@ -4622,9 +4622,9 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "What Stands Out",
         paragraphs: [
-          "The German floor is the thinnest once deductions are taken out. €30,144 is about ₩43.3 million, slightly below what our estimate says a typical software engineer keeps in South Korea (about ₩46.1 million). The Blue Card is a good route to residence, but an offer at the minimum is not a pay rise for an engineer moving from Seoul.",
+          "The German floor is the thinnest once deductions are taken out. €30,144 is about ₩44.3 million, slightly below what our estimate says a typical software engineer keeps in South Korea (about ₩45.9 million). The Blue Card is a good route to residence, but an offer at the minimum is not a pay rise for an engineer moving from Seoul.",
           "Singapore keeps almost all of the entry salary: 3.5% in tax. The constraint there is the threshold itself, which nearly doubles with age, and rent, which this calculation does not include.",
-          "The UK going rate leaves more in absolute terms than the German floor, about $53,500 against $32,800 net. Both are below the typical engineer salaries in those countries, so most real offers sit well above these lines.",
+          "The UK going rate leaves more in absolute terms than the German floor, about $55,600 against $33,200 net. The two lines work differently, though. The German one sits far below typical developer pay there, while the UK going rate is the median for the occupation, so many UK offers fall short of it.",
           "Japan and the United States have no fixed salary floor for the main engineer visas. Japan requires pay at least equal to a Japanese national's in the same role; the US H-1B requires at least the Level I prevailing wage for the area.",
         ],
       },

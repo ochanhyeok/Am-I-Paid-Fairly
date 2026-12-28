@@ -16,7 +16,7 @@ const bigmac = JSON.parse(readFileSync(join(dataDir, "bigmac.json"), "utf-8"));
 
 // US Big Mac price (빅맥 지수 기준)
 const usBigMac = bigmac.find((b) => b.countryCode === "US");
-const usBigMacPrice = usBigMac ? usBigMac.dollarPrice : 5.58;
+const usBigMacPrice = usBigMac ? usBigMac.dollarPrice : 6.22;
 
 // Tech 카테고리 목록
 const TECH_CATEGORIES = ["Tech"];

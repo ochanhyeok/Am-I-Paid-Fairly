@@ -1,0 +1,1108 @@
+{
+ "source": "U.S. Bureau of Labor Statistics, Occupational Employment and Wage Statistics, May 2025 national estimates (national_M2025_dl.xlsx), annual median wage",
+ "note": "match=broad: no BLS title fits exactly, the closest group is used. match=none: BLS publishes no figure (military, foreign service); older site value kept. isco: ISCO-08 major group used for the country wage ratio.",
+ "occupations": [
+  {
+   "slug": "software-engineer",
+   "soc": "15-1252",
+   "usMedian": 135980,
+   "isco": 2
+  },
+  {
+   "slug": "data-scientist",
+   "soc": "15-2051",
+   "usMedian": 120230,
+   "isco": 2
+  },
+  {
+   "slug": "product-manager",
+   "soc": "11-9199",
+   "usMedian": 141900,
+   "isco": 1,
+   "match": "broad",
+   "socTitle": "Managers, All Other"
+  },
+  {
+   "slug": "ux-designer",
+   "soc": "15-1255",
+   "usMedian": 104000,
+   "isco": 2
+  },
+  {
+   "slug": "devops-engineer",
+   "soc": "15-1252",
+   "usMedian": 135980,
+   "isco": 2,
+   "match": "broad",
+   "socTitle": "Software Developers"
+  },
+  {
+   "slug": "web-developer",
+   "soc": "15-1254",
+   "usMedian": 92650,
+   "isco": 2
+  },
+  {
+   "slug": "cybersecurity-analyst",
+   "soc": "15-1212",
+   "usMedian": 129180,
+   "isco": 2
+  },
+  {
+   "slug": "accountant",
+   "soc": "13-2011",
+   "usMedian": 83680,
+   "isco": 2
+  },
+  {
+   "slug": "financial-analyst",
+   "soc": "13-2051",
+   "usMedian": 102740,
+   "isco": 2
+  },
+  {
+   "slug": "investment-banker",
+   "soc": "13-2051",
+   "usMedian": 102740,
+   "isco": 2,
+   "match": "broad",
+   "socTitle": "Financial and Investment Analysts"
+  },
+  {
+   "slug": "nurse",
+   "soc": "29-1141",
+   "usMedian": 97550,
+   "isco": 2
+  },
+  {
+   "slug": "doctor",
+   "soc": "29-1210",
+   "usMedian": 271090,
+   "isco": 2
+  },
+  {
+   "slug": "pharmacist",
+   "soc": "29-1051",
+   "usMedian": 140910,
+   "isco": 2
+  },
+  {
+   "slug": "dentist",
+   "soc": "29-1021",
+   "usMedian": 170950,
+   "isco": 2
+  },
+  {
+   "slug": "physical-therapist",
+   "soc": "29-1123",
+   "usMedian": 102760,
+   "isco": 2
+  },
+  {
+   "slug": "teacher",
+   "soc": "25-2031",
+   "usMedian": 72040,
+   "isco": 2
+  },
+  {
+   "slug": "professor",
+   "soc": "25-1000",
+   "usMedian": 82250,
+   "isco": 2
+  },
+  {
+   "slug": "mechanical-engineer",
+   "soc": "17-2141",
+   "usMedian": 104110,
+   "isco": 2
+  },
+  {
+   "slug": "civil-engineer",
+   "soc": "17-2051",
+   "usMedian": 100840,
+   "isco": 2
+  },
+  {
+   "slug": "electrical-engineer",
+   "soc": "17-2071",
+   "usMedian": 120630,
+   "isco": 2
+  },
+  {
+   "slug": "lawyer",
+   "soc": "23-1011",
+   "usMedian": 159670,
+   "isco": 2
+  },
+  {
+   "slug": "marketing-manager",
+   "soc": "11-2021",
+   "usMedian": 166790,
+   "isco": 1
+  },
+  {
+   "slug": "graphic-designer",
+   "soc": "27-1024",
+   "usMedian": 62960,
+   "isco": 2
+  },
+  {
+   "slug": "chef",
+   "soc": "35-1011",
+   "usMedian": 62470,
+   "isco": 3
+  },
+  {
+   "slug": "journalist",
+   "soc": "27-3023",
+   "usMedian": 62200,
+   "isco": 2
+  },
+  {
+   "slug": "architect",
+   "soc": "17-1011",
+   "usMedian": 99280,
+   "isco": 2
+  },
+  {
+   "slug": "project-manager",
+   "soc": "13-1082",
+   "usMedian": 102320,
+   "isco": 2
+  },
+  {
+   "slug": "human-resources-manager",
+   "soc": "11-3121",
+   "usMedian": 149280,
+   "isco": 1
+  },
+  {
+   "slug": "police-officer",
+   "soc": "33-3051",
+   "usMedian": 76210,
+   "isco": 5
+  },
+  {
+   "slug": "pilot",
+   "soc": "53-2011",
+   "usMedian": 232140,
+   "isco": 3
+  },
+  {
+   "slug": "ai-engineer",
+   "soc": "15-1221",
+   "usMedian": 140300,
+   "isco": 2,
+   "match": "broad",
+   "socTitle": "Computer and Information Research Scientists"
+  },
+  {
+   "slug": "cloud-architect",
+   "soc": "15-1241",
+   "usMedian": 134050,
+   "isco": 2,
+   "match": "broad",
+   "socTitle": "Computer Network Architects"
+  },
+  {
+   "slug": "mobile-developer",
+   "soc": "15-1252",
+   "usMedian": 135980,
+   "isco": 2,
+   "match": "broad",
+   "socTitle": "Software Developers"
+  },
+  {
+   "slug": "qa-engineer",
+   "soc": "15-1253",
+   "usMedian": 104300,
+   "isco": 2
+  },
+  {
+   "slug": "database-administrator",
+   "soc": "15-1242",
+   "usMedian": 104620,
+   "isco": 2
+  },
+  {
+   "slug": "it-manager",
+   "soc": "11-3021",
+   "usMedian": 175140,
+   "isco": 1
+  },
+  {
+   "slug": "systems-administrator",
+   "soc": "15-1244",
+   "usMedian": 99130,
+   "isco": 2
+  },
+  {
+   "slug": "network-engineer",
+   "soc": "15-1241",
+   "usMedian": 134050,
+   "isco": 2,
+   "match": "broad",
+   "socTitle": "Computer Network Architects"
+  },
+  {
+   "slug": "game-developer",
+   "soc": "15-1252",
+   "usMedian": 135980,
+   "isco": 2,
+   "match": "broad",
+   "socTitle": "Software Developers"
+  },
+  {
+   "slug": "machine-learning-engineer",
+   "soc": "15-1221",
+   "usMedian": 140300,
+   "isco": 2,
+   "match": "broad",
+   "socTitle": "Computer and Information Research Scientists"
+  },
+  {
+   "slug": "blockchain-developer",
+   "soc": "15-1252",
+   "usMedian": 135980,
+   "isco": 2,
+   "match": "broad",
+   "socTitle": "Software Developers"
+  },
+  {
+   "slug": "technical-writer",
+   "soc": "27-3042",
+   "usMedian": 90390,
+   "isco": 2
+  },
+  {
+   "slug": "ui-designer",
+   "soc": "15-1255",
+   "usMedian": 104000,
+   "isco": 2
+  },
+  {
+   "slug": "surgeon",
+   "soc": "29-1249",
+   "usMedian": 414010,
+   "isco": 2
+  },
+  {
+   "slug": "psychiatrist",
+   "soc": "29-1223",
+   "usMedian": 281870,
+   "isco": 2
+  },
+  {
+   "slug": "radiologist",
+   "soc": "29-1224",
+   "usMedian": 420860,
+   "isco": 2
+  },
+  {
+   "slug": "veterinarian",
+   "soc": "29-1131",
+   "usMedian": 130100,
+   "isco": 2
+  },
+  {
+   "slug": "optometrist",
+   "soc": "29-1041",
+   "usMedian": 136570,
+   "isco": 2
+  },
+  {
+   "slug": "paramedic",
+   "soc": "29-2043",
+   "usMedian": 60600,
+   "isco": 3
+  },
+  {
+   "slug": "medical-lab-technician",
+   "soc": "29-2010",
+   "usMedian": 62930,
+   "isco": 3
+  },
+  {
+   "slug": "occupational-therapist",
+   "soc": "29-1122",
+   "usMedian": 100330,
+   "isco": 2
+  },
+  {
+   "slug": "speech-pathologist",
+   "soc": "29-1127",
+   "usMedian": 97870,
+   "isco": 2
+  },
+  {
+   "slug": "anesthesiologist",
+   "soc": "29-1211",
+   "usMedian": 391490,
+   "isco": 2
+  },
+  {
+   "slug": "chiropractor",
+   "soc": "29-1011",
+   "usMedian": 79200,
+   "isco": 2
+  },
+  {
+   "slug": "physician-assistant",
+   "soc": "29-1071",
+   "usMedian": 135880,
+   "isco": 2
+  },
+  {
+   "slug": "dental-hygienist",
+   "soc": "29-1292",
+   "usMedian": 98100,
+   "isco": 3
+  },
+  {
+   "slug": "medical-assistant",
+   "soc": "31-9092",
+   "usMedian": 45690,
+   "isco": 3
+  },
+  {
+   "slug": "actuary",
+   "soc": "15-2011",
+   "usMedian": 130000,
+   "isco": 2
+  },
+  {
+   "slug": "tax-advisor",
+   "soc": "13-2011",
+   "usMedian": 83680,
+   "isco": 2,
+   "match": "broad",
+   "socTitle": "Accountants and Auditors"
+  },
+  {
+   "slug": "bank-teller",
+   "soc": "43-3071",
+   "usMedian": 43030,
+   "isco": 4
+  },
+  {
+   "slug": "loan-officer",
+   "soc": "13-2072",
+   "usMedian": 76690,
+   "isco": 3
+  },
+  {
+   "slug": "financial-controller",
+   "soc": "11-3031",
+   "usMedian": 166570,
+   "isco": 1,
+   "match": "broad",
+   "socTitle": "Financial Managers"
+  },
+  {
+   "slug": "auditor",
+   "soc": "13-2011",
+   "usMedian": 83680,
+   "isco": 2
+  },
+  {
+   "slug": "hedge-fund-manager",
+   "soc": "11-3031",
+   "usMedian": 166570,
+   "isco": 1,
+   "match": "broad",
+   "socTitle": "Financial Managers"
+  },
+  {
+   "slug": "financial-planner",
+   "soc": "13-2052",
+   "usMedian": 105070,
+   "isco": 2
+  },
+  {
+   "slug": "stockbroker",
+   "soc": "41-3031",
+   "usMedian": 78660,
+   "isco": 3
+  },
+  {
+   "slug": "credit-analyst",
+   "soc": "13-2041",
+   "usMedian": 83510,
+   "isco": 3
+  },
+  {
+   "slug": "aerospace-engineer",
+   "soc": "17-2011",
+   "usMedian": 134960,
+   "isco": 2
+  },
+  {
+   "slug": "chemical-engineer",
+   "soc": "17-2041",
+   "usMedian": 125040,
+   "isco": 2
+  },
+  {
+   "slug": "environmental-engineer",
+   "soc": "17-2081",
+   "usMedian": 107110,
+   "isco": 2
+  },
+  {
+   "slug": "biomedical-engineer",
+   "soc": "17-2031",
+   "usMedian": 109370,
+   "isco": 2
+  },
+  {
+   "slug": "industrial-engineer",
+   "soc": "17-2112",
+   "usMedian": 102440,
+   "isco": 2
+  },
+  {
+   "slug": "petroleum-engineer",
+   "soc": "17-2171",
+   "usMedian": 144910,
+   "isco": 2
+  },
+  {
+   "slug": "software-architect",
+   "soc": "15-1252",
+   "usMedian": 135980,
+   "isco": 2,
+   "match": "broad",
+   "socTitle": "Software Developers"
+  },
+  {
+   "slug": "materials-engineer",
+   "soc": "17-2131",
+   "usMedian": 112860,
+   "isco": 2
+  },
+  {
+   "slug": "mining-engineer",
+   "soc": "17-2151",
+   "usMedian": 106220,
+   "isco": 2
+  },
+  {
+   "slug": "ceo",
+   "soc": "11-1011",
+   "usMedian": 213990,
+   "isco": 1
+  },
+  {
+   "slug": "coo",
+   "soc": "11-1011",
+   "usMedian": 213990,
+   "isco": 1,
+   "match": "broad",
+   "socTitle": "Chief Executives"
+  },
+  {
+   "slug": "cfo",
+   "soc": "11-3031",
+   "usMedian": 166570,
+   "isco": 1,
+   "match": "broad",
+   "socTitle": "Financial Managers"
+  },
+  {
+   "slug": "sales-manager",
+   "soc": "11-2022",
+   "usMedian": 148270,
+   "isco": 1
+  },
+  {
+   "slug": "operations-manager",
+   "soc": "11-1021",
+   "usMedian": 105770,
+   "isco": 1
+  },
+  {
+   "slug": "business-analyst",
+   "soc": "13-1111",
+   "usMedian": 101860,
+   "isco": 2,
+   "match": "broad",
+   "socTitle": "Management Analysts"
+  },
+  {
+   "slug": "supply-chain-manager",
+   "soc": "11-3071",
+   "usMedian": 107230,
+   "isco": 1
+  },
+  {
+   "slug": "real-estate-agent",
+   "soc": "41-9022",
+   "usMedian": 52830,
+   "isco": 3
+  },
+  {
+   "slug": "management-consultant",
+   "soc": "13-1111",
+   "usMedian": 101860,
+   "isco": 2
+  },
+  {
+   "slug": "entrepreneur",
+   "soc": "11-1021",
+   "usMedian": 105770,
+   "isco": 1,
+   "match": "broad",
+   "socTitle": "General and Operations Managers"
+  },
+  {
+   "slug": "retail-manager",
+   "soc": "41-1011",
+   "usMedian": 48520,
+   "isco": 5
+  },
+  {
+   "slug": "customer-success-manager",
+   "soc": "13-1199",
+   "usMedian": 83050,
+   "isco": 2,
+   "match": "broad",
+   "socTitle": "Business Operations Specialists, All Other"
+  },
+  {
+   "slug": "recruiter",
+   "soc": "13-1071",
+   "usMedian": 75940,
+   "isco": 2
+  },
+  {
+   "slug": "paralegal",
+   "soc": "23-2011",
+   "usMedian": 62890,
+   "isco": 3
+  },
+  {
+   "slug": "judge",
+   "soc": "23-1023",
+   "usMedian": 153990,
+   "isco": 2
+  },
+  {
+   "slug": "legal-secretary",
+   "soc": "43-6012",
+   "usMedian": 55570,
+   "isco": 3
+  },
+  {
+   "slug": "compliance-officer",
+   "soc": "13-1041",
+   "usMedian": 80730,
+   "isco": 2
+  },
+  {
+   "slug": "patent-attorney",
+   "soc": "23-1011",
+   "usMedian": 159670,
+   "isco": 2,
+   "match": "broad",
+   "socTitle": "Lawyers"
+  },
+  {
+   "slug": "corporate-lawyer",
+   "soc": "23-1011",
+   "usMedian": 159670,
+   "isco": 2,
+   "match": "broad",
+   "socTitle": "Lawyers"
+  },
+  {
+   "slug": "school-counselor",
+   "soc": "21-1012",
+   "usMedian": 64330,
+   "isco": 2
+  },
+  {
+   "slug": "librarian",
+   "soc": "25-4022",
+   "usMedian": 68270,
+   "isco": 2
+  },
+  {
+   "slug": "special-education-teacher",
+   "soc": "25-2052",
+   "usMedian": 65120,
+   "isco": 2
+  },
+  {
+   "slug": "esl-teacher",
+   "soc": "25-3011",
+   "usMedian": 61540,
+   "isco": 2
+  },
+  {
+   "slug": "preschool-teacher",
+   "soc": "25-2011",
+   "usMedian": 38140,
+   "isco": 2
+  },
+  {
+   "slug": "school-principal",
+   "soc": "11-9032",
+   "usMedian": 105870,
+   "isco": 1
+  },
+  {
+   "slug": "instructional-designer",
+   "soc": "25-9031",
+   "usMedian": 77440,
+   "isco": 2
+  },
+  {
+   "slug": "tutor",
+   "soc": "25-3041",
+   "usMedian": 43350,
+   "isco": 2
+  },
+  {
+   "slug": "electrician",
+   "soc": "47-2111",
+   "usMedian": 63190,
+   "isco": 7
+  },
+  {
+   "slug": "plumber",
+   "soc": "47-2152",
+   "usMedian": 63800,
+   "isco": 7
+  },
+  {
+   "slug": "carpenter",
+   "soc": "47-2031",
+   "usMedian": 60580,
+   "isco": 7
+  },
+  {
+   "slug": "welder",
+   "soc": "51-4121",
+   "usMedian": 53750,
+   "isco": 7
+  },
+  {
+   "slug": "hvac-technician",
+   "soc": "49-9021",
+   "usMedian": 61010,
+   "isco": 7
+  },
+  {
+   "slug": "auto-mechanic",
+   "soc": "49-3023",
+   "usMedian": 50620,
+   "isco": 7
+  },
+  {
+   "slug": "machinist",
+   "soc": "51-4041",
+   "usMedian": 58750,
+   "isco": 7
+  },
+  {
+   "slug": "construction-worker",
+   "soc": "47-2061",
+   "usMedian": 47120,
+   "isco": 9
+  },
+  {
+   "slug": "locksmith",
+   "soc": "49-9094",
+   "usMedian": 51320,
+   "isco": 7
+  },
+  {
+   "slug": "painter",
+   "soc": "47-2141",
+   "usMedian": 49400,
+   "isco": 7
+  },
+  {
+   "slug": "roofer",
+   "soc": "47-2181",
+   "usMedian": 55440,
+   "isco": 7
+  },
+  {
+   "slug": "physicist",
+   "soc": "19-2012",
+   "usMedian": 172250,
+   "isco": 2
+  },
+  {
+   "slug": "chemist",
+   "soc": "19-2031",
+   "usMedian": 91240,
+   "isco": 2
+  },
+  {
+   "slug": "biologist",
+   "soc": "19-1029",
+   "usMedian": 98920,
+   "isco": 2
+  },
+  {
+   "slug": "research-scientist",
+   "soc": "19-1042",
+   "usMedian": 103410,
+   "isco": 2,
+   "match": "broad",
+   "socTitle": "Medical Scientists, Except Epidemiologists"
+  },
+  {
+   "slug": "geologist",
+   "soc": "19-2042",
+   "usMedian": 101920,
+   "isco": 2
+  },
+  {
+   "slug": "meteorologist",
+   "soc": "19-2021",
+   "usMedian": 99070,
+   "isco": 2
+  },
+  {
+   "slug": "astronomer",
+   "soc": "19-2011",
+   "usMedian": 128820,
+   "isco": 2
+  },
+  {
+   "slug": "microbiologist",
+   "soc": "19-1022",
+   "usMedian": 87990,
+   "isco": 2
+  },
+  {
+   "slug": "environmental-scientist",
+   "soc": "19-2041",
+   "usMedian": 82220,
+   "isco": 2
+  },
+  {
+   "slug": "barista",
+   "soc": "35-3023",
+   "usMedian": 31200,
+   "isco": 5
+  },
+  {
+   "slug": "waiter",
+   "soc": "35-3031",
+   "usMedian": 35230,
+   "isco": 5
+  },
+  {
+   "slug": "hotel-manager",
+   "soc": "11-9081",
+   "usMedian": 69250,
+   "isco": 1
+  },
+  {
+   "slug": "flight-attendant",
+   "soc": "53-2031",
+   "usMedian": 63580,
+   "isco": 5
+  },
+  {
+   "slug": "hairdresser",
+   "soc": "39-5012",
+   "usMedian": 35790,
+   "isco": 5
+  },
+  {
+   "slug": "bartender",
+   "soc": "35-3011",
+   "usMedian": 34340,
+   "isco": 5
+  },
+  {
+   "slug": "restaurant-manager",
+   "soc": "11-9051",
+   "usMedian": 69390,
+   "isco": 1
+  },
+  {
+   "slug": "housekeeper",
+   "soc": "37-2012",
+   "usMedian": 35510,
+   "isco": 9
+  },
+  {
+   "slug": "concierge",
+   "soc": "39-6012",
+   "usMedian": 38950,
+   "isco": 4
+  },
+  {
+   "slug": "event-planner",
+   "soc": "13-1121",
+   "usMedian": 61160,
+   "isco": 3
+  },
+  {
+   "slug": "truck-driver",
+   "soc": "53-3032",
+   "usMedian": 58640,
+   "isco": 8
+  },
+  {
+   "slug": "ship-captain",
+   "soc": "53-5021",
+   "usMedian": 92460,
+   "isco": 3
+  },
+  {
+   "slug": "air-traffic-controller",
+   "soc": "53-2021",
+   "usMedian": 148080,
+   "isco": 3
+  },
+  {
+   "slug": "bus-driver",
+   "soc": "53-3052",
+   "usMedian": 59050,
+   "isco": 8
+  },
+  {
+   "slug": "train-conductor",
+   "soc": "53-4031",
+   "usMedian": 78000,
+   "isco": 5
+  },
+  {
+   "slug": "delivery-driver",
+   "soc": "53-3033",
+   "usMedian": 44860,
+   "isco": 8
+  },
+  {
+   "slug": "taxi-driver",
+   "soc": "53-3054",
+   "usMedian": 42100,
+   "isco": 8
+  },
+  {
+   "slug": "interior-designer",
+   "soc": "27-1025",
+   "usMedian": 67190,
+   "isco": 3
+  },
+  {
+   "slug": "fashion-designer",
+   "soc": "27-1022",
+   "usMedian": 80960,
+   "isco": 2
+  },
+  {
+   "slug": "industrial-designer",
+   "soc": "27-1021",
+   "usMedian": 83910,
+   "isco": 2
+  },
+  {
+   "slug": "landscape-architect",
+   "soc": "17-1012",
+   "usMedian": 79870,
+   "isco": 2
+  },
+  {
+   "slug": "art-director",
+   "soc": "27-1011",
+   "usMedian": 114850,
+   "isco": 2
+  },
+  {
+   "slug": "animator",
+   "soc": "27-1014",
+   "usMedian": 102030,
+   "isco": 2
+  },
+  {
+   "slug": "video-editor",
+   "soc": "27-4032",
+   "usMedian": 75420,
+   "isco": 3
+  },
+  {
+   "slug": "photographer",
+   "soc": "27-4021",
+   "usMedian": 44660,
+   "isco": 3
+  },
+  {
+   "slug": "social-media-manager",
+   "soc": "27-3031",
+   "usMedian": 74750,
+   "isco": 2,
+   "match": "broad",
+   "socTitle": "Public Relations Specialists"
+  },
+  {
+   "slug": "copywriter",
+   "soc": "27-3043",
+   "usMedian": 76910,
+   "isco": 2
+  },
+  {
+   "slug": "content-creator",
+   "soc": "27-3043",
+   "usMedian": 76910,
+   "isco": 2,
+   "match": "broad",
+   "socTitle": "Writers and Authors"
+  },
+  {
+   "slug": "broadcast-journalist",
+   "soc": "27-3023",
+   "usMedian": 62200,
+   "isco": 2
+  },
+  {
+   "slug": "editor",
+   "soc": "27-3041",
+   "usMedian": 77920,
+   "isco": 2
+  },
+  {
+   "slug": "public-relations-specialist",
+   "soc": "27-3031",
+   "usMedian": 74750,
+   "isco": 2
+  },
+  {
+   "slug": "firefighter",
+   "soc": "33-2011",
+   "usMedian": 59280,
+   "isco": 5
+  },
+  {
+   "slug": "military-officer",
+   "soc": null,
+   "usMedian": 85000,
+   "isco": 2,
+   "match": "none"
+  },
+  {
+   "slug": "social-worker",
+   "soc": "21-1021",
+   "usMedian": 59550,
+   "isco": 2
+  },
+  {
+   "slug": "city-planner",
+   "soc": "19-3051",
+   "usMedian": 89320,
+   "isco": 2
+  },
+  {
+   "slug": "diplomat",
+   "soc": null,
+   "usMedian": 112000,
+   "isco": 2,
+   "match": "none"
+  },
+  {
+   "slug": "park-ranger",
+   "soc": "19-1031",
+   "usMedian": 73010,
+   "isco": 2,
+   "match": "broad",
+   "socTitle": "Conservation Scientists"
+  },
+  {
+   "slug": "emt",
+   "soc": "29-2042",
+   "usMedian": 44470,
+   "isco": 3
+  },
+  {
+   "slug": "correctional-officer",
+   "soc": "33-3012",
+   "usMedian": 58940,
+   "isco": 5
+  },
+  {
+   "slug": "farm-manager",
+   "soc": "11-9013",
+   "usMedian": 89900,
+   "isco": 1
+  },
+  {
+   "slug": "agricultural-engineer",
+   "soc": "17-2021",
+   "usMedian": 98590,
+   "isco": 2
+  },
+  {
+   "slug": "forester",
+   "soc": "19-1032",
+   "usMedian": 76400,
+   "isco": 2
+  },
+  {
+   "slug": "agricultural-scientist",
+   "soc": "19-1013",
+   "usMedian": 78850,
+   "isco": 2
+  },
+  {
+   "slug": "veterinary-technician",
+   "soc": "29-2056",
+   "usMedian": 47380,
+   "isco": 3
+  },
+  {
+   "slug": "food-scientist",
+   "soc": "19-1012",
+   "usMedian": 88720,
+   "isco": 2
+  },
+  {
+   "slug": "statistician",
+   "soc": "15-2041",
+   "usMedian": 105650,
+   "isco": 2
+  },
+  {
+   "slug": "economist",
+   "soc": "19-3011",
+   "usMedian": 124720,
+   "isco": 2
+  },
+  {
+   "slug": "psychologist",
+   "soc": "19-3033",
+   "usMedian": 100580,
+   "isco": 2
+  },
+  {
+   "slug": "massage-therapist",
+   "soc": "31-9011",
+   "usMedian": 58450,
+   "isco": 3
+  },
+  {
+   "slug": "nutritionist",
+   "soc": "29-1031",
+   "usMedian": 76400,
+   "isco": 2
+  },
+  {
+   "slug": "sonographer",
+   "soc": "29-2032",
+   "usMedian": 96590,
+   "isco": 3
+  },
+  {
+   "slug": "respiratory-therapist",
+   "soc": "29-1126",
+   "usMedian": 82280,
+   "isco": 3
+  }
+ ]
+}

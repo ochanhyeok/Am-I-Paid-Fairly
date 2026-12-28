@@ -11,6 +11,7 @@ import {
   getCitySalaryEntriesByCountry,
   getCity,
   getOccupationDetails,
+  isOfficialSalary,
 } from "@/lib/data-loader";
 import { getCountryInsight } from "@/data/country-insights";
 import { VISA_GUIDES } from "@/data/visa-guides";
@@ -893,12 +894,11 @@ export default async function OccupationCountryPage({ params }: PageProps) {
                   )}
                 </p>
                 <p>
-                  These estimates are derived from publicly available data
-                  from the U.S. Bureau of Labor Statistics (BLS), OECD average
-                  wages, World Bank purchasing power parity factors, and
-                  The Economist&apos;s Big Mac Index. The salary for each country
-                  is calculated by adjusting the U.S. baseline salary using
-                  country-specific wage ratios and sector multipliers. While
+                  {isOfficialSalary(occupation.slug, country.code)
+                    ? `The ${country.name} figure for this job is based on published pay data for the occupation. `
+                    : `We have no published pay figure for this job in ${country.name}, so this one is a model estimate. `}
+                  Our estimates are derived from publicly available data
+                  from the U.S. Bureau of Labor Statistics (BLS), OECD average wages at market exchange rates, ILO pay by occupation group, and The Economist&apos;s Big Mac Index. The salary for each country is calculated by adjusting the U.S. baseline salary with those ratios. Nurses, doctors, teachers and tech jobs follow national statistics where they are published. While
                   these figures provide a useful benchmark, actual salaries can
                   vary significantly based on experience level, company size,
                   specific city or region, education, and industry sector.

@@ -182,11 +182,8 @@ export default function VisaSalaryThresholdsPage() {
         <section className="mb-12 text-slate-400 leading-relaxed space-y-4">
           <h2 className="text-xl font-bold text-slate-200">What the comparison shows</h2>
           <p>
-            For a mid-level software engineer, the salary rule is rarely what blocks a move to
-            the UK, the Netherlands, Germany or Ireland: typical pay clears the threshold in
-            each. The tight cases are elsewhere. Web developers, applicants without a relevant
-            degree in Ireland, applicants turning 30 in the Netherlands and mid-career
-            applicants in Singapore are where offers most often fall short.
+            For a mid-level software engineer, the salary rule is rarely what blocks a move to Germany, Ireland or Denmark: typical pay clears the threshold in each. In the UK and in the Netherlands from age 30, the line sits almost exactly at typical pay, so an average offer may not be enough. Web developers, applicants without a relevant
+            degree in Ireland and mid-career applicants in Singapore also often fall short.
           </p>
           <p>
             In Canada, Japan, Switzerland and the US there is no single national figure. What matters

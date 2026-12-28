@@ -9,6 +9,7 @@ import {
   getSalaryEntries,
   getCountry,
   getOccupationDetails,
+  officialSalaryCountryCount,
 } from "@/lib/data-loader";
 import QuickCompareForm from "@/components/QuickCompareForm";
 import { formatCurrency, formatNumber, toMonthly, toHourly, formatHourly } from "@/lib/format";
@@ -157,7 +158,7 @@ function buildFaqJsonLd(occupationTitle: string, rows: CountryRow[]) {
     },
     {
       question: `How are these salary estimates calculated?`,
-      answer: `We start from a US baseline informed by Bureau of Labor Statistics data, scale it by OECD average wages and an industry factor, and correct some countries with national statistics. They are model estimates, not survey results for each country.`,
+      answer: `We start from the US median published by the Bureau of Labor Statistics, scale it by each country's average wage at market exchange rates and by how much that occupation group earns there according to ILO data. Nurses, doctors, teachers and tech jobs are set to national statistics where they exist. They are model estimates, not survey results for each country.`,
     },
   ];
 
@@ -249,7 +250,7 @@ export default async function OccupationSalaryPage({
           </p>
           {rows.length >= 2 && (
             <p className="text-slate-300 text-sm mt-2 max-w-xl mx-auto">
-              The average {occupation.title} earns {formatCurrency(occupation.baseUSA)} in the United States, with salaries ranging from {formatCurrency(rows[rows.length - 1].estimatedSalary)} to {formatCurrency(rows[0].estimatedSalary)} across {totalCountries} countries.
+              The median {occupation.title} earns {formatCurrency(occupation.baseUSA)} in the United States, with salaries ranging from {formatCurrency(rows[rows.length - 1].estimatedSalary)} to {formatCurrency(rows[0].estimatedSalary)} across {totalCountries} countries.
             </p>
           )}
         </header>
@@ -273,7 +274,7 @@ export default async function OccupationSalaryPage({
         {/* Stats row */}
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
           <div className="bg-dark-card rounded-2xl p-4 border border-dark-border text-center">
-            <p className="text-slate-500 text-xs mb-1">US Salary (BLS)</p>
+            <p className="text-slate-500 text-xs mb-1">US median (BLS)</p>
             <SalaryPeriodToggle
               yearly={formatCurrency(occupation.baseUSA)}
               monthly={formatCurrency(toMonthly(occupation.baseUSA))}
@@ -477,11 +478,18 @@ export default async function OccupationSalaryPage({
             <div className="text-slate-400 text-sm leading-relaxed space-y-3">
               <p>
                 Our salary estimates are calculated using data from the U.S.
-                Bureau of Labor Statistics (BLS) as a baseline, adjusted per
-                country using OECD average wage data and GDP per capita figures
-                from the World Bank. Each occupation also has a sector-specific
-                multiplier that accounts for how wages in that particular field
-                differ from the national average.
+                Bureau of Labor Statistics (BLS) as a baseline, adjusted per country using average wages at market exchange rates and ILO data on how much each occupation group earns relative to the national average. Nurses, doctors, teachers and tech jobs follow national statistics where they are published.
+              </p>
+              <p>
+                {officialSalaryCountryCount(occupation.slug) > 0
+                  ? `For ${occupation.title}s, ${officialSalaryCountryCount(occupation.slug)} countries besides the US use published pay data for this job. The rest are model estimates.`
+                  : `Only the US figure for ${occupation.title}s comes from a national statistic for this job. Every other country is a model estimate.`}
+                {occupation.blsMatch === "broad" && occupation.socTitle
+                  ? ` The BLS has no separate title for this job, so the US figure is the median for its closest group, "${occupation.socTitle}". Jobs in the same group show the same number.`
+                  : ""}
+                {occupation.blsMatch === "none"
+                  ? " The BLS does not publish pay for this job, so the US figure is our own older estimate."
+                  : ""}
               </p>
               <p>
                 These figures should be used as approximate benchmarks rather

@@ -50,7 +50,7 @@ export const ROWS: VisaRow[] = [
     route: "Skills in Demand (subclass 482)",
     requirement: "A$79,423 a year (Core Skills); A$146,576 for the faster Specialist Skills stream",
     annualThreshold: 79423,
-    catch: "Almost every developer offer clears the Core line. The fast Specialist lane needs A$146,576, just above a typical engineer's pay.",
+    catch: "Almost every developer offer clears the Core line. The fast Specialist lane needs A$146,576, about 11% above a typical engineer's pay.",
     guideSlug: "australia-skills-in-demand-visa-software-engineer-2026",
   },
   {
@@ -58,7 +58,7 @@ export const ROWS: VisaRow[] = [
     route: "Pay Limit Scheme",
     requirement: "DKK 552,000 a year; DKK 446,000 under the stricter Supplementary scheme",
     annualThreshold: 552000,
-    catch: "The line rises every January 1, by DKK 38,000 in 2026. Web developers miss the main line and need the stricter supplementary route.",
+    catch: "The line rises every January 1, by DKK 38,000 in 2026. Web developers clear the main line only narrowly, and a below-average offer needs the stricter supplementary route.",
     guideSlug: "denmark-pay-limit-scheme-software-engineer-2026",
   },
   {
@@ -169,12 +169,12 @@ export const ROWS_KO: Record<string, { route: string; requirement: string; catch
   AU: {
     route: "Skills in Demand(482 비자)",
     requirement: "연 A$79,423(Core Skills), 더 빠른 Specialist Skills는 A$146,576",
-    catch: "개발자 제안은 거의 다 Core 기준을 넘습니다. 빠른 Specialist 트랙은 A$146,576으로 일반 엔지니어 연봉보다 약간 높습니다.",
+    catch: "개발자 제안은 거의 다 Core 기준을 넘습니다. 빠른 Specialist 트랙은 A$146,576으로 일반 엔지니어 연봉보다 11%쯤 높습니다.",
   },
   DK: {
     route: "급여 기준 제도(Pay Limit Scheme)",
     requirement: "연 DKK 552,000, 더 엄격한 보충 제도는 DKK 446,000",
-    catch: "기준이 매년 1월 1일 오르며 2026년에는 DKK 38,000 올랐습니다. 웹 개발자는 주 기준에 못 미쳐 보충 제도를 노려야 합니다.",
+    catch: "기준이 매년 1월 1일 오르며 2026년에는 DKK 38,000 올랐습니다. 웹 개발자는 주 기준을 겨우 넘는 정도라, 평균보다 낮은 오퍼면 보충 제도를 노려야 합니다.",
   },
   SE: {
     route: "취업허가 / EU 블루카드",

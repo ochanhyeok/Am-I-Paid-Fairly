@@ -2,8 +2,10 @@ export interface Occupation {
   slug: string;
   title: string;
   category: string;
-  baseUSA: number; // BLS 미국 평균 연봉 (USD)
-  sectorMultiplier: number; // 직업군 보정계수 (0.60~1.20)
+  baseUSA: number; // BLS 미국 중위 연봉 (USD)
+  soc: string | null; // 대응하는 BLS SOC 코드
+  socTitle?: string; // 대신 쓴 BLS 직업 이름
+  blsMatch?: "broad" | "none"; // 딱 맞는 BLS 직업이 없을 때
 }
 
 export interface Country {
@@ -14,7 +16,7 @@ export interface Country {
   currency: string;
   currencySymbol: string;
   exchangeRate: number; // 1 USD = X 현지통화
-  oecdAvgWage: number; // OECD 평균임금 (USD)
+  oecdAvgWage: number; // 평균임금 (OECD 등 공식 통계, 시장 환율 USD)
   gdpPerCapita: number; // GDP per capita (USD)
 }
 

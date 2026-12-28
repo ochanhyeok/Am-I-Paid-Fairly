@@ -2,8 +2,8 @@ import snapshot from "@/data/fx-snapshot.json";
 
 // 월간 환율 리포트용 환율 (ECB 유로 기준환율, 하루 한 번 서버에서 받아 옴)
 //
-// 사이트의 연봉 추정치는 countries.json의 고정 환율로 현지 통화를 만든다(한국·일본 등은 현지 통계로 보정돼 있어
-// 그 환율을 바꾸면 보정이 틀어진다). 이 모듈은 그 현지 통화 연봉을 "이번 달 시세"로 다시 환산할 때만 쓴다.
+// 사이트의 연봉 추정치는 countries.json의 고정 환율(2026년 10~12월 평균)을 쓴다. 바꾸려면 data-sources/prices.json을
+// 고치고 연봉을 다시 생성해야 한다. 이 모듈은 현지 통화 연봉을 "이번 달 시세"로 다시 환산할 때만 쓴다.
 
 export const ECB_URL = "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist-90d.xml";
 export const ECB_PAGE =
