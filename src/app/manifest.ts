@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "Am I Paid Fairly? — Global Salary Comparison",
     short_name: "Am I Paid Fairly?",
     description:
-      "Compare your salary with the same job in 42 countries. See your global percentile, world salary map, and Big Mac purchasing power.",
+      "Compare your salary with the same job in 42 countries. See how many countries you out-earn, a world salary map, and Big Mac purchasing power.",
     start_url: "/",
     display: "standalone",
     background_color: "#0f172a",

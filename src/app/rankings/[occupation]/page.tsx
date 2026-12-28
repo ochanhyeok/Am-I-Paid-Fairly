@@ -175,11 +175,11 @@ export default async function RankingsPage({ params }: PageProps) {
     },
     {
       question: `How many countries pay above-average ${occupation.title} salaries?`,
-      answer: `Only ${aboveAvgCount} out of ${rankedCountries.length} countries pay above the global average ${occupation.title} salary of ${formatCurrency(globalAvgSalary)} USD. This means the majority of countries (${rankedCountries.length - aboveAvgCount}) fall below the global average, reflecting how salary distribution is heavily skewed toward a small number of high-income economies.`,
+      answer: `${aboveAvgCount} of the ${rankedCountries.length} countries are above ${formatCurrency(globalAvgSalary)}, the simple average of our country estimates for ${occupation.title}s.`,
     },
     {
-      question: `What is the global average ${occupation.title} salary?`,
-      answer: `The global average ${occupation.title} salary across ${rankedCountries.length} countries is approximately ${formatCurrency(globalAvgSalary)} USD per year. However, this average can be misleading since salaries range from ${bottomCountry ? formatCurrency(bottomCountry.salaryEntry.estimatedSalary) : "N/A"} to ${topCountry ? formatCurrency(topCountry.salaryEntry.estimatedSalary) : "N/A"} USD. The median and purchasing-power-adjusted figures provide a more accurate picture of typical ${occupation.title} compensation worldwide.`,
+      question: `What is the average ${occupation.title} salary across these countries?`,
+      answer: `The simple average of our ${rankedCountries.length} country estimates is ${formatCurrency(globalAvgSalary)}. Each country counts once regardless of its workforce, so it is not the average pay of all ${occupation.title}s in the world.`,
     },
   ];
 
@@ -615,7 +615,7 @@ export default async function RankingsPage({ params }: PageProps) {
                     <p className="text-slate-300 text-sm leading-relaxed mb-3">
                       The key industries driving demand for {occupation.title}s in {item.country.name} include {insight.topIndustries.toLowerCase()}.
                       These sectors create sustained demand for skilled professionals,
-                      which pushes compensation above the global average.
+                      which pushes compensation above the average of the countries we cover.
                       {item.salaryEntry.pppAdjusted > 0 && (
                         <> When adjusted for purchasing power, the salary translates to approximately {formatCurrency(item.salaryEntry.pppAdjusted)} USD in real terms.</>
                       )}
@@ -651,7 +651,7 @@ export default async function RankingsPage({ params }: PageProps) {
                     Several structural factors explain these disparities. <strong className="text-slate-100">Economic development</strong> is the most significant driver:
                     wealthier nations with higher GDP per capita tend to offer higher nominal salaries. <strong className="text-slate-100">Industry demand</strong> also
                     plays a large role: countries with thriving sectors that employ {occupation.title}s naturally bid up wages through
-                    competition for talent. Only {aboveAvgCount} out of {rankedCountries.length} countries pay above the global average of {formatCurrency(avgSalary)},
+                    competition for talent. Only {aboveAvgCount} out of {rankedCountries.length} countries are above {formatCurrency(avgSalary)}, the average of the country estimates,
                     highlighting how salary distribution is skewed toward a handful of high-income economies.
                   </p>
                   <p className="text-slate-300 text-sm leading-relaxed mb-3">

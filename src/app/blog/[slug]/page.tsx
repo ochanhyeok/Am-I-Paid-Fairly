@@ -449,8 +449,7 @@ function DataDrivenContent({
             earnings worldwide in 2026.
           </p>
           <p>
-            The global average salary for a {occupation.title} across all
-            tracked countries is approximately{" "}
+            The simple average of our country estimates for a {occupation.title} is{" "}
             <strong className="text-slate-200">
               {formatCurrency(globalAvg)} USD
             </strong>{" "}
@@ -691,7 +690,7 @@ function DataDrivenContent({
               {formatCurrency(top10[0].salary)} USD/year
             </li>
             <li>
-              The global average is {formatCurrency(globalAvg)} USD, with a
+              The average of the country estimates is {formatCurrency(globalAvg)} USD, with a
               median of {formatCurrency(medianRow.salary)} USD
             </li>
             <li>

@@ -884,7 +884,7 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "The Email Template: Putting Data Into Practice",
         paragraphs: [
-          "Here is a framework for structuring your compensation discussion email. Open with recent accomplishments and their business impact: be specific with numbers, revenue, or outcomes. Then introduce the global context: 'In preparing for our compensation review, I researched salary benchmarks for [role] across multiple markets. I found that the estimated salary range for my position is $X in [country], compared to $Y in the US and $Z PPP-adjusted, placing my current compensation in the [Nth] percentile globally.'",
+          "Here is a framework for structuring your compensation discussion email. Open with recent accomplishments and their business impact: be specific with numbers, revenue, or outcomes. Then introduce the global context: 'In preparing for our compensation review, I researched salary benchmarks for [role] across multiple markets. I found that the estimated salary range for my position is $X in [country], compared to $Y in the US and $Z PPP-adjusted, placing my current pay above the estimate for [N] of 42 countries.'",
           "Follow with your specific request tied to a reasonable target. Do not ask for the US salary from a lower-cost country: that reads as unrealistic. Instead, anchor to a PPP-fair rate or the next-nearest market. For example: 'Given my track record and the market data showing similar roles command $X in comparable European markets, I would like to discuss adjusting my total compensation to [specific number], which represents the [Nth] percentile for my role in our region.' Specificity signals preparation.",
           "Close by reaffirming your commitment and opening dialogue: 'I am excited about the work we are doing and plan to be here long-term. I want to make sure our compensation arrangement reflects both the value I deliver and the market rates. I would welcome a conversation about how we can achieve that.' This is not a take-it-or-leave-it demand: it is an invitation to problem-solve together, backed by irrefutable global salary data.",
           "One final tactical note: send this email on a Tuesday or Wednesday morning, not Friday afternoon. Attach a clean one-page summary of your data points rather than embedding dense numbers in the email body. Make it easy for your manager to forward to HR or compensation teams. The goal is not to overwhelm but to make a concise, evidence-based case that is easy to advocate for internally.",
@@ -1174,7 +1174,7 @@ export const blogPosts: BlogPost[] = [
         paragraphs: [
           "Imagine two professionals, both earning $60,000 a year. One lives in San Francisco, where that is well below the local median and housing alone eats a large share of it. The other lives in Warsaw, where the same salary puts them among the city's higher earners. Same number, very different lived experiences.",
           "This is the number trap, and almost everyone falls into it. We are conditioned to evaluate salaries as standalone figures: $60K is 'okay,' $100K is 'good,' $200K is 'great.' But these assessments are meaningless without a reference frame. The only way to understand what a salary actually means for your life is to know where it ranks relative to others in your specific context: your country, your city, your profession, your age group.",
-          "Our platform shows a global percentile for every occupation: when you enter your salary, we compare it with our estimates for the same occupation in all 42 countries and show the share of those country figures you match or exceed. It is a cross-country comparison for your job, not a ranking among all workers in your country, but it gives context that a raw number cannot.",
+          "When you enter your salary, we compare it with our estimates for the same occupation in all 42 countries and show how many of those country figures you beat. It is a comparison of countries, not a ranking among individual workers. It is a cross-country comparison for your job, not a ranking among all workers in your country, but it gives context that a raw number cannot.",
         ],
       },
       {
@@ -1187,16 +1187,16 @@ export const blogPosts: BlogPost[] = [
       },
       {
         heading:
-          "How Global Percentile Works: Our Methodology",
+          "How Our 42-Country Comparison Works",
         paragraphs: [
-          "Our global percentile is simple. For your occupation, we take our salary estimates for all 42 countries, sort them, and calculate the share of country figures at or below your salary (converted to US dollars). If you earn more than our estimates for 30 of the 42 countries, you are at about the 71st percentile.",
+          "Our comparison is simple. For your occupation, we take our salary estimates for all 42 countries, sort them, and calculate the share of country figures at or below your salary (converted to US dollars). If you earn more than our estimates for 30 of the 42 countries, the result reads '30 of 42 countries'.",
           "That makes it a comparison between countries for one job. It does not weight countries by population and does not measure where you stand among workers in your own country. For that, national wage statistics are the right source.",
-          "Our country figures are estimates of typical pay, built from public statistics. They do not capture the spread of pay within a country, equity and bonuses, or the informal economy, so treat the percentile as a rough guide.",
+          "Our country figures are estimates of typical pay, built from public statistics. They do not capture the spread of pay within a country, equity and bonuses, or the informal economy, so treat the count as a rough guide.",
         ],
       },
       {
         heading:
-          "Country-Level Percentile vs Global Percentile",
+          "Percentile Within a Country vs Rank Across Countries",
         paragraphs: [
           "Your rank within your own country and your rank across countries tell different stories, and both matter. Your national position determines your day-to-day reality: housing, food, transport and savings. The cross-country comparison is useful for international career planning and perspective.",
           "The divergence can be large. Our estimate for a software engineer in Poland, about $53,600, sits exactly at the median of our 42 country figures for that job, yet it is a high income by Polish standards. That gap explains why US companies can attract Polish engineers with remote offers that are modest by US standards but generous locally.",
@@ -3340,7 +3340,7 @@ export const blogPosts: BlogPost[] = [
         paragraphs: [
           "I built the platform with Next.js. Pages are pre-rendered at build time or generated on first visit with incremental static regeneration (ISR) and served from Vercel's CDN, so they load quickly. For a data tool where people want quick answers, speed matters.",
           "The alternative would have been a database-backed application that calculates salaries on each request. I chose against this for three reasons: cost (static hosting is essentially free), speed (CDN-served HTML is faster than any server-rendered page), and reliability (no database means no database outages). The trade-off is that data updates require a rebuild, but since salary data changes slowly, OECD updates annually, this is acceptable.",
-          "Pages include structured data for search engines, such as BreadcrumbList for navigation, and the occupation pages describe the cross-country salary distribution (10th, 25th, 50th, 75th and 90th percentiles) with MonetaryAmountDistribution.",
+          "Pages include structured data for search engines, such as BreadcrumbList for navigation. We removed salary-distribution markup in December 2026, because our figures compare country estimates and not the pay of individual people.",
         ],
       },
       {

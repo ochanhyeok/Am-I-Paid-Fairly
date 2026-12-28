@@ -35,7 +35,7 @@ const websiteJsonLd = {
   name: "Am I Paid Fairly?",
   url: "https://amipaidfairly.com",
   description:
-    "Compare your salary with the same job in 42 countries. See your global percentile, world salary map, and Big Mac purchasing power.",
+    "Compare your salary with the same job in 42 countries. See how many countries you out-earn, a world salary map, and Big Mac purchasing power.",
   applicationCategory: "FinanceApplication",
   operatingSystem: "Any",
   offers: {
@@ -54,7 +54,7 @@ const faqJsonLd = {
       name: "How does Am I Paid Fairly work?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Enter your job title, country, and annual salary. We instantly calculate your global percentile ranking by comparing your salary against estimated wages for the same occupation in 42 countries, using data from the U.S. Bureau of Labor Statistics (BLS) and OECD.",
+        text: "Enter your job title, country, and annual salary. We instantly count how many countries your salary beats by comparing it with estimated wages for the same occupation in 42 countries, using data from the U.S. Bureau of Labor Statistics (BLS) and OECD.",
       },
     },
     {

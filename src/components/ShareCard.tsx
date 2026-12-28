@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import type { CountryComparison } from "@/types";
-import { formatPercentile, formatNumber } from "@/lib/format";
+import { countBelow, formatPercentile, formatNumber } from "@/lib/format";
 import { trackEvent } from "@/lib/analytics";
 import { resultHref } from "@/lib/private-amount";
 
@@ -31,14 +31,13 @@ export default function ShareCard({
     setCanNativeShare(typeof navigator !== "undefined" && typeof navigator.share === "function");
   }, []);
 
-  const pctText = formatPercentile(percentile);
   // 공유 링크에는 연봉을 넣지 않고 순위만 넣는다
   const shareUrl =
     typeof window !== "undefined"
       ? `${window.location.origin}${resultHref(occupationSlug, userCountryCode)}&pct=${Math.round(percentile)}`
       : "";
 
-  const shareText = `I'm in the ${pctText} of ${occupationTitle}s worldwide! Check yours:`;
+  const shareText = `My ${occupationTitle} salary is above the estimated pay in ${countBelow(percentile)} of 42 countries. Check yours:`;
 
   async function shareNative() {
     try {
@@ -82,10 +81,10 @@ export default function ShareCard({
       <div className="bg-slate-950 rounded-xl p-5 text-center border border-dark-border">
         <p className="text-slate-600 text-[11px]">amipaidfairly.com</p>
         <p className="text-xl font-extrabold text-slate-50 mt-2">
-          I&apos;m in the {pctText}
+          Above {countBelow(percentile)} of 42 countries
         </p>
         <p className="text-slate-400 text-xs mt-1">
-          of {occupationTitle}s worldwide
+          {occupationTitle}, by national estimates
         </p>
 
         {/* Mini country tags */}

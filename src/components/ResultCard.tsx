@@ -1,4 +1,5 @@
 import CountUpAnimation from "./CountUpAnimation";
+import { countBelow } from "@/lib/format";
 
 interface Props {
   percentile: number; // 0~100 (유저가 넘어선 비율)
@@ -6,10 +7,9 @@ interface Props {
 }
 
 export default function ResultCard({ percentile, occupationTitle }: Props) {
-  const isTop = percentile >= 50;
-  const displayValue = Math.max(isTop ? 100 - percentile : percentile, 1);
+  const count = countBelow(percentile);
 
-  // 색상: 상위 70%↑ → green (Top 30%), 40~70% → yellow (Middle), 40%↓ → red (Bottom 40%)
+  // 색상: 42개국 중 70% 이상보다 높으면 초록, 40~70% 노랑, 그 아래 빨강
   const bgColor =
     percentile >= 70
       ? "bg-emerald-500"
@@ -27,19 +27,18 @@ export default function ResultCard({ percentile, occupationTitle }: Props) {
   return (
     <div className={`${bgColor} rounded-2xl p-6 text-center`}>
       <p className={`${lightTextColor} text-sm`}>
-        {isTop ? "You're in the" : "You're in the"}
+        Your salary is above our estimate for
       </p>
       <div className="flex items-baseline justify-center gap-2 my-2">
-        <span className={`${lightTextColor} text-2xl font-bold`}>
-          {isTop ? "Top" : "Bottom"}
-        </span>
         <CountUpAnimation
-          value={displayValue}
+          value={count}
+          suffix=""
           className="text-6xl font-extrabold text-white leading-none"
         />
+        <span className={`${lightTextColor} text-2xl font-bold`}>of 42 countries</span>
       </div>
       <p className={`${lightTextColor} text-sm`}>
-        of {occupationTitle}s worldwide
+        {occupationTitle}, national estimates. Not a ranking of individual people.
       </p>
     </div>
   );

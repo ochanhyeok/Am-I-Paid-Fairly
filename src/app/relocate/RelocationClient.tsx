@@ -295,14 +295,14 @@ export default function RelocationClient({
                       </div>
                       <div className="bg-slate-800/50 rounded-xl p-4">
                         <p className="text-slate-500 text-xs mb-1">
-                          Global Percentile
+                          vs 98 city estimates
                         </p>
                         <p
                           className={`text-xl font-bold ${getPercentileColor(
                             result.percentileFrom
                           )}`}
                         >
-                          {formatPercentile(result.percentileFrom)}
+                          {formatPercentile(result.percentileFrom, 98)}
                         </p>
                       </div>
                     </div>
@@ -375,14 +375,14 @@ export default function RelocationClient({
                       </div>
                       <div className="bg-slate-800/50 rounded-xl p-4">
                         <p className="text-slate-500 text-xs mb-1">
-                          Global Percentile
+                          vs 98 city estimates
                         </p>
                         <p
                           className={`text-xl font-bold ${getPercentileColor(
                             result.percentileTo
                           )}`}
                         >
-                          {formatPercentile(result.percentileTo)}
+                          {formatPercentile(result.percentileTo, 98)}
                         </p>
                       </div>
                     </div>
@@ -507,13 +507,13 @@ export default function RelocationClient({
                         &#9679;
                       </span>
                       <p className="text-slate-300 text-sm leading-relaxed">
-                        Your global percentile would move from{" "}
+                        Compared with the 98 cities we cover, you would move from{" "}
                         <span
                           className={`font-semibold ${getPercentileColor(
                             result.percentileFrom
                           )}`}
                         >
-                          {formatPercentile(result.percentileFrom)}
+                          {formatPercentile(result.percentileFrom, 98)}
                         </span>{" "}
                         to{" "}
                         <span
@@ -521,9 +521,9 @@ export default function RelocationClient({
                             result.percentileTo
                           )}`}
                         >
-                          {formatPercentile(result.percentileTo)}
+                          {formatPercentile(result.percentileTo, 98)}
                         </span>{" "}
-                        among {result.occupation.title}s worldwide.
+                        for {result.occupation.title} pay.
                       </p>
                     </li>
                   </ul>

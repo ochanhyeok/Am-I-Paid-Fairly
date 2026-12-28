@@ -104,12 +104,12 @@ export async function GET(request: NextRequest) {
                 lineHeight: 1,
               }}
             >
-              {percentile}%
+              {`${Math.round((pctNum * 42) / 100)} of 42`}
             </div>
             <div style={{ fontSize: 26, color: "#94a3b8", marginTop: 8 }}>
               {occupation
-                ? `I earn more than ${percentile}% worldwide`
-                : "of workers worldwide"}
+                ? "countries pay less on average, by national estimates"
+                : "countries pay less on average"}
             </div>
           </div>
         ) : (

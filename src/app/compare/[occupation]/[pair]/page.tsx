@@ -276,10 +276,6 @@ export default async function ComparePage({ params }: PageProps) {
       question: `What are the tax differences for ${occupation.title}s between ${countryA.name} and ${countryB.name}?`,
       answer: `Tax systems differ significantly between ${countryA.name} and ${countryB.name}, impacting take-home pay for ${occupation.title}s. While nominal salaries show a ${percentageDiff > 0 ? `${percentageDiff}% gap favoring ${winnerName}` : "similar level"}, effective tax rates and social contributions can narrow or widen this difference. Countries with higher taxes often provide more public services such as healthcare and pensions that offset out-of-pocket costs.`,
     },
-    {
-      question: `Which country has better career growth for ${occupation.title}s, ${countryA.name} or ${countryB.name}?`,
-      answer: `Career growth depends on industry demand, job market conditions, and economic development. ${countryA.name} offers a ${formatPercentile(percentileA)} global percentile for ${occupation.title} compensation, while ${countryB.name} sits at ${formatPercentile(percentileB)}. ${percentileA > percentileB ? `${countryA.name}'s stronger compensation ranking` : percentileB > percentileA ? `${countryB.name}'s stronger compensation ranking` : "Both countries' similar compensation levels"} may indicate ${percentileA > percentileB ? "higher" : percentileB > percentileA ? "higher" : "comparable"} demand for ${occupation.title}s in that market.`,
-    },
   ];
 
   const faqJsonLd = {
@@ -426,7 +422,7 @@ export default async function ComparePage({ params }: PageProps) {
 
                 {/* Global Percentile */}
                 <div className="bg-slate-800/50 rounded-xl p-4">
-                  <p className="text-slate-500 text-xs mb-1">Global Percentile</p>
+                  <p className="text-slate-500 text-xs mb-1">vs 42 country estimates</p>
                   <p className={`text-xl font-bold ${getPercentileColor(percentileA)}`}>
                     {formatPercentile(percentileA)}
                   </p>
@@ -504,7 +500,7 @@ export default async function ComparePage({ params }: PageProps) {
 
                 {/* Global Percentile */}
                 <div className="bg-slate-800/50 rounded-xl p-4">
-                  <p className="text-slate-500 text-xs mb-1">Global Percentile</p>
+                  <p className="text-slate-500 text-xs mb-1">vs 42 country estimates</p>
                   <p className={`text-xl font-bold ${getPercentileColor(percentileB)}`}>
                     {formatPercentile(percentileB)}
                   </p>

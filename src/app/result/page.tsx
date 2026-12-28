@@ -22,7 +22,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
     ? `${occ.title} Salary in ${cty.name} | Am I Paid Fairly?`
     : "Salary Comparison Result | Am I Paid Fairly?";
   const description = occ && cty && percentile !== undefined
-    ? `As a ${occ.title} in ${cty.name}, I earn more than the estimated average in ${percentile}% of 42 countries. See how your salary compares.`
+    ? `As a ${occ.title} in ${cty.name}, I earn more than the estimated pay in ${Math.round((percentile * 42) / 100)} of 42 countries. See how your salary compares.`
     : "Compare your salary with the same job in 42 countries.";
 
   const ogParams = new URLSearchParams();

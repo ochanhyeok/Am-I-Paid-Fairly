@@ -20,10 +20,10 @@ export default function ReportCta({
   if (country) q.set("country", country);
   const base = locale === "ko" ? "/ko/report-salary" : "/report-salary";
   const href = q.toString() ? `${base}?${q.toString()}` : base;
-  const title = locale === "ko" ? "내 연봉도 익명으로 보태기" : "Add your salary, anonymously";
+  const title = locale === "ko" ? "내 연봉 익명으로 제보하기" : "Add your salary, anonymously";
   const sub =
     locale === "ko"
-      ? "경력이랑 연봉만 고르면 30초. 5건이 모이면 실제 중앙값을 공개해요."
+      ? "경력과 연봉만 넣으면 30초면 끝나요. 5건이 모이면 제보로 만든 중앙값을 공개해요."
       : "Experience and salary, 30 seconds. We publish real medians once 5 people report.";
   return (
     <Link

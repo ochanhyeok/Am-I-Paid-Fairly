@@ -20,7 +20,7 @@ export default function KoHeader() {
             AIPF
           </span>
           <span className="text-slate-400 text-sm font-medium hidden sm:inline group-hover:text-slate-200 transition-colors">
-            내 연봉, 세계 기준으로는?
+            내 연봉, 42개국과 비교하면?
           </span>
         </Link>
         <nav className="-mr-4 ml-3 flex min-w-0 items-center gap-0.5 overflow-x-auto whitespace-nowrap pr-4 text-xs sm:mr-0 sm:gap-1 sm:pr-0 sm:text-sm [scrollbar-width:none]">
