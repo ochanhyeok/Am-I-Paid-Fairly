@@ -70,7 +70,7 @@
 
 | 레이어 | 기술 |
 |--------|------|
-| Framework | Next.js 14 (App Router, SSG) |
+| Framework | Next.js 16 (App Router, SSG) |
 | Language | TypeScript |
 | Styling | Tailwind CSS |
 | 지도 | react-simple-maps (SVG Choropleth) |

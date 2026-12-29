@@ -88,7 +88,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="dark" suppressHydrationWarning>
+    <html data-scroll-behavior="smooth" lang="en" className="dark" suppressHydrationWarning>
       <body className={`${dmSans.variable} font-sans min-h-screen flex flex-col`}>
         <script dangerouslySetInnerHTML={{ __html: PRIVATE_AMOUNT_SCRIPT }} />
         <ConsentGate />

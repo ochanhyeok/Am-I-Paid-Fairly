@@ -104,7 +104,9 @@ export default function TakeHomeCalculator({ locale, countries, usBigMac, initia
   useEffect(() => {
     const p = new URLSearchParams(window.location.search);
     const qc = p.get("country")?.toUpperCase() as TaxCountry | undefined;
-    const qs = Number((p.get("salary") ?? readAmounts(currentHref()).salary ?? "").replace(/[,\s]/g, ""));
+    // 사이트 안에서 넘어올 때는 # 뒤의 금액이 그대로 남아 있다(서버로는 전송되지 않는다)
+    const fromHash = new URLSearchParams(window.location.hash.slice(1)).get("salary");
+    const qs = Number((fromHash ?? p.get("salary") ?? readAmounts(currentHref()).salary ?? "").replace(/[,\s]/g, ""));
     if (qc && TAX_COUNTRIES.includes(qc)) {
       setCode(qc);
       // 나라만 있으면 그 나라 기본 연봉으로 (원화 금액이 달러로 읽히지 않게)

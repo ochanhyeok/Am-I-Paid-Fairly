@@ -61,6 +61,12 @@ jobs:
           check /sitemap.xml 200
           check /robots.txt 200
           check /salary/not-a-real-job 404
+          check /salary/nurse/not-a-real-country 404
+          check /compare/nurse/a-vs-b 404
+          # 본문이 스크립트 없이도 HTML 제자리에 있어야 한다 (전역 loading.tsx를 두면 숨김 영역으로 밀린다)
+          for u in / /salary/nurse /ko/salary/nurse /relocate /blog/visa-minimum-salary-take-home-pay-2026; do
+            curl -s "http://127.0.0.1:3100$u" | grep -q 'id="S:' && { echo "$u 본문이 숨김 영역에 있음"; fail=1; }
+          done
           # 색인 정책: 상위 30 직업은 index, 도시 페이지는 noindex
           curl -s http://127.0.0.1:3100/salary/nurse | grep -q 'name="robots" content="noindex' && { echo "nurse가 noindex"; fail=1; }
           curl -s http://127.0.0.1:3100/cities/seoul | grep -q 'name="robots" content="noindex' || { echo "seoul 도시 페이지에 noindex 없음"; fail=1; }
