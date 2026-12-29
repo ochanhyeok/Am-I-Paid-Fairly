@@ -155,7 +155,7 @@ export default async function KoOccupationPage({ params }: PageParams) {
 
       {kr && (
         <Link
-          href={`/ko/take-home-pay-calculator?country=KR&salary=${Math.round(kr.local / 100000) * 100000}`}
+          href={`/ko/take-home-pay-calculator?country=KR#salary=${Math.round(kr.local / 100000) * 100000}`}
           className="block mb-10 rounded-xl border border-emerald-800/60 bg-emerald-950/20 p-4 hover:border-emerald-600 transition-colors"
         >
           <p className="font-semibold text-slate-100">이 연봉이면 실수령액은 얼마일까?</p>
