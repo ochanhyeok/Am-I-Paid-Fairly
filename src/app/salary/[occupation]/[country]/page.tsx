@@ -256,7 +256,6 @@ export default async function OccupationCountryPage({ params }: PageProps) {
     .sort((a, b) => b!.estimatedSalary - a!.estimatedSalary) as {
     city: NonNullable<ReturnType<typeof getCity>>;
     estimatedSalary: number;
-    colAdjusted: number;
     citySlug: string;
     vsAvg: number;
   }[];
@@ -679,13 +678,18 @@ export default async function OccupationCountryPage({ params }: PageProps) {
               <h2 className="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-4">
                 {occupation.title} Salary by City in {country.name}
               </h2>
+              <p className="text-slate-500 text-xs mb-4">
+                Rough estimates: the country figure scaled by each city&apos;s cost of living.{" "}
+                <Link href="/relocate" className="text-emerald-400 hover:text-emerald-300">
+                  Compare two cities
+                </Link>
+              </p>
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead>
                     <tr className="text-slate-500 text-xs border-b border-dark-border">
                       <th className="text-left py-2">City</th>
                       <th className="text-right py-2">Salary (USD)</th>
-                      <th className="text-right py-2">COL Adjusted</th>
                       <th className="text-right py-2">vs Avg</th>
                     </tr>
                   </thead>
@@ -696,23 +700,17 @@ export default async function OccupationCountryPage({ params }: PageProps) {
                         className="border-b border-slate-800/50"
                       >
                         <td className="py-2.5">
-                          <Link
-                            href={`/salary/${occSlug}/${country.slug}/${entry.citySlug}`}
-                            className="text-accent-blue hover:text-blue-400 transition-colors"
-                          >
+                          <span className="text-slate-300">
                             {entry.city.name}
                             {entry.city.isTechHub && (
                               <span className="ml-1.5 text-xs bg-blue-500/20 text-blue-400 px-1 py-0.5 rounded">
                                 Tech
                               </span>
                             )}
-                          </Link>
+                          </span>
                         </td>
                         <td className="py-2.5 text-right text-slate-300">
                           {formatUSDShort(entry.estimatedSalary)}
-                        </td>
-                        <td className="py-2.5 text-right text-slate-500">
-                          {formatUSDShort(entry.colAdjusted)}
                         </td>
                         <td className="py-2.5 text-right">
                           <span

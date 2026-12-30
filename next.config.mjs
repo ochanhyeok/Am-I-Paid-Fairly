@@ -3,15 +3,18 @@ const nextConfig = {
   reactStrictMode: true,
   // Oracle VM 배포: GitHub Actions에서 빌드한 standalone 결과물만 서버로 보낸다 (deploy/oracle/)
   output: "standalone",
-  // 예전 비교 페이지 버튼이 /relocate/직업/A-to-B 로 잘못 연결돼 있었다(페이지는 A-vs-B만 받는다).
-  // 이미 퍼진 주소로 들어온 사람과 검색엔진을 맞는 주소로 보낸다.
+  // 2026-12-30: 추정이 거친 도시 단위 조합 페이지 약 2만 6천 개를 없앴다(AdSense "가치가 별로 없는 콘텐츠" 거절).
+  // 예전 주소는 같은 내용을 볼 수 있는 국가 페이지나 이주 계산기로 보낸다.
   async redirects() {
+    const slug = "([a-z0-9-]+)";
+    const tool = "/relocate?job=:occupation&from=:from&to=:to";
     return [
-      {
-        source: "/relocate/:occupation/:from([a-z0-9-]+)-to-:to([a-z0-9-]+)",
-        destination: "/relocate/:occupation/:from-vs-:to",
-        permanent: true,
-      },
+      { source: "/salary/:occupation/:country/:city", destination: "/salary/:occupation/:country", permanent: true },
+      { source: `/compare-cities/:occupation/:from${slug}-vs-:to${slug}`, destination: tool, permanent: true },
+      { source: `/relocate/:occupation/:from${slug}-vs-:to${slug}`, destination: tool, permanent: true },
+      { source: `/relocate/:occupation/:from${slug}-to-:to${slug}`, destination: tool, permanent: true },
+      { source: "/cities", destination: "/countries", permanent: true },
+      { source: "/cities/:city", destination: "/countries", permanent: true },
     ];
   },
   async headers() {

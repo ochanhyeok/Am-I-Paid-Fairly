@@ -49,12 +49,12 @@ export default async function RelocatePage({ searchParams }: PageProps) {
     {
       question: "How does the Relocation Salary Calculator work?",
       answer:
-        "We compare estimated salaries for your job title in both cities, then adjust for cost of living using OECD data, the Big Mac Index, and city-level COL multipliers. The result shows whether you'd gain or lose purchasing power by moving.",
+        "We compare estimated salaries for your job title in both cities, then adjust for local prices using the Big Mac Index and city-level cost-of-living multipliers. The result shows whether you'd gain or lose purchasing power by moving.",
     },
     {
       question: "Is the salary data accurate?",
       answer:
-        "Our estimates are based on BLS OEWS data (USA baseline), OECD average wages, and World Bank GDP per capita, adjusted for city-level cost of living. These are statistical estimates — actual salaries vary by experience, company, and industry.",
+        "These are estimates, not survey results. We start from US median pay (BLS OEWS), scale it by each country's average wage at market exchange rates and its pay gap between occupation groups (ILO), then multiply by a city cost-of-living factor. The city step is the roughest part, because pay does not always follow living costs. Actual salaries vary by experience, company and industry.",
     },
     {
       question: "What does 'COL-Adjusted' mean?",

@@ -432,30 +432,6 @@ export default async function RankingsPage({ params }: PageProps) {
           </div>
         </section>
 
-        {/* Explore Cities */}
-        <section className="mb-12">
-          <h3 className="text-xl font-bold text-slate-200 mb-4">
-            Explore Top Cities
-          </h3>
-          <div className="flex flex-wrap gap-2">
-            <Link
-              href={`/cities`}
-              className="text-sm bg-dark-card hover:bg-slate-800/50 border border-dark-border hover:border-slate-600 text-slate-300 hover:text-emerald-400 transition-colors px-4 py-2 rounded-lg"
-            >
-              Browse All Cities
-            </Link>
-            {["new-york", "london", "tokyo"].map((citySlug) => (
-              <Link
-                key={citySlug}
-                href={`/cities/${citySlug}`}
-                className="text-sm bg-dark-card hover:bg-slate-800/50 border border-dark-border hover:border-slate-600 text-slate-300 hover:text-emerald-400 transition-colors px-4 py-2 rounded-lg"
-              >
-                All Salaries in {citySlug.split("-").map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ")}
-              </Link>
-            ))}
-          </div>
-        </section>
-
         {/* Related Articles */}
         {(() => {
           const relatedPosts = blogPosts

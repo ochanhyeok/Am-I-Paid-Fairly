@@ -74,12 +74,11 @@
 | Language | TypeScript |
 | Styling | Tailwind CSS |
 | 지도 | react-simple-maps (SVG Choropleth) |
-| 차트 | Recharts |
 | 애니메이션 | Framer Motion |
 | 배포 | Oracle Cloud Always Free VM(AMD 마이크로, `apf-micro`) + Caddy, GitHub Actions에서 빌드 (`deploy/oracle/`). Vercel은 2026-12 정지 후 도메인 DNS만 사용 |
 | 데이터 | JSON 정적 파일 (DB 없음) |
 | Analytics | Google Analytics 4 |
-| 광고 | Google AdSense (1월 중순 재신청 예정) |
+| 광고 | Google AdSense (2026-12-30 "가치가 별로 없는 콘텐츠"로 거절, 색인·방문이 생긴 뒤 2월쯤 재신청) |
 | 제보 API | `server/` Spring Boot 3.5 / Java 21 / Neon Postgres. 사이트와 같은 VM의 127.0.0.1:8080, Next.js만 호출 (`deploy/oracle/setup-salary-api.sh`). Neon 연결 전까지 기본 꺼짐 |
 
 ---
@@ -93,33 +92,32 @@
   ↓ 수동 큐레이션 + Node.js 스크립트
 정적 JSON 데이터 (occupations, countries, salaries, cities, bigmac)
   ↓ Next.js generateStaticParams()
-~2,802 SSG pre-built + ~37,950 on-demand ISR
-  ↓ Vercel CDN
-전 세계 Edge에서 서빙 (ISR: 첫 방문 시 자동 생성 + 캐싱)
+상위 10개 직업은 빌드 때 생성 + 나머지는 첫 방문 때 생성(ISR)
+  ↓ Oracle VM (Caddy → Next.js standalone)
+생성된 페이지는 디스크에 저장해 재사용
 ```
 
 ---
 
-## 페이지 구성 (~40,752 페이지)
+## 페이지 구성 (약 1만 5천 페이지)
 
 | 페이지 타입 | 수량 |
 |------------|------|
 | 직업별 글로벌 (`/salary/[occ]`) | 175 |
 | 직업+국가 (`/salary/[occ]/[country]`) | 7,350 |
-| 직업+국가+도시 (`/salary/[occ]/[country]/[city]`) | 17,150 |
 | 국가 비교 (`/compare/[occ]/[pair]`) | 7,000 |
-| 도시 비교 (`/compare-cities/[occ]/[pair]`) | 4,375 |
-| Relocation (`/relocate/[occ]/[pair]`) | 4,375 |
+| 이주 계산기 (`/relocate`, 98개 도시) | 1 |
 | 랭킹 (`/rankings/[occ]`) | 175 |
-| 도시 브라우즈 (`/cities/[city]`) | 98 |
 | 블로그 (`/blog/[slug]`) | 72 |
 | 한국어판 (`/ko/...`) | 홈·직업 175·블로그 72 외 |
 | 기타 (홈, browse, about 등) | ~21 |
 
-> SSG 최적화: Vercel 75MB 배포 크기 제한으로 상위 10개 직업만 빌드타임 생성 (~2,802 SSG).
+> 2026-12-30: 추정이 거친 도시 단위 조합 페이지(직업+국가+도시, 도시 비교, 이주 조합, 도시별 목록) 약 2만 6천 개를 없애고, 예전 주소는 국가 페이지나 이주 계산기로 308 리디렉션한다(`next.config.mjs`).
+>
+> 상위 10개 직업만 빌드 때 생성한다.
 > 나머지는 on-demand ISR로 첫 방문 시 자동 생성.
 >
-> **검색 색인 정책 (2026-12)**: 조합형 템플릿 페이지(직업+국가, 도시 상세, 국가·도시 비교, Relocation 쌍, 도시 브라우즈)와 상위 30개 밖의 직업·랭킹·한국어 직업 페이지는 `noindex, follow`. 페이지는 그대로 열리고 내부 링크도 유지된다. 사이트맵은 색인 대상 **255개 URL**만 포함한다. 근거와 계획은 [`docs/TRAFFIC-PLAN.md`](docs/TRAFFIC-PLAN.md).
+> **검색 색인 정책 (2026-12)**: 조합형 템플릿 페이지(직업+국가, 국가 비교)와 상위 30개 밖의 직업·랭킹·한국어 직업 페이지는 `noindex, follow`. 페이지는 그대로 열리고 내부 링크도 유지된다. 사이트맵은 색인 대상 **267개 URL**만 포함한다. 근거와 계획은 [`docs/TRAFFIC-PLAN.md`](docs/TRAFFIC-PLAN.md).
 
 ---
 
@@ -186,13 +184,10 @@ src/
 │   ├── page.tsx                          # 랜딩 페이지
 │   ├── result/                           # 연봉 비교 결과
 │   ├── salary/[occ]/                     # 직업별 글로벌 연봉
-│   │   ├── [country]/                    # 직업+국가 상세
-│   │   └── [country]/[city]/             # 직업+국가+도시 상세
+│   │   └── [country]/                    # 직업+국가 상세(도시별 추정표 포함)
 │   ├── compare/[occ]/[pair]/             # 국가 비교 (US vs India 등)
-│   ├── compare-cities/[occ]/[pair]/      # 도시 비교 (NYC vs London 등)
 │   ├── relocate/                         # Relocation Calculator
 │   ├── rankings/[occ]/                   # 직업별 글로벌 랭킹
-│   ├── cities/                           # 도시 브라우즈
 │   ├── blog/                             # 블로그
 │   └── api/og/                           # OG Image 생성 (Edge)
 ├── components/                           # 공통 컴포넌트

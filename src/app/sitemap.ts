@@ -1,5 +1,5 @@
 import { MetadataRoute } from "next";
-import { getOccupations, getCountries, getCities } from "@/lib/data-loader";
+import { getOccupations, getCountries } from "@/lib/data-loader";
 import { blogPosts } from "@/data/blog-posts";
 import { TOP_OCCUPATIONS_FOR_SITEMAP, isIndexableOccupation } from "@/lib/ssg-config";
 import { KO_OCCUPATIONS } from "@/i18n/ko";
@@ -182,66 +182,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  // --- 도시 관련 페이지 ---
-  const cities = getCities();
-
-  // /cities 브라우즈 페이지
-  const citiesBrowsePage: MetadataRoute.Sitemap = [
-    {
-      url: `${BASE_URL}/cities`,
-      lastModified: DATA_UPDATED,
-      changeFrequency: "monthly" as const,
-      priority: 0.8,
-    },
-  ];
-
-  // /cities/[city] 개별 도시 페이지 (86개)
-  const cityPages: MetadataRoute.Sitemap = cities.map((city) => ({
-    url: `${BASE_URL}/cities/${city.slug}`,
-    lastModified: DATA_UPDATED,
-    changeFrequency: "monthly" as const,
-    priority: 0.7,
-  }));
-
-  // /salary/[occupation]/[country]/[city] 도시 상세 페이지 (TOP 30만)
-  const cityDetailPages: MetadataRoute.Sitemap = sitemapOccupations.flatMap((occ) =>
-    cities.map((city) => {
-      const country = countries.find((c) => c.code === city.countryCode);
-      if (!country) return null;
-      return {
-        url: `${BASE_URL}/salary/${occ.slug}/${country.slug}/${city.slug}`,
-        lastModified: DATA_UPDATED,
-        changeFrequency: "monthly" as const,
-        priority: 0.7,
-      };
-    }).filter(Boolean)
-  ) as MetadataRoute.Sitemap;
-
-  // /compare-cities/[occupation]/[pair] 도시 비교 페이지
-  const cityPairs: [string, string][] = [
-    ["new-york", "london"], ["new-york", "san-francisco"],
-    ["san-francisco", "seattle"], ["new-york", "tokyo"],
-    ["london", "berlin"], ["london", "paris"],
-    ["seoul", "tokyo"], ["singapore", "tokyo"],
-    ["sydney", "melbourne"], ["toronto", "vancouver"],
-    ["bangalore", "singapore"], ["mumbai", "delhi"],
-    ["san-francisco", "london"], ["zurich", "new-york"],
-    ["berlin", "amsterdam"],
-    ["new-york", "toronto"], ["london", "sydney"],
-    ["san-francisco", "bangalore"], ["tokyo", "shanghai"],
-    ["paris", "berlin"], ["seoul", "singapore"],
-    ["munich", "berlin"], ["boston", "new-york"],
-    ["toronto", "london"], ["shanghai", "singapore"],
-  ];
-  const compareCityPages: MetadataRoute.Sitemap = sitemapOccupations.flatMap((occ) =>
-    cityPairs.map(([a, b]) => ({
-      url: `${BASE_URL}/compare-cities/${occ.slug}/${a}-vs-${b}`,
-      lastModified: DATA_UPDATED,
-      changeFrequency: "monthly" as const,
-      priority: 0.6,
-    }))
-  );
-
   // --- Relocation Calculator 페이지 ---
   const relocatePage: MetadataRoute.Sitemap = [
     {
@@ -252,19 +192,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  const relocatePages: MetadataRoute.Sitemap = sitemapOccupations.flatMap((occ) =>
-    cityPairs.map(([a, b]) => ({
-      url: `${BASE_URL}/relocate/${occ.slug}/${a}-vs-${b}`,
-      lastModified: DATA_UPDATED,
-      changeFrequency: "monthly" as const,
-      priority: 0.6,
-    }))
-  );
-
-  // 조합형 페이지(/salary/[occ]/[country](/[city]), /compare, /compare-cities, /relocate/[occ]/[pair])는
-  // noindex 처리했으므로 사이트맵에서 제외한다. 위 배열 정의는 재포함 시를 위해 남겨둠.
-  // 2026-12: 도시별 페이지(/cities/[city])도 noindex. 직업 허브·순위·한국어 직업은 상위 30개만 포함.
-  void [occupationCountryPages, comparePages, cityDetailPages, compareCityPages, relocatePages, cityPages];
+  // 조합형 페이지(/salary/[occ]/[country], /compare)는 noindex라 사이트맵에서 제외한다. 위 배열 정의는 재포함 시를 위해 남겨둠.
+  // 도시 단위 조합 페이지는 2026-12-30에 없앴다(next.config.mjs의 redirects 참고).
+  void [occupationCountryPages, comparePages];
 
   // 한국어판 페이지와 hreflang 대응 (en ↔ ko)
   const pair = (en: string, ko: string) => ({
@@ -331,7 +261,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...blogListPage,
     ...blogCategoryPages,
     ...blogPostPages,
-    ...citiesBrowsePage,
     ...relocatePage,
   ];
 }
