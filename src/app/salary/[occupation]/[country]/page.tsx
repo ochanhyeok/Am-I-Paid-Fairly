@@ -256,7 +256,6 @@ export default async function OccupationCountryPage({ params }: PageProps) {
     .sort((a, b) => b!.estimatedSalary - a!.estimatedSalary) as {
     city: NonNullable<ReturnType<typeof getCity>>;
     estimatedSalary: number;
-    colAdjusted: number;
     citySlug: string;
     vsAvg: number;
   }[];
@@ -691,7 +690,6 @@ export default async function OccupationCountryPage({ params }: PageProps) {
                     <tr className="text-slate-500 text-xs border-b border-dark-border">
                       <th className="text-left py-2">City</th>
                       <th className="text-right py-2">Salary (USD)</th>
-                      <th className="text-right py-2">COL Adjusted</th>
                       <th className="text-right py-2">vs Avg</th>
                     </tr>
                   </thead>
@@ -713,9 +711,6 @@ export default async function OccupationCountryPage({ params }: PageProps) {
                         </td>
                         <td className="py-2.5 text-right text-slate-300">
                           {formatUSDShort(entry.estimatedSalary)}
-                        </td>
-                        <td className="py-2.5 text-right text-slate-500">
-                          {formatUSDShort(entry.colAdjusted)}
                         </td>
                         <td className="py-2.5 text-right">
                           <span
