@@ -196,7 +196,7 @@ export default function ResultClient({
               {citySuggestions.map((city) => (
                 <Link
                   key={city.citySlug}
-                  href={`/salary/${result.occupation.slug}/${city.countrySlug}/${city.citySlug}`}
+                  href={`/salary/${result.occupation.slug}/${city.countrySlug}`}
                   className="bg-slate-800/50 hover:bg-slate-700/50 rounded-xl p-3 border border-dark-border hover:border-slate-600 transition-colors"
                 >
                   <div className="flex items-center gap-1.5 mb-1">
@@ -248,13 +248,13 @@ export default function ResultClient({
             <p className="text-slate-500 text-xs mb-2">City Comparisons</p>
             <div className="flex flex-col gap-1.5">
               {[
-                { pair: "new-york-vs-london", label: "New York vs London" },
-                { pair: "singapore-vs-tokyo", label: "Singapore vs Tokyo" },
-                { pair: "seoul-vs-singapore", label: "Seoul vs Singapore" },
+                { query: "from=new-york&to=london", label: "New York vs London" },
+                { query: "from=singapore&to=tokyo", label: "Singapore vs Tokyo" },
+                { query: "from=seoul&to=singapore", label: "Seoul vs Singapore" },
               ].map((p) => (
                 <Link
-                  key={p.pair}
-                  href={`/compare-cities/${result.occupation.slug}/${p.pair}`}
+                  key={p.query}
+                  href={`/relocate?job=${result.occupation.slug}&${p.query}`}
                   className="text-xs text-slate-400 hover:text-emerald-400 transition-colors"
                 >
                   {result.occupation.title}: {p.label} →

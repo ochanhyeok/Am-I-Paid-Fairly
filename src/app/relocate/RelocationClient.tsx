@@ -535,25 +535,18 @@ export default function RelocationClient({
                     Explore More
                   </h2>
                   <div className="flex flex-wrap gap-2">
-                    <Link
-                      href={`/compare-cities/${result.occupation.slug}/${result.fromCity.slug}-vs-${result.toCity.slug}`}
-                      className="text-xs bg-slate-800/50 hover:bg-slate-700/50 text-slate-400 hover:text-slate-200 transition-colors px-3 py-1.5 rounded-lg border border-slate-700/50"
-                    >
-                      {result.fromCity.name} vs {result.toCity.name} detailed
-                      comparison
-                    </Link>
-                    <Link
-                      href={`/cities/${result.fromCity.slug}`}
-                      className="text-xs bg-slate-800/50 hover:bg-slate-700/50 text-slate-400 hover:text-slate-200 transition-colors px-3 py-1.5 rounded-lg border border-slate-700/50"
-                    >
-                      All salaries in {result.fromCity.name}
-                    </Link>
-                    <Link
-                      href={`/cities/${result.toCity.slug}`}
-                      className="text-xs bg-slate-800/50 hover:bg-slate-700/50 text-slate-400 hover:text-slate-200 transition-colors px-3 py-1.5 rounded-lg border border-slate-700/50"
-                    >
-                      All salaries in {result.toCity.name}
-                    </Link>
+                    {[...new Set([result.fromCity.countryCode, result.toCity.countryCode])].map((code) => {
+                      const c = getCountryByCode(code);
+                      return c ? (
+                        <Link
+                          key={code}
+                          href={`/salary/${result.occupation.slug}/${c.slug}`}
+                          className="text-xs bg-slate-800/50 hover:bg-slate-700/50 text-slate-400 hover:text-slate-200 transition-colors px-3 py-1.5 rounded-lg border border-slate-700/50"
+                        >
+                          {result.occupation.title} in {c.name}
+                        </Link>
+                      ) : null;
+                    })}
                     <Link
                       href={`/salary/${result.occupation.slug}`}
                       className="text-xs bg-slate-800/50 hover:bg-slate-700/50 text-slate-400 hover:text-slate-200 transition-colors px-3 py-1.5 rounded-lg border border-slate-700/50"

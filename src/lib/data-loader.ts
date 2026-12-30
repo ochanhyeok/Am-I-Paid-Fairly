@@ -91,10 +91,6 @@ export function getCitySalaryEntriesByCountry(
   );
 }
 
-export function getCitySalaryEntriesByCity(citySlug: string): CitySalaryEntry[] {
-  return citySalaries.filter((s) => s.citySlug === citySlug);
-}
-
 // --- 직업 상세 데이터 로더 ---
 
 export function getOccupationDetails(slug: string): OccupationDetails | undefined {

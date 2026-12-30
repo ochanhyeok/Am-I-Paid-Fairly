@@ -67,18 +67,25 @@ jobs:
           for u in / /salary/nurse /ko/salary/nurse /relocate /blog/visa-minimum-salary-take-home-pay-2026; do
             curl -s "http://127.0.0.1:3100$u" | grep -q 'id="S:' && { echo "$u 본문이 숨김 영역에 있음"; fail=1; }
           done
-          # 색인 정책: 상위 30 직업은 index, 도시 페이지는 noindex
+          # 색인 정책: 상위 30 직업은 index, 직업+국가 조합은 noindex
           curl -s http://127.0.0.1:3100/salary/nurse | grep -q 'name="robots" content="noindex' && { echo "nurse가 noindex"; fail=1; }
-          curl -s http://127.0.0.1:3100/cities/seoul | grep -q 'name="robots" content="noindex' || { echo "seoul 도시 페이지에 noindex 없음"; fail=1; }
+          curl -s http://127.0.0.1:3100/salary/nurse/japan | grep -q 'name="robots" content="noindex' || { echo "직업+국가 페이지에 noindex 없음"; fail=1; }
           # OG 이미지가 정규 주소로 나가야 한다 (metadataBase)
           curl -s http://127.0.0.1:3100/ | grep -q 'content="http://localhost' && { echo "OG/메타 URL이 localhost"; fail=1; }
           # 비교 페이지의 안쪽 링크가 진짜 페이지로 가는지. 없는 주소도 200 "Not Found"로 올 수 있어 제목까지 본다
-          for p in /compare/nurse/south-korea-vs-japan /compare-cities/nurse/seoul-vs-tokyo; do
+          for p in / /compare/nurse/south-korea-vs-japan /salary/nurse/japan /rankings/nurse; do
             for l in $(curl -s "http://127.0.0.1:3100$p" | grep -oE 'href="/[^"#?]*' | cut -c7- | sort -u); do
               curl -sL "http://127.0.0.1:3100$l" | grep -q '<title>Not Found' && { echo "깨진 링크: $p -> $l"; fail=1; }
             done
           done
-          check /relocate/nurse/seoul-to-tokyo 308
+          # 없앤 도시 단위 페이지는 국가 페이지나 이주 계산기로 넘어가야 한다
+          moved() { loc=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' "http://127.0.0.1:3100$1"); echo "$1 -> $loc"; [ "$loc" = "308 http://127.0.0.1:3100$2" ] || fail=1; }
+          moved /salary/nurse/japan/tokyo /salary/nurse/japan
+          moved /compare-cities/nurse/new-york-vs-san-francisco "/relocate?job=nurse&from=new-york&to=san-francisco"
+          moved /relocate/nurse/seoul-vs-tokyo "/relocate?job=nurse&from=seoul&to=tokyo"
+          moved /relocate/nurse/seoul-to-tokyo "/relocate?job=nurse&from=seoul&to=tokyo"
+          moved /cities /countries
+          moved /cities/seoul /countries
           # 연봉 비교 결과는 본문으로만 받는다. 주소에 연봉을 싣는 링크가 다시 생기면 막는다
           curl -s -X POST -H 'content-type: application/json' -d '{"job":"nurse","country":"KR","salary":50000000}' http://127.0.0.1:3100/api/result | grep -q '"globalPercentile"' || { echo "/api/result 응답 이상"; fail=1; }
           # 연봉이 아주 높거나 낮아도 대표 국가 3개가 비지 않아야 한다 (비면 결과 화면이 깨진다)

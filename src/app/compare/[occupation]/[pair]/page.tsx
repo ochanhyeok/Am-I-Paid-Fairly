@@ -6,7 +6,6 @@ import {
   getOccupation,
   getCountryBySlug,
   getSalaryEntry,
-  getCities,
 } from "@/lib/data-loader";
 import {
   calculateBigMacCount,
@@ -783,38 +782,13 @@ export default async function ComparePage({ params }: PageProps) {
             </div>
           </div>
 
-          {/* City Comparisons */}
-          {(() => {
-            const citiesA = getCities().filter((c) => c.countryCode === countryA.code).slice(0, 1);
-            const citiesB = getCities().filter((c) => c.countryCode === countryB.code).slice(0, 1);
-            if (citiesA.length === 0 || citiesB.length === 0) return null;
-            return (
-              <div className="bg-dark-card border border-dark-border rounded-2xl p-6">
-                <h3 className="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-4">
-                  City-Level Comparisons
-                </h3>
-                <div className="flex flex-wrap gap-2">
-                  {citiesA.flatMap((cA) =>
-                    citiesB.map((cB) => (
-                      <Link
-                        key={`${cA.slug}-${cB.slug}`}
-                        href={`/compare-cities/${occSlug}/${cA.slug}-vs-${cB.slug}`}
-                        className="text-xs bg-slate-800/50 hover:bg-slate-700/50 text-slate-400 hover:text-emerald-400 transition-colors px-3 py-1.5 rounded-lg border border-slate-700/50"
-                      >
-                        {cA.name} vs {cB.name}
-                      </Link>
-                    ))
-                  )}
-                  <Link
-                    href={`/relocate/${occSlug}/${citiesA[0].slug}-vs-${citiesB[0].slug}`}
-                    className="text-xs bg-slate-800/50 hover:bg-slate-700/50 text-slate-400 hover:text-emerald-400 transition-colors px-3 py-1.5 rounded-lg border border-slate-700/50"
-                  >
-                    Relocate: {citiesA[0].name} → {citiesB[0].name}
-                  </Link>
-                </div>
-              </div>
-            );
-          })()}
+          {/* City-level tool */}
+          <Link
+            href="/relocate"
+            className="block bg-dark-card border border-dark-border hover:border-slate-600 rounded-2xl p-6 text-sm text-slate-400 hover:text-emerald-400 transition-colors"
+          >
+            Choosing between specific cities? Compare them in the relocation calculator →
+          </Link>
 
           {/* Editorial Content: Why Salaries Differ */}
           {insightA && insightB && (

@@ -201,10 +201,10 @@ export default function Home() {
             {[
               { href: "/compare/software-engineer/united-states-vs-india", label: "SW Engineer: US vs India" },
               { href: "/compare/software-engineer/united-states-vs-united-kingdom", label: "SW Engineer: US vs UK" },
-              { href: "/compare-cities/software-engineer/new-york-vs-london", label: "SW Engineer: NYC vs London" },
+              { href: "/compare/software-engineer/south-korea-vs-japan", label: "SW Engineer: Korea vs Japan" },
               { href: "/compare/data-scientist/united-states-vs-germany", label: "Data Scientist: US vs DE" },
               { href: "/compare/nurse/united-states-vs-australia", label: "Nurse: US vs Australia" },
-              { href: "/compare-cities/data-scientist/san-francisco-vs-london", label: "Data Scientist: SF vs London" },
+              { href: "/compare/data-scientist/united-states-vs-united-kingdom", label: "Data Scientist: US vs UK" },
             ].map((item) => (
               <Link
                 key={item.href}
